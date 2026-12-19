@@ -544,6 +544,65 @@ footer a:hover{text-decoration:underline}
   .card:hover,.ocard:hover,.step-card:hover,.practice-card:hover,.note-card:hover{transform:none}
 }
 </style>
+<style>
+/* Premium polish v2 — quiz effects + refined design */
+.quiz-mount,.subject-card{position:relative}
+h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
+.card,.quiz-card{box-shadow:0 1px 2px rgba(10,37,64,.05),0 12px 32px -16px rgba(10,37,64,.22);border-radius:18px}
+.qbtn{background:linear-gradient(135deg,#123a63,#0a2540);box-shadow:0 8px 20px -8px rgba(10,37,64,.55);transition:transform .18s ease,box-shadow .18s ease}
+.qbtn.saffron{background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 8px 20px -8px rgba(234,88,12,.6)}
+.qbtn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(10,37,64,.5)}
+.qbtn:active{transform:translateY(0) scale(.98)}
+.qbtn:focus-visible,.opt:focus-visible,.stage-btn:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+.qbtn.prev{background:var(--surface,#fff);color:var(--ink,#1f2937);border:1.5px solid var(--line,#d7dde6);box-shadow:none}
+.qbtn.prev:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+.opt{transition:transform .15s ease,border-color .15s ease,background .2s ease,box-shadow .2s ease}
+.opt:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(10,37,64,.35)}
+.opt.is-right{background:linear-gradient(135deg,#e7f7ec,#d3f0dd);border-color:#1a7f37;box-shadow:0 0 0 3px rgba(26,127,55,.18)}
+.opt.is-wrong{background:linear-gradient(135deg,#fdecea,#fbd9d5);border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.15)}
+.opt.fx-right{animation:fxPop .6s cubic-bezier(.22,1.4,.36,1)}
+.opt.fx-wrong{animation:fxShake .5s ease}
+.explain{border:1px solid var(--line,#e3e8f0);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.explain.show{animation:fxRise .35s ease}
+.verdict.ok{color:#137333;animation:fxPop .55s cubic-bezier(.22,1.4,.36,1)}
+.verdict.no{color:#b3261e;animation:fxShake .5s ease}
+.qbar{border-radius:99px;overflow:hidden}
+.qbar i{background:linear-gradient(90deg,#f59e0b,#ea580c);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.quiz-result .score{background:linear-gradient(135deg,#0a2540,#ea580c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.fx-confetti i{position:absolute;top:-10px;width:8px;height:13px;border-radius:2px;opacity:0;animation:fxFall 1.25s ease-in forwards}
+@keyframes fxPop{0%{transform:scale(1)}35%{transform:scale(1.045)}60%{transform:scale(.99)}100%{transform:scale(1)}}
+@keyframes fxShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-8px)}38%{transform:translateX(7px)}58%{transform:translateX(-5px)}78%{transform:translateX(3px)}}
+@keyframes fxRise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fxFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(260px) rotate(560deg)}}
+@media (prefers-reduced-motion: reduce){.opt.fx-right,.opt.fx-wrong,.verdict.ok,.verdict.no,.explain.show{animation:none}.fx-confetti{display:none}.qbtn,.opt{transition:none}}
+</style>
+<style>
+/* Emoji effects */
+.fx-emoji{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:7}
+.fx-emoji span{position:absolute;bottom:12%;font-size:30px;opacity:0;animation:fxEmojiUp 1.5s cubic-bezier(.22,1,.36,1) forwards;will-change:transform,opacity}
+.fx-emoji.sad span{bottom:auto;top:6%;animation:fxEmojiDown 1.4s ease-in forwards}
+@keyframes fxEmojiUp{0%{opacity:0;transform:translateY(24px) scale(.4) rotate(-8deg)}25%{opacity:1;transform:translateY(-30px) scale(1.25) rotate(6deg)}55%{opacity:1;transform:translateY(-95px) scale(1.05) rotate(-4deg)}100%{opacity:0;transform:translateY(-185px) scale(1.15) rotate(8deg)}}
+@keyframes fxEmojiDown{0%{opacity:0;transform:translateY(-14px) scale(.6)}25%{opacity:1;transform:translateY(16px) scale(1.15) rotate(-6deg)}55%{opacity:1;transform:translateY(58px) scale(1) rotate(5deg)}100%{opacity:0;transform:translateY(120px) scale(.92) rotate(0)}}
+@media (prefers-reduced-motion: reduce){.fx-emoji{display:none}}
+</style>
+<style>
+/* Streak celebration */
+.fx-streak{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;
+  font-family:var(--head,inherit);font-weight:900;font-size:clamp(26px,6vw,44px);white-space:nowrap;
+  padding:14px 30px;border-radius:99px;color:#fff;text-align:center;
+  background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 18px 44px -12px rgba(234,88,12,.75),inset 0 1px 0 rgba(255,255,255,.45);
+  animation:fxStreakPop 1.9s cubic-bezier(.22,1.4,.36,1) forwards}
+.fx-streak.tier5{background:linear-gradient(135deg,#eab308,#ea580c 55%,#c026d3);font-size:clamp(32px,8vw,56px);padding:20px 40px}
+@keyframes fxStreakPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-4deg)}
+  22%{opacity:1;transform:translate(-50%,-58%) scale(1.12) rotate(2deg)}
+  40%{transform:translate(-50%,-62%) scale(1) rotate(0)}
+  78%{opacity:1;transform:translate(-50%,-78%) scale(1.03)}
+  100%{opacity:0;transform:translate(-50%,-105%) scale(1.06)}}
+.streak-chip{display:inline-block;background:linear-gradient(135deg,#fff7e6,#ffe9c7);border:1.5px solid #f59e0b;color:#9a3412;
+  font-weight:800;border-radius:99px;padding:2px 12px;animation:fxPop .5s cubic-bezier(.22,1.4,.36,1)}
+@media (prefers-reduced-motion: reduce){.fx-streak{animation:none;opacity:1}.streak-chip{animation:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -720,6 +779,51 @@ footer a:hover{text-decoration:underline}
     <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग</a> · <a href="privacy.html">गोपनीयता धोरण</a>
   </footer>
 </div>
+<script>
+window.__fxConfetti=function(mount){
+  if(!mount||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var old=mount.querySelector('.fx-confetti'); if(old) old.remove();
+  var box=document.createElement('div'); box.className='fx-confetti'; box.setAttribute('aria-hidden','true');
+  var colors=['#f59e0b','#ea580c','#1a7f37','#123a63','#eab308','#22c55e'];
+  for(var i=0;i<22;i++){ var p=document.createElement('i');
+    p.style.left=(4+Math.random()*92)+'%';
+    p.style.background=colors[i%colors.length];
+    p.style.animationDelay=(Math.random()*0.25)+'s';
+    p.style.width=(6+Math.random()*5)+'px';
+    box.appendChild(p); }
+  mount.appendChild(box);
+  setTimeout(function(){ if(box.parentNode) box.remove(); },1800);
+  window.__fxEmoji(mount,['🎉','✅','😊','⭐','🥳','👏'],false);
+};
+window.__fxEmoji=function(mount,emojis,sad){
+  if(!mount||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var box=document.createElement('div'); box.className='fx-emoji'+(sad?' sad':''); box.setAttribute('aria-hidden','true');
+  for(var i=0;i<emojis.length;i++){ var sp=document.createElement('span');
+    sp.textContent=emojis[i];
+    sp.style.left=(8+Math.random()*84)+'%';
+    sp.style.fontSize=(24+Math.random()*18)+'px';
+    sp.style.animationDelay=(i*0.09)+'s';
+    box.appendChild(sp); }
+  mount.appendChild(box);
+  setTimeout(function(){ if(box.parentNode) box.remove(); },2100);
+};
+window.__fxSad=function(mount){ window.__fxEmoji(mount,['😞','❌','😟','💔'],true); };
+window.__fxStreak=function(mount,streak){
+  if(!mount||streak<2) return;
+  var dev=function(n){return String(n).replace(/[0-9]/g,function(d){return '०१२३४५६७८९'[d];});};
+  var label = streak>=5 ? '🎉🏆 Outstanding! सलग '+dev(streak)+' बरोबर!'
+            : streak===4 ? 'Superb! 🔥 सलग ४ बरोबर!'
+            : streak===3 ? 'Excellent! 🌟 सलग ३ बरोबर!'
+            : 'Good! 👍 सलग २ बरोबर!';
+  var old=mount.querySelector('.fx-streak'); if(old) old.remove();
+  var b=document.createElement('div');
+  b.className='fx-streak'+(streak>=5?' tier5':''); b.setAttribute('aria-hidden','true');
+  b.textContent=label; mount.appendChild(b);
+  setTimeout(function(){ if(b.parentNode) b.remove(); },2000);
+  if(streak>=4) window.__fxEmoji(mount,['🔥','🌟','🎉','⭐','🥳','👏','🏆','✨'],false);
+  if(streak>=5){ window.__fxConfetti(mount); setTimeout(function(){window.__fxEmoji(mount,['🎉','🏆','🥳','⭐','👏','🎊','🔥','💯'],false);},350); }
+};
+</script>
 <script>
 (function(){
   var tabs = document.querySelectorAll('.tab');
@@ -1217,7 +1321,7 @@ footer a:hover{text-decoration:underline}
 
   function resetRun(st){
     st.round = 0; st.totalScore = 0; st.totalQ = 0; st.totalRounds = 0; st.totalSkipped = 0;
-    st.idx = 0; st.score = 0; st.skipped = 0; st.answered = false; st.picked = -1; st.queue = [];
+    st.idx = 0; st.score = 0; st.skipped = 0; st.answered = false; st.picked = -1; st.queue = []; st.hist = []; st.skippedQ = false; st.fx = null; st.streak = 0; st.fxStreak = 0;
   }
 
   function buildRound(key){
@@ -1245,8 +1349,11 @@ footer a:hover{text-decoration:underline}
       var order = shuffleArr(src.o.map(function(_, oi){ return oi; }));
       return { q: src.q, e: src.e, a: order.indexOf(src.a), o: order.map(function(oi){ return src.o[oi]; }) };
     });
-    st.idx = 0; st.score = 0; st.skipped = 0; st.answered = false; st.picked = -1;
+    st.idx = 0; st.score = 0; st.skipped = 0; st.answered = false; st.picked = -1; st.hist = []; st.skippedQ = false; st.fx = null; st.streak = 0; st.fxStreak = 0;
   }
+
+  function saveHist(st){ st.hist[st.idx] = {answered: st.answered, picked: st.picked, skippedQ: !!st.skippedQ, streak: st.streak}; }
+  function restoreHist(st){ var h = st.hist[st.idx]; st.answered = h ? h.answered : false; st.picked = h ? h.picked : -1; st.skippedQ = h ? !!h.skippedQ : false; st.streak = h ? (h.streak || 0) : st.streak; st.fx = null; st.fxStreak = 0; }
 
   function stageButtons(key, st){
     var quiz = QUIZZES[key];
@@ -1287,21 +1394,26 @@ footer a:hover{text-decoration:underline}
         + '</div></div>';
     } else {
       var q = st.queue[st.idx];
-      html += '<div class="quiz-meta"><span>फेरी <b>' + toDevDigits(st.round) + (st.round <= 100 ? ' / १००' : '') + '</b> · प्रश्न <b>' + toDevDigits(st.idx + 1) + ' / ' + toDevDigits(ROUND_SIZE) + '</b></span><span>या फेरीतील गुण: <b>' + toDevDigits(st.score) + '</b>' + (st.skipped ? ' · सोडलेले: <b>' + toDevDigits(st.skipped) + '</b>' : '') + ' · एकूण गुण: <b>' + toDevDigits(st.totalScore + st.score) + '</b></span></div>'
+      html += '<div class="quiz-meta"><span>फेरी <b>' + toDevDigits(st.round) + (st.round <= 100 ? ' / १००' : '') + '</b> · प्रश्न <b>' + toDevDigits(st.idx + 1) + ' / ' + toDevDigits(ROUND_SIZE) + '</b></span><span>या फेरीतील गुण: <b>' + toDevDigits(st.score) + '</b>' + (st.skipped ? ' · सोडलेले: <b>' + toDevDigits(st.skipped) + '</b>' : '') + ' · एकूण गुण: <b>' + toDevDigits(st.totalScore + st.score) + '</b>' + (st.streak >= 1 ? ' <span class="streak-chip">🔥 सलग बरोबर: ' + toDevDigits(st.streak) + '</span>' : '') + '</span></div>'
         + '<div class="qbar" aria-hidden="true"><i style="width:' + (st.idx / ROUND_SIZE * 100) + '%"></i></div>'
         + '<p class="qtext">' + q.q + '</p><div class="opts">'
         + q.o.map(function(opt, i){
             var cls = '';
-            if(st.answered){ if(i === q.a) cls = ' is-right'; else if(i === st.picked) cls = ' is-wrong'; }
-            return '<button type="button" class="opt' + cls + '" data-opt="' + i + '"' + (st.answered ? ' disabled' : '') + '><span class="ol">' + LETTERS[i] + '</span>' + opt + '</button>';
+            if(st.answered || st.skippedQ){ if(i === q.a) cls = ' is-right'; else if(i === st.picked) cls = ' is-wrong'; }
+            if(st.fx === 'right' && i === q.a) cls += ' fx-right';
+            if(st.fx === 'wrong' && i === st.picked) cls += ' fx-wrong';
+            return '<button type="button" class="opt' + cls + '" data-opt="' + i + '"' + ((st.answered || st.skippedQ) ? ' disabled' : '') + '><span class="ol">' + LETTERS[i] + '</span>' + opt + '</button>';
           }).join('')
         + '</div>'
-        + '<div class="explain' + (st.answered ? ' show' : '') + '" aria-live="polite">'
-        + (st.answered ? ('<span class="verdict ' + (st.picked === q.a ? 'ok">✓ बरोबर!' : 'no">✗ चूक — बरोबर उत्तर: ' + LETTERS[q.a] + ' · ' + q.o[q.a]) + '</span>' + q.e) : '')
+        + '<div class="explain' + ((st.answered || st.skippedQ) ? ' show' : '') + '" aria-live="polite">'
+        + (st.answered ? ('<span class="verdict ' + (st.picked === q.a ? 'ok">✓ बरोबर!' : 'no">✗ चूक — बरोबर उत्तर: ' + LETTERS[q.a] + ' · ' + q.o[q.a]) + '</span>' + q.e)
+           : (st.skippedQ ? ('<span class="verdict no">⏭ सोडलेला प्रश्न — बरोबर उत्तर: ' + LETTERS[q.a] + ' · ' + q.o[q.a] + '</span>' + q.e) : ''))
         + '</div>'
-        + (st.answered
-            ? '<div class="quiz-actions"><button type="button" class="qbtn" data-act="next">' + (st.idx === ROUND_SIZE - 1 ? 'फेरीचा निकाल पहा →' : 'पुढचा प्रश्न →') + '</button></div>'
-            : '<div class="quiz-actions"><button type="button" class="qbtn skip" data-act="skip">Skip — प्रश्न सोडा ⏭</button></div>');
+        + '<div class="quiz-actions"><button type="button" class="qbtn prev" data-act="prev"' + (st.idx === 0 ? ' disabled' : '') + '>← मागील प्रश्न</button>'
+        + ((st.answered || st.skippedQ)
+            ? '<button type="button" class="qbtn" data-act="next">' + (st.idx === ROUND_SIZE - 1 ? 'फेरीचा निकाल पहा →' : 'पुढचा प्रश्न →') + '</button>'
+            : '<button type="button" class="qbtn skip" data-act="skip">Skip — प्रश्न सोडा ⏭</button>')
+        + '</div>';
     }
     mount.innerHTML = html;
     mount.querySelectorAll('.stage-btn[data-stage]').forEach(function(b){
@@ -1331,8 +1443,11 @@ footer a:hover{text-decoration:underline}
           resetRun(st);
           st.started = false; st.finished = false;
         }
+        if(act === 'prev'){
+          if(st.idx > 0){ saveHist(st); st.idx--; restoreHist(st); }
+        }
         if(act === 'skip'){
-          st.skipped++;
+          if(!st.answered && !st.skippedQ){ st.skipped++; st.skippedQ = true; st.streak = 0; }
           if(st.idx === ROUND_SIZE - 1){
             st.finished = true;
             st.totalRounds++;
@@ -1340,7 +1455,7 @@ footer a:hover{text-decoration:underline}
             st.totalScore += st.score;
             st.totalSkipped += st.skipped;
             if(st.best[st.stage] === undefined || st.score > st.best[st.stage]) st.best[st.stage] = st.score;
-          } else { st.idx++; st.answered = false; st.picked = -1; }
+          } else { saveHist(st); st.idx++; restoreHist(st); }
         }
         if(act === 'next'){
           if(st.idx === ROUND_SIZE - 1){
@@ -1350,7 +1465,7 @@ footer a:hover{text-decoration:underline}
             st.totalScore += st.score;
             st.totalSkipped += st.skipped;
             if(st.best[st.stage] === undefined || st.score > st.best[st.stage]) st.best[st.stage] = st.score;
-          } else { st.idx++; st.answered = false; st.picked = -1; }
+          } else { saveHist(st); st.idx++; restoreHist(st); }
         }
         renderQuiz(key);
       });
@@ -1363,19 +1478,26 @@ footer a:hover{text-decoration:underline}
         if(block && block.scrollIntoView) block.scrollIntoView({block:'start'});
       });
     });
+    if(st.fx === 'right' && window.__fxConfetti) window.__fxConfetti(mount);
+    if(st.fx === 'wrong' && window.__fxSad) window.__fxSad(mount);
+    if(st.fxStreak >= 2 && window.__fxStreak) window.__fxStreak(mount, st.fxStreak);
+    st.fxStreak = 0;
+    if(st.fx) st.fx = null;
     mount.querySelectorAll('.opt').forEach(function(b){
       b.addEventListener('click', function(){
         if(st.answered) return;
         st.picked = parseInt(b.getAttribute('data-opt'), 10);
         st.answered = true;
-        if(st.picked === st.queue[st.idx].a) st.score++;
+        st.fx = (st.picked === st.queue[st.idx].a) ? 'right' : 'wrong';
+        if(st.picked === st.queue[st.idx].a){ st.score++; st.streak++; st.fxStreak = st.streak; }
+        else { st.streak = 0; st.fxStreak = 0; }
         renderQuiz(key);
       });
     });
   }
 
   Object.keys(QUIZZES).forEach(function(key){
-    quizState[key] = { stage:0, idx:0, score:0, skipped:0, answered:false, picked:-1, started:false, finished:false, best:{}, round:0, totalScore:0, totalQ:0, totalRounds:0, totalSkipped:0, seen:{}, queue:[] };
+    quizState[key] = { stage:0, idx:0, score:0, skipped:0, answered:false, picked:-1, started:false, finished:false, best:{}, round:0, totalScore:0, totalQ:0, totalRounds:0, totalSkipped:0, seen:{}, queue:[], hist:[], skippedQ:false, fx:null, streak:0, fxStreak:0 };
     renderQuiz(key);
   });
 })();
