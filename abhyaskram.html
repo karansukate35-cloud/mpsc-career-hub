@@ -287,6 +287,61 @@
   .pyq-note b{color:var(--saffron)}
   @media (prefers-color-scheme: dark){ .pyq-note b{color:#ffb25e} }
   .totop{display:inline-block;margin-top:10px;font-weight:700}
+
+  /* ---------- Premium polish: clear separation, nothing mixed ---------- */
+  :root{--radius:18px;--gap:16px}
+  body{overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .wrap{max-width:1040px;padding:0 18px 72px}
+  .topnav{margin:0 -18px;padding:10px 18px;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+  .topnav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:800}
+  .hero{margin:0 -18px;border-radius:0 0 26px 26px;padding:34px 22px 30px}
+  @media(min-width:700px){.hero{padding:46px 40px 36px}}
+  .hero-stats .stat{flex:1 1 130px;border:1px solid rgba(255,255,255,.16)}
+  /* Each major section = its own visually distinct block */
+  section{scroll-margin-top:76px}
+  .sec-head{margin:52px 0 6px;padding-top:30px;border-top:2px solid var(--line);position:relative}
+  .sec-head::before{content:"";position:absolute;top:-2px;left:0;width:64px;height:2px;background:var(--saffron)}
+  section:first-of-type .sec-head{border-top:none;padding-top:8px;margin-top:36px}
+  section:first-of-type .sec-head::before{display:none}
+  .sec-head h2{letter-spacing:.1px}
+  /* Exam blocks clearly separated panels */
+  .exam{margin-top:56px;background:var(--surface2);border:1px solid var(--line);border-radius:24px;padding:26px 18px 20px}
+  @media(min-width:700px){.exam{padding:32px 28px 24px}}
+  .exam-head{padding-bottom:16px;border-bottom:2px solid var(--line);margin-bottom:6px}
+  .exam .card{border-radius:var(--radius)}
+  /* Equal-height, aligned cards */
+  .steps-grid,.practice-grid,.overview,.notes-grid{align-items:stretch;gap:var(--gap)}
+  .step-card,.practice-card,.ocard,.note-card{display:flex;flex-direction:column;height:100%}
+  .step-card .go,.practice-card .btnlink,.ocard .actions,.note-card .note-open{margin-top:auto}
+  .ocard,.step-card,.practice-card,.note-card,.card{border-radius:var(--radius)}
+  a.step-card,a.note-card{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+  a.step-card:hover,a.note-card:hover{transform:translateY(-3px);border-color:var(--saffron);box-shadow:0 10px 24px rgba(11,44,74,.14)}
+  .btnlink,.jump,.qbtn,.stage-btn,.tab,.exam-nav a{transition:background .15s ease,border-color .15s ease,transform .1s ease}
+  .btnlink:hover,.jump:hover{filter:brightness(1.07)}
+  .btnlink:active,.jump:active,.qbtn:active{transform:translateY(1px)}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--saffron);outline-offset:2px;border-radius:8px}
+  /* Typography hierarchy */
+  .card h3{font-size:21px;line-height:1.35;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+  .quiz-card h3{border-bottom:none;padding-bottom:0}
+  .card h4{margin-top:24px}
+  .topics li{padding:11px 12px}
+  .ptable th,.ptable td{padding:10px 12px}
+  .ptable tr:nth-child(even) td{background:var(--surface2)}
+  @media(max-width:560px){.ptable tr:nth-child(even) td{background:transparent}}
+  .quiz-mount{margin-top:4px}
+  .stage-row{gap:10px}
+  .opts{gap:11px}
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
+  @media(max-width:560px){
+    body{font-size:16.5px}
+    .wrap{padding:0 14px 56px}
+    .topnav{margin:0 -14px;padding:8px 14px}
+    .hero{margin:0 -14px;padding:28px 18px 24px}
+    .sec-head{margin-top:42px;padding-top:24px}
+    .exam{padding:22px 14px 16px;border-radius:20px;margin-top:44px}
+    .card,.ocard,.step-card,.practice-card{padding:18px 16px}
+  }
+  @media (prefers-reduced-motion: reduce){a.step-card,a.note-card,.btnlink,.jump,.qbtn{transition:none}}
 </style>
 </head>
 <body>
@@ -294,7 +349,7 @@
 <nav class="topnav" aria-label="मुख्य विभाग">
   <span class="brand">MPSC Career Hub</span>
   <a href="index.html">मुख्य पेज</a>
-  <a href="abhyaskram.html">अभ्यासक्रम</a>
+  <a href="abhyaskram.html" aria-current="page">अभ्यासक्रम</a>
   <a href="notes/">नोट्स</a>
   <a href="quiz.html">प्रश्नसराव</a>
   <a href="notes/bhugol.html">PYQ</a>

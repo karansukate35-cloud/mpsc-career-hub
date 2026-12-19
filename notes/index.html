@@ -5,25 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>नोट्स — MPSC Career Hub</title>
 <meta name="description" content="MPSC परीक्षांसाठी विषयानुसार सखोल मराठी नोट्स, प्रकरण-प्रश्न आणि मागील वर्षांचे प्रश्न (PYQ).">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-body{font-family:'Mukta',system-ui,sans-serif;background:#f4f6f9;color:#16233a;margin:0;padding:20px}
-.wrap{max-width:900px;margin:0 auto}
-h1{font-size:26px;margin:8px 0 4px}
-.sub{color:#43536e;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.card{display:block;background:#fff;border:1px solid #d8dfea;border-top:4px solid #177245;border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(11,44,74,.08)}
-.card h2{font-size:19px;margin:0 0 6px}
-.card p{margin:0 0 10px;color:#43536e;font-size:14.5px;line-height:1.55}
-.open{display:inline-flex;align-items:center;min-height:44px;background:#177245;color:#fff;font-weight:700;border-radius:10px;padding:10px 14px}
-.back{display:inline-block;margin-bottom:12px;color:#0b2c4a;font-weight:700;text-decoration:none}
-@media (prefers-color-scheme:dark){body{background:#0d1522;color:#e8eef7}.card{background:#16222f;border-color:#2c3f57}.sub,.card p{color:#a9b8cd}.back{color:#e8eef7}}
+:root{--bg:#f4f6f9;--surface:#fff;--ink:#16233a;--ink2:#43536e;--line:#d8dfea;--navy:#0b2c4a;--saffron:#e8760a;--green:#177245;--shadow:0 2px 10px rgba(11,44,74,.08);--head:'Baloo 2',system-ui,sans-serif;--body:'Mukta',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1522;--surface:#16222f;--ink:#e8eef7;--ink2:#a9b8cd;--line:#2c3f57;--navy:#0a1f36;--shadow:0 2px 10px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);margin:0;font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 72px}
+.topnav{position:sticky;top:0;z-index:30;background:var(--navy);margin:0 -18px;padding:10px 18px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.topnav::-webkit-scrollbar{display:none}
+.topnav .brand{font-family:var(--head);font-weight:800;color:#fff;white-space:nowrap;margin-right:8px;font-size:16px}
+.topnav a{color:#d7e4f2;text-decoration:none;font-weight:700;font-size:14.5px;white-space:nowrap;padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.topnav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.topnav a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:800}
+.hero{background:var(--navy);color:#fff;margin:0 -18px;padding:34px 22px 30px;border-radius:0 0 26px 26px}
+@media(min-width:700px){.hero{padding:46px 40px 36px}}
+.hero h1{font-family:var(--head);font-size:clamp(28px,5.4vw,44px);line-height:1.2;margin:0 0 8px;font-weight:800}
+.hero .sub{color:#d7e4f2;margin:0;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:36px;align-items:stretch}
+.card{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:18px;padding:20px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 10px 24px rgba(11,44,74,.14)}
+.card h2{font-family:var(--head);font-size:20px;line-height:1.35;margin:0 0 6px}
+.card p{margin:0 0 14px;color:var(--ink2);font-size:15px;line-height:1.6}
+.open{display:inline-flex;align-items:center;min-height:44px;background:var(--green);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;margin-top:auto;align-self:flex-start}
+a:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+@media(max-width:560px){.wrap{padding:0 14px 56px}.topnav{margin:0 -14px;padding:8px 14px}.hero{margin:0 -14px;padding:28px 18px 24px}.grid{margin-top:28px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<a class="back" href="../">← MPSC Career Hub</a>
+<nav class="topnav" aria-label="मुख्य विभाग">
+  <span class="brand">MPSC Career Hub</span>
+  <a href="../index.html">मुख्य पेज</a>
+  <a href="../abhyaskram.html">अभ्यासक्रम</a>
+  <a href="./" aria-current="page">नोट्स</a>
+  <a href="../quiz.html">प्रश्नसराव</a>
+  <a href="bhugol.html">PYQ</a>
+  <a href="../abhyaskram.html#mahiti">अधिक माहिती</a>
+</nav>
+<header class="hero">
 <h1>नोट्स</h1>
 <p class="sub">विषयानुसार नोट्स · प्रकरण-प्रश्न · PYQ</p>
+</header>
 <div class="grid">
 <a class="card" href="bhugol.html">
 <h2>महाराष्ट्र भूगोल नोट्स — MPSC गट क</h2>
