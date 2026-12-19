@@ -140,10 +140,22 @@ footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   .layout{grid-template-columns:1fr}
   .chapter,.hero{box-shadow:none;border:none}
 }
+
+/* ===== Hub header consistency + separation v3 ===== */
+.topbar{background:#0b2c4a;box-shadow:0 4px 18px rgba(11,44,74,.25)}
+@media (prefers-color-scheme:dark){.topbar{background:#0a1f36}}
+.hubnav{background:#0b2c4a;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.hubnav::-webkit-scrollbar{display:none}
+.hubnav a{color:#d7e4f2;text-decoration:none;font-weight:700;font-size:14.5px;white-space:nowrap;padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.hubnav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.hubnav a[aria-current="page"]{background:#fff;color:#0b2c4a;font-weight:800}
+.hubnav .brand{font-family:"Baloo 2",sans-serif;font-weight:800;color:#fff;white-space:nowrap;margin-right:8px;font-size:16px;display:inline-flex;align-items:center}
+.chapter{border:1.5px solid var(--line);border-top:6px solid var(--green2);border-radius:20px;box-shadow:0 8px 22px rgba(20,60,35,.10);margin-bottom:28px}
+.side{border:1.5px solid var(--line);border-top:6px solid var(--saffron)}
 </style>
 </head>
 <body>
-<header class="topbar">
+<nav class="hubnav" aria-label="मुख्य विभाग"><span class="brand">MPSC Career Hub</span><a href="../">मुख्य पेज</a><a href="../abhyaskram.html">अभ्यासक्रम</a><a href="./" aria-current="page">नोट्स</a><a href="../quiz.html">प्रश्नसराव</a></nav><header class="topbar">
   <a class="topbtn" href="./" style="text-decoration:none">← नोट्स</a>
   <button class="topbtn menuBtn" id="menuBtn" aria-label="प्रकरणांची यादी">☰ प्रकरणे</button>
   <div class="ttl">महाराष्ट्र भूगोल — संपूर्ण नोट्स

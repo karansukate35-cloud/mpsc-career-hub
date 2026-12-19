@@ -33,6 +33,12 @@ body{font-family:var(--body);background:var(--bg);color:var(--ink);margin:0;font
 a:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
 @media(max-width:560px){.wrap{padding:0 14px 56px}.topnav{margin:0 -14px;padding:8px 14px}.hero{margin:0 -14px;padding:28px 18px 24px}.grid{margin-top:28px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* ===== Layout separation v3 ===== */
+.grid{background:var(--surface);border:1.5px solid var(--line);border-top:7px solid var(--green);border-radius:24px;padding:24px;box-shadow:0 10px 28px rgba(11,44,74,.10);gap:20px}
+.card{border:1.5px solid var(--line);border-top:6px solid var(--green);border-radius:18px;padding:22px;box-shadow:0 6px 18px rgba(11,44,74,.09)}
+.hero{box-shadow:0 12px 30px rgba(11,44,74,.22)}
+@media(max-width:640px){.grid{padding:16px;border-radius:18px}}
 </style>
 </head>
 <body>
