@@ -374,6 +374,14 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
 .hero{margin-bottom:8px;box-shadow:0 12px 30px rgba(11,44,74,.22)}
 .topnav{box-shadow:0 4px 18px rgba(11,44,74,.25)}
 @media(max-width:640px){.wrap>section{margin:24px 0;padding:20px 15px 22px;border-radius:18px}.ocard,.step-card,.practice-card,.note-card,.card{padding:16px}}
+/* ===== Notes vs Quiz separation ===== */
+#notes{background:#e9f6ee;border:2px solid #177245;border-radius:26px;padding:26px 22px}
+#notes .kicker{background:#177245;color:#fff}
+#sarav{background:#f1eafd;border:2px solid #6d28d9;border-radius:26px;padding:26px 22px;margin-top:34px}
+#sarav .kicker{background:#6d28d9;color:#fff}
+#sarav .practice-card{border-top:6px solid #6d28d9}
+#sarav .btnlink{background:#6d28d9}
+@media(prefers-color-scheme:dark){#notes{background:#10241a}#sarav{background:#1e1533}}
 </style>
 </head>
 <body>
@@ -385,8 +393,6 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
   <a href="abhyaskram.html">अभ्यासक्रम</a>
   <a href="notes/">नोट्स</a>
   <a href="quiz.html">प्रश्नसराव</a>
-  <a href="notes/bhugol.html">PYQ</a>
-  <a href="abhyaskram.html#mahiti">अधिक माहिती</a>
 </nav>
 
 <!-- ================= HERO ================= -->
@@ -418,7 +424,7 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
     <a class="step-card" href="#notes">
       <span class="num">२</span>
       <h3>नोट्स वाचा</h3>
-      <p>विषयानुसार सखोल मराठी नोट्स — प्रत्येक प्रकरणानंतर प्रश्न आणि मागील वर्षांचे प्रश्न (PYQ).</p>
+      <p>विषयानुसार सखोल मराठी नोट्स वाचा — प्रकरणानुसार मांडणी, नकाशे व उजळणी मुद्दे.</p>
       <span class="go">नोट्स पहा ↓</span>
     </a>
     <a class="step-card" href="#sarav">
@@ -450,7 +456,6 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
       </ul>
       <div class="actions">
         <a class="btnlink" href="abhyaskram.html#rajyaseva">अभ्यासक्रम पहा →</a>
-        <a class="btnlink alt" href="quiz.html#quiz-rajyaseva">क्विझ सोडवा →</a>
       </div>
     </article>
     <article class="ocard">
@@ -465,7 +470,6 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
       </ul>
       <div class="actions">
         <a class="btnlink" href="abhyaskram.html#gat-b">अभ्यासक्रम पहा →</a>
-        <a class="btnlink alt" href="quiz.html#quiz-gat-b">क्विझ सोडवा →</a>
       </div>
     </article>
     <article class="ocard">
@@ -480,7 +484,6 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
       </ul>
       <div class="actions">
         <a class="btnlink" href="abhyaskram.html#gat-c">अभ्यासक्रम पहा →</a>
-        <a class="btnlink alt" href="quiz.html#quiz-gat-c">क्विझ सोडवा →</a>
       </div>
     </article>
   </div>
@@ -489,14 +492,14 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
 <!-- ================= STEP 2: NOTES ================= -->
 <section class="notes-section" id="notes" aria-label="नोट्स">
   <div class="sec-head">
-    <span class="kicker">पायरी २</span>
+    <span class="kicker">पायरी २ · फक्त वाचन</span>
     <h2>नोट्स वाचा</h2>
     
   </div>
   <div class="notes-grid" style="margin-top:14px">
     <a class="note-card" href="notes/bhugol.html">
       <h3>महाराष्ट्र भूगोल नोट्स — MPSC गट क</h3>
-      <p>३० प्रकरणे, ४२८ सराव प्रश्न, २०१९–२०२५ चे ७९ PYQ आणि ११ विषयवार नकाशे.</p>
+      <p>३० प्रकरणे · ११ विषयवार नकाशे · ३३८ एक-ओळ उजळणी मुद्दे.</p>
       <span class="note-open">नोट्स उघडा ↗</span>
     </a>
   </div>
@@ -506,7 +509,7 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
 <!-- ================= STEP 3: PRACTICE ================= -->
 <section id="sarav" aria-label="प्रश्नसराव">
   <div class="sec-head">
-    <span class="kicker">पायरी ३</span>
+    <span class="kicker">पायरी ३ · फक्त सराव</span>
     <h2>प्रश्नसराव करा</h2>
     <p>३ टप्पे · ८ विषय · प्रत्येक फेरीत १० प्रश्न</p>
   </div>
@@ -527,7 +530,6 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
       <a class="btnlink" href="quiz.html#quiz-gat-c">क्विझ सुरू करा →</a>
     </div>
   </div>
-  <div class="pyq-note"><b>मागील वर्षांचे प्रश्न (PYQ) —</b> भूगोल नोट्समध्ये २०१९–२०२५ चे ७९ PYQ वर्षानुसार दिले आहेत: <a href="notes/bhugol.html">भूगोल नोट्समध्ये PYQ पहा ↗</a> · आयोगाच्या जुन्या प्रश्नपत्रिका व उत्तरतालिका <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">mpsc.gov.in</a> वर मोफत मिळतात.</div>
 </section>
 
 
