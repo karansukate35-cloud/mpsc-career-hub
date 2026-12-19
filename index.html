@@ -406,7 +406,122 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
 .menu-panel a[aria-current="page"].m-quiz{background:#5b21b6;color:#fff}
 .menu-panel a[aria-current="page"] .dot{background:#fff}
 @media (prefers-color-scheme:dark){.menu-panel{background:#16283c}.menu-panel a{color:#e6eef7}.menu-panel a:hover,.menu-panel a:focus-visible{background:#1f3a56}.menu-panel a.m-notes{color:#4ade80}.menu-panel a.m-quiz{color:#c4b5fd}}
-</style></head>
+</style><style>
+/* ===== MPSC Career Hub — Professional Design System v1 (presentation only) ===== */
+:root{
+  --ds-navy:#0a2540;--ds-navy2:#123a63;--ds-blue:#1d4ed8;--ds-green:#177245;
+  --ds-saffron:#d97706;--ds-purple:#6d28d9;--ds-ink:#14213a;--ds-ink2:#4a5a75;
+  --ds-bg:#f3f6fb;--ds-surface:#ffffff;--ds-line:#dbe4f0;
+  --ds-radius:18px;--ds-radius-lg:24px;
+  --ds-shadow:0 2px 6px rgba(10,37,64,.05),0 14px 34px -12px rgba(10,37,64,.16);
+  --ds-shadow-hover:0 4px 10px rgba(10,37,64,.07),0 22px 44px -14px rgba(10,37,64,.24);
+}
+@media (prefers-color-scheme:dark){:root{
+  --ds-ink:#e8eef7;--ds-ink2:#a9bcd4;--ds-bg:#0c1624;--ds-surface:#14243a;--ds-line:#27405f;
+  --ds-shadow:0 2px 6px rgba(0,0,0,.3),0 14px 34px -12px rgba(0,0,0,.5);
+  --ds-shadow-hover:0 4px 10px rgba(0,0,0,.35),0 22px 44px -14px rgba(0,0,0,.6);
+}}
+html{scroll-behavior:smooth}
+body{background:var(--ds-bg) !important;color:var(--ds-ink);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.01em;line-height:1.28;color:var(--ds-ink)}
+p,li{color:var(--ds-ink2)}
+a{transition:color .18s ease}
+::selection{background:#f59e0b;color:#fff}
+
+/* Header — sticky premium bar */
+.topnav,.hubnav{
+  position:sticky !important;top:10px;z-index:80;
+  background:linear-gradient(120deg,var(--ds-navy),var(--ds-navy2)) !important;
+  border-radius:16px !important;padding:10px 16px !important;
+  box-shadow:0 12px 30px -10px rgba(10,37,64,.45) !important;
+  border:1px solid rgba(255,255,255,.14);
+}
+.brand{font-weight:800 !important;letter-spacing:.01em;font-size:19px !important}
+.menu-btn{border-radius:12px !important}
+.menu-panel{border-radius:16px !important;border:1px solid var(--ds-line);padding:8px !important}
+.menu-panel a{border-radius:11px !important;font-weight:700}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,var(--ds-navy) 0%,var(--ds-navy2) 55%,#1c4e80 100%) !important;
+  border-radius:var(--ds-radius-lg) !important;
+  box-shadow:0 24px 48px -18px rgba(10,37,64,.5) !important;
+  padding:clamp(28px,5vw,48px) clamp(20px,4vw,44px) !important;
+  position:relative;overflow:hidden;
+}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,158,11,.4),transparent 68%);pointer-events:none}
+.hero h1{color:#fff !important;font-size:clamp(28px,5.4vw,44px) !important}
+.hero p,.hero .sub{color:#c9d9ec !important;font-size:clamp(15px,2.4vw,18px)}
+.hero .hl{color:#fbbf24 !important}
+.hero-stats{gap:12px !important}
+.hero .stat{background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.22);
+  border-radius:14px !important;backdrop-filter:blur(4px);padding:14px 10px !important}
+.hero .stat b{color:#fff !important;font-size:20px}
+.hero .stat span{color:#c9d9ec !important}
+
+/* Sections & cards */
+.wrap>section{
+  background:var(--ds-surface) !important;border:1px solid var(--ds-line) !important;
+  border-radius:var(--ds-radius-lg) !important;box-shadow:var(--ds-shadow) !important;
+  padding:clamp(20px,3.6vw,34px) clamp(16px,3vw,30px) !important;margin:26px 0 !important;
+}
+.card,.ocard,.step-card,.practice-card,.note-card{
+  background:var(--ds-surface) !important;border:1px solid var(--ds-line) !important;
+  border-radius:var(--ds-radius) !important;box-shadow:var(--ds-shadow) !important;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.card:hover,.ocard:hover,.step-card:hover,.practice-card:hover,.note-card:hover{
+  transform:translateY(-3px);box-shadow:var(--ds-shadow-hover) !important;
+}
+.kicker{background:linear-gradient(90deg,var(--ds-saffron),#f59e0b) !important;color:#fff !important;
+  border-radius:999px !important;padding:4px 14px !important;font-weight:800;letter-spacing:.05em}
+.sec-head{border-bottom:2px solid var(--ds-line) !important;padding-bottom:14px;margin-bottom:20px}
+.sec-head h2,.exam-head h2{font-size:clamp(23px,4.2vw,31px) !important}
+
+/* Buttons & links */
+.btnlink,.qbtn,.stage-btn,.tab,.done-btn,.open{
+  border-radius:12px !important;font-weight:800 !important;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease !important;
+}
+.btnlink,.qbtn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btnlink:hover,.qbtn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px rgba(10,37,64,.4)}
+.btnlink:active,.qbtn:active{transform:translateY(0)}
+.stage-btn{border:1.5px solid var(--ds-line) !important;background:var(--ds-surface) !important;color:var(--ds-ink) !important;padding:9px 16px !important}
+.stage-btn:hover{border-color:var(--ds-blue) !important;color:var(--ds-blue) !important}
+:focus-visible{outline:3px solid rgba(245,158,11,.75) !important;outline-offset:2px}
+
+/* Tables */
+.ptable,table{border-radius:14px !important;overflow:hidden}
+th{background:var(--ds-navy) !important;color:#fff !important;font-weight:800}
+tr:nth-child(even) td{background:rgba(29,78,216,.045)}
+
+/* Footer */
+footer{
+  margin-top:40px !important;padding:26px 18px !important;text-align:center;
+  background:linear-gradient(120deg,var(--ds-navy),var(--ds-navy2)) !important;color:#c9d9ec !important;
+  border-radius:var(--ds-radius-lg) !important;font-size:14.5px;
+}
+footer a{color:#fbbf24 !important;font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* Notes reading page harmony */
+.topbar{box-shadow:0 10px 26px -12px rgba(10,37,64,.35)}
+.chapter,.topic,.note-block{border-radius:var(--ds-radius) !important}
+
+@media(max-width:640px){
+  .wrap{padding-left:12px !important;padding-right:12px !important}
+  .topnav,.hubnav{top:6px;border-radius:14px !important}
+  .hero{border-radius:20px !important}
+  .wrap>section{border-radius:20px !important;margin:18px 0 !important}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card,.ocard,.step-card,.practice-card,.note-card,.btnlink,.qbtn{transition:none !important}
+  .card:hover,.ocard:hover,.step-card:hover,.practice-card:hover,.note-card:hover{transform:none}
+}
+</style>
+</head>
 <body>
 <div class="wrap">
 
