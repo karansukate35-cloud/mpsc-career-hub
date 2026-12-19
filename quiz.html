@@ -401,7 +401,35 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
 .menu-panel a[aria-current="page"].m-quiz{background:#5b21b6;color:#fff}
 .menu-panel a[aria-current="page"] .dot{background:#fff}
 @media (prefers-color-scheme:dark){.menu-panel{background:#16283c}.menu-panel a{color:#e6eef7}.menu-panel a:hover,.menu-panel a:focus-visible{background:#1f3a56}.menu-panel a.m-notes{color:#4ade80}.menu-panel a.m-quiz{color:#c4b5fd}}
-</style></head>
+</style>
+<style>
+/* ===== Quiz separation: exam tabs + subject card grid (presentation only) ===== */
+.practice-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:640px){.practice-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
+.exam-tab{border-top:6px solid var(--exam) !important;text-align:center;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.exam-tab h3{font-size:clamp(16px,3.4vw,22px)}
+.exam-tab p{font-size:13.5px}
+.exam-tab.active{box-shadow:0 0 0 3px var(--exam),0 12px 26px rgba(11,44,74,.18);transform:translateY(-3px)}
+.exam-tab-btn{border:0;cursor:pointer;background:var(--exam);color:#fff;font-weight:800;border-radius:10px;padding:11px 14px;font-size:15px;width:100%}
+section.exam{display:none;border-top:7px solid var(--exam) !important}
+section.exam.active{display:block}
+.exam-head h2{color:var(--exam)}
+.card.quiz-card{border-top:5px solid var(--exam)}
+.quiz-card h3 .qbadge{background:var(--exam)}
+.subject-head{margin:26px 0 4px;padding:14px 18px;border-radius:14px;background:var(--exam);color:#fff}
+.subject-head h3{margin:0;font-size:clamp(18px,3.6vw,23px)}
+.subject-head .qbadge{background:rgba(255,255,255,.25);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.subject-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+@media(min-width:900px){.subject-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:380px){.subject-grid{grid-template-columns:1fr}}
+.subject-grid .card.quiz-card{margin:0;display:flex;flex-direction:column}
+.subject-card h3{font-size:18px;line-height:1.35}
+.exam-tag{display:block;font-size:12.5px;font-weight:800;letter-spacing:.03em;color:var(--exam);text-transform:none;margin-bottom:2px}
+.subject-card .quiz-mount{margin-top:auto;padding-top:10px}
+.subject-card:has(.qbtn,.quiz-box,.question-box){grid-column:1/-1}
+.stage-row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+</head>
 <body>
 <div class="wrap">
 <nav class="topnav" aria-label="मुख्य विभाग"><span class="brand">MPSC Career Hub</span><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="index.html"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="abhyaskram.html"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="notes/"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="quiz.html" aria-current="page"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a></div></nav>
@@ -418,13 +446,13 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
 <section aria-label="परीक्षा निवडा">
   <div class="sec-head"><span class="kicker">पायरी ३</span><h2>तुमची परीक्षा निवडा</h2></div>
   <div class="practice-grid">
-    <div class="practice-card"><h3>राज्यसेवा क्विझ</h3><p>३ टप्पे · विषयानुसार ८ क्विझ</p><a class="btnlink" href="#quiz-rajyaseva">क्विझ सुरू करा ↓</a></div>
-    <div class="practice-card"><h3>गट-ब क्विझ</h3><p>३ टप्पे · विषयानुसार ८ क्विझ</p><a class="btnlink" href="#quiz-gat-b">क्विझ सुरू करा ↓</a></div>
-    <div class="practice-card"><h3>गट-क क्विझ</h3><p>३ टप्पे · विषयानुसार ८ क्विझ</p><a class="btnlink" href="#quiz-gat-c">क्विझ सुरू करा ↓</a></div>
+    <div class="practice-card exam-tab" data-exam-tab="rajyaseva" style="--exam:#1d4ed8"><h3>राज्यसेवा क्विझ</h3><p>३ टप्पे · विषयानुसार ८ क्विझ</p><button type="button" class="btnlink exam-tab-btn" data-exam-tab="rajyaseva" aria-pressed="false">राज्यसेवा क्विझ पहा</button></div>
+    <div class="practice-card exam-tab" data-exam-tab="gat-b" style="--exam:#177245"><h3>गट-ब क्विझ</h3><p>३ टप्पे · विषयानुसार ८ क्विझ</p><button type="button" class="btnlink exam-tab-btn" data-exam-tab="gat-b" aria-pressed="false">गट-ब क्विझ पहा</button></div>
+    <div class="practice-card exam-tab" data-exam-tab="gat-c" style="--exam:#d97706"><h3>गट-क क्विझ</h3><p>३ टप्पे · विषयानुसार ८ क्विझ</p><button type="button" class="btnlink exam-tab-btn" data-exam-tab="gat-c" aria-pressed="false">गट-क क्विझ पहा</button></div>
   </div>
 </section>
 
-<section class="exam" id="quiz-sec-rajyaseva" aria-label="राज्यसेवा प्रश्नसराव">
+<section class="exam" id="quiz-sec-rajyaseva" data-exam="rajyaseva" style="--exam:#1d4ed8" aria-label="राज्यसेवा प्रश्नसराव">
   <div class="exam-head"><h2>1. राज्यसेवा — प्रश्नसराव</h2>
   </div>
   <p class="qs-pick-label">विषयानुसार प्रश्नसराव निवडा:</p>
@@ -434,45 +462,46 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
 <p class="small">प्रत्येक फेरीत १० प्रश्न.</p>
       <div class="quiz-mount" data-quiz-mount="rajyaseva"></div>
     </div>
-    <div class="card quiz-card">
-      <h3>राज्यसेवा — विषयानुसार सराव क्विझ <span class="qbadge">८ विषय · प्रति विषय १,००० प्रश्न · १०० फेऱ्या वेगळे प्रश्न</span></h3>
+    <div class="subject-head"><h3>राज्यसेवा — विषयानुसार सराव क्विझ <span class="qbadge">८ विषय · प्रति विषय १,००० प्रश्न · १०० फेऱ्या वेगळे प्रश्न</span></h3>
     </div>
-    <div class="card quiz-card" id="subject-block-rajyaseva-history">
-      <h3>इतिहास <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="subject-grid">
+    <div class="card quiz-card subject-card" id="subject-block-rajyaseva-history">
+      <h3><span class="exam-tag">राज्यसेवा</span> इतिहास <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="rajyaseva-history"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-rajyaseva-geography">
-      <h3>भूगोल <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-rajyaseva-geography">
+      <h3><span class="exam-tag">राज्यसेवा</span> भूगोल <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="rajyaseva-geography"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-rajyaseva-polity">
-      <h3>राज्यशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-rajyaseva-polity">
+      <h3><span class="exam-tag">राज्यसेवा</span> राज्यशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="rajyaseva-polity"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-rajyaseva-economy">
-      <h3>अर्थशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-rajyaseva-economy">
+      <h3><span class="exam-tag">राज्यसेवा</span> अर्थशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="rajyaseva-economy"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-rajyaseva-science">
-      <h3>विज्ञान व तंत्रज्ञान <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-rajyaseva-science">
+      <h3><span class="exam-tag">राज्यसेवा</span> विज्ञान व तंत्रज्ञान <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="rajyaseva-science"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-rajyaseva-current">
-      <h3>चालू घडामोडी <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-rajyaseva-current">
+      <h3><span class="exam-tag">राज्यसेवा</span> चालू घडामोडी <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="rajyaseva-current"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-rajyaseva-maths">
-      <h3>गणित व बुद्धिमत्ता <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-rajyaseva-maths">
+      <h3><span class="exam-tag">राज्यसेवा</span> गणित व बुद्धिमत्ता <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="rajyaseva-maths"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-rajyaseva-environment">
-      <h3>पर्यावरण <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-rajyaseva-environment">
+      <h3><span class="exam-tag">राज्यसेवा</span> पर्यावरण <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="rajyaseva-environment"></div>
+    </div>
     </div>
   
 </section>
 
-<section class="exam" id="quiz-sec-gat-b" aria-label="गट-ब प्रश्नसराव">
+<section class="exam" id="quiz-sec-gat-b" data-exam="gat-b" style="--exam:#177245" aria-label="गट-ब प्रश्नसराव">
   <div class="exam-head"><h2>2. गट-ब — प्रश्नसराव</h2>
   </div>
   <p class="qs-pick-label">विषयानुसार प्रश्नसराव निवडा:</p>
@@ -482,45 +511,46 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
 <p class="small">प्रत्येक फेरीत १० प्रश्न.</p>
       <div class="quiz-mount" data-quiz-mount="gat-b"></div>
     </div>
-    <div class="card quiz-card">
-      <h3>गट-ब — विषयानुसार सराव क्विझ <span class="qbadge">८ विषय · प्रति विषय १,००० प्रश्न · १०० फेऱ्या वेगळे प्रश्न</span></h3>
+    <div class="subject-head"><h3>गट-ब — विषयानुसार सराव क्विझ <span class="qbadge">८ विषय · प्रति विषय १,००० प्रश्न · १०० फेऱ्या वेगळे प्रश्न</span></h3>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-b-history">
-      <h3>इतिहास <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="subject-grid">
+    <div class="card quiz-card subject-card" id="subject-block-gat-b-history">
+      <h3><span class="exam-tag">गट-ब</span> इतिहास <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-b-history"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-b-geography">
-      <h3>भूगोल <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-b-geography">
+      <h3><span class="exam-tag">गट-ब</span> भूगोल <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-b-geography"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-b-polity">
-      <h3>राज्यशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-b-polity">
+      <h3><span class="exam-tag">गट-ब</span> राज्यशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-b-polity"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-b-economy">
-      <h3>अर्थशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-b-economy">
+      <h3><span class="exam-tag">गट-ब</span> अर्थशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-b-economy"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-b-science">
-      <h3>विज्ञान व तंत्रज्ञान <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-b-science">
+      <h3><span class="exam-tag">गट-ब</span> विज्ञान व तंत्रज्ञान <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-b-science"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-b-current">
-      <h3>चालू घडामोडी <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-b-current">
+      <h3><span class="exam-tag">गट-ब</span> चालू घडामोडी <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-b-current"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-b-maths">
-      <h3>गणित व बुद्धिमत्ता <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-b-maths">
+      <h3><span class="exam-tag">गट-ब</span> गणित व बुद्धिमत्ता <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-b-maths"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-b-environment">
-      <h3>पर्यावरण <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-b-environment">
+      <h3><span class="exam-tag">गट-ब</span> पर्यावरण <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-b-environment"></div>
+    </div>
     </div>
   
 </section>
 
-<section class="exam" id="quiz-sec-gat-c" aria-label="गट-क प्रश्नसराव">
+<section class="exam" id="quiz-sec-gat-c" data-exam="gat-c" style="--exam:#d97706" aria-label="गट-क प्रश्नसराव">
   <div class="exam-head"><h2>3. गट-क — प्रश्नसराव</h2>
   </div>
   <p class="qs-pick-label">विषयानुसार प्रश्नसराव निवडा:</p>
@@ -530,40 +560,41 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
 <p class="small">प्रत्येक फेरीत १० प्रश्न.</p>
       <div class="quiz-mount" data-quiz-mount="gat-c"></div>
     </div>
-    <div class="card quiz-card">
-      <h3>गट-क — विषयानुसार सराव क्विझ <span class="qbadge">८ विषय · प्रति विषय १,००० प्रश्न · १०० फेऱ्या वेगळे प्रश्न</span></h3>
+    <div class="subject-head"><h3>गट-क — विषयानुसार सराव क्विझ <span class="qbadge">८ विषय · प्रति विषय १,००० प्रश्न · १०० फेऱ्या वेगळे प्रश्न</span></h3>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-c-history">
-      <h3>इतिहास <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="subject-grid">
+    <div class="card quiz-card subject-card" id="subject-block-gat-c-history">
+      <h3><span class="exam-tag">गट-क</span> इतिहास <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-c-history"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-c-geography">
-      <h3>भूगोल <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-c-geography">
+      <h3><span class="exam-tag">गट-क</span> भूगोल <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-c-geography"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-c-polity">
-      <h3>राज्यशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-c-polity">
+      <h3><span class="exam-tag">गट-क</span> राज्यशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-c-polity"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-c-economy">
-      <h3>अर्थशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-c-economy">
+      <h3><span class="exam-tag">गट-क</span> अर्थशास्त्र <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-c-economy"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-c-science">
-      <h3>विज्ञान व तंत्रज्ञान <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-c-science">
+      <h3><span class="exam-tag">गट-क</span> विज्ञान व तंत्रज्ञान <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-c-science"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-c-current">
-      <h3>चालू घडामोडी <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-c-current">
+      <h3><span class="exam-tag">गट-क</span> चालू घडामोडी <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-c-current"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-c-maths">
-      <h3>गणित व बुद्धिमत्ता <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-c-maths">
+      <h3><span class="exam-tag">गट-क</span> गणित व बुद्धिमत्ता <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-c-maths"></div>
     </div>
-    <div class="card quiz-card" id="subject-block-gat-c-environment">
-      <h3>पर्यावरण <span class="qbadge">१,००० प्रश्न</span></h3>
+    <div class="card quiz-card subject-card" id="subject-block-gat-c-environment">
+      <h3><span class="exam-tag">गट-क</span> पर्यावरण <span class="qbadge">१,००० प्रश्न</span></h3>
       <div class="quiz-mount" data-subject-mount="gat-c-environment"></div>
+    </div>
     </div>
   
 </section>
@@ -1249,6 +1280,27 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
   document.addEventListener('click',function(e){if(panel.classList.contains('open')&&!panel.contains(e.target))close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){close();btn.focus();}});
   panel.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+})();
+</script>
+
+<script>
+/* Exam tab selector: show only the selected exam's quizzes */
+(function(){
+  var tabs=document.querySelectorAll('[data-exam-tab]');
+  var secs=document.querySelectorAll('section.exam[data-exam]');
+  function show(key,scroll){
+    secs.forEach(function(sec){sec.classList.toggle('active',sec.getAttribute('data-exam')===key);});
+    document.querySelectorAll('.exam-tab').forEach(function(c){c.classList.toggle('active',c.getAttribute('data-exam-tab')===key);});
+    document.querySelectorAll('.exam-tab-btn').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-exam-tab')===key?'true':'false');});
+    if(scroll){var t=document.getElementById('quiz-sec-'+key);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
+  }
+  tabs.forEach(function(el){el.addEventListener('click',function(){show(el.getAttribute('data-exam-tab'),true);});});
+  var h=(location.hash||'').replace('#','');
+  var initial='rajyaseva';
+  secs.forEach(function(sec){if(h && sec.id===h)initial=sec.getAttribute('data-exam');});
+  if(h.indexOf('subject-block-')===0){initial=h.replace('subject-block-','').replace(/-(history|geography|polity|economy|science|current|maths|environment)$/,'');}
+  if(h.indexOf('quiz-')===0 && h!=='quiz-sec-rajyaseva'){var k=h.replace('quiz-','');if(['rajyaseva','gat-b','gat-c'].indexOf(k)>-1)initial=k;}
+  show(initial,false);
 })();
 </script>
 </body>
