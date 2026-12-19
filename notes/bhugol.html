@@ -153,9 +153,32 @@ footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 .chapter{border:1.5px solid var(--line);border-top:6px solid var(--green2);border-radius:20px;box-shadow:0 8px 22px rgba(20,60,35,.10);margin-bottom:28px}
 .side{border:1.5px solid var(--line);border-top:6px solid var(--saffron)}
 </style>
-</head>
+<style>
+/* Hamburger menu (3 lines) */
+.topnav,.hubnav{overflow:visible;justify-content:space-between}.hubnav{position:relative}
+.menu-btn{margin-left:auto;background:transparent;border:0;cursor:pointer;width:46px;height:42px;border-radius:10px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:0 0 auto}
+.menu-btn span{display:block;width:24px;height:3px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+.menu-btn:hover,.menu-btn:focus-visible{background:rgba(255,255,255,.14);outline:2px solid rgba(255,255,255,.6);outline-offset:2px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu-panel{position:absolute;top:calc(100% + 6px);right:12px;min-width:230px;background:#fff;border-radius:14px;box-shadow:0 14px 36px rgba(11,44,74,.35);padding:8px;display:none;flex-direction:column;gap:2px;z-index:60}
+.menu-panel.open{display:flex}
+.menu-panel a{color:#0b2c4a;text-decoration:none;font-weight:700;font-size:16px;padding:13px 14px;border-radius:10px;display:flex;align-items:center;gap:10px;min-height:48px;white-space:nowrap}
+.menu-panel a:hover,.menu-panel a:focus-visible{background:#eef3f9;outline:none}
+.menu-panel a[aria-current="page"]{background:#0b2c4a;color:#fff}
+.menu-panel a .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:#8aa5bd}
+.menu-panel a.m-notes .dot{background:#1d9e57}
+.menu-panel a.m-quiz .dot{background:#7c3aed}
+.menu-panel a.m-notes{color:#0d6e3c}
+.menu-panel a.m-quiz{color:#5b21b6}
+.menu-panel a[aria-current="page"].m-notes{background:#0d6e3c;color:#fff}
+.menu-panel a[aria-current="page"].m-quiz{background:#5b21b6;color:#fff}
+.menu-panel a[aria-current="page"] .dot{background:#fff}
+@media (prefers-color-scheme:dark){.menu-panel{background:#16283c}.menu-panel a{color:#e6eef7}.menu-panel a:hover,.menu-panel a:focus-visible{background:#1f3a56}.menu-panel a.m-notes{color:#4ade80}.menu-panel a.m-quiz{color:#c4b5fd}}
+</style></head>
 <body>
-<nav class="hubnav" aria-label="मुख्य विभाग"><span class="brand">MPSC Career Hub</span><a href="../">मुख्य पेज</a><a href="../abhyaskram.html">अभ्यासक्रम</a><a href="./" aria-current="page">नोट्स</a><a href="../quiz.html">प्रश्नसराव</a></nav><div style="background:#177245;color:#fff;text-align:center;padding:9px 14px;font-weight:700;font-size:15px">नोट्स विभाग — वाचनासाठी · प्रकरणानंतरचे प्रश्न उजळणीसाठी आहेत · मोठा प्रश्नसराव <a href="../quiz.html" style="color:#fff;text-decoration:underline">प्रश्नसराव पेजवर</a> आहे</div><header class="topbar">
+<nav class="hubnav" aria-label="मुख्य विभाग"><span class="brand">MPSC Career Hub</span><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="../"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="../abhyaskram.html"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="./" aria-current="page"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="../quiz.html"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a></div></nav><div style="background:#177245;color:#fff;text-align:center;padding:9px 14px;font-weight:700;font-size:15px">नोट्स विभाग — वाचनासाठी · प्रकरणानंतरचे प्रश्न उजळणीसाठी आहेत · मोठा प्रश्नसराव <a href="../quiz.html" style="color:#fff;text-decoration:underline">प्रश्नसराव पेजवर</a> आहे</div><header class="topbar">
   <a class="topbtn" href="./" style="text-decoration:none">← नोट्स</a>
   <button class="topbtn menuBtn" id="menuBtn" aria-label="प्रकरणांची यादी">☰ प्रकरणे</button>
   <div class="ttl">महाराष्ट्र भूगोल — संपूर्ण नोट्स
@@ -4183,6 +4206,18 @@ document.getElementById('fontBtn').addEventListener('click', function(){
 
 document.getElementById('pyqBtn').textContent = 'PYQ संच (' + dev(PYQ.length) + ' प्रश्न)';
 openHome();
+</script>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),panel=document.getElementById('main-menu');
+  if(!btn||!panel)return;
+  function close(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(e){e.stopPropagation();var open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');});
+  document.addEventListener('click',function(e){if(panel.classList.contains('open')&&!panel.contains(e.target))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){close();btn.focus();}});
+  panel.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+})();
 </script>
 </body>
 </html>
