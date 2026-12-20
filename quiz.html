@@ -653,7 +653,7 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
 </style>
 <link rel="manifest" href="manifest.webmanifest" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "प्रश्नसराव क्विझ — राज्यसेवा, गट-ब, गट-क | MPSC Career Hub", "url": "https://karansukate35-cloud.github.io/mpsc-career-hub/quiz.html", "inLanguage": "mr", "description": "MPSC राज्यसेवा, गट-ब आणि गट-क साठी टप्प्यानुसार व विषयानुसार सराव क्विझ मराठीत, स्पष्टीकरणासह, पूर्ण मोफत.", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "MPSC Career Hub", "url": "https://karansukate35-cloud.github.io/mpsc-career-hub/"}}</script>
-</head>
+<style id="mpsc-readability">body{font-size:17.5px;line-height:1.65}p,li{line-height:1.7}.mpsc-updated{max-width:920px;margin:22px auto 8px;padding:12px 16px;text-align:center;font-size:15.5px;color:#40566b}.mpsc-updated a{font-weight:700}.mpsc-crosslink{display:block;max-width:920px;margin:16px auto;padding:14px 18px;background:#eef7f0;border:2px solid #177245;border-radius:14px;color:#0d4d2c;font-weight:800;text-decoration:none;text-align:center}.mpsc-chapter-intro{background:#eef7f0;border-left:6px solid #177245;border-radius:12px;padding:12px 16px;margin:14px 0}.mpsc-chapter-intro h3{margin:0 0 6px}.mpsc-chapter-intro ul{margin:6px 0 0;padding-left:22px}.mpsc-practice-link{display:block;margin:18px 0;padding:14px 18px;background:#5b21b6;color:#fff!important;border-radius:14px;font-weight:800;text-decoration:none;text-align:center}</style></head>
 <body>
 <div class="wrap">
 <nav class="topnav" aria-label="मुख्य विभाग"><span class="brand"><img src="logo.svg" alt="" width="34" height="34">MPSC Career Hub</span><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="index.html"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="abhyaskram.html"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="notes/"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="quiz.html" aria-current="page"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a><a class="m-about" href="about.html"><span class="dot" aria-hidden="true"></span>आमच्याबद्दल · संपर्क</a></div></nav>
@@ -824,6 +824,8 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
 </section>
 
 <p style="text-align:center;margin:40px 0 6px"><a href="notes/" style="display:inline-flex;align-items:center;min-height:50px;background:#177245;color:#fff;font-weight:800;border-radius:12px;padding:12px 26px;text-decoration:none;font-size:17px">तयारीसाठी नोट्स वाचा →</a></p>
+<a class="mpsc-crosslink" href="notes/bhugol.html">📗 महाराष्ट्र भूगोल नोट्स वाचा →</a><a class="mpsc-crosslink" href="notes/rajyaghatana.html">📗 राज्यघटना नोट्स वाचा →</a>
+<p class="mpsc-updated">शेवटची अद्ययावत तारीख: <time datetime="2026-12-20">२० डिसेंबर २०२६</time> · अधिकृत माहितीसाठी: <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)</a></p>
 <footer class="site-footer">
   <div class="f-brand"><img src="logo.svg" alt="" width="32" height="32">MPSC Career Hub</div>
   <div>राज्यसेवा · गट-ब · गट-क — मराठीत, पूर्ण मोफत</div>
@@ -1716,6 +1718,55 @@ window.__fxStreak=function(mount,streak){
 <a class="b-notes" href="notes/"><span class="ic" aria-hidden="true">📗</span>नोट्स</a>
 <a class="b-quiz" href="quiz.html" aria-current="page"><span class="ic" aria-hidden="true">✍️</span>प्रश्नसराव</a>
 </nav>
+<script>
+/* विषय क्विझ गुण साठवण (localStorage) — प्रश्न/उत्तरे/गुणपद्धत बदल नाही */
+(function(){
+  var DEV={'०':0,'१':1,'२':2,'३':3,'४':4,'५':5,'६':6,'७':7,'८':8,'९':9};
+  function num(s){ var n=0,seen=false; String(s||'').split('').forEach(function(ch){ if(ch in DEV){n=n*10+DEV[ch];seen=true;} else if(/[0-9]/.test(ch)){n=n*10+ +ch;seen=true;} }); return seen?n:null; }
+  function dev(n){ return String(n).split('').map(function(c){return '०१२३४५६७८९'[+c]||c;}).join(''); }
+  function load(k){ try{return JSON.parse(localStorage.getItem('mpsc-subject-'+k)||'null');}catch(e){return null;} }
+  function save(k,v){ try{localStorage.setItem('mpsc-subject-'+k,JSON.stringify(v));}catch(e){} }
+  var processed={};
+  function process(mount){
+    var key=mount.getAttribute('data-subject-mount'); if(!key) return;
+    /* जुना मजकूर दुरुस्त करा */
+    var walker=document.createTreeWalker(mount,NodeFilter.SHOW_TEXT);
+    var node; while(node=walker.nextNode()){
+      if(node.nodeValue.indexOf('गुण फक्त या भेटीपुरते राहतात')>-1)
+        node.nodeValue=node.nodeValue.replace('गुण फक्त या भेटीपुरते राहतात','गुण या मोबाईलवर साठवले जातात');
+    }
+    var result=mount.querySelector('.quiz-result');
+    if(result){
+      var scoreEl=result.querySelector('.score');
+      var score=scoreEl?num(scoreEl.textContent.split('/')[0]):null;
+      var cumul=result.querySelector('.cumul');
+      var nums=cumul?cumul.textContent.match(/[०-९0-9]+/g):null;
+      if(score!==null&&nums&&nums.length>=3){
+        var rounds=num(nums[0]),totalQ=num(nums[1]),totalScore=num(nums[2]);
+        var sig=key+'|'+totalQ+'|'+totalScore+'|'+score;
+        if(processed[key]!==sig){
+          processed[key]=sig;
+          var old=load(key)||{};
+          save(key,{best:Math.max(old.best||0,score),totalScore:totalScore,totalQ:totalQ,totalRounds:rounds,lastScore:score,updated:new Date().toISOString()});
+        }
+      }
+    }
+    var saved=load(key);
+    if(saved&&saved.totalQ){
+      var host=mount.querySelector('.subj-launch,.quiz-start,.quiz-result');
+      if(host&&!host.querySelector('.mpsc-saved-score')){
+        var p=document.createElement('p');
+        p.className='small mpsc-saved-score';
+        p.innerHTML='💾 <b>साठवलेले गुण:</b> सर्वोत्तम <b>'+dev(saved.best||0)+' / १०</b> · एकूण <b>'+dev(saved.totalScore)+' / '+dev(saved.totalQ)+' बरोबर</b> ('+dev(saved.totalRounds)+' फेऱ्या) — या मोबाईलवर साठवलेले.';
+        host.insertBefore(p,host.firstChild);
+      }
+    }
+  }
+  function scan(){ document.querySelectorAll('[data-subject-mount]').forEach(process); }
+  new MutationObserver(function(){ scan(); }).observe(document.body,{childList:true,subtree:true});
+  scan();
+})();
+</script>
 <script src="site.js" defer></script>
 </body>
 </html>

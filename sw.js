@@ -1,0 +1,40 @@
+/* MPSC Career Hub — offline service worker (versioned) */
+var VERSION = 'mpsc-v2026-12-20-1';
+var CORE = ['./','index.html','abhyaskram.html','quiz.html','notes/','notes/index.html','notes/bhugol.html','notes/rajyaghatana.html','about.html','privacy.html','rajyaseva.html','gat-b.html','gat-c.html','site.js','logo.svg','icon-192.svg','icon-512.svg','manifest.webmanifest'];
+self.addEventListener('install', function(e){
+  e.waitUntil(caches.open(VERSION).then(function(c){
+    return Promise.all(CORE.map(function(u){ return c.add(u).catch(function(){}); }));
+  }).then(function(){ return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function(e){
+  e.waitUntil(caches.keys().then(function(keys){
+    return Promise.all(keys.filter(function(k){ return k !== VERSION; }).map(function(k){ return caches.delete(k); }));
+  }).then(function(){ return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function(e){
+  var req = e.request;
+  if(req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if(url.origin !== self.location.origin) return; /* GA/बाह्य दुवे network वरच */
+  if(req.mode === 'navigate'){
+    /* HTML: network-first — नवीन आवृत्ती लगेच, offline असल्यास cache */
+    e.respondWith(fetch(req).then(function(res){
+      var copy = res.clone();
+      caches.open(VERSION).then(function(c){ c.put(req, copy); });
+      return res;
+    }).catch(function(){
+      return caches.match(req, {ignoreSearch:true}).then(function(hit){
+        return hit || caches.match('index.html');
+      });
+    }));
+    return;
+  }
+  /* JS/CSS/SVG/manifest व lazy data: stale-while-revalidate (वापरलेले offline राहते) */
+  e.respondWith(caches.match(req).then(function(hit){
+    var net = fetch(req).then(function(res){
+      if(res && res.ok){ var copy = res.clone(); caches.open(VERSION).then(function(c){ c.put(req, copy); }); }
+      return res;
+    }).catch(function(){ return hit; });
+    return hit || net;
+  }));
+});

@@ -1,0 +1,5 @@
+<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MPSC Career Hub">
+<rect width="64" height="64" rx="14" fill="#0b2c4a"/>
+<path d="M14 46V20l10 14 8-11 8 11 10-14v26" fill="none" stroke="#ffb25e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="50" width="36" height="4" rx="2" fill="#1d9e57"/>
+</svg>
