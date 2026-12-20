@@ -679,6 +679,8 @@ body[data-qstep="4"] section.exam .exam-head,body[data-qstep="4"] section.exam>.
 body[data-qstep="4"] section.exam>.stage-row,body[data-qstep="4"] .subject-head{display:none!important}
 body[data-qstep="4"] section.exam .quiz-card{display:none!important}
 body[data-qstep="4"] section.exam .quiz-card.qw-card-on{display:block!important}
+body[data-qstep="4"] section.exam .quiz-card.qw-card-on .quiz-mount{display:block!important}
+body[data-qstep="4"] section.exam .quiz-card.qw-card-on{cursor:default}
 body[data-qstep="4"] .tappa-label,body[data-qstep="4"] .tappa-row{display:none!important}
 body[data-qstep="2"] .mpsc-updated,body[data-qstep="3"] .mpsc-updated,body[data-qstep="4"] .mpsc-updated,
 body[data-qstep="2"] .mpsc-crosslink,body[data-qstep="3"] .mpsc-crosslink,body[data-qstep="4"] .mpsc-crosslink{display:none!important}
@@ -1679,8 +1681,8 @@ window.__fxStreak=function(mount,streak){
     document.querySelectorAll('section.exam').forEach(function(s){
       s.classList.toggle('qw-on',s.getAttribute('data-exam')===state.exam);
     });
-    document.querySelectorAll('.quiz-card').forEach(function(c){c.classList.remove('qw-card-on');});
-    var c=card(); if(c&&step===4)c.classList.add('qw-card-on');
+    document.querySelectorAll('.quiz-card').forEach(function(c){c.classList.remove('qw-card-on');c.classList.remove('folder-open-card');});
+    var c=card(); if(c&&step===4){c.classList.add('qw-card-on');c.classList.add('folder-open-card');}
     head.hidden=(step===1);
     stageSec.hidden=(step!==3);
     if(step>1){
