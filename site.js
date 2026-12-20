@@ -203,3 +203,313 @@
     enhance();
   }
 })();
+
+/* ===== MPSC Career Hub — भाषा / Language / भाषा toggle (मराठी · English · हिंदी) =====
+   UI (menu, headings, buttons, labels) translates fully.
+   Notes & quiz question content stays Marathi (exam medium) by design. */
+(function(){
+  var DICT = {
+  /* nav / menu / footer */
+  "मुख्य पेज":["Home","मुख्य पृष्ठ"],"मुख्य":["Home","मुख्य"],"अभ्यासक्रम":["Syllabus","पाठ्यक्रम"],
+  "नोट्स":["Notes","नोट्स"],"प्रश्नसराव":["Practice Questions","प्रश्न अभ्यास"],
+  "आमच्याबद्दल · संपर्क":["About · Contact","हमारे बारे में · संपर्क"],
+  "मुख्य विभाग":["Main sections","मुख्य विभाग"],"विभाग मेनू":["Section menu","विभाग मेनू"],
+  "गोपनीयता धोरण":["Privacy Policy","गोपनीयता नीति"],
+  "महाराष्ट्र जॉब योजना ब्लॉग":["Maharashtra Job Yojana Blog","महाराष्ट्र जॉब योजना ब्लॉग"],
+  "महाराष्ट्र लोकसेवा आयोग":["Maharashtra Public Service Commission","महाराष्ट्र लोक सेवा आयोग"],
+  "महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)":["Maharashtra Public Service Commission (mpsc.gov.in)","महाराष्ट्र लोक सेवा आयोग (mpsc.gov.in)"],
+  "शेवटची अद्ययावत तारीख:":["Last updated:","अंतिम अद्यतन:"],
+  "२० डिसेंबर २०२६":["20 December 2026","20 दिसंबर 2026"],
+  "· अधिकृत माहितीसाठी:":["· For official information:","· आधिकारिक जानकारी के लिए:"],
+  "YouTube — इतिहास":["YouTube — History","YouTube — इतिहास"],
+  "📲 App Install करा":["📲 Install App","📲 App Install करें"],
+  "App Install सूचना":["App Install instructions","App Install निर्देश"],
+  "ठीक आहे":["OK","ठीक है"],"झालं ✓":["Done ✓","हो गया ✓"],
+  /* hero / home */
+  "MPSC तयारी,":["MPSC Preparation,","MPSC तैयारी,"],
+  "मोफत, मराठीत":["Free, in Marathi","मुफ़्त, मराठी में"],
+  "राज्यसेवा · गट-ब · गट-क — अभ्यासक्रम, नोट्स, प्रश्नसराव. मराठीत, पूर्ण मोफत.":
+    ["State Services · Group-B · Group-C — syllabus, notes, practice questions. In Marathi, completely free.",
+     "राज्य सेवा · ग्रुप-B · ग्रुप-C — पाठ्यक्रम, नोट्स, प्रश्न अभ्यास। मराठी में, पूरी तरह मुफ़्त।"],
+  "राज्यसेवा · गट-ब · गट-क — मराठीत, पूर्ण मोफत":["State Services · Group-B · Group-C — in Marathi, completely free","राज्य सेवा · ग्रुप-B · ग्रुप-C — मराठी में, पूरी तरह मुफ़्त"],
+  "शोधा":["Search","खोजें"],"साइटवर शोधा":["Search the site","साइट पर खोजें"],
+  "🔍 शोधा":["🔍 Search","🔍 खोजें"],"शोध शब्द":["Search term","खोज शब्द"],
+  "उदा. नद्या, कलम ३२, राज्यसेवा क्विझ…":["e.g. rivers, Article 32, State Services quiz…","उदा. नदियाँ, अनुच्छेद 32, राज्य सेवा क्विज़…"],
+  "मोबाईलवर install केल्यावर नोट्स व पाने offline ही वाचता येतील.":
+    ["After installing on mobile, notes and pages can also be read offline.","मोबाइल पर install करने के बाद नोट्स और पृष्ठ offline भी पढ़ सकते हैं।"],
+  "पायरी १":["Step 1","चरण 1"],"पायरी २ · फक्त वाचन":["Step 2 · Reading only","चरण 2 · केवल पठन"],
+  "पायरी ३ · फक्त सराव":["Step 3 · Practice only","चरण 3 · केवल अभ्यास"],
+  "तुमची परीक्षा निवडा":["Choose your exam","अपनी परीक्षा चुनें"],
+  "परीक्षा निवडा":["Choose exam","परीक्षा चुनें"],
+  "नोट्स वाचा":["Read notes","नोट्स पढ़ें"],"प्रश्नसराव करा":["Practice questions","प्रश्न अभ्यास करें"],
+  "रोजचा सराव":["Daily practice","रोज़ का अभ्यास"],"आजचा प्रश्न":["Today's Question","आज का प्रश्न"],
+  "उत्तर पहा":["Show answer","उत्तर देखें"],"उत्तर:":["Answer:","उत्तर:"],
+  "चालू घडामोडी व भरती अपडेट:":["Current affairs & recruitment updates:","समसामयिक व भर्ती अपडेट:"],
+  "इथून तयारी सुरू करा":["Start your preparation here","यहाँ से तैयारी शुरू करें"],
+  /* exams */
+  "राज्यसेवा":["State Services","राज्य सेवा"],"गट-ब":["Group-B","ग्रुप-B"],"गट-क":["Group-C","ग्रुप-C"],
+  "राज्यसेवा परीक्षा":["State Services Exam","राज्य सेवा परीक्षा"],
+  "गट-ब परीक्षा":["Group-B Exam","ग्रुप-B परीक्षा"],"गट-क परीक्षा":["Group-C Exam","ग्रुप-C परीक्षा"],
+  "गट-अ व राजपत्रित गट-ब":["Group-A & Gazetted Group-B","ग्रुप-A व राजपत्रित ग्रुप-B"],
+  "अराजपत्रित गट-ब":["Non-Gazetted Group-B","अराजपत्रित ग्रुप-B"],
+  "अराजपत्रित गट-क":["Non-Gazetted Group-C","अराजपत्रित ग्रुप-C"],
+  "गट-ब संयुक्त परीक्षा":["Group-B Combined Exam","ग्रुप-B संयुक्त परीक्षा"],
+  "गट-क संयुक्त परीक्षा":["Group-C Combined Exam","ग्रुप-C संयुक्त परीक्षा"],
+  "राज्यसेवा परीक्षा पेज पहा →":["View State Services exam page →","राज्य सेवा परीक्षा पृष्ठ देखें →"],
+  "गट-ब परीक्षा पेज पहा →":["View Group-B exam page →","ग्रुप-B परीक्षा पृष्ठ देखें →"],
+  "गट-क परीक्षा पेज पहा →":["View Group-C exam page →","ग्रुप-C परीक्षा पृष्ठ देखें →"],
+  "तिन्ही परीक्षा":["All three exams","तीनों परीक्षाएँ"],
+  "अभ्यासक्रम —":["Syllabus —","पाठ्यक्रम —"],
+  "पॅटर्न · विषयवार अभ्यासक्रम · पुस्तकांची यादी":["Pattern · Subject-wise syllabus · Book list","पैटर्न · विषयवार पाठ्यक्रम · पुस्तक सूची"],
+  "विषयवार अभ्यासक्रम व पुस्तकांची यादी":["Subject-wise syllabus & book list","विषयवार पाठ्यक्रम व पुस्तक सूची"],
+  "परीक्षा पॅटर्न":["Exam Pattern","परीक्षा पैटर्न"],
+  "परीक्षा पॅटर्न — एका नजरत":["Exam Pattern — at a glance","परीक्षा पैटर्न — एक नज़र में"],
+  "पुस्तकांची यादी":["Book List","पुस्तक सूची"],
+  /* subjects */
+  "इतिहास":["History","इतिहास"],"भूगोल":["Geography","भूगोल"],"राज्यशास्त्र":["Polity","राजनीति शास्त्र"],
+  "अर्थशास्त्र":["Economics","अर्थशास्त्र"],"विज्ञान व तंत्रज्ञान":["Science & Technology","विज्ञान व प्रौद्योगिकी"],
+  "चालू घडामोडी":["Current Affairs","समसामयिक घटनाएँ"],"गणित व बुद्धिमत्ता":["Maths & Reasoning","गणित व बुद्धिमत्ता"],
+  "पर्यावरण":["Environment","पर्यावरण"],"मराठी":["Marathi","मराठी"],"इंग्रजी":["English","अंग्रेज़ी"],
+  "अंकगणित":["Arithmetic","अंकगणित"],"सामान्य विज्ञान":["General Science","सामान्य विज्ञान"],
+  "सामान्य अध्ययन":["General Studies","सामान्य अध्ययन"],"सामान्य ज्ञान":["General Knowledge","सामान्य ज्ञान"],
+  "सर्व विषय (मिश्र)":["All Subjects (Mixed)","सभी विषय (मिश्रित)"],
+  /* quiz UI */
+  "क्विझ":["Quiz","क्विज़"],"क्विझ सुरू करा →":["Start Quiz →","क्विज़ शुरू करें →"],
+  "सराव सुरू करा →":["Start Practice →","अभ्यास शुरू करें →"],"सुरू करा →":["Start →","शुरू करें →"],
+  "नोट्स उघडा →":["Open Notes →","नोट्स खोलें →"],"नोट्स उघडा ↗":["Open Notes ↗","नोट्स खोलें ↗"],
+  "📝 नोट्स सराव":["📝 Notes Practice","📝 नोट्स अभ्यास"],
+  "📗 नोट्स":["📗 Notes","📗 नोट्स"],"✍️ प्रश्नसराव":["✍️ Practice Questions","✍️ प्रश्न अभ्यास"],
+  "📘 अभ्यासक्रम":["📘 Syllabus","📘 पाठ्यक्रम"],
+  "विषयानुसार प्रश्नसराव निवडा:":["Choose practice by subject:","विषय के अनुसार अभ्यास चुनें:"],
+  "विषयानुसार सराव क्विझ":["Subject-wise Practice Quiz","विषयवार अभ्यास क्विज़"],
+  "प्रत्येक फेरीत १० प्रश्न.":["10 questions in each round.","प्रत्येक राउंड में 10 प्रश्न।"],
+  "१,००० प्रश्न":["1,000 Questions","1,000 प्रश्न"],
+  "३ टप्पे · विषयानुसार ८ क्विझ":["3 stages · 8 subject quizzes","3 चरण · विषयवार 8 क्विज़"],
+  "३ टप्पे · प्रति टप्पा १,००० प्रश्न · विषयानुसार ८ क्विझ":["3 stages · 1,000 questions per stage · 8 subject quizzes","3 चरण · प्रति चरण 1,000 प्रश्न · विषयवार 8 क्विज़"],
+  "३ टप्पे · ८ विषय · प्रत्येक फेरीत १० प्रश्न":["3 stages · 8 subjects · 10 questions per round","3 चरण · 8 विषय · प्रत्येक राउंड में 10 प्रश्न"],
+  "८ विषय · प्रति विषय १,००० प्रश्न · १०० फेऱ्या वेगळे प्रश्न":["8 subjects · 1,000 questions per subject · 100 rounds of different questions","8 विषय · प्रति विषय 1,000 प्रश्न · 100 राउंड अलग प्रश्न"],
+  "प्रश्नांचा टप्पा निवडा":["Choose question stage","प्रश्न चरण चुनें"],
+  "प्रश्नांचा टप्पा निवडा:":["Choose question stage:","प्रश्न चरण चुनें:"],
+  "टप्पा १":["Stage 1","चरण 1"],"टप्पा २":["Stage 2","चरण 2"],"टप्पा ३":["Stage 3","चरण 3"],
+  "सोपा · पायाभूत घटक":["Easy · Basics","आसान · मूलभूत"],
+  "मध्यम · मुख्य घटक":["Medium · Core topics","मध्यम · मुख्य विषय"],
+  "कठीण · परीक्षा स्तर":["Hard · Exam level","कठिन · परीक्षा स्तर"],
+  "इतिहास क्विझ":["History Quiz","इतिहास क्विज़"],"भूगोल क्विझ":["Geography Quiz","भूगोल क्विज़"],
+  "राज्यशास्त्र क्विझ":["Polity Quiz","राजनीति क्विज़"],"अर्थशास्त्र क्विझ":["Economics Quiz","अर्थशास्त्र क्विज़"],
+  "विज्ञान व तंत्रज्ञान क्विझ":["Science & Technology Quiz","विज्ञान व प्रौद्योगिकी क्विज़"],
+  "चालू घडामोडी क्विझ":["Current Affairs Quiz","समसामयिक क्विज़"],
+  "गणित व बुद्धिमत्ता क्विझ":["Maths & Reasoning Quiz","गणित व बुद्धिमत्ता क्विज़"],
+  "पर्यावरण क्विझ":["Environment Quiz","पर्यावरण क्विज़"],
+  "राज्यसेवा क्विझ":["State Services Quiz","राज्य सेवा क्विज़"],
+  "गट-ब क्विझ":["Group-B Quiz","ग्रुप-B क्विज़"],"गट-क क्विझ":["Group-C Quiz","ग्रुप-C क्विज़"],
+  "← मागील प्रश्न":["← Previous Question","← पिछला प्रश्न"],
+  "पुढील प्रश्न →":["Next Question →","अगला प्रश्न →"],
+  "प्रश्न →":["Question →","प्रश्न →"],"प्रश्न":["Questions","प्रश्न"],
+  "गुण:":["Score:","अंक:"],"गुण":["Marks","अंक"],
+  "🎉✅ बरोबर!":["🎉✅ Correct!","🎉✅ सही!"],
+  "😞❌ चूक — बरोबर उत्तर:":["😞❌ Wrong — correct answer:","😞❌ गलत — सही उत्तर:"],
+  "निकाल पहा 🏁":["See Result 🏁","परिणाम देखें 🏁"],
+  "🏁 निकाल":["🏁 Result","🏁 परिणाम"],
+  "चुकलेल्या प्रश्नांची उजळणी":["Review of wrong questions","गलत प्रश्नों की समीक्षा"],
+  "🎉 सर्व उत्तरे बरोबर!":["🎉 All answers correct!","🎉 सभी उत्तर सही!"],
+  "पुन्हा सोडवा 🔁":["Try Again 🔁","फिर से हल करें 🔁"],
+  "← प्रकरण फोल्डर":["← Chapter Folder","← अध्याय फ़ोल्डर"],
+  "← नोट्स सराव फोल्डर":["← Notes Practice Folder","← नोट्स अभ्यास फ़ोल्डर"],
+  "📗 नोट्स वाचा":["📗 Read Notes","📗 नोट्स पढ़ें"],
+  "पुन्हा प्रयत्न करा":["Try Again","फिर प्रयास करें"],
+  "प्रश्न वाचा":["Read Questions","प्रश्न पढ़ें"],
+  /* notes index / cards */
+  "फक्त वाचन — विषयानुसार नोट्स":["Reading only — subject-wise notes","केवल पठन — विषयवार नोट्स"],
+  "📗 महाराष्ट्र भूगोल नोट्स":["📗 Maharashtra Geography Notes","📗 महाराष्ट्र भूगोल नोट्स"],
+  "📗 राज्यघटना नोट्स":["📗 Constitution Notes","📗 संविधान नोट्स"],
+  "महाराष्ट्र भूगोल नोट्स — MPSC गट क":["Maharashtra Geography Notes — MPSC Group-C","महाराष्ट्र भूगोल नोट्स — MPSC ग्रुप-C"],
+  "राज्यघटना नोट्स — MPSC गट क":["Constitution Notes — MPSC Group-C","संविधान नोट्स — MPSC ग्रुप-C"],
+  "बुद्धिमत्ता व अंकगणित नोट्स — MPSC गट क":["Reasoning & Arithmetic Notes — MPSC Group-C","बुद्धिमत्ता व अंकगणित नोट्स — MPSC ग्रुप-C"],
+  "३० प्रकरणे · ११ विषयवार नकाशे · ३३८ एक-ओळ उजळणी मुद्दे.":
+    ["30 chapters · 11 thematic maps · 338 one-line revision points.","30 अध्याय · 11 विषयवार मानचित्र · 338 एक-पंक्ति पुनरावृत्ति बिंदु।"],
+  "१८ प्रकरणे · २८८ सराव प्रश्न · ३२ मागील प्रश्न · mock test.":
+    ["18 chapters · 288 practice questions · 32 previous questions · mock test.","18 अध्याय · 288 अभ्यास प्रश्न · 32 पिछले प्रश्न · mock test।"],
+  "२४ प्रकरणे · १७४ सराव प्रश्न · १६ मागील-प्रश्न नमुने · mock test.":
+    ["24 chapters · 174 practice questions · 16 previous-question patterns · mock test.","24 अध्याय · 174 अभ्यास प्रश्न · 16 पिछले-प्रश्न पैटर्न · mock test।"],
+  "📝 नोट्स सराव — वेगळं फोल्डर":["📝 Notes Practice — separate folder","📝 नोट्स अभ्यास — अलग फ़ोल्डर"],
+  "भूगोल, राज्यघटना, बुद्धिमत्ता-अंकगणित — प्रकरणानुसार प्रश्न, स्पष्टीकरणासह.":
+    ["Geography, Constitution, Reasoning-Arithmetic — chapter-wise questions with explanations.",
+     "भूगोल, संविधान, बुद्धिमत्ता-अंकगणित — अध्यायवार प्रश्न, स्पष्टीकरण सहित।"],
+  "भूगोल विषयासाठी सखोल नोट्स":["In-depth notes for Geography","भूगोल विषय के लिए विस्तृत नोट्स"],
+  "राज्यशास्त्र विषयासाठी सखोल नोट्स":["In-depth notes for Polity","राजनीति विषय के लिए विस्तृत नोट्स"],
+  "या अध्यायात काय आहे?":["What is in this chapter?","इस अध्याय में क्या है?"],
+  "📝 नोट्स सराव: या विषयाचे प्रश्न सोडवा →":["📝 Notes Practice: solve this subject's questions →","📝 नोट्स अभ्यास: इस विषय के प्रश्न हल करें →"],
+  "हे प्रकरण पूर्ण झाले — खूण करा ✓":["Mark this chapter complete ✓","इस अध्याय को पूर्ण चिह्नित करें ✓"],
+  "✓ हे प्रकरण पूर्ण झाले आहे":["✓ This chapter is complete","✓ यह अध्याय पूर्ण है"],
+  /* syllabus / pattern tables */
+  "पूर्व परीक्षा":["Preliminary Exam","प्रारंभिक परीक्षा"],"मुख्य परीक्षा":["Main Exam","मुख्य परीक्षा"],
+  "मुलाखत":["Interview","साक्षात्कार"],"वस्तुनिष्ठ":["Objective","वस्तुनिष्ठ"],
+  "वर्णनात्मक":["Descriptive","वर्णनात्मक"],
+  "टप्पा / पेपर":["Stage / Paper","चरण / पेपर"],"विषय":["Subject","विषय"],
+  "वेळ":["Time","समय"],"स्वरूप":["Format","प्रारूप"],
+  "१ तास":["1 hour","1 घंटा"],"२ तास":["2 hours","2 घंटे"],"३ तास":["3 hours","3 घंटे"],
+  "१०० गुण":["100 marks","100 अंक"],"२०० गुण":["200 marks","200 अंक"],
+  "४०० गुण":["400 marks","400 अंक"],"२७५ गुण":["275 marks","275 अंक"],
+  "१७५० गुण":["1750 marks","1750 अंक"],
+  "पूर्व — पेपर १":["Prelims — Paper 1","प्रारंभिक — पेपर 1"],
+  "पूर्व — पेपर २":["Prelims — Paper 2","प्रारंभिक — पेपर 2"],
+  "मुख्य — पेपर १":["Mains — Paper 1","मुख्य — पेपर 1"],
+  "मुख्य — पेपर २":["Mains — Paper 2","मुख्य — पेपर 2"],
+  "मुख्य — पेपर ३":["Mains — Paper 3","मुख्य — पेपर 3"],
+  "मुख्यचे स्वरूप":["Mains format","मुख्य परीक्षा प्रारूप"],
+  "वस्तुनिष्ठ · गुणवत्तेसाठी":["Objective · for merit","वस्तुनिष्ठ · योग्यता के लिए"],
+  "वस्तुनिष्ठ · अर्हताकारी (किमान ३३%)":["Objective · qualifying (minimum 33%)","वस्तुनिष्ठ · अर्हताकारी (न्यूनतम 33%)"],
+  "वर्णनात्मक · गुणवत्तेसाठी":["Descriptive · for merit","वर्णनात्मक · योग्यता के लिए"],
+  "वर्णनात्मक · अर्हताकारी (किमान २५%)":["Descriptive · qualifying (minimum 25%)","वर्णनात्मक · अर्हताकारी (न्यूनतम 25%)"],
+  "शारीरिक + मुलाखत":["Physical + Interview","शारीरिक + साक्षात्कार"],
+  "काही पदांना":["For some posts","कुछ पदों के लिए"],
+  "टंकलेखन अर्हता":["Typing qualification","टंकन अर्हता"],
+  "PSI जास्तीचे":["PSI additional","PSI अतिरिक्त"],
+  "१. राज्यसेवा परीक्षा":["1. State Services Exam","1. राज्य सेवा परीक्षा"],
+  "पूर्व परीक्षा — विषयवार अभ्यासक्रम":["Preliminary Exam — subject-wise syllabus","प्रारंभिक परीक्षा — विषयवार पाठ्यक्रम"],
+  "मुख्य परीक्षा — विषयवार अभ्यासक्रम":["Main Exam — subject-wise syllabus","मुख्य परीक्षा — विषयवार पाठ्यक्रम"],
+  "पूर्व परीक्षा — अभ्यासक्रम (सामान्य क्षमता चाचणी, १०० गुण)":
+    ["Preliminary Exam — syllabus (General Ability Test, 100 marks)","प्रारंभिक परीक्षा — पाठ्यक्रम (सामान्य क्षमता परीक्षण, 100 अंक)"],
+  "सामान्य क्षमता चाचणी":["General Ability Test","सामान्य क्षमता परीक्षण"],
+  "सामान्य अध्ययन व बुद्धिमत्ता चाचणी":["General Studies & Reasoning Test","सामान्य अध्ययन व बुद्धिमत्ता परीक्षण"],
+  "बुद्धिमत्ता चाचणी":["Reasoning Test","बुद्धिमत्ता परीक्षण"],
+  "बुद्धिमापन चाचणी":["Intelligence Test","बुद्धि परीक्षण"],
+  "अंकगणित व बुद्धिमत्ता चाचणी":["Arithmetic & Reasoning Test","अंकगणित व बुद्धिमत्ता परीक्षण"],
+  "अर्थव्यवस्था":["Economy","अर्थव्यवस्था"],"भारतीय अर्थव्यवस्था":["Indian Economy","भारतीय अर्थव्यवस्था"],
+  "महाराष्ट्राचा भूगोल":["Geography of Maharashtra","महाराष्ट्र का भूगोल"],
+  "भारताचा भूगोल":["Geography of India","भारत का भूगोल"],
+  "भारताची राज्यघटना आणि प्रशासन":["Indian Constitution & Administration","भारत का संविधान और प्रशासन"],
+  "राज्यघटना व राज्यव्यवस्था":["Constitution & Polity","संविधान व राज्यव्यवस्था"],
+  "राज्यव्यवस्था व प्रशासन":["Polity & Administration","राज्यव्यवस्था व प्रशासन"],
+  "कायदे":["Laws","कानून"],"पाया":["Foundation","आधार"],
+  "मागील प्रश्नपत्रिका संच":["Previous question paper set","पिछले प्रश्नपत्र सेट"],
+  "काही सापडले नाही. दुसरा शब्द वापरून पहा.":["Nothing found. Try another word.","कुछ नहीं मिला। दूसरा शब्द आज़माएँ।"],
+  "साइट शोध":["Site search","साइट खोज"]
+  };
+  /* substring rules for short composite labels only */
+  var SUB = [
+    ["बरोबर उत्तर:",["correct answer:","सही उत्तर:"]],
+    ["गुण:",["Score:","अंक:"]],
+    ["सलग",["streak","लगातार"]],
+    ["मागील प्रश्न",["Previous Question","पिछला प्रश्न"]],
+    ["पुढील प्रश्न",["Next Question","अगला प्रश्न"]],
+    ["प्रश्नसराव",["Practice Questions","प्रश्न अभ्यास"]],
+    ["अभ्यासक्रम",["Syllabus","पाठ्यक्रम"]],
+    ["मुख्य पेज",["Home","मुख्य पृष्ठ"]],
+    ["राज्यसेवा",["State Services","राज्य सेवा"]],
+    ["गट-ब",["Group-B","ग्रुप-B"]],["गट-क",["Group-C","ग्रुप-C"]],
+    ["नोट्स सराव",["Notes Practice","नोट्स अभ्यास"]],
+    ["नोट्स",["Notes","नोट्स"]],
+    ["क्विझ",["Quiz","क्विज़"]],
+    ["पूर्ण मोफत",["Completely Free","पूरी तरह मुफ़्त"]],
+    ["मराठीत",["in Marathi","मराठी में"]]
+  ];
+  var NOTE = {
+    en:"Interface language: English. Notes & quiz questions stay in Marathi (exam medium).",
+    hi:"इंटरफ़ेस भाषा: हिंदी। नोट्स व क्विज़ प्रश्न मराठी में ही रहेंगे (परीक्षा माध्यम)।"
+  };
+  var lang = 'mr';
+  try{ lang = localStorage.getItem('mpsc-lang') || 'mr'; }catch(e){}
+  if(['mr','en','hi'].indexOf(lang)<0) lang='mr';
+  var orig = new WeakMap(), origAttr = new WeakMap();
+  var EXCLUDE = '.qtext,.opts,.opt,.explain,.exp,.easy,.simple,.mean,.words,.trick,.oneline,.callout,.aim,.chapter-body,.notes-body';
+  var UI_OK = 'button,a,nav,header,footer,.navrow,.qnav,.quizhead,.topnav,.bottomnav,.menu-panel,.mpsc-practice-link';
+  function excluded(node){
+    var el = node.parentElement; if(!el) return true;
+    if(el.closest('#mpsc-lang-wrap,#mpsc-lang-note')) return true;
+    if(el.closest('script,style,textarea')) return true;
+    if(el.closest(EXCLUDE) && !el.closest(UI_OK)) return true;
+    return false;
+  }
+  function digits(s){ return s.replace(/[०-९]/g,function(d){return '०१२३४५६७८९'.indexOf(d);}); }
+  function translateText(raw){
+    if(lang==='mr') return raw;
+    var idx = lang==='en'?0:1;
+    var lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
+    var core = raw.trim(); if(!core) return raw;
+    if(DICT[core]) return lead + DICT[core][idx] + trail;
+    if(core.length<=60){
+      var out = core, changed=false;
+      for(var i=0;i<SUB.length;i++){
+        if(out.indexOf(SUB[i][0])>-1){ out = out.split(SUB[i][0]).join(SUB[i][1][idx]); changed=true; }
+      }
+      if(changed) return lead + (lang==='en'?digits(out):out) + trail;
+    }
+    return raw;
+  }
+  function applyNode(node){
+    if(node.nodeType!==3 || excluded(node)) return;
+    if(!orig.has(node)) orig.set(node, node.nodeValue);
+    var want = translateText(orig.get(node));
+    if(node.nodeValue!==want) node.nodeValue = want;
+  }
+  function applyAttrs(root){
+    var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[aria-label],[title]') : [];
+    els.forEach(function(el){
+      if(el.closest('#mpsc-lang-wrap')) return;
+      ['placeholder','aria-label','title'].forEach(function(a){
+        if(!el.hasAttribute(a)) return;
+        var store = origAttr.get(el) || {}; 
+        if(!(a in store)){ store[a]=el.getAttribute(a); origAttr.set(el,store); }
+        var want = translateText(store[a]);
+        if(el.getAttribute(a)!==want) el.setAttribute(a,want);
+      });
+    });
+  }
+  var origTitle = document.title;
+  function applyAll(){
+    document.documentElement.lang = lang==='mr'?'mr':(lang==='en'?'en':'hi');
+    document.title = translateText(origTitle);
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(applyNode);
+    applyAttrs(document);
+    var note=document.getElementById('mpsc-lang-note');
+    if(note){
+      var disp = lang==='mr'?'none':'block', txt = NOTE[lang]||'';
+      if(note.style.display!==disp) note.style.display=disp;
+      if(note.textContent!==txt) note.textContent=txt;
+    }
+    var sel=document.getElementById('mpsc-lang-select'); if(sel) sel.value=lang;
+  }
+  function buildUI(){
+    if(document.getElementById('mpsc-lang-wrap')) return;
+    var wrap=document.createElement('span'); wrap.id='mpsc-lang-wrap';
+    wrap.style.cssText='display:inline-flex;align-items:center;gap:4px;margin-left:auto;margin-right:8px';
+    var sel=document.createElement('select'); sel.id='mpsc-lang-select';
+    sel.setAttribute('aria-label','भाषा / Language');
+    sel.style.cssText='font-size:15px;font-weight:700;padding:7px 8px;border-radius:999px;border:2px solid #ff7a1a;background:#fff;color:#0b2c4a;cursor:pointer;max-width:128px';
+    [['mr','🌐 मराठी'],['en','🌐 English'],['hi','🌐 हिंदी']].forEach(function(o){
+      var op=document.createElement('option'); op.value=o[0]; op.textContent=o[1]; sel.appendChild(op);
+    });
+    sel.value=lang;
+    sel.addEventListener('change',function(){
+      lang=sel.value;
+      try{ localStorage.setItem('mpsc-lang',lang); }catch(e){}
+      applyAll();
+    });
+    wrap.appendChild(sel);
+    var nav=document.querySelector('.topnav');
+    if(nav){
+      var btn=nav.querySelector('.menu-btn');
+      if(btn) nav.insertBefore(wrap,btn); else nav.appendChild(wrap);
+    }else{
+      wrap.style.cssText='position:fixed;top:10px;right:10px;z-index:9999';
+      document.body.appendChild(wrap);
+    }
+    var note=document.createElement('div'); note.id='mpsc-lang-note';
+    note.style.cssText='display:none;background:#fff7ed;border:1px solid #ff7a1a;color:#7c2d12;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px;text-align:center';
+    if(nav && nav.parentNode) nav.parentNode.insertBefore(note, nav.nextSibling);
+    else document.body.insertBefore(note, document.body.firstChild);
+  }
+  function init(){
+    buildUI(); applyAll();
+    var pending=false;
+    new MutationObserver(function(){
+      if(pending) return; pending=true;
+      requestAnimationFrame(function(){ pending=false; buildUI(); applyAll(); });
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
+})();
