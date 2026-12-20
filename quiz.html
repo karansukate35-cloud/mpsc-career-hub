@@ -377,6 +377,21 @@ body{background:linear-gradient(180deg,var(--surface2),var(--bg) 320px)}
 /* ===== Quiz identity (purple) ===== */
 .practice-card{border-top:6px solid #6d28d9 !important}
 .exam{border-top:7px solid #6d28d9 !important}
+
+/* Folder flow: exam folder -> subject folder -> one quiz open */
+section.exam{display:none !important}
+section.exam.folder-open{display:block !important}
+.exam-folder-picker.folder-hidden{display:none !important}
+.folder-back{display:inline-block;margin:0 0 14px;border:0;cursor:pointer;background:var(--exam,#7c3aed);color:#fff;font-weight:800;border-radius:10px;padding:10px 16px;font-size:15px}
+.quiz-card{cursor:pointer}
+.quiz-card .quiz-mount,.quiz-card .small{display:none}
+.quiz-card h3::before{content:"📁 ";}
+.quiz-card.folder-open-card{cursor:default;grid-column:1/-1}
+.quiz-card.folder-open-card h3::before{content:"📂 ";}
+.quiz-card.folder-open-card .quiz-mount,.quiz-card.folder-open-card .small{display:block}
+.quiz-card.folder-behind{display:none !important}
+section.exam.card-open .stage-row,section.exam.card-open .subject-head,section.exam.card-open .qs-pick-label{display:none !important}
+.exam-tab h3::before{content:"📁 ";}
 </style>
 <style>
 /* Hamburger menu (3 lines) */
@@ -617,7 +632,7 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
     <div class="stat"><b>१० प्रश्न</b><span>प्रत्येक फेरीत</span></div>
   </div>
 </header>
-<section aria-label="परीक्षा निवडा">
+<section class="exam-folder-picker" aria-label="परीक्षा निवडा">
   <div class="sec-head"><span class="kicker">पायरी ३</span><h2>तुमची परीक्षा निवडा</h2></div>
   <div class="practice-grid">
     <div class="practice-card exam-tab" data-exam-tab="rajyaseva" style="--exam:#1d4ed8"><h3>राज्यसेवा क्विझ</h3><p>३ टप्पे · विषयानुसार ८ क्विझ</p><button type="button" class="btnlink exam-tab-btn" data-exam-tab="rajyaseva" aria-pressed="false">राज्यसेवा क्विझ पहा</button></div>
@@ -1538,6 +1553,76 @@ window.__fxStreak=function(mount,streak){
   if(h.indexOf('subject-block-')===0){initial=h.replace('subject-block-','').replace(/-(history|geography|polity|economy|science|current|maths|environment)$/,'');}
   if(h.indexOf('quiz-')===0 && h!=='quiz-sec-rajyaseva'){var k=h.replace('quiz-','');if(['rajyaseva','gat-b','gat-c'].indexOf(k)>-1)initial=k;}
   show(initial,false);
+})();
+</script>
+
+<script>
+/* Folder flow: one folder open at a time (exam -> subject -> quiz) */
+(function(){
+  var picker=document.querySelector('.exam-folder-picker');
+  var secs=document.querySelectorAll('section.exam[data-exam]');
+  function closeCards(sec){
+    sec.classList.remove('card-open');
+    sec.querySelectorAll('.quiz-card').forEach(function(c){c.classList.remove('folder-open-card','folder-behind');});
+  }
+  function openCard(sec,card){
+    closeCards(sec);
+    sec.classList.add('card-open');
+    sec.querySelectorAll('.quiz-card').forEach(function(c){c.classList.toggle('folder-behind',c!==card);});
+    card.classList.add('folder-open-card');
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function openExam(key){
+    secs.forEach(function(sec){
+      var on=sec.getAttribute('data-exam')===key;
+      sec.classList.toggle('folder-open',on);
+      if(on)closeCards(sec);
+    });
+    if(picker)picker.classList.add('folder-hidden');
+    var t=document.getElementById('quiz-sec-'+key);
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function backToExams(){
+    secs.forEach(function(sec){sec.classList.remove('folder-open');closeCards(sec);});
+    if(picker){picker.classList.remove('folder-hidden');picker.scrollIntoView({behavior:'smooth',block:'start'});}
+  }
+  document.querySelectorAll('.exam-tab').forEach(function(el){
+    el.addEventListener('click',function(){openExam(el.getAttribute('data-exam-tab'));});
+  });
+  secs.forEach(function(sec){
+    var back=document.createElement('button');
+    back.type='button';back.className='folder-back';back.textContent='← परीक्षा फोल्डर';
+    back.addEventListener('click',backToExams);
+    sec.insertBefore(back,sec.firstChild);
+    sec.querySelectorAll('.quiz-card').forEach(function(card){
+      var b=document.createElement('button');
+      b.type='button';b.className='folder-back';b.textContent='← विषय फोल्डर';
+      b.style.display='none';
+      b.addEventListener('click',function(e){e.stopPropagation();closeCards(sec);sec.scrollIntoView({behavior:'smooth',block:'start'});});
+      card.insertBefore(b,card.firstChild);
+      card.addEventListener('click',function(e){
+        if(card.classList.contains('folder-open-card'))return;
+        openCard(sec,card);
+        b.style.display='inline-block';
+      });
+      new MutationObserver(function(){b.style.display=card.classList.contains('folder-open-card')?'inline-block':'none';}).observe(card,{attributes:true,attributeFilter:['class']});
+    });
+    sec.querySelectorAll('.stage-btn').forEach(function(a){
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        var id=(a.getAttribute('href')||'').replace('#','');
+        var card=document.getElementById(id);
+        if(card)openCard(sec,card);
+      });
+    });
+  });
+  var h=(location.hash||'').replace('#','');
+  if(h.indexOf('subject-block-')===0){
+    var card=document.getElementById(h);
+    if(card){var sec=card.closest('section.exam');if(sec){openExam(sec.getAttribute('data-exam'));openCard(sec,card);}}
+  }else if(h.indexOf('quiz-sec-')===0){
+    openExam(h.replace('quiz-sec-',''));
+  }
 })();
 </script>
 </body>
