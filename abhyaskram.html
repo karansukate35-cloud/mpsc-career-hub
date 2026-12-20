@@ -590,7 +590,7 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
 <!-- ================= CONTROLS ================= -->
   <div class="controls">
     <div class="tabs" role="group" aria-label="परीक्षा निवडा">
-      <button class="tab" data-tab="all" aria-pressed="true">सगळ्या परीक्षा</button>
+      
       <button class="tab" data-tab="rajyaseva" aria-pressed="false">राज्यसेवा</button>
       <button class="tab" data-tab="gat-b" aria-pressed="false">गट-ब</button>
       <button class="tab" data-tab="gat-c" aria-pressed="false">गट-क</button>
@@ -922,7 +922,7 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
   var searchInput = document.getElementById('search');
   var searchNote = document.getElementById('searchNote');
   var noResult = document.getElementById('noResult');
-  var currentTab = 'all';
+  var currentTab = 'rajyaseva';
 
   function toDevDigits(s){
     var map = {'0':'०','1':'१','2':'२','3':'३','4':'४','5':'५','6':'६','7':'७','8':'८','9':'९'};
@@ -983,11 +983,11 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
   }
 
   tabs.forEach(function(tab){
-    tab.addEventListener('click', function(){
+    tab.addEventListener('click', function(ev){
       currentTab = tab.getAttribute('data-tab');
       tabs.forEach(function(t){ t.setAttribute('aria-pressed', String(t === tab)); });
       applyFilters();
-      if(currentTab !== 'all'){
+      if(currentTab !== 'all' && ev.isTrusted){
         var target = document.getElementById(currentTab);
         if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
       }
@@ -1594,5 +1594,14 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
 <a class="b-quiz" href="quiz.html"><span class="ic" aria-hidden="true">✍️</span>प्रश्नसराव</a>
 </nav>
 <script src="site.js" defer></script>
+<script>
+/* सुटसुटीत: एका वेळी एकाच परीक्षेचा अभ्यासक्रम */
+(function(){
+  var h=(location.hash||'').replace('#','');
+  var want=['rajyaseva','gat-b','gat-c'].indexOf(h)>-1?h:'rajyaseva';
+  var tab=document.querySelector('.tab[data-tab="'+want+'"]');
+  if(tab)tab.click();
+})();
+</script>
 </body>
 </html>
