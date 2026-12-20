@@ -1,5 +1,5 @@
 /* MPSC Career Hub — offline service worker (versioned) */
-var VERSION = 'mpsc-v2026-12-20-2';
+var VERSION = 'mpsc-v2026-12-20-3';
 var CORE = ['./','index.html','abhyaskram.html','quiz.html','notes/','notes/index.html','notes/bhugol.html','notes/rajyaghatana.html','notes/buddhimatta.html','notes-quiz/','notes-quiz/index.html','notes-quiz/bhugol.html','notes-quiz/rajyaghatana.html','notes-quiz/buddhimatta.html','about.html','privacy.html','rajyaseva.html','gat-b.html','gat-c.html','site.js','logo.svg','icon-192.svg','icon-512.svg','manifest.webmanifest'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){
@@ -29,7 +29,15 @@ self.addEventListener('fetch', function(e){
     }));
     return;
   }
-  /* JS/CSS/SVG/manifest व lazy data: stale-while-revalidate (वापरलेले offline राहते) */
+  /* JS: network-first — जुना cached JS क्विझ मोडू नये; offline असल्यास cache */
+  if(/\.js(\?|$)/.test(url.pathname + url.search)){
+    e.respondWith(fetch(req).then(function(res){
+      if(res && res.ok){ var copy = res.clone(); caches.open(VERSION).then(function(c){ c.put(req, copy); }); }
+      return res;
+    }).catch(function(){ return caches.match(req, {ignoreSearch:true}); }));
+    return;
+  }
+  /* CSS/SVG/manifest व lazy data: stale-while-revalidate */
   e.respondWith(caches.match(req).then(function(hit){
     var net = fetch(req).then(function(res){
       if(res && res.ok){ var copy = res.clone(); caches.open(VERSION).then(function(c){ c.put(req, copy); }); }

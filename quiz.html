@@ -659,6 +659,8 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
 .qw-head h2{margin:2px 0}
 .qw-crumb{margin:0;color:#40566b;font-weight:700}
 .qw-stage{max-width:920px;margin:14px auto}
+.exam-tab{cursor:pointer}
+.exam-tab:active{transform:scale(.99)}
 .qw-stage-card{text-align:left;cursor:pointer;font:inherit;width:100%}
 .qw-read{text-align:center;margin:20px 0}
 body[data-qstep="1"] section.exam,body[data-qstep="1"] .qw-head,body[data-qstep="1"] .qw-stage{display:none!important}
@@ -682,7 +684,7 @@ body[data-qstep="2"] .mpsc-updated,body[data-qstep="3"] .mpsc-updated,body[data-
 body[data-qstep="2"] .mpsc-crosslink,body[data-qstep="3"] .mpsc-crosslink,body[data-qstep="4"] .mpsc-crosslink{display:none!important}
 </style>
 </head>
-<body>
+<body data-qstep="1">
 <div class="wrap">
 <nav class="topnav" aria-label="मुख्य विभाग"><span class="brand"><img src="logo.svg" alt="" width="34" height="34">MPSC Career Hub</span><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="index.html"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="abhyaskram.html"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="notes/"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="quiz.html" aria-current="page"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a><a class="m-about" href="about.html"><span class="dot" aria-hidden="true"></span>आमच्याबद्दल · संपर्क</a></div></nav>
 
@@ -1719,6 +1721,11 @@ window.__fxStreak=function(mount,streak){
     if(start)start.click();
   }
   function startSubject(read){
+    var c0=card();
+    if(c0&&!window.MPSC_openSubject){
+      var m0=c0.querySelector('[data-subject-mount]');
+      if(m0)m0.innerHTML='<p class="small" role="status">प्रश्न लोड होत आहेत… इंटरनेट मंद असल्यास थोडा वेळ लागू शकतो. कृपया थांबा.</p>';
+    }
     var tries=0;
     (function wait(){
       if(window.MPSC_openSubject){
@@ -1729,7 +1736,9 @@ window.__fxStreak=function(mount,streak){
         if(start)start.click();
         return;
       }
-      if(++tries<80)setTimeout(wait,300);
+      if(++tries<120)setTimeout(wait,300);
+      else{var c1=card();var m1=c1?c1.querySelector('[data-subject-mount]'):null;
+        if(m1)m1.innerHTML='<p class="small">प्रश्न लोड झाले नाहीत. इंटरनेट तपासा आणि <button type="button" class="qbtn" onclick="location.reload()">पुन्हा प्रयत्न करा</button></p>';}
     })();
   }
   document.querySelectorAll('[data-qw-stage]').forEach(function(b){
@@ -1763,6 +1772,8 @@ window.__fxStreak=function(mount,streak){
     go(3);
   }else if(h.indexOf('quiz-sec-')===0&&EXAMS[h.replace('quiz-sec-','')]){
     state.exam=h.replace('quiz-sec-','');go(2);
+  }else if(h.indexOf('quiz-')===0&&EXAMS[h.replace('quiz-','')]){
+    state.exam=h.replace('quiz-','');go(2);
   }else{
     go(1);
   }
@@ -1823,6 +1834,6 @@ window.__fxStreak=function(mount,streak){
   scan();
 })();
 </script>
-<script src="site.js" defer></script>
+<script src="site.js?v=20261220-3" defer></script>
 </body>
 </html>
