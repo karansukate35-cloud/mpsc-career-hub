@@ -13,7 +13,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230b2c4a%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Arial%27%20font-size%3D%2734%27%20font-weight%3D%27bold%27%20fill%3D%27%23ffb25e%27%20text-anchor%3D%27middle%27%3EM%3C/text%3E%3C/svg%3E" type="image/svg+xml" />
+<link rel="icon" href="logo.svg" type="image/svg+xml" />
 <title>अभ्यासक्रम — राज्यसेवा, गट-ब, गट-क | MPSC Career Hub</title>
 <meta name="description" content="MPSC राज्यसेवा, गट-ब आणि गट-क परीक्षांचा पॅटर्न, विषयवार अभ्यासक्रम आणि पुस्तकांची यादी मराठीत, पूर्ण मोफत." />
 <meta name="theme-color" content="#0b2c4a" />
@@ -546,10 +546,40 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
 @keyframes fxFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(260px) rotate(560deg)}}
 @media (prefers-reduced-motion: reduce){.opt.fx-right,.opt.fx-wrong,.verdict.ok,.verdict.no,.explain.show{animation:none}.fx-confetti{display:none}.qbtn,.opt{transition:none}}
 </style>
+<style>
+/* ===== Phase 1: logo, bottom nav, site footer ===== */
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;border-radius:9px;flex:0 0 auto}
+.bottomnav{display:none}
+@media(max-width:760px){
+  body{padding-bottom:74px}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--surface,#fff);border-top:1px solid var(--line,#d8dfea);box-shadow:0 -4px 18px rgba(11,44,74,.14);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;color:var(--ink2,#43536e);text-decoration:none;font-weight:700;font-size:13px;line-height:1.2;min-height:52px;justify-content:center}
+  .bottomnav a .ic{font-size:20px;line-height:1}
+  .bottomnav a[aria-current="page"]{background:#0b2c4a;color:#fff}
+  .bottomnav a.b-notes[aria-current="page"]{background:#0d6e3c}
+  .bottomnav a.b-quiz[aria-current="page"]{background:#5b21b6}
+}
+@media (prefers-color-scheme:dark){@media(max-width:760px){.bottomnav{background:#16222f;border-top-color:#2c3f57}.bottomnav a{color:#a9b8cd}}}
+.site-footer{margin-top:44px;padding:26px 18px;background:#0b2c4a;color:#d7e4f2;border-radius:18px;text-align:center;font-size:15px}
+.site-footer .f-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;color:#fff;font-size:18px;margin-bottom:6px}
+.site-footer .f-brand img{width:32px;height:32px;border-radius:8px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:12px 0}
+.site-footer a{color:#ffb25e;font-weight:700;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+.site-footer .f-small{color:#9db4cc;font-size:13.5px;margin:6px 0 0}
+.daily-q{background:var(--surface,#fff);border:1px solid var(--line,#d8dfea);border-left:6px solid #e8760a;border-radius:16px;padding:18px 20px;box-shadow:var(--shadow,0 2px 10px rgba(11,44,74,.08))}
+.daily-q h3{margin:0 0 6px;font-size:19px}
+.daily-q .dq-q{font-size:18px;font-weight:600;margin:0 0 10px}
+.daily-q .dq-a{display:none;background:var(--green-soft,#e4f3ea);border-radius:10px;padding:10px 14px;font-weight:700;margin:0 0 10px}
+.daily-q .dq-a.show{display:block}
+.daily-q button{background:#e8760a;color:#fff;border:0;border-radius:11px;padding:11px 20px;font:inherit;font-weight:800;cursor:pointer;min-height:48px}
+.daily-q .dq-links{margin:12px 0 0;font-size:15px}
+</style>
 </head>
 <body>
 <div class="wrap">
-<nav class="topnav" aria-label="मुख्य विभाग"><span class="brand">MPSC Career Hub</span><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="index.html"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="abhyaskram.html" aria-current="page"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="notes/"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="quiz.html"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a></div></nav>
+<nav class="topnav" aria-label="मुख्य विभाग"><span class="brand"><img src="logo.svg" alt="" width="34" height="34">MPSC Career Hub</span><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="index.html"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="abhyaskram.html" aria-current="page"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="notes/"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="quiz.html"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a><a class="m-about" href="about.html"><span class="dot" aria-hidden="true"></span>आमच्याबद्दल · संपर्क</a></div></nav>
 
 <header class="hero">
   <h1>अभ्यासक्रम — <span class="hl">तिन्ही परीक्षा</span></h1>
@@ -867,10 +897,20 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
 
   
 <p style="text-align:center;margin:40px 0 6px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a href="notes/" style="display:inline-flex;align-items:center;min-height:50px;background:#177245;color:#fff;font-weight:800;border-radius:12px;padding:12px 26px;text-decoration:none;font-size:17px">नोट्स वाचा →</a><a href="quiz.html" style="display:inline-flex;align-items:center;min-height:50px;background:#6d28d9;color:#fff;font-weight:800;border-radius:12px;padding:12px 26px;text-decoration:none;font-size:17px">प्रश्नसराव करा →</a></p>
-<footer>
-    MPSC Career Hub — राज्यसेवा · गट-ब · गट-क · पूर्णपणे मोफत · माहितीचा स्त्रोत:
-    <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग</a> · <a href="privacy.html">गोपनीयता धोरण</a>
-  </footer>
+<footer class="site-footer">
+  <div class="f-brand"><img src="logo.svg" alt="" width="32" height="32">MPSC Career Hub</div>
+  <div>राज्यसेवा · गट-ब · गट-क — मराठीत, पूर्ण मोफत</div>
+  <nav aria-label="इतर दुवे">
+    <a href="about.html">आमच्याबद्दल · संपर्क</a>
+    <a href="https://maharashtra-job-yojana.blogspot.com/" target="_blank" rel="noopener">महाराष्ट्र जॉब योजना ब्लॉग</a>
+    <a href="https://t.me/maharashtrajobyojana" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://youtube.com/@aitihasik-o7n" target="_blank" rel="noopener">YouTube — इतिहास</a>
+    <a href="https://www.youtube.com/@TechSutraAIHindi" target="_blank" rel="noopener">YouTube — TechSutra AI</a>
+    <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग</a>
+    <a href="privacy.html">गोपनीयता धोरण</a>
+  </nav>
+  <p class="f-small">ही वेबसाइट महाराष्ट्र लोकसेवा आयोगाशी संलग्न नाही. अधिकृत माहितीसाठी mpsc.gov.in पहा.</p>
+</footer>
 </div>
 <script>
 (function(){
@@ -1544,5 +1584,11 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
   panel.addEventListener('click',function(e){if(e.target.closest('a'))close();});
 })();
 </script>
+<nav class="bottomnav" aria-label="मुख्य विभाग">
+<a class="b-home" href="index.html"><span class="ic" aria-hidden="true">🏠</span>मुख्य</a>
+<a class="b-syllabus" href="abhyaskram.html" aria-current="page"><span class="ic" aria-hidden="true">📘</span>अभ्यासक्रम</a>
+<a class="b-notes" href="notes/"><span class="ic" aria-hidden="true">📗</span>नोट्स</a>
+<a class="b-quiz" href="quiz.html"><span class="ic" aria-hidden="true">✍️</span>प्रश्नसराव</a>
+</nav>
 </body>
 </html>

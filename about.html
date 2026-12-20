@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="logo.svg" type="image/svg+xml" />
+<title>आमच्याबद्दल · संपर्क — MPSC Career Hub</title>
+<meta name="description" content="MPSC Career Hub बद्दल माहिती आणि संपर्क — राज्यसेवा, गट-ब, गट-क तयारी मराठीत, पूर्ण मोफत." />
+<meta name="theme-color" content="#0b2c4a" />
+<link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/about.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f4f6f9;--surface:#fff;--ink:#16233a;--ink2:#43536e;--line:#d8dfea;--navy:#0b2c4a;--saffron:#e8760a;--head:'Baloo 2',system-ui,sans-serif;--body:'Mukta',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1522;--surface:#16222f;--ink:#e8eef7;--ink2:#a9b8cd;--line:#2c3f57}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+.topnav{position:sticky;top:0;z-index:30;background:var(--navy);margin:0 -16px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;color:#fff;font-size:16px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.menu-btn{background:transparent;border:0;cursor:pointer;width:46px;height:42px;border-radius:10px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-btn span{display:block;width:24px;height:3px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu-panel{position:absolute;top:calc(100% + 6px);right:12px;min-width:230px;background:#fff;border-radius:14px;box-shadow:0 14px 36px rgba(11,44,74,.35);padding:8px;display:none;flex-direction:column;gap:2px;z-index:60}
+.menu-panel.open{display:flex}
+.menu-panel a{color:#0b2c4a;text-decoration:none;font-weight:700;font-size:16px;padding:13px 14px;border-radius:10px;display:flex;align-items:center;gap:10px;min-height:48px}
+.menu-panel a:hover{background:#eef3f9}
+.menu-panel a[aria-current="page"]{background:#0b2c4a;color:#fff}
+.menu-panel .dot{width:10px;height:10px;border-radius:50%;background:#8aa5bd;flex:0 0 auto}
+.menu-panel a.m-notes{color:#0d6e3c}.menu-panel a.m-notes .dot{background:#1d9e57}
+.menu-panel a.m-quiz{color:#5b21b6}.menu-panel a.m-quiz .dot{background:#7c3aed}
+@media(prefers-color-scheme:dark){.menu-panel{background:#16283c}.menu-panel a{color:#e6eef7}.menu-panel a:hover{background:#1f3a56}}
+.hero{background:var(--navy);color:#fff;margin:0 -16px;padding:34px 22px 30px;border-radius:0 0 22px 22px}
+.hero h1{font-family:var(--head);font-size:clamp(26px,5vw,38px);margin:0 0 8px}
+.hero p{margin:0;color:#d7e4f2}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:20px}
+.card h2{font-family:var(--head);margin:0 0 8px;font-size:22px}
+.card p,.card li{color:var(--ink2)}
+.card ul{margin:8px 0;padding-left:22px}
+.contact-grid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:640px){.contact-grid{grid-template-columns:1fr 1fr}}
+.contact-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink)}
+.contact-card b{font-family:var(--head);font-size:18px;display:block;margin-bottom:4px}
+.contact-card span{color:var(--ink2);font-size:15px}
+a{color:#10395f}@media(prefers-color-scheme:dark){a{color:#8fc1f5}}
+.site-footer{margin-top:44px;padding:26px 18px;background:#0b2c4a;color:#d7e4f2;border-radius:18px;text-align:center;font-size:15px}
+.site-footer .f-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;color:#fff;font-size:18px;margin-bottom:6px}
+.site-footer .f-brand img{width:32px;height:32px;border-radius:8px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:12px 0}
+.site-footer a{color:#ffb25e;font-weight:700;text-decoration:none}
+.site-footer .f-small{color:#9db4cc;font-size:13.5px;margin:6px 0 0}
+.bottomnav{display:none}
+@media(max-width:760px){
+  body{padding-bottom:74px}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(11,44,74,.14);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:13px;min-height:52px;justify-content:center}
+  .bottomnav a .ic{font-size:20px;line-height:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="topnav" aria-label="मुख्य विभाग"><span class="brand"><img src="logo.svg" alt="" width="34" height="34">MPSC Career Hub</span><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="index.html"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="abhyaskram.html"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="notes/"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="quiz.html"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a><a class="m-about" href="about.html" aria-current="page"><span class="dot" aria-hidden="true"></span>आमच्याबद्दल · संपर्क</a></div></nav>
+
+<header class="hero">
+  <h1>आमच्याबद्दल</h1>
+  <p>MPSC तयारी, मोफत, मराठीत.</p>
+</header>
+
+<section class="card">
+  <h2>ही वेबसाइट काय आहे?</h2>
+  <p>MPSC Career Hub ही महाराष्ट्र लोकसेवा आयोगाच्या <b>राज्यसेवा, गट-ब आणि गट-क</b> परीक्षांची तयारी करणाऱ्या विद्यार्थ्यांसाठीची मोफत मराठी वेबसाइट आहे. इथे अभ्यासक्रम, विषयानुसार नोट्स आणि प्रश्नसराव एकाच ठिकाणी मिळतो.</p>
+  <ul>
+    <li>तिन्ही परीक्षांचा अभ्यासक्रम व परीक्षा पॅटर्न</li>
+    <li>विषयानुसार सखोल मराठी नोट्स (नकाशे व उजळणी मुद्द्यांसह)</li>
+    <li>टप्प्यानुसार व विषयानुसार प्रश्नसराव — लगेच उत्तर व स्पष्टीकरण</li>
+    <li>कोणतेही शुल्क नाही, नोंदणी नाही</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>महत्त्वाची नोंद</h2>
+  <p>ही वेबसाइट <b>महाराष्ट्र लोकसेवा आयोगाशी संलग्न नाही</b> आणि आयोगाची अधिकृत वेबसाइट नाही. अभ्यासक्रम, जाहिराती व तारखांची अधिकृत माहिती नेहमी <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">mpsc.gov.in</a> वर तपासा. इथली माहिती अभ्यासासाठी आहे; चुकीची माहिती आढळल्यास खालील मार्गांनी कळवा.</p>
+</section>
+
+<section>
+  <div class="card" style="margin-bottom:0">
+    <h2>संपर्क</h2>
+    <p>प्रश्न, सूचना किंवा चुकीची माहिती कळवण्यासाठी:</p>
+  </div>
+  <div class="contact-grid">
+    <a class="contact-card" href="https://t.me/maharashtrajobyojana" target="_blank" rel="noopener"><b>Telegram</b><span>भरती अपडेट व सूचना — t.me/maharashtrajobyojana</span></a>
+    <a class="contact-card" href="https://maharashtra-job-yojana.blogspot.com/" target="_blank" rel="noopener"><b>महाराष्ट्र जॉब योजना ब्लॉग</b><span>भरती व योजना माहिती मराठीत</span></a>
+    <a class="contact-card" href="https://youtube.com/@aitihasik-o7n" target="_blank" rel="noopener"><b>YouTube — इतिहास</b><span>ऐतिहासिक माहितीचे व्हिडिओ</span></a>
+    <a class="contact-card" href="https://www.youtube.com/@TechSutraAIHindi" target="_blank" rel="noopener"><b>YouTube — TechSutra AI</b><span>AI साधनांची माहिती हिंदीत</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="f-brand"><img src="logo.svg" alt="" width="32" height="32">MPSC Career Hub</div>
+  <div>राज्यसेवा · गट-ब · गट-क — मराठीत, पूर्ण मोफत</div>
+  <nav aria-label="इतर दुवे">
+    <a href="about.html">आमच्याबद्दल · संपर्क</a>
+    <a href="https://maharashtra-job-yojana.blogspot.com/" target="_blank" rel="noopener">महाराष्ट्र जॉब योजना ब्लॉग</a>
+    <a href="https://t.me/maharashtrajobyojana" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://youtube.com/@aitihasik-o7n" target="_blank" rel="noopener">YouTube — इतिहास</a>
+    <a href="https://www.youtube.com/@TechSutraAIHindi" target="_blank" rel="noopener">YouTube — TechSutra AI</a>
+    <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग</a>
+    <a href="privacy.html">गोपनीयता धोरण</a>
+  </nav>
+  <p class="f-small">ही वेबसाइट महाराष्ट्र लोकसेवा आयोगाशी संलग्न नाही. अधिकृत माहितीसाठी mpsc.gov.in पहा.</p>
+</footer>
+</div>
+
+<nav class="bottomnav" aria-label="मुख्य विभाग">
+<a class="b-home" href="index.html"><span class="ic" aria-hidden="true">🏠</span>मुख्य</a>
+<a class="b-syllabus" href="abhyaskram.html"><span class="ic" aria-hidden="true">📘</span>अभ्यासक्रम</a>
+<a class="b-notes" href="notes/"><span class="ic" aria-hidden="true">📗</span>नोट्स</a>
+<a class="b-quiz" href="quiz.html"><span class="ic" aria-hidden="true">✍️</span>प्रश्नसराव</a>
+</nav>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),panel=document.getElementById('main-menu');
+  if(!btn||!panel)return;
+  function close(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(e){e.stopPropagation();var open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');});
+  document.addEventListener('click',function(e){if(panel.classList.contains('open')&&!panel.contains(e.target))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){close();btn.focus();}});
+  panel.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+})();
+</script>
+</body>
+</html>
