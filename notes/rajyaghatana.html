@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<meta name="description" content="MPSC गट क राज्यघटना व राज्यशास्त्र नोट्स मराठीत — १६ प्रकरणे, २५६ सराव प्रश्न, ३२ मागील प्रश्न, mock test. पूर्ण मोफत.">
+<title>राज्यघटना नोट्स — MPSC गट क</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f5;--surface:#fff;--surface2:#f6f8fa;--ink:#14202e;--muted:#5b6b7a;--line:#d8e0e7;--navy:#123a5c;--navy2:#0b2740;--teal:#0e7c74;--saffron:#e07b24;--gold:#f4b942;--good:#12805c;--bad:#c0392b;--chip:#e7f0f7;--shadow:0 10px 30px rgba(18,58,92,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c141c;--surface:#14212e;--surface2:#182837;--ink:#e9f0f6;--muted:#a7b8c6;--line:#2a3d4f;--navy:#7db6e2;--navy2:#0e2c47;--teal:#35c2b4;--saffron:#f09a4a;--chip:#1c3348;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari",system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{min-height:44px;font:inherit;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+.hero{margin:0 -16px;padding:38px 22px 30px;background:linear-gradient(140deg,var(--navy2),#14507e 62%,#0e7c74);color:#fff;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+.hero:after{content:"§";position:absolute;right:6px;top:-46px;font-size:210px;opacity:.10;font-family:Georgia,serif}
+.hero .kicker{font-size:.85rem;letter-spacing:.04em;color:#ffd9a8;font-weight:700}
+.hero h1{font-family:"Tiro Devanagari Marathi",serif;font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.2;margin:.25em 0 .3em;font-weight:400}
+.hero p{max-width:640px;margin:0;color:#dbeaf6}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 16px;text-align:center}
+.stat b{display:block;font-size:1.35rem;line-height:1.2}.stat span{font-size:.8rem;color:#dbeaf6}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
+nav.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:600}
+nav.tabs button.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+@media(prefers-color-scheme:dark){nav.tabs button.on{background:#1d4a70}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:var(--shadow)}
+.card h2{margin:.1em 0 .5em;font-size:1.35rem;color:var(--navy)}
+.card h3{margin:1.1em 0 .35em;font-size:1.05rem;color:var(--teal)}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip)}
+ul{padding-left:1.25em;margin:.4em 0}li{margin:.28em 0}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:600;margin:2px 2px 2px 0}
+.warn{border-left:5px solid var(--saffron);background:var(--surface2);border-radius:10px;padding:12px 16px;margin:12px 0}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:16px 0}
+.chbtn{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start;width:100%}
+.chbtn .no{flex:0 0 42px;height:42px;border-radius:12px;background:linear-gradient(140deg,#14507e,#0e7c74);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.05rem}
+.chbtn b{display:block;line-height:1.4}.chbtn span{font-size:.83rem;color:var(--muted)}
+.chbtn:hover{border-color:var(--teal)}
+.backbtn{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 18px;color:var(--ink);font-weight:600;background:var(--surface)}
+.rev{background:linear-gradient(140deg,var(--surface2),var(--chip));border-radius:14px;padding:14px 18px;margin:14px 0}
+.rev h3{margin-top:0}
+.quiz{margin-top:22px;border-top:2px dashed var(--line);padding-top:16px}
+.qprog{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .35s}
+.qtext{font-size:1.12rem;font-weight:700;line-height:1.55}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{text-align:left;background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--ink);font-size:1rem;display:flex;gap:10px;align-items:center}
+.opt .k{flex:0 0 30px;height:30px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-weight:800}
+.opt.correct{border-color:var(--good);background:rgba(18,128,92,.13)}
+.opt.wrong{border-color:var(--bad);background:rgba(192,57,43,.12);animation:shake .45s}
+.opt:disabled{opacity:.92;cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.feed{border-radius:14px;padding:14px 16px;margin:12px 0;display:none}
+.feed.show{display:block}
+.feed.ok{background:rgba(18,128,92,.13);border:1px solid var(--good)}
+.feed.no{background:rgba(192,57,43,.10);border:1px solid var(--bad)}
+.feed .big{font-size:1.15rem;font-weight:800}
+.qnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.qnav button{border-radius:999px;padding:8px 22px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.qnav button.primary{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.qnav button:disabled{opacity:.45;cursor:default}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.burst span{position:absolute;font-size:30px;animation:fall 1.5s ease-out forwards}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0);opacity:1}100%{transform:translateY(78vh) rotate(300deg);opacity:0}}
+.streak{font-weight:800;color:var(--saffron)}
+a{color:var(--teal);font-weight:600}
+.hidden{display:none!important}
+footer{color:var(--muted);font-size:.87rem;margin-top:30px}
+@media(max-width:560px){.card{padding:16px}th,td{padding:7px 8px;font-size:.9rem}.hero{padding:30px 18px 24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+/* Hub design system: header, hamburger, bottom nav, footer */
+.topnav{position:sticky;top:10px;z-index:80;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#0b2c4a,#123a5c);border-radius:16px;padding:10px 16px;margin-top:10px;box-shadow:0 12px 30px -10px rgba(10,37,64,.45);border:1px solid rgba(255,255,255,.14)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:#fff;font-size:19px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:9px}
+.menu-btn{margin-left:auto;background:transparent;border:0;cursor:pointer;width:46px;height:42px;border-radius:12px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-btn span{display:block;width:24px;height:3px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu-panel{position:absolute;top:calc(100% + 6px);right:12px;min-width:230px;background:#fff;border:1px solid #d8e0e7;border-radius:16px;box-shadow:0 14px 36px rgba(11,44,74,.35);padding:8px;display:none;flex-direction:column;gap:2px;z-index:90}
+.menu-panel.open{display:flex}
+.menu-panel a{color:#0b2c4a;text-decoration:none;font-weight:700;font-size:16px;padding:13px 14px;border-radius:11px;display:flex;align-items:center;gap:10px;min-height:48px;white-space:nowrap}
+.menu-panel a:hover{background:#eef3f9}
+.menu-panel a .dot{width:10px;height:10px;border-radius:50%;background:#8aa5bd;flex:0 0 auto}
+.menu-panel a.m-notes{color:#0d6e3c}.menu-panel a.m-notes .dot{background:#1d9e57}
+.menu-panel a.m-quiz{color:#5b21b6}.menu-panel a.m-quiz .dot{background:#7c3aed}
+.menu-panel a[aria-current="page"].m-notes{background:#0d6e3c;color:#fff}
+.menu-panel a[aria-current="page"] .dot{background:#fff}
+@media(prefers-color-scheme:dark){.menu-panel{background:#16283c;border-color:#2c3f57}.menu-panel a{color:#e6eef7}.menu-panel a:hover{background:#1f3a56}.menu-panel a.m-notes{color:#4ade80}.menu-panel a.m-quiz{color:#c4b5fd}}
+.notes-strip{margin:14px 0 0;background:#e9f6ee;border:2px solid #177245;color:#0d6e3c;border-radius:14px;padding:10px 16px;font-weight:700}
+@media(prefers-color-scheme:dark){.notes-strip{background:#10241a;color:#4ade80}}
+.bottomnav{display:none}
+@media(max-width:760px){body{padding-bottom:74px}.bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid #d8dfea;box-shadow:0 -4px 18px rgba(11,44,74,.14);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;color:#43536e;text-decoration:none;font-weight:700;font-size:13px;min-height:52px;justify-content:center}.bottomnav a .ic{font-size:20px;line-height:1}.bottomnav a.b-notes[aria-current="page"]{background:#0d6e3c;color:#fff}}
+@media(prefers-color-scheme:dark){@media(max-width:760px){.bottomnav{background:#16222f;border-top-color:#2c3f57}.bottomnav a{color:#a9b8cd}}}
+.site-footer{max-width:1060px;margin:44px auto 24px;padding:26px 18px;background:#0b2c4a;color:#d7e4f2;border-radius:18px;text-align:center;font-size:15px}
+.site-footer .f-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;color:#fff;font-size:18px;margin-bottom:6px}
+.site-footer .f-brand img{width:32px;height:32px;border-radius:8px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:12px 0}
+.site-footer a{color:#ffb25e;font-weight:700;text-decoration:none}
+.site-footer .f-small{color:#9db4cc;font-size:13.5px;margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="topnav" aria-label="मुख्य विभाग"><span class="brand"><img src="../logo.svg" alt="" width="34" height="34">MPSC Career Hub</span><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="../index.html"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="../abhyaskram.html"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="./" aria-current="page"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="../quiz.html"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a><a class="m-about" href="../about.html"><span class="dot" aria-hidden="true"></span>आमच्याबद्दल · संपर्क</a></div></nav>
+<p class="notes-strip">📗 नोट्स विभाग — वाचनासाठी · मोठा प्रश्नसराव प्रश्नसराव पेजवर आहे</p>
+
+<header class="hero">
+  <div class="kicker">MPSC गट-क संयुक्त पूर्व परीक्षा · राज्यशास्त्र</div>
+  <h1>राज्यघटना नोट्स</h1>
+  <p>प्रकरणानुसार सखोल मराठी नोट्स — उपमुद्दे, तक्ते व गोंधळाचे मुद्दे — प्रत्येक प्रकरणानंतर कठीण प्रश्नांसह चाचणी, एक-ओळ उजळणी, वर्षासह मागील प्रश्न (PYQ) आणि वेळेसह mock test.</p>
+  <div class="stats">
+    <div class="stat"><b>१६</b><span>प्रकरणे</span></div>
+    <div class="stat"><b>२५६</b><span>सराव प्रश्न</span></div>
+    <div class="stat"><b>३२</b><span>PYQ (२०२३–२५)</span></div>
+    <div class="stat"><b>२५</b><span>प्रश्न mock test</span></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="विभाग">
+  <button data-tab="chapters" class="on">📚 प्रकरणे</button>
+  <button data-tab="syllabus">✅ अभ्यासक्रम यादी</button>
+  <button data-tab="pyq">🏛️ मागील प्रश्न (PYQ)</button>
+  <button data-tab="mock">⏱️ Mock Test</button>
+  <button data-tab="limits">⚠️ मर्यादा व स्रोत</button>
+</nav>
+
+<section id="tab-chapters">
+  <div class="card">
+    <h2>कसे वापरावे?</h2>
+    <p>एका वेळी एकच प्रकरण उघडा — आधी नोट्स वाचा, मग <b>एक-ओळ उजळणी</b> पाहा आणि शेवटी त्या प्रकरणाची चाचणी द्या. चाचणीत <b>← मागील प्रश्न</b> बटण आहे; बरोबर उत्तरावर 🎉 आणि चुकीवर 😞 effect, सलग बरोबर उत्तरांवर streak celebration मिळेल.</p>
+    <p class="small muted">* मागील तीन गट-क पूर्वपरीक्षांत (२०२३–२०२५) राज्यशास्त्रावर साधारण १४–१७ प्रश्न आले आहेत; ही संख्या दरवर्षी बदलू शकते, आयोगाने निश्चित केलेली नाही.</p>
+  </div>
+  <p style="margin:16px 0 0"><input id="chSearch" type="search" placeholder="🔍 प्रकरण शोधा — उदा. पंचायत, कलम ३२, आरक्षण…" aria-label="प्रकरण शोधा" style="width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit"></p>
+  <div class="chgrid" id="chgrid"></div>
+  <div id="chapterView"></div>
+</section>
+
+<section id="tab-syllabus" class="hidden">
+  <div class="card">
+    <h2>अभ्यासक्रम तपासणी यादी</h2>
+    <p>आयोगाच्या अधिकृत अभ्यासक्रमात (९ ऑक्टोबर २०२४ ची योजना) पूर्वपरीक्षेच्या आठ विषयांपैकी एक विषय फक्त <b>“राज्यशास्त्र”</b> असा दिला आहे — त्याचे उपमुद्दे आयोगाने स्वतंत्रपणे दिलेले नाहीत. त्यामुळे खालील मुद्दे मागील प्रश्नपत्रिकांच्या स्वरूपावरून घेतले असून प्रत्येक मुद्दा कोणत्या प्रकरणात आहे ते दिले आहे.</p>
+    <table>
+      <tr><th>मुद्दा</th><th>प्रकरण</th></tr>
+      <tr><td>घटना निर्मिती, संविधान सभा, सरनामा, वैशिष्ट्ये, स्रोत</td><td>१</td></tr>
+      <tr><td>संघराज्य व प्रदेश, नागरिकत्व, भाग व अनुसूची</td><td>२</td></tr>
+      <tr><td>मूलभूत हक्क (कलम १२–३५), रिट</td><td>३</td></tr>
+      <tr><td>मार्गदर्शक तत्त्वे (३६–५१), मूलभूत कर्तव्ये (५१अ)</td><td>४</td></tr>
+      <tr><td>राष्ट्रपती, उपराष्ट्रपती, पंतप्रधान, केंद्रीय मंत्रिमंडळ</td><td>५</td></tr>
+      <tr><td>संसद — लोकसभा, राज्यसभा, विधेयक, अर्थसंकल्प</td><td>६</td></tr>
+      <tr><td>सर्वोच्च न्यायालय, उच्च न्यायालय, दुय्यम न्यायालये</td><td>७</td></tr>
+      <tr><td>राज्यपाल, मुख्यमंत्री, राज्य विधिमंडळ, महाराष्ट्राचे आकडे</td><td>८</td></tr>
+      <tr><td>केंद्र–राज्य संबंध, आणीबाणी, घटनादुरुस्ती</td><td>९</td></tr>
+      <tr><td>पंचायत राज — ग्रामपंचायत, पंचायत समिती, जिल्हा परिषद</td><td>१०</td></tr>
+      <tr><td>नगरपालिका व महानगरपालिका</td><td>११</td></tr>
+      <tr><td>निवडणूक आयोग, CAG, UPSC/MPSC, वित्त आयोग इ. संस्था</td><td>१२</td></tr>
+      <tr><td>निवडणूक प्रक्रिया, राजकीय पक्ष, पक्षांतरबंदी</td><td>१३</td></tr>
+      <tr><td>आरक्षण व विशेष तरतुदी (कलम ३३०–३४२, ३७०, ३७१)</td><td>१४</td></tr>
+      <tr><td>महत्त्वाच्या घटनादुरुस्त्या व न्यायालयीन खटले</td><td>१५</td></tr>
+      <tr><td>महाराष्ट्र शासन व जिल्हा प्रशासन</td><td>१६</td></tr>
+      <tr><td>मागील प्रश्नांचा सराव (वर्षासह)</td><td>PYQ विभाग</td></tr>
+    </table>
+    <p class="small">परीक्षा स्वरूप: पूर्वपरीक्षा एकच पेपर — १०० प्रश्न, १०० गुण, १ तास, मराठी व इंग्रजी माध्यम, चुकीच्या उत्तराला ¼ गुण वजा. अर्जापूर्वी आयोगाची त्या वर्षाची जाहिरात व शुद्धिपत्रके <a href="https://mpsc.gov.in/" target="_blank" rel="noopener">mpsc.gov.in</a> वर तपासा.</p>
+    <h3>महत्त्वाची कलमे — झटपट तक्ता</h3>
+    <table>
+      <tr><th>कलम</th><th>विषय</th><th>कलम</th><th>विषय</th></tr>
+      <tr><td>१४–१८</td><td>समानतेचा हक्क</td><td>१२४</td><td>सर्वोच्च न्यायालय स्थापना</td></tr>
+      <tr><td>१९</td><td>सहा स्वातंत्र्ये</td><td>१४८</td><td>CAG</td></tr>
+      <tr><td>२१ / २१अ</td><td>जीवित स्वातंत्र्य / शिक्षण</td><td>१५४–१५६</td><td>राज्यपाल</td></tr>
+      <tr><td>३२</td><td>घटनात्मक उपाय (रिट)</td><td>१६८–१७१</td><td>राज्य विधिमंडळ</td></tr>
+      <tr><td>३६–५१</td><td>मार्गदर्शक तत्त्वे</td><td>२१३</td><td>राज्यपाल अध्यादेश</td></tr>
+      <tr><td>५१अ</td><td>मूलभूत कर्तव्ये</td><td>२२६</td><td>उच्च न्यायालय रिट</td></tr>
+      <tr><td>५२–६२</td><td>राष्ट्रपती</td><td>२४३क</td><td>ग्रामसभा</td></tr>
+      <tr><td>७२</td><td>क्षमादान अधिकार</td><td>२४८</td><td>अवशिष्ट अधिकार</td></tr>
+      <tr><td>७५(३)</td><td>सामूहिक जबाबदारी</td><td>२६३</td><td>आंतरराज्य परिषद</td></tr>
+      <tr><td>७९</td><td>संसद रचना</td><td>२७९अ</td><td>GST परिषद</td></tr>
+      <tr><td>१०८</td><td>संयुक्त बैठक</td><td>२८०</td><td>वित्त आयोग</td></tr>
+      <tr><td>११०</td><td>अर्थविधेयक</td><td>३१५–३१६</td><td>UPSC / राज्य आयोग</td></tr>
+      <tr><td>११२</td><td>वार्षिक अर्थसंकल्प</td><td>३२४</td><td>निवडणूक आयोग</td></tr>
+      <tr><td>१२३</td><td>राष्ट्रपती अध्यादेश</td><td>३५२ / ३५६ / ३६०</td><td>आणीबाणी प्रकार</td></tr>
+      <tr><td colspan="2"></td><td>३६८</td><td>घटनादुरुस्ती</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="tab-pyq" class="hidden">
+  <div class="card">
+    <h2>मागील प्रश्न (PYQ) — वर्षासह</h2>
+    <p>हे प्रश्न गट-क / गट-ब+क संयुक्त पूर्वपरीक्षांत प्रत्यक्ष विचारलेल्या प्रश्नांवर आधारित आहेत; प्रत्येक प्रश्नाखाली परीक्षा व वर्ष दिले आहे. काही प्रश्न मूळ शब्दांत, काही त्याच विषयावर पुनर्रचित असून पर्यायांचा क्रम सरावासाठी बदलला आहे. २०२३–२०२५ या तीन पेपरांतील राज्यशास्त्राचे एकूण सुमारे ४५ प्रश्नांपैकी ३२ येथे आहेत.</p>
+    <div id="pyqQuiz"></div>
+  </div>
+</section>
+
+<section id="tab-mock" class="hidden">
+  <div class="card">
+    <h2>⏱️ Mock Test — २५ प्रश्न, १५ मिनिटे</h2>
+    <p>सर्व १६ प्रकरणांतून घेतलेले प्रश्न, परीक्षेप्रमाणेच <b>चुकीच्या उत्तराला ¼ गुण वजा</b>. “Mock Test सुरू करा” बटण दाबल्यावरच वेळ सुरू होईल; वेळ संपल्यावर निकाल आपोआप दिसेल. प्रत्येक उत्तरानंतर स्पष्टीकरण मिळेल; ← मागील प्रश्न बटणही आहे.</p>
+    <div id="mockQuiz"><div class="qnav"><button class="primary" id="mockStart">▶️ Mock Test सुरू करा (२५ प्रश्न · १५ मिनिटे)</button></div></div>
+  </div>
+</section>
+
+<section id="tab-limits" class="hidden">
+  <div class="card">
+    <h2>प्रामाणिक मर्यादा</h2>
+    <ul>
+      <li>या नोट्स <b>उजळणी व सरावासाठी</b> आहेत; मूळ राज्यघटना व दर्जेदार संदर्भग्रंथ यांची जागा त्या घेत नाहीत.</li>
+      <li>आयोगाने “राज्यशास्त्र”चे उपमुद्दे दिलेले नाहीत; प्रकरणांची विभागणी मागील पेपरांच्या स्वरूपावर आधारित आहे. प्रश्न याच मुद्द्यांवर येतील याची किंवा उत्तीर्णतेची <b>कोणतीही हमी नाही</b>.</li>
+      <li>सदस्यसंख्या, आरक्षण व घटनादुरुस्त्यांबाबतचे आकडे नोट्स तयार करताना (डिसेंबर २०२६) प्रचलित स्थितीनुसार आहेत; परिसीमन/नवीन दुरुस्तीनंतर ते बदलू शकतात — परीक्षेपूर्वी अधिकृत स्रोतावर पडताळा.</li>
+      <li>चालू घडामोडींशी जोडलेले राज्यशास्त्राचे प्रश्न (नवीन कायदे, नियुक्त्या) या नोट्समध्ये नाहीत; त्यासाठी स्वतंत्र तयारी लागेल.</li>
+      <li>PYQ चे पर्याय क्रम सरावासाठी बदलले आहेत व काही प्रश्न त्याच विषयावर पुनर्रचित आहेत; २०२३–२०२५ मधील सुमारे ४५ पैकी ३२ प्रश्न येथे आहेत — उरलेले मूळ प्रश्नपत्रिकांत पाहा. अंतिम उत्तरतालिका आयोगाच्या संकेतस्थळावर तपासा.</li>
+    </ul>
+    <h3>स्रोत</h3>
+    <ul class="small">
+      <li>महाराष्ट्र लोकसेवा आयोग — अधिकृत संकेतस्थळ व जाहिराती: <a href="https://mpsc.gov.in/" target="_blank" rel="noopener">mpsc.gov.in</a></li>
+      <li>गट-क अभ्यासक्रम (आयोगाच्या ९ ऑक्टोबर २०२४ योजनेची प्रत): <a href="https://mpsctayari.com/exam/group-c-combined/syllabus/" target="_blank" rel="noopener">mpsctayari.com</a></li>
+      <li>मागील प्रश्न — गट-क २०२५: <a href="https://prelimz.com/mpsc-previous-year-question-papers/group-c-services-combined-preliminary-exam-2025/polity" target="_blank" rel="noopener">prelimz.com</a> · गट-क २०२४: <a href="https://prelimz.com/mpsc-previous-year-question-papers/group-c-services-combined-preliminary-exam-2024/polity" target="_blank" rel="noopener">prelimz.com</a> · गट-ब+क २०२३: <a href="https://prelimz.com/mpsc-previous-year-question-papers/non-gazetted-combined-group-b-and-c-services-preliminary-exam-2023/polity" target="_blank" rel="noopener">prelimz.com</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>राज्यघटना नोट्स — MPSC गट क · अभ्यासासाठी मोफत · आकडे व कलमे परीक्षेपूर्वी अधिकृत स्रोतावर पडताळा.</footer>
+</div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+<script>
+var CHAPTERS=[
+{t:"घटना निर्मिती, सरनामा व वैशिष्ट्ये",sub:"संविधान सभा · उद्देशिका · स्रोत",
+html:`<h3>संविधान सभा</h3><ul>
+<li>कॅबिनेट मिशन योजनेनुसार (१९४६) संविधान सभा स्थापन; पहिली बैठक <b>९ डिसेंबर १९४६</b>.</li>
+<li>तात्पुरते अध्यक्ष: <b>सच्चिदानंद सिन्हा</b>; कायम अध्यक्ष: <b>डॉ. राजेंद्र प्रसाद</b> (११ डिसेंबर १९४६).</li>
+<li><b>उद्दिष्टांचा ठराव</b> पंडित नेहरूंनी १३ डिसेंबर १९४६ रोजी मांडला — सरनाम्याचा पाया.</li>
+<li><b>मसुदा समिती</b> २९ ऑगस्ट १९४७ रोजी स्थापन, अध्यक्ष <b>डॉ. बी. आर. आंबेडकर</b> — “राज्यघटनेचे जनक”.</li>
+<li>घटना <b>२६ नोव्हेंबर १९४९</b> रोजी स्वीकारली (संविधान दिन); <b>२६ जानेवारी १९५०</b> पासून अंमलात (प्रजासत्ताक दिन).</li>
+<li>मूळ घटनेत <b>३९५ कलमे, २२ भाग, ८ अनुसूची</b>; सध्या १२ अनुसूची आहेत.</li></ul>
+<h3>सरनामा (उद्देशिका)</h3><ul>
+<li>भारत: <b>सार्वभौम, समाजवादी, धर्मनिरपेक्ष, लोकशाही, प्रजासत्ताक</b>.</li>
+<li><b>न्याय</b> — सामाजिक, आर्थिक, राजकीय; <b>स्वातंत्र्य</b> — विचार, अभिव्यक्ती, विश्वास, श्रद्धा, उपासना; <b>समानता</b> — दर्जा व संधी; <b>बंधुता</b> — व्यक्तीची प्रतिष्ठा व राष्ट्राची एकता-अखंडता.</li>
+<li>“समाजवादी”, “धर्मनिरपेक्ष” व “अखंडता” हे शब्द <b>४२ व्या घटनादुरुस्तीने (१९७६)</b> घातले.</li></ul>
+<h3>ठळक वैशिष्ट्ये व स्रोत</h3>
+<table><tr><th>तरतूद</th><th>स्रोत</th></tr>
+<tr><td>संसदीय पद्धत, एकेरी नागरिकत्व, कायद्याचे राज्य</td><td>ब्रिटन</td></tr>
+<tr><td>मूलभूत हक्क, न्यायिक पुनर्विलोकन, उपराष्ट्रपती</td><td>अमेरिका</td></tr>
+<tr><td>मार्गदर्शक तत्त्वे, राष्ट्रपती निवडपद्धत</td><td>आयर्लंड</td></tr>
+<tr><td>प्रबळ केंद्र असलेले संघराज्य, अवशिष्ट अधिकार केंद्राकडे</td><td>कॅनडा</td></tr>
+<tr><td>समवर्ती सूची, व्यापार-वाणिज्य स्वातंत्र्य</td><td>ऑस्ट्रेलिया</td></tr>
+<tr><td>मूलभूत कर्तव्ये</td><td>पूर्वीचा सोव्हिएत संघ (USSR)</td></tr>
+<tr><td>आणीबाणीतील हक्क स्थगिती</td><td>जर्मनी (वायमर)</td></tr>
+<tr><td>संघराज्य रचना व राज्यपाल पद</td><td>भारत सरकार कायदा, १९३५</td></tr></table>
+<div class="warn"><b>गोंधळ टाळा:</b> घटना <i>स्वीकारली</i> २६ नोव्हेंबर १९४९, <i>अंमलात आली</i> २६ जानेवारी १९५०.</div>`,
+rev:["संविधान सभा पहिली बैठक — ९ डिसेंबर १९४६; तात्पुरते अध्यक्ष सच्चिदानंद सिन्हा.","मसुदा समिती अध्यक्ष — डॉ. आंबेडकर (२९ ऑगस्ट १९४७).","घटना स्वीकार — २६ नोव्हेंबर १९४९; अंमल — २६ जानेवारी १९५०.","मूळ घटना — ३९५ कलमे, २२ भाग, ८ अनुसूची.","समाजवादी/धर्मनिरपेक्ष शब्द — ४२ वी दुरुस्ती, १९७६.","मार्गदर्शक तत्त्वे — आयर्लंड; मूलभूत कर्तव्ये — USSR."],
+q:[["संविधान सभेची पहिली बैठक कधी झाली?",["९ डिसेंबर १९४७","९ डिसेंबर १९४६","२६ नोव्हेंबर १९४९","१५ ऑगस्ट १९४७"],1,"पहिली बैठक ९ डिसेंबर १९४६ रोजी झाली; तात्पुरते अध्यक्ष सच्चिदानंद सिन्हा होते."],
+["मसुदा समितीचे अध्यक्ष कोण होते?",["डॉ. राजेंद्र प्रसाद","पंडित नेहरू","सरदार पटेल","डॉ. बी. आर. आंबेडकर"],3,"२९ ऑगस्ट १९४७ रोजी स्थापन झालेल्या मसुदा समितीचे अध्यक्ष डॉ. आंबेडकर होते."],
+["भारतीय राज्यघटना कधी स्वीकारण्यात आली?",["२६ नोव्हेंबर १९४९","२६ जानेवारी १९५०","१५ ऑगस्ट १९४७","९ डिसेंबर १९४६"],0,"२६ नोव्हेंबर १९४९ रोजी स्वीकारली म्हणून तो संविधान दिन; अंमल २६ जानेवारी १९५० पासून."],
+["सरनाम्यात ‘समाजवादी’ व ‘धर्मनिरपेक्ष’ हे शब्द कोणत्या दुरुस्तीने घातले?",["४४ वी","५२ वी","४२ वी","७३ वी"],2,"४२ व्या घटनादुरुस्तीने (१९७६) हे शब्द व ‘अखंडता’ घातले."],
+["संविधान सभेचे तात्पुरते अध्यक्ष कोण होते?",["डॉ. राजेंद्र प्रसाद","जे. बी. कृपलानी","सच्चिदानंद सिन्हा","एच. सी. मुखर्जी"],2,"सर्वात ज्येष्ठ सदस्य सच्चिदानंद सिन्हा तात्पुरते अध्यक्ष होते; नंतर राजेंद्र प्रसाद कायम अध्यक्ष झाले."],
+["मार्गदर्शक तत्त्वे कोणत्या देशाच्या घटनेवरून घेतली?",["आयर्लंड","अमेरिका","कॅनडा","ब्रिटन"],0,"राज्य धोरणाची मार्गदर्शक तत्त्वे आयर्लंडच्या घटनेवरून घेतली आहेत."],
+["मूळ राज्यघटनेत किती कलमे होती?",["३६५","४४८","३९५","३७०"],2,"मूळ घटनेत ३९५ कलमे, २२ भाग व ८ अनुसूची होत्या."],
+["उद्दिष्टांचा ठराव संविधान सभेत कोणी मांडला?",["डॉ. आंबेडकर","पंडित जवाहरलाल नेहरू","सरदार पटेल","डॉ. राजेंद्र प्रसाद"],1,"१३ डिसेंबर १९४६ रोजी नेहरूंनी उद्दिष्टांचा ठराव मांडला; तोच सरनाम्याचा पाया ठरला."]]},
+
+{t:"संघराज्य, नागरिकत्व, भाग व अनुसूची",sub:"कलम १–११ · १२ अनुसूची",
+html:`<h3>संघराज्य व प्रदेश (भाग १, कलम १–४)</h3><ul>
+<li>कलम १: “इंडिया, अर्थात भारत, हा <b>राज्यांचा संघ</b> असेल.”</li>
+<li>कलम २: नवीन राज्ये प्रवेश/स्थापना; कलम ३: राज्यांची निर्मिती, क्षेत्र/सीमा/नाव बदल — संसद साध्या बहुमताने करू शकते (घटनादुरुस्ती लागत नाही).</li>
+<li>राज्य पुनर्रचना आयोग (फझल अली) १९५३; राज्य पुनर्रचना कायदा १९५६; <b>महाराष्ट्र राज्य १ मे १९६०</b> रोजी स्थापन.</li></ul>
+<h3>नागरिकत्व (भाग २, कलम ५–११)</h3><ul>
+<li>भारताचे <b>एकेरी नागरिकत्व</b> (राज्याचे स्वतंत्र नागरिकत्व नाही).</li>
+<li>कलम ११ नुसार नागरिकत्वाबाबत कायदा करण्याचा अधिकार संसदेला; <b>नागरिकत्व कायदा, १९५५</b>.</li>
+<li>नागरिकत्व मिळण्याचे मार्ग: जन्म, वंशपरंपरा, नोंदणी, देशीयकरण (naturalisation), प्रदेश समावेश.</li></ul>
+<h3>महत्त्वाचे भाग</h3>
+<table><tr><th>भाग</th><th>विषय</th><th>कलमे</th></tr>
+<tr><td>३</td><td>मूलभूत हक्क</td><td>१२–३५</td></tr>
+<tr><td>४</td><td>मार्गदर्शक तत्त्वे</td><td>३६–५१</td></tr>
+<tr><td>४-अ</td><td>मूलभूत कर्तव्ये</td><td>५१अ</td></tr>
+<tr><td>५</td><td>संघ (राष्ट्रपती, संसद, सर्वोच्च न्यायालय)</td><td>५२–१५१</td></tr>
+<tr><td>६</td><td>राज्ये (राज्यपाल, विधिमंडळ, उच्च न्यायालय)</td><td>१५२–२३७</td></tr>
+<tr><td>९</td><td>पंचायती</td><td>२४३–२४३ण</td></tr>
+<tr><td>९-अ</td><td>नगरपालिका</td><td>२४३त–२४३यछ</td></tr>
+<tr><td>११</td><td>केंद्र–राज्य संबंध</td><td>२४५–२६३</td></tr>
+<tr><td>१५</td><td>निवडणुका</td><td>३२४–३२९</td></tr>
+<tr><td>१८</td><td>आणीबाणी तरतुदी</td><td>३५२–३६०</td></tr>
+<tr><td>२०</td><td>घटनादुरुस्ती</td><td>३६८</td></tr></table>
+<h3>१२ अनुसूची</h3>
+<table><tr><th>क्र.</th><th>विषय</th></tr>
+<tr><td>१</td><td>राज्ये व केंद्रशासित प्रदेश</td></tr>
+<tr><td>२</td><td>राष्ट्रपती, राज्यपाल, न्यायाधीश इ. चे वेतन-भत्ते</td></tr>
+<tr><td>३</td><td>शपथांचे नमुने</td></tr>
+<tr><td>४</td><td>राज्यसभेतील जागांचे वाटप</td></tr>
+<tr><td>५</td><td>अनुसूचित क्षेत्रे व जमातींचे प्रशासन</td></tr>
+<tr><td>६</td><td>ईशान्येकडील आदिवासी क्षेत्रांचे प्रशासन</td></tr>
+<tr><td>७</td><td>केंद्र–राज्य अधिकार विभागणी (तीन याद्या)</td></tr>
+<tr><td>८</td><td>मान्यताप्राप्त भाषा (२२)</td></tr>
+<tr><td>९</td><td>काही कायद्यांचे विधिग्राह्यीकरण</td></tr>
+<tr><td>१०</td><td>पक्षांतरबंदी</td></tr>
+<tr><td>११</td><td>पंचायतींचे अधिकार (२९ विषय)</td></tr>
+<tr><td>१२</td><td>नगरपालिकांचे अधिकार (१८ विषय)</td></tr></table>`,
+rev:["कलम १ — भारत हा ‘राज्यांचा संघ’.","नागरिकत्व — भाग २ (५–११), एकेरी, कायदा १९५५.","महाराष्ट्र स्थापन — १ मे १९६०.","सातवी अनुसूची — अधिकार विभागणी; आठवी — २२ भाषा.","अकरावी अनुसूची — पंचायत २९ विषय; बारावी — नगरपालिका १८ विषय.","दहावी अनुसूची — पक्षांतरबंदी (५२ वी दुरुस्ती)."],
+q:[["‘भारत हा राज्यांचा संघ असेल’ हे कोणत्या कलमात आहे?",["कलम २","कलम १","कलम ३","कलम ४"],1,"कलम १ मध्ये भारताचे वर्णन ‘राज्यांचा संघ’ असे आहे."],
+["नागरिकत्वाबाबत तरतुदी कोणत्या भागात आहेत?",["भाग ३","भाग ४","भाग १","भाग २"],3,"भाग २, कलम ५–११ मध्ये नागरिकत्वाच्या तरतुदी आहेत."],
+["केंद्र व राज्यांमधील अधिकार विभागणी कोणत्या अनुसूचीत आहे?",["सातवी","आठवी","चौथी","अकरावी"],0,"सातव्या अनुसूचीत संघ, राज्य व समवर्ती याद्या आहेत."],
+["आठव्या अनुसूचीत किती भाषा आहेत?",["१८","२१","२२","१४"],2,"आठव्या अनुसूचीत २२ मान्यताप्राप्त भाषा आहेत."],
+["महाराष्ट्र राज्याची स्थापना कधी झाली?",["१ मे १९५६","१५ ऑगस्ट १९४७","१ मे १९६०","२६ जानेवारी १९५०"],2,"१ मे १९६० रोजी महाराष्ट्र राज्य स्थापन झाले; तो महाराष्ट्र दिन."],
+["पक्षांतरबंदीची तरतूद कोणत्या अनुसूचीत आहे?",["दहावी","नववी","बारावी","पाचवी"],0,"५२ व्या दुरुस्तीने (१९८५) दहावी अनुसूची घातली."],
+["नागरिकत्व कायदा कोणत्या वर्षीचा आहे?",["१९५०","१९४९","१९५६","१९५५"],3,"कलम ११ नुसार संसदेने नागरिकत्व कायदा, १९५५ केला."],
+["पंचायतींच्या २९ विषयांची यादी कोणत्या अनुसूचीत आहे?",["बारावी","अकरावी","सातवी","दहावी"],1,"अकरावी अनुसूची — पंचायतीचे २९ विषय; बारावी — नगरपालिकांचे १८ विषय."]]},
+
+{t:"मूलभूत हक्क",sub:"भाग ३ · कलम १२–३५ · रिट",
+html:`<p>मूलभूत हक्क <b>भाग ३, कलम १२–३५</b> मध्ये आहेत; ते न्यायालयात अंमलबजावणीयोग्य (justiciable) आहेत. कलम १३ नुसार हक्कांशी विसंगत कायदा अवैध ठरतो — न्यायिक पुनर्विलोकनाचा पाया.</p>
+<table><tr><th>हक्क</th><th>कलमे</th><th>ठळक मुद्दे</th></tr>
+<tr><td>समानतेचा हक्क</td><td>१४–१८</td><td>१४ कायद्यासमोर समानता; १५ भेदभावास बंदी; १६ सार्वजनिक नोकरीत समान संधी; १७ अस्पृश्यता निर्मूलन; १८ पदव्यांना बंदी</td></tr>
+<tr><td>स्वातंत्र्याचा हक्क</td><td>१९–२२</td><td>१९ सहा स्वातंत्र्ये; २० गुन्ह्यासंदर्भात संरक्षण; २१ जीवित व वैयक्तिक स्वातंत्र्य; २१अ शिक्षण; २२ अटक-ताब्यात संरक्षण</td></tr>
+<tr><td>शोषणाविरुद्ध हक्क</td><td>२३–२४</td><td>२३ मानवी व्यापार व सक्तीच्या मजुरीस बंदी; २४ १४ वर्षांखालील मुलांना धोकादायक कामास बंदी</td></tr>
+<tr><td>धार्मिक स्वातंत्र्य</td><td>२५–२८</td><td>धर्म मानणे, आचरण व प्रचाराचे स्वातंत्र्य</td></tr>
+<tr><td>सांस्कृतिक व शैक्षणिक हक्क</td><td>२९–३०</td><td>अल्पसंख्याकांचे हितरक्षण व शैक्षणिक संस्था स्थापन</td></tr>
+<tr><td>घटनात्मक उपायांचा हक्क</td><td>३२</td><td>हक्कांच्या अंमलबजावणीसाठी सर्वोच्च न्यायालयात जाता येते</td></tr></table>
+<h3>कलम १९ ची सहा स्वातंत्र्ये (फक्त नागरिकांना)</h3>
+<p>भाषण व अभिव्यक्ती · शांततापूर्ण सभा · संघटना स्थापन · मुक्त संचार · निवास · व्यवसाय-धंदा.</p>
+<h3>रिट (कलम ३२ — सर्वोच्च न्यायालय; कलम २२६ — उच्च न्यायालय)</h3>
+<ul><li><b>हेबियस कॉर्पस</b> (बंदी प्रत्यक्षीकरण) · <b>मँडेमस</b> (परमादेश) · <b>प्रोहिबिशन</b> (प्रतिषेध) · <b>क्वो वॉरंटो</b> (अधिकारपृच्छा) · <b>सर्शिओरारी</b> (उत्प्रेषण).</li>
+<li>डॉ. आंबेडकरांनी कलम ३२ ला घटनेचे <b>“हृदय व आत्मा”</b> म्हटले.</li></ul>
+<div class="warn"><b>लक्षात ठेवा:</b> मालमत्तेचा हक्क <b>४४ व्या दुरुस्तीने (१९७८)</b> मूलभूत हक्कांतून काढला; आता कलम ३००अ नुसार कायदेशीर हक्क. कलम २१अ (६–१४ वयोगटास मोफत व सक्तीचे शिक्षण) <b>८६ व्या दुरुस्तीने (२००२)</b> आले.</div>`,
+rev:["मूलभूत हक्क — भाग ३, कलम १२–३५, न्यायालयात अंमलबजावणीयोग्य.","१४ समानता · १७ अस्पृश्यता निर्मूलन · १९ सहा स्वातंत्र्ये · २१ जीवित स्वातंत्र्य.","२१अ शिक्षण (८६ वी दुरुस्ती); मालमत्ता हक्क बाहेर (४४ वी दुरुस्ती, कलम ३००अ).","कलम ३२ — ‘हृदय व आत्मा’ (आंबेडकर); पाच रिट.","रिट: सर्वोच्च न्यायालय कलम ३२, उच्च न्यायालय कलम २२६."],
+q:[["अस्पृश्यता निर्मूलन कोणत्या कलमात आहे?",["कलम १५","कलम १७","कलम १४","कलम १८"],1,"कलम १७ ने अस्पृश्यता नष्ट केली व तिच्या आचरणास बंदी घातली."],
+["डॉ. आंबेडकरांनी ‘हृदय व आत्मा’ कोणत्या कलमाला म्हटले?",["कलम २१","कलम १९","कलम १४","कलम ३२"],3,"घटनात्मक उपायांचा हक्क देणारे कलम ३२ हे ‘हृदय व आत्मा’ आहे."],
+["कलम १९ मध्ये किती स्वातंत्र्ये आहेत?",["सहा","सात","पाच","चार"],0,"भाषण, सभा, संघटना, संचार, निवास व व्यवसाय — सहा स्वातंत्र्ये."],
+["६–१४ वयोगटास मोफत शिक्षणाचे कलम २१अ कोणत्या दुरुस्तीने आले?",["४२ वी","७३ वी","८६ वी","४४ वी"],2,"८६ व्या घटनादुरुस्तीने (२००२) कलम २१अ घातले."],
+["मालमत्तेचा हक्क मूलभूत हक्कांतून कोणत्या दुरुस्तीने काढला?",["४२ वी","५२ वी","४४ वी","६१ वी"],2,"४४ व्या दुरुस्तीने (१९७८) तो काढून कलम ३००अ मध्ये कायदेशीर हक्क केला."],
+["उच्च न्यायालय रिट कोणत्या कलमानुसार देते?",["कलम २२६","कलम ३२","कलम १३१","कलम १४२"],0,"उच्च न्यायालय कलम २२६, सर्वोच्च न्यायालय कलम ३२ नुसार रिट देते."],
+["कायद्यासमोर समानता कोणत्या कलमात आहे?",["कलम १५","कलम १६","कलम १८","कलम १४"],3,"कलम १४ — कायद्यासमोर समानता व कायद्याचे समान संरक्षण."],
+["१४ वर्षांखालील मुलांना धोकादायक कामावर बंदी कोणते कलम घालते?",["कलम २३","कलम २४","कलम २१","कलम २९"],1,"कलम २४ — बालकामगारावरील बंदी; कलम २३ — मानवी व्यापार व सक्तीची मजुरी."]]},
+
+{t:"मार्गदर्शक तत्त्वे व मूलभूत कर्तव्ये",sub:"भाग ४ व ४-अ · कलम ३६–५१अ",
+html:`<h3>मार्गदर्शक तत्त्वे (भाग ४, कलम ३६–५१)</h3>
+<ul><li>शासनासाठी मार्गदर्शक; <b>न्यायालयात अंमलबजावणीयोग्य नाहीत</b> (कलम ३७), पण कायदे करताना मूलभूत.</li>
+<li>उद्देश: कल्याणकारी राज्य.</li></ul>
+<table><tr><th>कलम</th><th>तरतूद</th></tr>
+<tr><td>३८</td><td>लोककल्याणासाठी सामाजिक व्यवस्था, उत्पन्नातील विषमता कमी करणे</td></tr>
+<tr><td>३९</td><td>उपजीविकेचे साधन, समान कामास समान वेतन, संपत्तीचे न्याय्य वाटप</td></tr>
+<tr><td>३९अ</td><td>मोफत कायदेशीर मदत (४२ वी दुरुस्ती)</td></tr>
+<tr><td>४०</td><td>ग्रामपंचायतींची स्थापना</td></tr>
+<tr><td>४१</td><td>काम, शिक्षण व सार्वजनिक मदतीचा हक्क</td></tr>
+<tr><td>४२</td><td>कामाच्या न्याय्य व मानवी परिस्थिती, प्रसूती मदत</td></tr>
+<tr><td>४३</td><td>निर्वाह वेतन (living wage)</td></tr>
+<tr><td>४३अ</td><td>उद्योग व्यवस्थापनात कामगारांचा सहभाग (४२ वी)</td></tr>
+<tr><td>४३ब</td><td>सहकारी संस्था प्रोत्साहन (९७ वी दुरुस्ती, २०११)</td></tr>
+<tr><td>४४</td><td>समान नागरी संहिता</td></tr>
+<tr><td>४५</td><td>६ वर्षांखालील बालकांची काळजी व शिक्षण</td></tr>
+<tr><td>४६</td><td>अनुसूचित जाती-जमाती व दुर्बल घटकांचे हितरक्षण</td></tr>
+<tr><td>४७</td><td>पोषणमान, राहणीमान व सार्वजनिक आरोग्य सुधारणा</td></tr>
+<tr><td>४८</td><td>कृषी व पशुपालन संघटन</td></tr>
+<tr><td>४८अ</td><td>पर्यावरण व वन्यजीव संरक्षण (४२ वी दुरुस्ती)</td></tr>
+<tr><td>४९</td><td>राष्ट्रीय स्मारकांचे संरक्षण</td></tr>
+<tr><td>५०</td><td>न्यायपालिका व कार्यपालिका विभक्तीकरण</td></tr>
+<tr><td>५१</td><td>आंतरराष्ट्रीय शांतता व सुरक्षा</td></tr></table>
+<h3>मूलभूत कर्तव्ये (भाग ४-अ, कलम ५१अ)</h3>
+<ul><li><b>४२ व्या दुरुस्तीने (१९७६)</b>, स्वर्णसिंग समितीच्या शिफारशीवरून १० कर्तव्ये घातली.</li>
+<li><b>८६ व्या दुरुस्तीने (२००२)</b> ११ वे कर्तव्य: ६–१४ वयोगटातील पाल्याला शिक्षणाची संधी देणे (पालक/संरक्षकाचे कर्तव्य).</li>
+<li>ठळक कर्तव्ये: घटनेचे पालन, राष्ट्रध्वज व राष्ट्रगीताचा सन्मान, सार्वभौमत्व-एकता-अखंडता रक्षण, देशरक्षण, बंधुता, सार्वजनिक मालमत्तेचे रक्षण, वैज्ञानिक दृष्टिकोन, पर्यावरण रक्षण.</li>
+<li>कर्तव्येही न्यायालयात थेट अंमलबजावणीयोग्य नाहीत.</li></ul>
+<div class="warn"><b>फरक:</b> मूलभूत हक्क अंमलबजावणीयोग्य; मार्गदर्शक तत्त्वे व कर्तव्ये नाहीत.</div>`,
+rev:["मार्गदर्शक तत्त्वे — भाग ४, कलम ३६–५१, अंमलबजावणीयोग्य नाहीत.","४० ग्रामपंचायत · ४४ समान नागरी संहिता · ४८अ पर्यावरण · ५० न्याय-कार्य विभक्तीकरण.","मूलभूत कर्तव्ये — कलम ५१अ, ४२ वी दुरुस्ती १९७६, स्वर्णसिंग समिती.","११ वे कर्तव्य (शिक्षण) — ८६ वी दुरुस्ती, २००२."],
+q:[["मार्गदर्शक तत्त्वे कोणत्या भागात आहेत?",["भाग ३","भाग ४","भाग ४-अ","भाग ५"],1,"भाग ४, कलम ३६–५१ मध्ये मार्गदर्शक तत्त्वे आहेत."],
+["समान नागरी संहिता कोणत्या कलमात आहे?",["कलम ४०","कलम ४६","कलम ५०","कलम ४४"],3,"कलम ४४ — सर्व नागरिकांसाठी समान नागरी संहिता."],
+["ग्रामपंचायतींच्या स्थापनेची तरतूद कोणत्या कलमात आहे?",["कलम ४०","कलम ४३","कलम ४७","कलम ५१"],0,"कलम ४० मार्गदर्शक तत्त्वांत ग्रामपंचायतींचा उल्लेख आहे."],
+["मूलभूत कर्तव्ये कोणत्या दुरुस्तीने घातली?",["४४ वी","८६ वी","४२ वी","७३ वी"],2,"४२ व्या दुरुस्तीने (१९७६) कलम ५१अ मध्ये कर्तव्ये घातली."],
+["मूलभूत कर्तव्ये एकूण किती आहेत?",["१०","९","११","१२"],2,"सुरुवातीला १०, ८६ व्या दुरुस्तीने ११ वे (शिक्षण) मिळून एकूण ११."],
+["पर्यावरण संरक्षणाचे मार्गदर्शक तत्त्व कोणते कलम देते?",["कलम ४८अ","कलम ४८","कलम ४९","कलम ४७"],0,"कलम ४८अ (४२ वी दुरुस्ती) — पर्यावरण, वने व वन्यजीव संरक्षण."],
+["स्वर्णसिंग समिती कशाशी संबंधित आहे?",["पंचायत राज","नागरिकत्व","निवडणूक सुधारणा","मूलभूत कर्तव्ये"],3,"स्वर्णसिंग समितीच्या शिफारशीवरून मूलभूत कर्तव्ये घातली."],
+["न्यायपालिका व कार्यपालिका विभक्तीकरण कोणत्या कलमात आहे?",["कलम ४४","कलम ५०","कलम ३८","कलम ५१"],1,"कलम ५० — सार्वजनिक सेवांत न्यायपालिका कार्यपालिकेपासून विभक्त ठेवणे."]]},
+
+{t:"राष्ट्रपती, उपराष्ट्रपती व केंद्रीय मंत्रिमंडळ",sub:"कलम ५२–७८",
+html:`<h3>राष्ट्रपती (कलम ५२–६२)</h3><ul>
+<li>कलम ५२: राष्ट्रपती पद; कलम ५३: संघाची कार्यकारी सत्ता राष्ट्रपतींकडे (प्रत्यक्षात मंत्रिमंडळाच्या सल्ल्याने).</li>
+<li><b>निवड:</b> निर्वाचक मंडळ — संसदेच्या दोन्ही सभागृहांचे <i>निर्वाचित</i> सदस्य + राज्य विधानसभा व विधिमंडळ असलेल्या केंद्रशासित प्रदेशांच्या <i>निर्वाचित</i> सदस्य; एकल संक्रमणीय मत पद्धत (कलम ५४–५५).</li>
+<li><b>पात्रता:</b> भारताचा नागरिक, वय किमान ३५, लोकसभा सदस्य होण्यास पात्र (कलम ५८). कार्यकाळ ५ वर्षे (कलम ५६); पुनर्निवड शक्य.</li>
+<li><b>महाभियोग</b> (कलम ६१): घटनेचे उल्लंघन या कारणावरून; कोणतेही सभागृह आरोप ठेवते, दुसरे चौकशी करते; दोन्ही सभागृहांत एकूण सदस्यसंख्येच्या २/३ बहुमत आवश्यक.</li>
+<li><b>क्षमा अधिकार</b> कलम ७२; <b>वटहुकूम</b> (ordinance) कलम १२३ — संसद अधिवेशनात नसताना.</li></ul>
+<h3>उपराष्ट्रपती (कलम ६३–७१)</h3><ul>
+<li>राज्यसभेचे <b>पदसिद्ध सभापती</b> (कलम ६४); राष्ट्रपती पद रिक्त/अनुपस्थितीत कार्यवाहक राष्ट्रपती.</li>
+<li>निवड: संसदेच्या दोन्ही सभागृहांच्या सदस्यांकडून (निर्वाचित + नामनिर्देशित); वय किमान ३५; कार्यकाळ ५ वर्षे.</li>
+<li>पदच्युती: राज्यसभेचा ठराव (प्रभावी बहुमत) व लोकसभेची संमती.</li></ul>
+<h3>पंतप्रधान व मंत्रिमंडळ (कलम ७४–७५)</h3><ul>
+<li>राष्ट्रपती पंतप्रधानांची नियुक्ती करतात; इतर मंत्री पंतप्रधानांच्या सल्ल्याने.</li>
+<li>मंत्रिमंडळ <b>लोकसभेस सामूहिकरीत्या जबाबदार</b> (कलम ७५).</li>
+<li>मंत्री संसद सदस्य नसेल तर ६ महिन्यांत सदस्य व्हावे लागते.</li>
+<li><b>महान्यायवादी</b> (Attorney General, कलम ७६): राष्ट्रपतींकडून नियुक्ती, केंद्र सरकारचे प्रमुख विधी सल्लागार; संसदेत बोलू शकतात पण मतदान नाही.</li></ul>`,
+rev:["राष्ट्रपती — कलम ५२; निवड निर्वाचित खासदार+आमदार; वय ३५; कार्यकाळ ५ वर्षे.","महाभियोग कलम ६१; क्षमा कलम ७२; वटहुकूम कलम १२३.","उपराष्ट्रपती — राज्यसभेचे पदसिद्ध सभापती (कलम ६४).","मंत्रिमंडळ लोकसभेस सामूहिक जबाबदार (कलम ७५); महान्यायवादी कलम ७६."],
+q:[["राष्ट्रपती पदासाठी किमान वय किती?",["३० वर्षे","३५ वर्षे","२५ वर्षे","४० वर्षे"],1,"कलम ५८ नुसार किमान वय ३५ वर्षे आहे."],
+["राष्ट्रपतींचा क्षमा अधिकार कोणत्या कलमात आहे?",["कलम १६१","कलम १२३","कलम ६१","कलम ७२"],3,"कलम ७२ राष्ट्रपती; कलम १६१ राज्यपाल यांचा क्षमा अधिकार."],
+["उपराष्ट्रपती कोणत्या सभागृहाचे पदसिद्ध सभापती असतात?",["राज्यसभा","लोकसभा","विधानपरिषद","दोन्ही सभागृहे"],0,"कलम ६४ नुसार उपराष्ट्रपती राज्यसभेचे पदसिद्ध सभापती असतात."],
+["मंत्रिमंडळ कोणास सामूहिकरीत्या जबाबदार असते?",["राष्ट्रपती","राज्यसभा","लोकसभा","सर्वोच्च न्यायालय"],2,"कलम ७५ नुसार मंत्रिमंडळ लोकसभेस सामूहिकरीत्या जबाबदार असते."],
+["राष्ट्रपतींना पदावरून काढण्याची पद्धत कोणती?",["अविश्वास ठराव","सर्वोच्च न्यायालयाचा आदेश","महाभियोग","निवडणूक आयोगाचा निर्णय"],2,"कलम ६१ नुसार महाभियोगाद्वारे, घटनेच्या उल्लंघनाबद्दल."],
+["राष्ट्रपतींचा वटहुकूम काढण्याचा अधिकार कोणत्या कलमात आहे?",["कलम १२३","कलम २१३","कलम ७२","कलम ३५२"],0,"कलम १२३ राष्ट्रपती; कलम २१३ राज्यपाल यांचा वटहुकूम अधिकार."],
+["महान्यायवादीची नियुक्ती कोण करते?",["पंतप्रधान","मुख्य न्यायाधीश","संसद","राष्ट्रपती"],3,"कलम ७६ नुसार राष्ट्रपती महान्यायवादीची नियुक्ती करतात."],
+["राष्ट्रपती निवडणुकीत कोण मतदान करू शकत नाही?",["निर्वाचित खासदार","नामनिर्देशित खासदार","निर्वाचित आमदार","विधिमंडळ असलेल्या केंद्रशासित प्रदेशांचे निर्वाचित आमदार"],1,"राष्ट्रपती निर्वाचक मंडळात फक्त निर्वाचित सदस्य असतात; नामनिर्देशित खासदार नसतात."]]},
+
+{t:"संसद",sub:"कलम ७९–१२२ · लोकसभा · राज्यसभा",
+html:`<ul><li>कलम ७९: संसद = <b>राष्ट्रपती + राज्यसभा + लोकसभा</b>.</li></ul>
+<table><tr><th></th><th>लोकसभा</th><th>राज्यसभा</th></tr>
+<tr><td>कलम</td><td>८१</td><td>८०</td></tr>
+<tr><td>सदस्यसंख्या</td><td>सध्या ५४३ निर्वाचित (महाराष्ट्र ४८)</td><td>कमाल २५० (२३८ निर्वाचित + १२ नामनिर्देशित); सध्या २४५ (महाराष्ट्र १९)</td></tr>
+<tr><td>निवड</td><td>जनतेकडून प्रत्यक्ष</td><td>राज्य विधानसभा सदस्यांकडून अप्रत्यक्ष; नामनिर्देशित राष्ट्रपतींकडून</td></tr>
+<tr><td>किमान वय</td><td>२५ वर्षे</td><td>३० वर्षे</td></tr>
+<tr><td>कार्यकाळ</td><td>५ वर्षे</td><td>कायम सभागृह; सदस्य ६ वर्षे, दर २ वर्षांनी १/३ निवृत्त</td></tr>
+<tr><td>प्रमुख</td><td>अध्यक्ष (Speaker)</td><td>सभापती (उपराष्ट्रपती)</td></tr></table>
+<h3>महत्त्वाच्या तरतुदी</h3><ul>
+<li><b>गणपूर्ती</b> (quorum): एकूण सदस्यसंख्येच्या १/१०.</li>
+<li>दोन अधिवेशनांतील अंतर <b>६ महिन्यांपेक्षा जास्त नाही</b> (कलम ८५).</li>
+<li><b>संयुक्त बैठक</b> कलम १०८: राष्ट्रपती बोलावतात, लोकसभा अध्यक्ष अध्यक्षस्थानी; अर्थविधेयक व घटनादुरुस्ती विधेयकासाठी संयुक्त बैठक नाही.</li>
+<li><b>अर्थविधेयक</b> (Money Bill, कलम ११०): फक्त लोकसभेत मांडता येते; अर्थविधेयक आहे की नाही हे <b>लोकसभा अध्यक्ष</b> ठरवतात; राज्यसभा १४ दिवसांत शिफारसींसह परत पाठवू शकते.</li>
+<li><b>अर्थसंकल्प</b> कलम ११२ (वार्षिक वित्तीय विवरणपत्र).</li>
+<li>मतदानाचे वय <b>१८ वर्षे</b> — ६१ वी दुरुस्ती (१९८८), कलम ३२६.</li></ul>`,
+rev:["संसद = राष्ट्रपती + राज्यसभा + लोकसभा (कलम ७९).","लोकसभा ५४३ (महाराष्ट्र ४८), वय २५; राज्यसभा कमाल २५० (महाराष्ट्र १९), वय ३०.","संयुक्त बैठक कलम १०८; अर्थविधेयक कलम ११०, फक्त लोकसभेत.","गणपूर्ती १/१०; अधिवेशन अंतर कमाल ६ महिने.","मतदान वय १८ — ६१ वी दुरुस्ती."],
+q:[["संसदेत कोणाचा समावेश होतो?",["फक्त लोकसभा व राज्यसभा","राष्ट्रपती, राज्यसभा व लोकसभा","पंतप्रधान व दोन्ही सभागृहे","राष्ट्रपती व लोकसभा"],1,"कलम ७९ नुसार राष्ट्रपती हे संसदेचा भाग आहेत."],
+["राज्यसभेची कमाल सदस्यसंख्या किती?",["२४५","२३८","२३३","२५०"],3,"कमाल २५० — २३८ निर्वाचित व १२ नामनिर्देशित; सध्या २४५ आहेत."],
+["लोकसभा सदस्य होण्यासाठी किमान वय किती?",["२५ वर्षे","३० वर्षे","२१ वर्षे","१८ वर्षे"],0,"लोकसभा २५, राज्यसभा ३० वर्षे किमान वय आहे."],
+["संयुक्त बैठकीची तरतूद कोणत्या कलमात आहे?",["कलम ११०","कलम ८५","कलम १०८","कलम ११२"],2,"कलम १०८ — संयुक्त बैठक; अध्यक्षस्थानी लोकसभा अध्यक्ष."],
+["अर्थविधेयक प्रथम कोणत्या सभागृहात मांडले जाते?",["राज्यसभा","कोणत्याही","फक्त लोकसभा","संयुक्त बैठक"],2,"कलम ११० नुसार अर्थविधेयक फक्त लोकसभेत मांडता येते."],
+["संसदेची गणपूर्ती किती असते?",["एकूण सदस्यांच्या १/१०","एकूण सदस्यांच्या १/३","५० सदस्य","एकूण सदस्यांच्या १/२"],0,"गणपूर्ती एकूण सदस्यसंख्येच्या एक दशांश असते."],
+["मतदानाचे वय २१ वरून १८ कोणत्या दुरुस्तीने केले?",["५२ वी","४४ वी","७३ वी","६१ वी"],3,"६१ व्या घटनादुरुस्तीने (१९८८) मतदानाचे वय १८ केले."],
+["महाराष्ट्रातून लोकसभेच्या किती जागा आहेत?",["१९","४८","७८","२८८"],1,"महाराष्ट्र — लोकसभा ४८, राज्यसभा १९, विधानसभा २८८, विधानपरिषद ७८."]]}
+];
+</script>
+<script>
+CHAPTERS.push(
+{t:"न्यायव्यवस्था",sub:"सर्वोच्च न्यायालय · उच्च न्यायालय",
+html:`<h3>सर्वोच्च न्यायालय (कलम १२४–१४७)</h3><ul>
+<li>कलम १२४: स्थापना व रचना; न्यायाधीशांची नियुक्ती <b>राष्ट्रपती</b> करतात (कॉलेजियम पद्धत).</li>
+<li>न्यायाधीशांचे निवृत्ती वय <b>६५ वर्षे</b>; पदच्युती संसदेच्या विशेष बहुमताने (कलम १२४(४)).</li>
+<li>कलम ३२: मूलभूत हक्कांसाठी रिट; कलम १३१: केंद्र–राज्य वाद (मूळ अधिकारिता); कलम १४३: राष्ट्रपतींना सल्ला देण्याचा अधिकार.</li>
+<li>न्यायाधीश संख्या संसद कायद्याने ठरवते.</li></ul>
+<h3>उच्च न्यायालय (कलम २१४–२३२)</h3><ul>
+<li>कलम २१४: प्रत्येक राज्यासाठी उच्च न्यायालय; न्यायाधीश निवृत्ती वय <b>६२ वर्षे</b>.</li>
+<li>कलम २२६: रिट देण्याचा अधिकार (मूलभूत हक्कांसह इतर कारणांसाठीही — सर्वोच्च न्यायालयापेक्षा व्यापक).</li>
+<li><b>मुंबई उच्च न्यायालय</b>: मुख्य पीठ मुंबई; खंडपीठे — नागपूर, छत्रपती संभाजीनगर व पणजी (गोवा).</li></ul>
+<h3>दुय्यम न्यायालये</h3><ul>
+<li>कलम २३३–२३७: जिल्हा न्यायाधीशांची नियुक्ती राज्यपाल, उच्च न्यायालयाच्या सल्ल्याने करतात.</li>
+<li>न्यायपालिका स्वतंत्र व एकात्मिक (single integrated) आहे.</li></ul>`,
+rev:["सर्वोच्च न्यायालय कलम १२४, निवृत्ती ६५; उच्च न्यायालय कलम २१४, निवृत्ती ६२.","रिट: कलम ३२ (सर्वोच्च), कलम २२६ (उच्च — अधिक व्यापक).","मुंबई उच्च न्यायालय खंडपीठे — नागपूर, छ. संभाजीनगर, पणजी.","केंद्र–राज्य वाद — कलम १३१; राष्ट्रपतींना सल्ला — कलम १४३."],
+q:[["सर्वोच्च न्यायालयाच्या न्यायाधीशांचे निवृत्ती वय किती?",["६२ वर्षे","६५ वर्षे","६० वर्षे","७० वर्षे"],1,"सर्वोच्च न्यायालय ६५, उच्च न्यायालय ६२ वर्षे."],
+["उच्च न्यायालयाची स्थापना कोणत्या कलमात आहे?",["कलम १२४","कलम २२६","कलम २३३","कलम २१४"],3,"कलम २१४ — राज्यांसाठी उच्च न्यायालये."],
+["केंद्र व राज्य यांच्यातील वाद कोणत्या कलमानुसार सर्वोच्च न्यायालयात जातो?",["कलम १३१","कलम ३२","कलम १४३","कलम २६३"],0,"कलम १३१ ही सर्वोच्च न्यायालयाची मूळ अधिकारिता आहे."],
+["मुंबई उच्च न्यायालयाचे खंडपीठ कोठे नाही?",["नागपूर","पुणे","पणजी","छत्रपती संभाजीनगर"],1,"खंडपीठे नागपूर, छ. संभाजीनगर व पणजी येथे आहेत; पुण्यात नाही."],
+["राष्ट्रपती सर्वोच्च न्यायालयाचा सल्ला कोणत्या कलमानुसार मागू शकतात?",["कलम १४१","कलम १३७","कलम १४३","कलम १२९"],2,"कलम १४३ — सल्लागार अधिकारिता."],
+["उच्च न्यायालयाच्या न्यायाधीशांचे निवृत्ती वय किती?",["६२ वर्षे","६५ वर्षे","५८ वर्षे","६० वर्षे"],0,"उच्च न्यायालय न्यायाधीश वयाच्या ६२ व्या वर्षी निवृत्त होतात."],
+["जिल्हा न्यायाधीशांची नियुक्ती कोण करते?",["मुख्यमंत्री","मुख्य न्यायाधीश","राष्ट्रपती","राज्यपाल"],3,"राज्यपाल, उच्च न्यायालयाच्या सल्ल्याने जिल्हा न्यायाधीश नियुक्त करतात."],
+["कोणत्या न्यायालयाचा रिट अधिकार अधिक व्यापक आहे?",["सर्वोच्च न्यायालय","उच्च न्यायालय","जिल्हा न्यायालय","दोन्ही समान"],1,"कलम २२६ नुसार उच्च न्यायालय मूलभूत हक्कांसह इतर कारणांसाठीही रिट देते."]]},
+
+{t:"राज्य शासन व महाराष्ट्र विधिमंडळ",sub:"राज्यपाल · मुख्यमंत्री · विधानसभा २८८",
+html:`<h3>राज्यपाल (कलम १५३–१६२)</h3><ul>
+<li>कलम १५३: राज्यपाल पद; कलम १५४: राज्याची कार्यकारी सत्ता राज्यपालांकडे; कलम १५५: नियुक्ती <b>राष्ट्रपती</b> करतात.</li>
+<li>वय किमान ३५; कार्यकाळ ५ वर्षे, पण राष्ट्रपतींच्या मर्जीपर्यंत (कलम १५६).</li>
+<li>एकच व्यक्ती दोन किंवा अधिक राज्यांची राज्यपाल असू शकते — <b>७ वी दुरुस्ती (१९५६)</b>.</li>
+<li>क्षमा अधिकार कलम १६१; वटहुकूम कलम २१३; विधेयक राष्ट्रपतींच्या विचारार्थ राखून ठेवणे कलम २००.</li></ul>
+<h3>मुख्यमंत्री व मंत्रिमंडळ (कलम १६३–१६४)</h3><ul>
+<li>राज्यपाल मुख्यमंत्र्यांची नियुक्ती करतात; मंत्रिमंडळ <b>विधानसभेस सामूहिकरीत्या जबाबदार</b>.</li>
+<li><b>महाधिवक्ता</b> (Advocate General, कलम १६५): राज्यपालांकडून नियुक्ती, राज्याचे प्रमुख विधी सल्लागार.</li></ul>
+<h3>राज्य विधिमंडळ (कलम १६८–२१२)</h3>
+<table><tr><th></th><th>विधानसभा</th><th>विधानपरिषद</th></tr>
+<tr><td>कलम</td><td>१७० (रचना)</td><td>१७१ (रचना)</td></tr>
+<tr><td>सदस्यसंख्या</td><td>६०–५००; <b>महाराष्ट्र २८८</b></td><td>विधानसभेच्या १/३ पेक्षा जास्त नाही, किमान ४०; <b>महाराष्ट्र ७८</b></td></tr>
+<tr><td>किमान वय</td><td>२५ वर्षे</td><td>३० वर्षे</td></tr>
+<tr><td>कार्यकाळ</td><td>५ वर्षे</td><td>कायम; सदस्य ६ वर्षे</td></tr></table>
+<ul><li>महाराष्ट्र विधानपरिषद रचना (७८): आमदारांकडून ३०, स्थानिक स्वराज्य संस्थांकडून २२, पदवीधर ७, शिक्षक ७, राज्यपाल नामनिर्देशित १२.</li>
+<li>विधानपरिषद असलेली राज्ये सध्या ६: महाराष्ट्र, कर्नाटक, उत्तर प्रदेश, बिहार, आंध्र प्रदेश, तेलंगणा.</li>
+<li><b>महाराष्ट्राचे आकडे पाठ ठेवा: विधानसभा २८८ · विधानपरिषद ७८ · लोकसभा ४८ · राज्यसभा १९.</b></li></ul>`,
+rev:["राज्यपाल — कलम १५३, नियुक्ती राष्ट्रपती, कार्यकारी सत्ता कलम १५४.","क्षमा कलम १६१; वटहुकूम कलम २१३; महाधिवक्ता कलम १६५.","महाराष्ट्र: विधानसभा २८८ · परिषद ७८ · लोकसभा ४८ · राज्यसभा १९.","विधानसभा कलम १७०, वय २५; विधानपरिषद कलम १७१, वय ३०."],
+q:[["राज्यपालांची नियुक्ती कोण करते?",["मुख्यमंत्री","राष्ट्रपती","पंतप्रधान","विधानसभा"],1,"कलम १५५ नुसार राष्ट्रपती राज्यपालांची नियुक्ती करतात."],
+["महाराष्ट्र विधानसभेची सदस्यसंख्या किती?",["७८","४८","२८८","१९"],2,"विधानसभा २८८, विधानपरिषद ७८, लोकसभा ४८, राज्यसभा १९."],
+["विधानसभेच्या रचनेची तरतूद कोणत्या कलमात आहे?",["कलम १७०","कलम १६८","कलम १७१","कलम १७३"],0,"कलम १७० विधानसभा, कलम १७१ विधानपरिषद रचना."],
+["महाधिवक्ता कोणत्या कलमात आहे?",["कलम ७६","कलम १६४","कलम १६५","कलम १६१"],2,"कलम १६५ महाधिवक्ता; कलम ७६ महान्यायवादी."],
+["राज्याची कार्यकारी सत्ता कोणत्या कलमानुसार राज्यपालांकडे असते?",["कलम १५३","कलम १५५","कलम १५४","कलम १६३"],2,"कलम १५४ — राज्याची कार्यकारी सत्ता राज्यपालांकडे."],
+["महाराष्ट्र विधानपरिषदेची सदस्यसंख्या किती?",["७८","२८८","४८","६०"],0,"महाराष्ट्र विधानपरिषद ७८ सदस्यांची आहे."],
+["एकच व्यक्ती दोन राज्यांची राज्यपाल असण्याची तरतूद कोणत्या दुरुस्तीने आली?",["४२ वी","४४ वी","५२ वी","७ वी"],3,"७ व्या घटनादुरुस्तीने (१९५६) ही तरतूद आली."],
+["राज्य मंत्रिमंडळ कोणास सामूहिकरीत्या जबाबदार असते?",["राज्यपाल","विधानसभा","विधानपरिषद","मुख्यमंत्री"],1,"कलम १६४ नुसार मंत्रिमंडळ विधानसभेस जबाबदार असते."]]},
+
+{t:"केंद्र–राज्य संबंध, आणीबाणी व घटनादुरुस्ती",sub:"कलम २४५–२६३ · ३५२–३६० · ३६८",
+html:`<h3>अधिकार विभागणी (सातवी अनुसूची)</h3><ul>
+<li><b>संघ सूची</b> — संरक्षण, परराष्ट्र, चलन, रेल्वे इ. (फक्त संसद).</li>
+<li><b>राज्य सूची</b> — पोलीस, सार्वजनिक आरोग्य, शेती, स्थानिक शासन इ. (राज्य विधिमंडळ).</li>
+<li><b>समवर्ती सूची</b> — शिक्षण, वने, विवाह, कामगार कल्याण इ. (दोघेही; विरोधात केंद्राचा कायदा वरचढ).</li>
+<li><b>अवशिष्ट अधिकार</b> (कलम २४८) संसदेकडे.</li>
+<li>आंतरराज्य परिषद कलम २६३; वित्त आयोग कलम २८०; GST — १०१ वी दुरुस्ती (२०१६), GST परिषद कलम २७९अ.</li></ul>
+<h3>आणीबाणी (भाग १८)</h3>
+<table><tr><th>प्रकार</th><th>कलम</th><th>मुद्दा</th></tr>
+<tr><td>राष्ट्रीय आणीबाणी</td><td>३५२</td><td>युद्ध, बाह्य आक्रमण किंवा सशस्त्र बंड; मंत्रिमंडळाचा लेखी सल्ला आवश्यक</td></tr>
+<tr><td>राष्ट्रपती राजवट</td><td>३५६</td><td>राज्यात घटनात्मक यंत्रणा कोलमडल्यास; कमाल ३ वर्षे (अटींसह)</td></tr>
+<tr><td>आर्थिक आणीबाणी</td><td>३६०</td><td>आतापर्यंत कधीही लागू झालेली नाही</td></tr></table>
+<h3>घटनादुरुस्ती (कलम ३६८)</h3><ul>
+<li>विधेयक कोणत्याही सभागृहात; दोन्ही सभागृहांत <b>विशेष बहुमत</b> (उपस्थित व मतदान करणाऱ्यांच्या २/३ आणि एकूण सदस्यसंख्येच्या बहुमतापेक्षा जास्त).</li>
+<li>संघराज्याशी संबंधित तरतुदींसाठी निम्म्या राज्य विधानसभांची संमतीही लागते.</li>
+<li>राष्ट्रपतींना संमती देणे बंधनकारक.</li>
+<li><b>मूलभूत रचना सिद्धांत</b> — केशवानंद भारती खटला (१९७३): संसद घटनेची मूलभूत रचना बदलू शकत नाही.</li></ul>
+<h3>ठळक दुरुस्त्या</h3>
+<p><span class="chip">४२ वी १९७६ — कर्तव्ये, सरनामा शब्द</span><span class="chip">४४ वी १९७८ — मालमत्ता हक्क बाहेर</span><span class="chip">५२ वी १९८५ — पक्षांतरबंदी</span><span class="chip">६१ वी १९८८ — मतदान वय १८</span><span class="chip">७३/७४ वी १९९२ — पंचायत/नगरपालिका</span><span class="chip">८६ वी २००२ — शिक्षण</span><span class="chip">१०१ वी २०१६ — GST</span><span class="chip">१०३ वी २०१९ — EWS १०% आरक्षण</span><span class="chip">१०६ वी २०२३ — महिला आरक्षण (लोकसभा/विधानसभा १/३, परिसीमनानंतर अंमल)</span></p>`,
+rev:["तीन याद्या सातव्या अनुसूचीत; अवशिष्ट अधिकार केंद्राकडे (कलम २४८).","आणीबाणी: ३५२ राष्ट्रीय · ३५६ राष्ट्रपती राजवट · ३६० आर्थिक (कधीही नाही).","घटनादुरुस्ती कलम ३६८, विशेष बहुमत; मूलभूत रचना — केशवानंद भारती १९७३.","GST १०१ वी; महिला आरक्षण १०६ वी (२०२३)."],
+q:[["अवशिष्ट अधिकार कोणाकडे आहेत?",["राज्य विधिमंडळ","संसद","राष्ट्रपती","सर्वोच्च न्यायालय"],1,"कलम २४८ नुसार अवशिष्ट अधिकार संसदेकडे आहेत."],
+["राष्ट्रपती राजवट कोणत्या कलमानुसार लागू होते?",["कलम ३५२","कलम ३६०","कलम ३५६","कलम ३६५"],2,"कलम ३५६ — राज्यात राष्ट्रपती राजवट."],
+["आर्थिक आणीबाणीचे कलम कोणते?",["कलम ३६०","कलम ३५२","कलम ३५६","कलम ३६८"],0,"कलम ३६० आर्थिक आणीबाणी; ती आतापर्यंत कधीही लागू झालेली नाही."],
+["घटनादुरुस्तीची पद्धत कोणत्या कलमात आहे?",["कलम ३७०","कलम ३५६","कलम ३६८","कलम ३९५"],2,"कलम ३६८ मध्ये घटनादुरुस्तीची पद्धत आहे."],
+["‘मूलभूत रचना’ सिद्धांत कोणत्या खटल्यात मांडला गेला?",["गोलकनाथ","मिनर्वा मिल्स","केशवानंद भारती","एस. आर. बोम्मई"],2,"केशवानंद भारती खटला (१९७३) — संसद मूलभूत रचना बदलू शकत नाही."],
+["GST कोणत्या घटनादुरुस्तीने आला?",["१०१ वी","१०० वी","१०२ वी","९७ वी"],0,"१०१ व्या दुरुस्तीने (२०१६) GST आला; GST परिषद कलम २७९अ."],
+["शिक्षण हा विषय कोणत्या सूचीत आहे?",["संघ सूची","राज्य सूची","समवर्ती सूची","अवशिष्ट"],2,"४२ व्या दुरुस्तीने शिक्षण समवर्ती सूचीत आणले."],
+["महिला आरक्षणाची घटनादुरुस्ती कोणती?",["१०३ वी","१०६ वी","१०४ वी","१०५ वी"],1,"१०६ वी दुरुस्ती (२०२३) — लोकसभा व विधानसभांत १/३ महिला आरक्षण, परिसीमनानंतर अंमल."]]},
+
+{t:"पंचायत राज",sub:"७३ वी दुरुस्ती · भाग ९ · त्रिस्तरीय",
+html:`<ul>
+<li><b>बलवंतराय मेहता समिती (१९५७)</b> — त्रिस्तरीय पंचायत राजची शिफारस; पहिले राज्य राजस्थान (नागौर, १९५९).</li>
+<li>महाराष्ट्रात जिल्हा परिषद व पंचायत समिती अधिनियम, १९६१; पंचायत राज <b>१ मे १९६२</b> पासून.</li>
+<li><b>७३ वी घटनादुरुस्ती (१९९२)</b>: भाग ९ (कलम २४३–२४३ण), अकरावी अनुसूची (२९ विषय); अंमल <b>२४ एप्रिल १९९३</b> — राष्ट्रीय पंचायत राज दिन.</li></ul>
+<table><tr><th>स्तर</th><th>संस्था</th><th>प्रमुख</th><th>प्रशासकीय अधिकारी</th></tr>
+<tr><td>गाव</td><td>ग्रामपंचायत</td><td>सरपंच</td><td>ग्रामसेवक</td></tr>
+<tr><td>तालुका (गट)</td><td>पंचायत समिती</td><td>सभापती</td><td>गटविकास अधिकारी (BDO)</td></tr>
+<tr><td>जिल्हा</td><td>जिल्हा परिषद</td><td>अध्यक्ष</td><td>मुख्य कार्यकारी अधिकारी (CEO)</td></tr></table>
+<h3>ठळक तरतुदी</h3><ul>
+<li><b>ग्रामसभा</b> कलम २४३क — गावातील सर्व मतदारांची सभा.</li>
+<li>कार्यकाळ <b>५ वर्षे</b>; मुदतीआधी बरखास्त झाल्यास ६ महिन्यांत निवडणूक.</li>
+<li>अनुसूचित जाती-जमातींना लोकसंख्येच्या प्रमाणात आरक्षण; महिलांना किमान <b>१/३</b> (महाराष्ट्रात स्थानिक स्वराज्य संस्थांत <b>५०%</b>).</li>
+<li>निवडणुका: <b>राज्य निवडणूक आयोग</b> (कलम २४३ट); राज्य वित्त आयोग कलम २४३झ.</li>
+<li>जिल्हा नियोजन समिती कलम २४३यघ.</li></ul>`,
+rev:["बलवंतराय मेहता १९५७ — त्रिस्तरीय; महाराष्ट्र पंचायत राज १ मे १९६२.","७३ वी दुरुस्ती, भाग ९, अकरावी अनुसूची २९ विषय, अंमल २४ एप्रिल १९९३.","ग्रामपंचायत–सरपंच · पंचायत समिती–सभापती/BDO · जिल्हा परिषद–अध्यक्ष/CEO.","कार्यकाळ ५ वर्षे; महिला आरक्षण किमान १/३, महाराष्ट्रात ५०%."],
+q:[["पंचायत राजला घटनात्मक दर्जा कोणत्या दुरुस्तीने मिळाला?",["७४ वी","७३ वी","७२ वी","७५ वी"],1,"७३ व्या दुरुस्तीने (१९९२) भाग ९ घातला."],
+["राष्ट्रीय पंचायत राज दिन कधी साजरा होतो?",["२ ऑक्टोबर","१ मे","२४ एप्रिल","१५ ऑगस्ट"],2,"७३ वी दुरुस्ती २४ एप्रिल १९९३ पासून अंमलात आली, म्हणून तो दिवस."],
+["त्रिस्तरीय पंचायत राजची शिफारस कोणत्या समितीने केली?",["बलवंतराय मेहता","अशोक मेहता","एल. एम. सिंघवी","जी. व्ही. के. राव"],0,"बलवंतराय मेहता समितीने (१९५७) त्रिस्तरीय रचना सुचवली."],
+["जिल्हा परिषदेचा प्रशासकीय प्रमुख कोण?",["जिल्हाधिकारी","गटविकास अधिकारी","मुख्य कार्यकारी अधिकारी (CEO)","तहसीलदार"],2,"जिल्हा परिषदेचे CEO हे प्रशासकीय प्रमुख असतात."],
+["ग्रामपंचायतीचा प्रमुख कोण असतो?",["सभापती","अध्यक्ष","ग्रामसेवक","सरपंच"],3,"ग्रामपंचायत प्रमुख सरपंच; ग्रामसेवक प्रशासकीय कर्मचारी."],
+["पंचायतींचा कार्यकाळ किती असतो?",["५ वर्षे","६ वर्षे","४ वर्षे","३ वर्षे"],0,"पंचायतींचा कार्यकाळ ५ वर्षे असतो."],
+["पंचायत निवडणुका कोण घेतो?",["भारत निवडणूक आयोग","राज्य निवडणूक आयोग","जिल्हाधिकारी","राज्य सरकार"],1,"कलम २४३ट नुसार राज्य निवडणूक आयोग स्थानिक निवडणुका घेतो."],
+["महाराष्ट्रात पंचायत राज कधी सुरू झाले?",["१ मे १९६०","२४ एप्रिल १९९३","१ मे १९६२","२ ऑक्टोबर १९५९"],2,"१ मे १९६२ पासून महाराष्ट्रात पंचायत राज सुरू झाले."]]},
+
+{t:"नगरपालिका व शहरी स्थानिक स्वराज्य",sub:"७४ वी दुरुस्ती · भाग ९-अ",
+html:`<ul>
+<li><b>७४ वी घटनादुरुस्ती (१९९२)</b>: भाग ९-अ (कलम २४३त–२४३यछ), बारावी अनुसूची (१८ विषय); अंमल १ जून १९९३.</li></ul>
+<table><tr><th>संस्था</th><th>क्षेत्र</th><th>प्रमुख</th></tr>
+<tr><td>नगरपंचायत</td><td>ग्रामीणकडून शहरीकडे संक्रमण होणारे क्षेत्र</td><td>अध्यक्ष</td></tr>
+<tr><td>नगरपरिषद (नगरपालिका)</td><td>लहान शहर</td><td>नगराध्यक्ष</td></tr>
+<tr><td>महानगरपालिका</td><td>मोठे शहर</td><td>महापौर</td></tr></table>
+<h3>ठळक तरतुदी</h3><ul>
+<li>कार्यकाळ <b>५ वर्षे</b>; अनुसूचित जाती-जमाती व महिलांना आरक्षण (महिला किमान १/३; महाराष्ट्रात ५०%).</li>
+<li>निवडणुका राज्य निवडणूक आयोग; राज्य वित्त आयोग आर्थिक स्थितीचा आढावा घेतो.</li>
+<li>महानगर नियोजन समिती कलम २४३यच.</li>
+<li>महानगरपालिकेचा प्रशासकीय प्रमुख <b>आयुक्त</b> (Municipal Commissioner); महापौर राजकीय प्रमुख.</li></ul>
+<div class="warn"><b>जोडी लक्षात ठेवा:</b> ७३ वी = पंचायत (ग्रामीण), भाग ९, ११ वी अनुसूची · ७४ वी = नगरपालिका (शहरी), भाग ९-अ, १२ वी अनुसूची.</div>`,
+rev:["७४ वी दुरुस्ती — नगरपालिका, भाग ९-अ, बारावी अनुसूची १८ विषय.","नगरपंचायत (संक्रमण) · नगरपरिषद (लहान शहर) · महानगरपालिका (मोठे शहर).","महापौर राजकीय प्रमुख, आयुक्त प्रशासकीय प्रमुख; कार्यकाळ ५ वर्षे."],
+q:[["नगरपालिकांना घटनात्मक दर्जा कोणत्या दुरुस्तीने मिळाला?",["७३ वी","७४ वी","७५ वी","७२ वी"],1,"७४ व्या दुरुस्तीने भाग ९-अ घातला."],
+["नगरपालिकांच्या विषयांची यादी कोणत्या अनुसूचीत आहे?",["अकरावी","दहावी","बारावी","आठवी"],2,"बारावी अनुसूचीत नगरपालिकांचे १८ विषय आहेत."],
+["महानगरपालिकेचा प्रशासकीय प्रमुख कोण?",["महापौर","आयुक्त","जिल्हाधिकारी","नगराध्यक्ष"],1,"आयुक्त प्रशासकीय प्रमुख; महापौर राजकीय प्रमुख."],
+["संक्रमणशील क्षेत्रासाठी कोणती संस्था असते?",["नगरपरिषद","महानगरपालिका","नगरपंचायत","ग्रामपंचायत"],2,"ग्रामीणकडून शहरी होणाऱ्या क्षेत्रासाठी नगरपंचायत असते."],
+["नगरपालिकांचा कार्यकाळ किती?",["६ वर्षे","४ वर्षे","५ वर्षे","३ वर्षे"],2,"नगरपालिकांचा कार्यकाळ ५ वर्षे असतो."],
+["७४ वी दुरुस्ती कधी अंमलात आली?",["१ जून १९९३","२४ एप्रिल १९९३","१ मे १९६२","२६ जानेवारी १९९३"],0,"७४ वी दुरुस्ती १ जून १९९३ पासून अंमलात आली."],
+["महानगरपालिकेचा राजकीय प्रमुख कोण?",["आयुक्त","महापौर","सभापती","सरपंच"],1,"महापौर हे महानगरपालिकेचे राजकीय प्रमुख असतात."],
+["भाग ९-अ कशाशी संबंधित आहे?",["पंचायती","नगरपालिका","नागरिकत्व","निवडणुका"],1,"भाग ९-अ नगरपालिका; भाग ९ पंचायती."]]},
+
+{t:"घटनात्मक व इतर संस्था",sub:"निवडणूक आयोग · CAG · UPSC/MPSC",
+html:`<table><tr><th>संस्था</th><th>कलम</th><th>ठळक मुद्दे</th></tr>
+<tr><td>भारत निवडणूक आयोग</td><td>३२४</td><td>मुख्य निवडणूक आयुक्त + २ आयुक्त; कार्यकाळ ६ वर्षे किंवा वय ६५ (जे आधी); संसद, विधानसभा, राष्ट्रपती-उपराष्ट्रपती निवडणुका</td></tr>
+<tr><td>भारताचे नियंत्रक व महालेखापरीक्षक (CAG)</td><td>१४८–१५१</td><td>राष्ट्रपतींकडून नियुक्ती; ६ वर्षे/वय ६५; अहवाल राष्ट्रपतींना, संसदेत मांडला जातो</td></tr>
+<tr><td>संघ लोकसेवा आयोग (UPSC)</td><td>३१५–३२३</td><td>अध्यक्ष व सदस्य ६ वर्षे/वय ६५</td></tr>
+<tr><td>राज्य लोकसेवा आयोग (उदा. MPSC)</td><td>३१५</td><td>अध्यक्ष व सदस्य ६ वर्षे/वय ६२; नियुक्ती राज्यपाल</td></tr>
+<tr><td>वित्त आयोग</td><td>२८०</td><td>दर ५ वर्षांनी राष्ट्रपतींकडून स्थापना; केंद्र–राज्य कर वाटपाची शिफारस</td></tr>
+<tr><td>महान्यायवादी</td><td>७६</td><td>केंद्राचे प्रमुख विधी सल्लागार</td></tr>
+<tr><td>अनुसूचित जाती राष्ट्रीय आयोग</td><td>३३८</td><td>—</td></tr>
+<tr><td>अनुसूचित जमाती राष्ट्रीय आयोग</td><td>३३८अ</td><td>८९ वी दुरुस्ती (२००३)</td></tr></table>
+<h3>घटनात्मक नसलेल्या संस्था (गोंधळ टाळा)</h3><ul>
+<li><b>नीती आयोग</b> (२०१५) — कार्यकारी ठरावाने; नियोजन आयोगाची जागा घेतली.</li>
+<li><b>राष्ट्रीय मानवाधिकार आयोग</b> — मानवाधिकार संरक्षण कायदा, १९९३ (वैधानिक).</li>
+<li><b>लोकपाल</b> — लोकपाल व लोकायुक्त कायदा, २०१३ (वैधानिक).</li>
+<li><b>केंद्रीय माहिती आयोग</b> — माहितीचा अधिकार कायदा, २००५.</li></ul>`,
+rev:["निवडणूक आयोग कलम ३२४; CAG कलम १४८; वित्त आयोग कलम २८० (दर ५ वर्षे).","UPSC वय ६५, राज्य PSC (MPSC) वय ६२ — दोघेही ६ वर्षे.","नीती आयोग, NHRC, लोकपाल — घटनात्मक नाहीत."],
+q:[["निवडणूक आयोगाची तरतूद कोणत्या कलमात आहे?",["कलम ३२६","कलम ३२४","कलम ३२८","कलम ३१५"],1,"कलम ३२४ — भारत निवडणूक आयोग."],
+["CAG ची नियुक्ती कोण करते?",["पंतप्रधान","संसद","मुख्य न्यायाधीश","राष्ट्रपती"],3,"कलम १४८ नुसार राष्ट्रपती CAG ची नियुक्ती करतात."],
+["वित्त आयोग दर किती वर्षांनी स्थापन होतो?",["५ वर्षे","६ वर्षे","४ वर्षे","१० वर्षे"],0,"कलम २८० नुसार दर ५ वर्षांनी वित्त आयोग स्थापन होतो."],
+["MPSC च्या अध्यक्षांचे निवृत्ती वय किती?",["६५ वर्षे","६० वर्षे","६२ वर्षे","५८ वर्षे"],2,"राज्य लोकसेवा आयोग — ६ वर्षे किंवा वय ६२; UPSC — वय ६५."],
+["खालीलपैकी घटनात्मक संस्था कोणती?",["नीती आयोग","लोकपाल","वित्त आयोग","राष्ट्रीय मानवाधिकार आयोग"],2,"वित्त आयोग कलम २८० नुसार घटनात्मक; बाकी वैधानिक/कार्यकारी."],
+["मुख्य निवडणूक आयुक्तांचा कार्यकाळ किती?",["५ वर्षे","६ वर्षे किंवा वय ६५","४ वर्षे","वय ६२ पर्यंत"],1,"६ वर्षे किंवा वयाची ६५ वर्षे, जे आधी होईल ते."],
+["नीती आयोग कधी स्थापन झाला?",["२०१४","२०१६","२०१३","२०१५"],3,"१ जानेवारी २०१५ रोजी नीती आयोग स्थापन झाला."],
+["UPSC ची तरतूद कोणत्या कलमात सुरू होते?",["कलम ३१५","कलम ३२४","कलम ३३८","कलम २८०"],0,"कलम ३१५–३२३ मध्ये लोकसेवा आयोगांच्या तरतुदी आहेत."]]}
+);
+
+/* ---- विस्तार: प्रत्येक प्रकरणात आणखी प्रश्न व उजळणी ---- */
+var EXTRA=[
+{rev:"संविधान सभेचे सचिव एच. व्ही. आर. अय्यंगार; मुख्य आरेखक एस. एन. मुखर्जी; सुलेखनकार प्रेम बिहारी नारायण रायझादा.",
+q:[["संविधान सभेचे सचिव कोण होते?",["एस. एन. मुखर्जी","एच. व्ही. आर. अय्यंगार","प्रेम बिहारी रायझादा","बी. एन. राव"],1,"एच. व्ही. आर. अय्यंगार सचिव; एस. एन. मुखर्जी मुख्य आरेखक होते."],
+["घटनेचे सुलेखन (calligraphy) कोणी केले?",["नंदलाल बोस","प्रेम बिहारी नारायण रायझादा","एस. एन. मुखर्जी","राम मनोहर सिन्हा"],1,"प्रेम बिहारी नारायण रायझादा यांनी घटनेचे सुलेखन केले."],
+["संविधान सभेचे घटनात्मक सल्लागार कोण होते?",["बी. एन. राव","के. एम. मुन्शी","अल्लादी कृष्णस्वामी अय्यर","टी. टी. कृष्णमाचारी"],0,"सर बी. एन. राव हे घटनात्मक सल्लागार होते."],
+["घटना तयार करण्यासाठी संविधान सभेला किती काळ लागला?",["१ वर्ष ११ महिने","३ वर्षे ११ महिने","२ वर्षे ११ महिने १८ दिवस","४ वर्षे"],2,"२ वर्षे ११ महिने १८ दिवस लागले; एकूण ११ अधिवेशने झाली."]]},
+{rev:"राज्य पुनर्रचना आयोग अध्यक्ष फझल अली (१९५३); भाषावार पहिले राज्य आंध्र प्रदेश (१९५३).",
+q:[["भाषावार तत्त्वावर स्थापन झालेले पहिले राज्य कोणते?",["महाराष्ट्र","आंध्र प्रदेश","केरळ","गुजरात"],1,"१९५३ मध्ये तेलुगू भाषिकांचे आंध्र प्रदेश हे पहिले भाषावार राज्य झाले."],
+["राज्य पुनर्रचना आयोगाचे अध्यक्ष कोण होते?",["फझल अली","के. एम. पणिक्कर","एच. एन. कुंझरू","जे. व्ही. पी. समिती"],0,"फझल अली अध्यक्ष; पणिक्कर व कुंझरू सदस्य होते."],
+["नवीन राज्याची निर्मिती संसद कोणत्या बहुमताने करू शकते?",["विशेष बहुमत","साधे बहुमत","२/३ बहुमत","राज्यांच्या संमतीने"],1,"कलम ३ नुसार साध्या बहुमताने; घटनादुरुस्ती लागत नाही."],
+["केंद्रशासित प्रदेशांची यादी कोणत्या अनुसूचीत आहे?",["दुसरी","सातवी","पहिली","चौथी"],2,"पहिल्या अनुसूचीत राज्ये व केंद्रशासित प्रदेश आहेत."]]},
+{rev:"कलम २१ चा व्यापक अर्थ — मेनका गांधी खटला (१९७८); गोपनीयतेचा हक्क — पुट्टस्वामी (२०१७).",
+q:[["गोपनीयतेचा हक्क (Right to Privacy) मूलभूत हक्क असल्याचे कोणत्या खटल्यात मान्य झाले?",["मेनका गांधी","केशवानंद भारती","पुट्टस्वामी","विशाखा"],2,"न्यायमूर्ती पुट्टस्वामी खटल्यात (२०१७) गोपनीयता कलम २१ अंतर्गत मान्य झाली."],
+["मूलभूत हक्क कोणाविरुद्ध उपलब्ध आहेत?",["फक्त खासगी व्यक्तींविरुद्ध","राज्याविरुद्ध (काही अपवाद वगळता)","फक्त केंद्राविरुद्ध","कोणाविरुद्धही नाहीत"],1,"मूलभूत हक्क प्रामुख्याने राज्याच्या कृतीविरुद्ध संरक्षण देतात."],
+["कलम १५ नुसार भेदभाव कोणत्या कारणावरून करता येत नाही?",["धर्म, वंश, जात, लिंग, जन्मस्थान","फक्त धर्म","फक्त जात","फक्त लिंग"],0,"कलम १५ मध्ये ही पाच कारणे दिली आहेत."],
+["अल्पसंख्याकांना शैक्षणिक संस्था स्थापन करण्याचा हक्क कोणते कलम देते?",["कलम २९","कलम ३०","कलम २८","कलम २५"],1,"कलम ३० — अल्पसंख्याकांचा शैक्षणिक संस्था स्थापन व प्रशासनाचा हक्क."]]},
+{rev:"कलम ३९ब — भौतिक संसाधनांचे न्याय्य वाटप; कलम ४३ — निर्वाह वेतन.",
+q:[["मोफत कायदेशीर मदत कोणत्या कलमात आहे?",["कलम ३९","कलम ४१","कलम ३९अ","कलम ४२"],2,"कलम ३९अ (४२ वी दुरुस्ती) — मोफत कायदेशीर मदत."],
+["सहकारी संस्थांना प्रोत्साहन कोणत्या कलमात आहे?",["कलम ४३ब","कलम ४३","कलम ४०","कलम ४६"],0,"९७ व्या दुरुस्तीने कलम ४३ब घातले."],
+["मूलभूत कर्तव्यांत कोणते कर्तव्य नाही?",["वैज्ञानिक दृष्टिकोन","मतदान करणे","पर्यावरण रक्षण","सार्वजनिक मालमत्तेचे रक्षण"],1,"मतदान हे कर्तव्यांच्या यादीत नाही; ते नागरिक हक्क आहे."],
+["मार्गदर्शक तत्त्वांचा मुख्य उद्देश कोणता?",["कल्याणकारी राज्य","पोलीस राज्य","धार्मिक राज्य","हुकूमशाही"],0,"कल्याणकारी राज्याची स्थापना हा मुख्य उद्देश आहे."]]},
+{rev:"राष्ट्रपतींची शपथ सरन्यायाधीश देतात (कलम ६०); उपराष्ट्रपतींची शपथ राष्ट्रपती देतात (कलम ६९).",
+q:[["राष्ट्रपतींना शपथ कोण देते?",["उपराष्ट्रपती","पंतप्रधान","भारताचे सरन्यायाधीश","लोकसभा अध्यक्ष"],2,"कलम ६० नुसार सरन्यायाधीश राष्ट्रपतींना शपथ देतात."],
+["राष्ट्रपती व उपराष्ट्रपती दोन्ही पदे रिक्त असल्यास कार्यवाहक राष्ट्रपती कोण?",["पंतप्रधान","लोकसभा अध्यक्ष","भारताचे सरन्यायाधीश","राज्यसभा उपसभापती"],2,"सरन्यायाधीश कार्यवाहक राष्ट्रपती म्हणून काम पाहतात."],
+["केंद्रीय मंत्रिमंडळाची कमाल संख्या किती असू शकते?",["लोकसभा सदस्यसंख्येच्या १५%","१००","५०","कोणतीही मर्यादा नाही"],0,"९१ व्या दुरुस्तीने (२००३) १५% मर्यादा घातली."],
+["पंतप्रधान कोणत्या कलमानुसार राष्ट्रपतींना मंत्रिमंडळाचे निर्णय कळवतात?",["कलम ७४","कलम ७५","कलम ७८","कलम ७६"],2,"कलम ७८ — पंतप्रधानांची कर्तव्ये."]]},
+{rev:"लोकसभा अध्यक्षांचा निर्णायक मत (casting vote) कलम १००; अविश्वास ठराव फक्त लोकसभेत.",
+q:[["अविश्वास ठराव कोणत्या सभागृहात मांडता येतो?",["राज्यसभा","फक्त लोकसभा","दोन्ही","संयुक्त बैठक"],1,"मंत्रिमंडळ लोकसभेस जबाबदार असल्याने अविश्वास ठराव फक्त लोकसभेत."],
+["राज्यसभेत नामनिर्देशित सदस्य किती असतात?",["१०","१२","१४","२"],1,"साहित्य, विज्ञान, कला व समाजसेवा क्षेत्रांतून १२ नामनिर्देशित सदस्य."],
+["संसदेचे अधिवेशन बोलावण्याचा अधिकार कोणाला आहे?",["पंतप्रधान","लोकसभा अध्यक्ष","राष्ट्रपती","उपराष्ट्रपती"],2,"कलम ८५ नुसार राष्ट्रपती अधिवेशन बोलावतात."],
+["लोकसभा अध्यक्षांची निवड कोण करते?",["राष्ट्रपती","लोकसभा सदस्य","पंतप्रधान","संसदेची संयुक्त बैठक"],1,"लोकसभा सदस्य आपल्यातून अध्यक्ष निवडतात."]]},
+{rev:"सर्वोच्च न्यायालयाचे अभिलेख न्यायालय कलम १२९; अवमान शिक्षा अधिकार कलम १२९/२१५.",
+q:[["सर्वोच्च न्यायालयाचे न्यायाधीश किती असतात (सरन्यायाधीशांसह कमाल)?",["३१","३४","३०","३३"],1,"सरन्यायाधीश + ३३ न्यायाधीश = एकूण ३४."],
+["न्यायाधीशांची नेमणूक पद्धत कोणती आहे?",["NJAC","कॉलेजियम","पंतप्रधानांची निवड","संसदेची निवड"],1,"NJAC ९९ वी दुरुस्ती सर्वोच्च न्यायालयाने रद्द केली; कॉलेजियम पद्धत चालू आहे."],
+["उच्च न्यायालयाचे अभिलेख न्यायालय म्हणून कलम कोणते?",["कलम २१५","कलम १२९","कलम २२६","कलम २१४"],0,"कलम २१५ उच्च न्यायालय; कलम १२९ सर्वोच्च न्यायालय."],
+["जनहित याचिका (PIL) कोणत्या कलमांखाली दाखल करता येते?",["कलम ३२ व २२६","कलम १३१","कलम १४३","कलम ३६८"],0,"कलम ३२ (सर्वोच्च) व २२६ (उच्च) खाली जनहित याचिका येते."]]},
+{rev:"विधानसभा अध्यक्ष कलम १७८; विधानपरिषद सभापती कलम १८२.",
+q:[["मुख्यमंत्री कोणत्या कलमानुसार नियुक्त होतात?",["कलम १६४","कलम १६३","कलम १६५","कलम १६६"],0,"कलम १६४ — मुख्यमंत्री व मंत्री यांच्या नियुक्तीची तरतूद."],
+["विधानपरिषद रद्द/स्थापन करण्याचा ठराव कोण करते?",["संसद","विधानसभा (विशेष बहुमत)","राज्यपाल","राष्ट्रपती"],1,"कलम १६९ — विधानसभा विशेष बहुमताने ठराव करते, संसद कायदा करते."],
+["राज्यपाल विधेयक राष्ट्रपतींच्या विचारार्थ कोणत्या कलमानुसार राखून ठेवतात?",["कलम २००","कलम २१३","कलम १६१","कलम २०१"],0,"कलम २०० नुसार राज्यपाल विधेयक राखून ठेवू शकतात."],
+["महाराष्ट्र विधानपरिषदेत राज्यपाल नामनिर्देशित सदस्य किती?",["७","१२","३०","२२"],1,"७८ पैकी १२ सदस्य राज्यपाल नामनिर्देशित करतात."]]},
+{rev:"आंतरराज्य परिषद कलम २६३; पहिली आंतरराज्य परिषद १९९० (सरकारिया आयोग शिफारस).",
+q:[["सरकारिया आयोग कशाशी संबंधित आहे?",["केंद्र–राज्य संबंध","निवडणूक सुधारणा","पंचायत राज","न्यायिक सुधारणा"],0,"सरकारिया आयोग (१९८३) केंद्र–राज्य संबंधांवर होता."],
+["राष्ट्रीय आणीबाणीच्या घोषणेस संसदेची मान्यता किती काळात लागते?",["१ महिना","२ महिने","६ महिने","१४ दिवस"],0,"४४ व्या दुरुस्तीनुसार १ महिन्यात दोन्ही सभागृहांची मान्यता लागते."],
+["राष्ट्रपती राजवट एका वेळी किती काळ वाढवता येते?",["३ महिने","६ महिने","१ वर्ष","२ वर्षे"],1,"प्रत्येक वेळी ६ महिने; कमाल ३ वर्षे (अटींसह)."],
+["समवर्ती सूचीतील विषयावर केंद्र व राज्य दोन्ही कायदे केल्यास कोणता वरचढ?",["राज्याचा","केंद्राचा","दोन्ही रद्द","न्यायालय ठरवते"],1,"कलम २५४ नुसार केंद्राचा कायदा वरचढ ठरतो."]]},
+{rev:"पेसा कायदा १९९६ — अनुसूचित क्षेत्रातील पंचायती; ग्रामसभा अध्यक्ष सरपंच.",
+q:[["पंचायत समितीचा राजकीय प्रमुख कोण?",["अध्यक्ष","सभापती","सरपंच","उपसभापती"],1,"पंचायत समिती प्रमुख सभापती; BDO प्रशासकीय प्रमुख."],
+["ग्रामसभेचा अध्यक्ष कोण असतो?",["ग्रामसेवक","तलाठी","सरपंच","पोलीस पाटील"],2,"ग्रामसभेचे अध्यक्षस्थान सरपंच भूषवतात."],
+["पंचायतींना आर्थिक अधिकार कोणत्या कलमानुसार मिळतात?",["कलम २४३ज","कलम २४३क","कलम २४३ट","कलम २४३झ"],0,"कलम २४३ज — कर आकारणीचे अधिकार; २४३झ राज्य वित्त आयोग."],
+["जिल्हा परिषद अध्यक्षांची निवड कोण करते?",["जनता थेट","जिल्हा परिषद सदस्य","राज्य सरकार","आमदार"],1,"निवडून आलेले जिल्हा परिषद सदस्य अध्यक्ष निवडतात."]]},
+{rev:"महाराष्ट्रात महानगरपालिका अधिनियम — मुंबई मनपा कायदा १८८८; इतर मनपा महाराष्ट्र महानगरपालिका अधिनियम १९४९.",
+q:[["नगरपरिषदेचा प्रशासकीय प्रमुख कोण?",["नगराध्यक्ष","मुख्याधिकारी","आयुक्त","तहसीलदार"],1,"मुख्याधिकारी (Chief Officer) प्रशासकीय प्रमुख असतात."],
+["प्रभाग समिती (Ward Committee) कोणत्या कलमात आहे?",["कलम २४३यक","कलम २४३त","कलम २४३यघ","कलम २४३यच"],0,"कलम २४३यक — ३ लाखांवरील लोकसंख्येच्या नगरपालिकांत प्रभाग समिती."],
+["महानगर नियोजन समितीचे कलम कोणते?",["कलम २४३यघ","कलम २४३यच","कलम २४३यक","कलम २४३झ"],1,"कलम २४३यच महानगर नियोजन; २४३यघ जिल्हा नियोजन समिती."],
+["नगरपंचायत कोणत्या प्रकारच्या क्षेत्रासाठी असते?",["मोठे शहर","ग्रामीणकडून शहरीकडे संक्रमण","फक्त गाव","केंद्रशासित प्रदेश"],1,"संक्रमणशील क्षेत्रासाठी नगरपंचायत असते."]]},
+{rev:"राष्ट्रीय मागासवर्ग आयोग कलम ३३८ब (१०२ वी दुरुस्ती, २०१८).",
+q:[["राष्ट्रीय मागासवर्ग आयोगाला घटनात्मक दर्जा कोणत्या दुरुस्तीने मिळाला?",["१०२ वी","१०१ वी","१०३ वी","८९ वी"],0,"१०२ व्या दुरुस्तीने कलम ३३८ब घातले."],
+["लोकपाल कायदा कोणत्या वर्षीचा आहे?",["२०११","२०१३","२०१५","२००५"],1,"लोकपाल व लोकायुक्त कायदा, २०१३."],
+["माहितीचा अधिकार कायदा कोणत्या वर्षी लागू झाला?",["२००३","२००५","२००८","२०१०"],1,"RTI कायदा २००५ मध्ये लागू झाला."],
+["CAG चा अहवाल कोणाला सादर होतो?",["पंतप्रधान","संसद","राष्ट्रपती","वित्तमंत्री"],2,"कलम १५१ नुसार अहवाल राष्ट्रपतींना; ते संसदेत मांडतात."]]}
+];
+EXTRA.forEach(function(e,i){CHAPTERS[i].q=CHAPTERS[i].q.concat(e.q);CHAPTERS[i].rev.push(e.rev);});
+
+CHAPTERS.push(
+{t:"निवडणूक प्रक्रिया व राजकीय पक्ष",sub:"कलम ३२४–३२९ · NOTA · पक्षांतरबंदी",
+html:`<h3>निवडणूक व्यवस्था</h3><ul>
+<li>निवडणूक आयोग कलम ३२४; मतदार यादी व मतदानाचा हक्क कलम ३२६ (वय १८, ६१ वी दुरुस्ती).</li>
+<li>लोकसभा व विधानसभा निवडणुका <b>प्रथम-येणारा-विजयी</b> (first-past-the-post) पद्धतीने; राष्ट्रपती/उपराष्ट्रपती/राज्यसभा निवडणुका <b>एकल संक्रमणीय मत</b> पद्धतीने.</li>
+<li><b>EVM</b> वापर २००४ पासून सर्वत्र; <b>VVPAT</b> पावती यंत्रणा मतदाराला मत पडताळण्यास देते.</li>
+<li><b>NOTA</b> (वरीलपैकी कोणीही नाही) पर्याय २०१३ पासून सर्वोच्च न्यायालयाच्या निर्णयानंतर.</li>
+<li><b>आदर्श आचारसंहिता</b> निवडणूक जाहीर होताच लागू होते; ती घटनात्मक नाही, आयोगाच्या मार्गदर्शक तत्त्वांवर आधारित.</li>
+<li>उमेदवाराचे किमान वय: लोकसभा/विधानसभा २५, राज्यसभा/विधानपरिषद ३०.</li></ul>
+<h3>राजकीय पक्षांची मान्यता (निवडणूक आयोगाचे निकष)</h3>
+<table><tr><th>प्रकार</th><th>ठळक निकष (कोणताही एक)</th></tr>
+<tr><td>राष्ट्रीय पक्ष</td><td>लोकसभेच्या २% जागा (५४३ पैकी ११) किमान ३ राज्यांतून · किंवा ४ राज्यांत ६% मते + ४ लोकसभा जागा · किंवा ४ राज्यांत राज्यपक्ष दर्जा</td></tr>
+<tr><td>राज्यपक्ष</td><td>विधानसभेत ६% मते + २ जागा · किंवा लोकसभेत ६% मते + १ जागा · किंवा विधानसभेच्या ३% किंवा ३ जागा (जे जास्त)</td></tr></table>
+<h3>पक्षांतरबंदी (दहावी अनुसूची, ५२ वी दुरुस्ती १९८५)</h3><ul>
+<li>पक्ष सोडल्यास/विप (whip) विरुद्ध मतदान केल्यास सदस्यत्व रद्द होऊ शकते.</li>
+<li>निर्णय <b>सभागृहाचे अध्यक्ष/सभापती</b> देतात; ९१ व्या दुरुस्तीने गटफुटीचा अपवाद रद्द, विलीनीकरणासाठी २/३ सदस्यांची संमती लागते.</li></ul>`,
+rev:["निवडणूक आयोग कलम ३२४; मतदान वय १८ कलम ३२६.","NOTA २०१३; EVM सर्वत्र २००४ पासून.","पक्षांतरबंदी — दहावी अनुसूची, निर्णय अध्यक्ष/सभापती."],
+q:[["NOTA पर्याय कोणत्या वर्षापासून उपलब्ध आहे?",["२००९","२०१३","२०१४","२०१९"],1,"सर्वोच्च न्यायालयाच्या २०१३ च्या निर्णयानंतर NOTA आला."],
+["आदर्श आचारसंहिता कधी लागू होते?",["मतदानाच्या दिवशी","निवडणूक कार्यक्रम जाहीर होताच","नामांकनानंतर","निकालानंतर"],1,"निवडणूक जाहीर होताच आचारसंहिता लागू होते."],
+["पक्षांतरबंदीखाली सदस्यत्वाबाबत निर्णय कोण देतो?",["निवडणूक आयोग","सभागृहाचे अध्यक्ष/सभापती","राज्यपाल","सर्वोच्च न्यायालय"],1,"दहाव्या अनुसूचीनुसार अध्यक्ष/सभापती निर्णय देतात."],
+["राष्ट्रपती निवडणूक कोणत्या पद्धतीने होते?",["प्रथम-येणारा-विजयी","एकल संक्रमणीय मत","हात वर करून","थेट जनतेकडून"],1,"कलम ५५ नुसार एकल संक्रमणीय मत पद्धत."],
+["मतदार यादीत नावासाठी किमान वय किती?",["२१","१८","२५","१६"],1,"६१ व्या दुरुस्तीने वय १८ झाले."],
+["VVPAT चा उपयोग काय?",["मत मोजणी","मत पडताळणी पावती","मतदार ओळख","निकाल जाहीर करणे"],1,"VVPAT मतदाराला आपले मत पडताळण्याची पावती दाखवते."],
+["राजकीय पक्षांची नोंदणी कोण करते?",["संसद","निवडणूक आयोग","राज्य सरकार","सर्वोच्च न्यायालय"],1,"लोकप्रतिनिधित्व कायदा १९५१ कलम २९अ नुसार निवडणूक आयोग नोंदणी करतो."],
+["निवडणूक खर्चाची मर्यादा कोण ठरवते?",["राज्य सरकार","केंद्र सरकार (आयोगाच्या सल्ल्याने)","उमेदवार स्वतः","न्यायालय"],1,"निवडणूक आयोगाच्या शिफारशीवर केंद्र सरकार मर्यादा ठरवते."],
+["विधानसभा निवडणुकीसाठी उमेदवाराचे किमान वय किती?",["२१","२५","३०","१८"],1,"विधानसभा/लोकसभा २५ वर्षे."],
+["पक्ष विलीनीकरणासाठी किती सदस्यांची संमती लागते?",["१/२","१/३","२/३","सर्व"],2,"९१ व्या दुरुस्तीनुसार २/३ सदस्यांची संमती आवश्यक."],
+["मतदानाचा हक्क कोणत्या प्रकारचा आहे?",["मूलभूत हक्क","कायदेशीर/घटनात्मक हक्क","नैसर्गिक हक्क","हक्कच नाही"],1,"मतदानाचा हक्क मूलभूत हक्क नसून कलम ३२६ मधील घटनात्मक हक्क आहे."],
+["EVM चा देशभर वापर कोणत्या लोकसभा निवडणुकीपासून झाला?",["१९९९","२००४","२००९","२०१४"],1,"२००४ च्या लोकसभा निवडणुकीत सर्वत्र EVM वापरले गेले."]]},
+
+{t:"आरक्षण व विशेष तरतुदी",sub:"कलम ३३०–३४२ · ३७० · ३७१",
+html:`<table><tr><th>कलम</th><th>तरतूद</th></tr>
+<tr><td>१५(४)/१५(५)</td><td>सामाजिक-शैक्षणिक मागासवर्ग, SC/ST यांच्यासाठी शिक्षणात विशेष तरतूद</td></tr>
+<tr><td>१६(४)</td><td>मागासवर्गासाठी सरकारी नोकऱ्यांत आरक्षण</td></tr>
+<tr><td>१५(६)/१६(६)</td><td>आर्थिकदृष्ट्या दुर्बल घटक (EWS) १०% आरक्षण — १०३ वी दुरुस्ती (२०१९)</td></tr>
+<tr><td>३३०/३३२</td><td>लोकसभा/विधानसभेत SC/ST राखीव जागा</td></tr>
+<tr><td>३३४</td><td>राखीव जागांची मुदत (१०४ व्या दुरुस्तीने २०३० पर्यंत)</td></tr>
+<tr><td>३३८/३३८अ/३३८ब</td><td>SC / ST / मागासवर्ग राष्ट्रीय आयोग</td></tr>
+<tr><td>३४०</td><td>मागासवर्ग आयोग नेमण्याचा राष्ट्रपतींचा अधिकार (मंडल आयोग याच कलमाखाली)</td></tr>
+<tr><td>३४१/३४२</td><td>अनुसूचित जाती/जमातींची यादी राष्ट्रपती जाहीर करतात</td></tr></table>
+<h3>विशेष तरतुदी</h3><ul>
+<li><b>कलम ३७०</b> — जम्मू-काश्मीरला विशेष दर्जा; <b>२०१९</b> मध्ये तो रद्द करून जम्मू-काश्मीर व लडाख हे केंद्रशासित प्रदेश केले.</li>
+<li><b>कलम ३७१</b> — महाराष्ट्र व गुजरातसाठी वैधानिक विकास मंडळे (विदर्भ, मराठवाडा, उर्वरित महाराष्ट्र).</li>
+<li><b>पेसा कायदा (१९९६)</b> — अनुसूचित क्षेत्रातील पंचायतींना विशेष अधिकार; ग्रामसभेला महत्त्व.</li>
+<li>पाचवी अनुसूची — अनुसूचित क्षेत्रे; सहावी अनुसूची — ईशान्येकडील आदिवासी क्षेत्रे (आसाम, मेघालय, त्रिपुरा, मिझोराम).</li>
+<li>इंदिरा साहनी खटला (१९९२) — आरक्षणाची कमाल मर्यादा साधारणपणे ५०%.</li></ul>`,
+rev:["EWS १०% — १०३ वी दुरुस्ती, कलम १५(६)/१६(६).","कलम ३७० रद्द २०१९; कलम ३७१ महाराष्ट्र-गुजरात विकास मंडळे.","मंडल आयोग कलम ३४०; आरक्षण मर्यादा ५०% — इंदिरा साहनी १९९२."],
+q:[["EWS आरक्षण कोणत्या दुरुस्तीने आले?",["१०२ वी","१०३ वी","१०४ वी","१०६ वी"],1,"१०३ व्या दुरुस्तीने (२०१९) १०% EWS आरक्षण आले."],
+["कलम ३७० कोणत्या वर्षी रद्द झाले?",["२०१८","२०१९","२०२०","२०१६"],1,"ऑगस्ट २०१९ मध्ये कलम ३७० चा विशेष दर्जा रद्द झाला."],
+["मंडल आयोग कोणत्या कलमाखाली नेमला गेला?",["कलम ३३८","कलम ३४०","कलम ३४१","कलम ३३५"],1,"कलम ३४० नुसार मागासवर्ग आयोग नेमता येतो."],
+["अनुसूचित जातींची यादी कोण जाहीर करते?",["संसद","राष्ट्रपती","राज्यपाल","आयोग"],1,"कलम ३४१ नुसार राष्ट्रपती यादी जाहीर करतात."],
+["महाराष्ट्रासाठी वैधानिक विकास मंडळांची तरतूद कोणत्या कलमात आहे?",["कलम ३७०","कलम ३७१","कलम ३७१अ","कलम ३६८"],1,"कलम ३७१ — महाराष्ट्र व गुजरात."],
+["पेसा कायदा कोणत्या वर्षीचा आहे?",["१९९२","१९९६","२००६","१९९९"],1,"पेसा कायदा १९९६ अनुसूचित क्षेत्रांसाठी आहे."],
+["आरक्षणाची ५०% मर्यादा कोणत्या खटल्यात ठरली?",["इंदिरा साहनी","केशवानंद भारती","मेनका गांधी","बोम्मई"],0,"इंदिरा साहनी खटला (१९९२) — मंडल आयोग खटला."],
+["सहावी अनुसूची कोणत्या राज्यांशी संबंधित आहे?",["महाराष्ट्र, गुजरात","आसाम, मेघालय, त्रिपुरा, मिझोराम","केरळ, तामिळनाडू","बिहार, झारखंड"],1,"सहावी अनुसूची ईशान्येकडील चार राज्यांच्या आदिवासी क्षेत्रांसाठी."],
+["SC/ST राखीव जागांची मुदत कोणत्या वर्षापर्यंत वाढवली आहे?",["२०२५","२०३०","२०३५","कायमची"],1,"१०४ व्या दुरुस्तीने २०३० पर्यंत मुदत वाढवली."],
+["नोकऱ्यांत मागासवर्ग आरक्षणाचे कलम कोणते?",["कलम १५(४)","कलम १६(४)","कलम १४","कलम ३३५"],1,"कलम १६(४) — सरकारी नोकऱ्यांत आरक्षण."],
+["राष्ट्रीय अनुसूचित जमाती आयोगाचे कलम कोणते?",["कलम ३३८","कलम ३३८अ","कलम ३३८ब","कलम ३४०"],1,"३३८ SC, ३३८अ ST, ३३८ब मागासवर्ग आयोग."],
+["लोकसभेत SC/ST राखीव जागांचे कलम कोणते?",["कलम ३३०","कलम ३३२","कलम ३३४","कलम ८१"],0,"कलम ३३० लोकसभा; ३३२ विधानसभा."]]},
+
+{t:"महत्त्वाच्या घटनादुरुस्त्या व खटले",sub:"१ ली ते १०६ वी · केशवानंद ते पुट्टस्वामी",
+html:`<table><tr><th>दुरुस्ती</th><th>वर्ष</th><th>मुख्य बदल</th></tr>
+<tr><td>१ ली</td><td>१९५१</td><td>नववी अनुसूची, कलम १५(४)</td></tr>
+<tr><td>७ वी</td><td>१९५६</td><td>राज्य पुनर्रचना, एक राज्यपाल दोन राज्यांसाठी</td></tr>
+<tr><td>२४ वी</td><td>१९७१</td><td>संसदेला मूलभूत हक्कांत दुरुस्तीचा अधिकार</td></tr>
+<tr><td>४२ वी</td><td>१९७६</td><td>मिनी घटना — कर्तव्ये, सरनामा शब्द, शिक्षण समवर्ती सूचीत</td></tr>
+<tr><td>४४ वी</td><td>१९७८</td><td>मालमत्ता हक्क बाहेर, आणीबाणी तरतुदी कडक</td></tr>
+<tr><td>५२ वी</td><td>१९८५</td><td>पक्षांतरबंदी</td></tr>
+<tr><td>६१ वी</td><td>१९८८</td><td>मतदान वय १८</td></tr>
+<tr><td>७३/७४ वी</td><td>१९९२</td><td>पंचायत राज / नगरपालिका</td></tr>
+<tr><td>८६ वी</td><td>२००२</td><td>शिक्षण हक्क कलम २१अ, ११ वे कर्तव्य</td></tr>
+<tr><td>९१ वी</td><td>२००३</td><td>मंत्रिमंडळ १५% मर्यादा</td></tr>
+<tr><td>९७ वी</td><td>२०११</td><td>सहकारी संस्था</td></tr>
+<tr><td>९९ वी</td><td>२०१४</td><td>NJAC — सर्वोच्च न्यायालयाने २०१५ मध्ये रद्द</td></tr>
+<tr><td>१०१ वी</td><td>२०१६</td><td>GST</td></tr>
+<tr><td>१०३ वी</td><td>२०१९</td><td>EWS १०% आरक्षण</td></tr>
+<tr><td>१०६ वी</td><td>२०२३</td><td>महिला आरक्षण १/३ (परिसीमनानंतर)</td></tr></table>
+<h3>महत्त्वाचे खटले</h3>
+<table><tr><th>खटला</th><th>वर्ष</th><th>महत्त्व</th></tr>
+<tr><td>केशवानंद भारती</td><td>१९७३</td><td>मूलभूत रचना सिद्धांत</td></tr>
+<tr><td>मेनका गांधी</td><td>१९७८</td><td>कलम २१ चा व्यापक अर्थ</td></tr>
+<tr><td>मिनर्वा मिल्स</td><td>१९८०</td><td>मूलभूत हक्क व मार्गदर्शक तत्त्वे संतुलन</td></tr>
+<tr><td>इंदिरा साहनी</td><td>१९९२</td><td>आरक्षण ५०% मर्यादा</td></tr>
+<tr><td>एस. आर. बोम्मई</td><td>१९९४</td><td>राष्ट्रपती राजवटीवर न्यायिक नियंत्रण, धर्मनिरपेक्षता मूलभूत रचना</td></tr>
+<tr><td>विशाखा</td><td>१९९७</td><td>कामाच्या ठिकाणी लैंगिक छळ मार्गदर्शक तत्त्वे</td></tr>
+<tr><td>पुट्टस्वामी</td><td>२०१७</td><td>गोपनीयतेचा हक्क</td></tr></table>`,
+rev:["४२ वी = मिनी घटना (१९७६); १ ली दुरुस्ती १९५१ नववी अनुसूची.","केशवानंद १९७३ मूलभूत रचना; बोम्मई १९९४ राष्ट्रपती राजवट.","NJAC ९९ वी दुरुस्ती रद्द (२०१५)."],
+q:[["‘मिनी घटना’ कोणत्या दुरुस्तीला म्हणतात?",["४४ वी","४२ वी","५२ वी","२४ वी"],1,"४२ व्या दुरुस्तीने (१९७६) मोठे बदल केले म्हणून मिनी घटना."],
+["नववी अनुसूची कोणत्या दुरुस्तीने आली?",["१ ली","७ वी","४२ वी","२४ वी"],0,"पहिल्या दुरुस्तीने (१९५१) नववी अनुसूची घातली."],
+["विशाखा खटला कशाशी संबंधित आहे?",["गोपनीयता","कामाच्या ठिकाणी लैंगिक छळ","आरक्षण","आणीबाणी"],1,"विशाखा (१९९७) — लैंगिक छळावरील मार्गदर्शक तत्त्वे."],
+["एस. आर. बोम्मई खटला कशाशी संबंधित आहे?",["कलम ३५६ राष्ट्रपती राजवट","GST","पक्षांतर","शिक्षण"],0,"बोम्मई (१९९४) — राष्ट्रपती राजवटीवर न्यायिक नियंत्रण."],
+["NJAC कोणत्या दुरुस्तीने आले व त्याचे काय झाले?",["९९ वी, सर्वोच्च न्यायालयाने रद्द केले","९७ वी, लागू आहे","१०१ वी, रद्द","९१ वी, लागू आहे"],0,"९९ वी दुरुस्ती २०१५ मध्ये रद्द झाली."],
+["मंत्रिमंडळाच्या १५% मर्यादेची दुरुस्ती कोणती?",["९१ वी","८६ वी","९७ वी","५२ वी"],0,"९१ वी दुरुस्ती (२००३)."],
+["शिक्षण समवर्ती सूचीत कोणत्या दुरुस्तीने आले?",["४४ वी","४२ वी","८६ वी","७३ वी"],1,"४२ व्या दुरुस्तीने शिक्षण राज्य सूचीतून समवर्ती सूचीत आणले."],
+["मिनर्वा मिल्स खटल्याचा मुख्य मुद्दा कोणता?",["मूलभूत हक्क व मार्गदर्शक तत्त्वे संतुलन","गोपनीयता","पक्षांतर","निवडणूक"],0,"मिनर्वा मिल्स (१९८०) — दोन्हींमध्ये संतुलन मूलभूत रचना."],
+["घटनादुरुस्ती विधेयकाला राष्ट्रपती संमती नाकारू शकतात का?",["हो","नाही, संमती बंधनकारक","फक्त एकदा परत पाठवू शकतात","राज्यांच्या संमतीशिवाय नाही"],1,"२४ व्या दुरुस्तीनुसार राष्ट्रपतींना संमती देणे बंधनकारक आहे."],
+["सहकारी संस्थांची दुरुस्ती कोणती?",["९७ वी","९९ वी","१०१ वी","९१ वी"],0,"९७ वी दुरुस्ती (२०११) — सहकारी संस्था."],
+["केशवानंद भारती खटला कोणत्या वर्षीचा?",["१९६७","१९७३","१९८०","१९९२"],1,"१९७३ — मूलभूत रचना सिद्धांत."],
+["महिला आरक्षण दुरुस्तीचा अंमल कधी होईल?",["लगेच","परिसीमनानंतर","२०३० मध्ये","राज्ये ठरवतील"],1,"१०६ व्या दुरुस्तीचा अंमल परिसीमनानंतर होईल."]]},
+
+{t:"महाराष्ट्र शासन व जिल्हा प्रशासन",sub:"मंत्रालय · जिल्हाधिकारी · लोकायुक्त",
+html:`<h3>राज्य प्रशासन</h3><ul>
+<li>राज्य सचिवालय — <b>मंत्रालय</b>, मुंबई; प्रशासकीय प्रमुख <b>मुख्य सचिव</b>.</li>
+<li>महाराष्ट्रात <b>६ महसूल विभाग</b>: कोकण, पुणे, नाशिक, छत्रपती संभाजीनगर, अमरावती, नागपूर; विभाग प्रमुख <b>विभागीय आयुक्त</b>.</li>
+<li>जिल्हा प्रशासन प्रमुख <b>जिल्हाधिकारी</b> (महसूल, निवडणूक, आपत्ती व्यवस्थापन); तालुका प्रमुख <b>तहसीलदार</b>; गाव पातळीवर <b>तलाठी</b> (महसूल) व <b>पोलीस पाटील</b> (गाव पोलीस व्यवस्था).</li>
+<li>जिल्हा परिषद CEO व जिल्हाधिकारी या दोन समांतर व्यवस्था जिल्ह्यात काम करतात.</li></ul>
+<h3>महाराष्ट्राच्या संस्था</h3>
+<table><tr><th>संस्था</th><th>ठळक मुद्दा</th></tr>
+<tr><td>लोकायुक्त</td><td>महाराष्ट्रात १९७१ — देशातील पहिले राज्य; भ्रष्टाचार तक्रारींची चौकशी</td></tr>
+<tr><td>MPSC</td><td>मुख्यालय मुंबई; अध्यक्ष व सदस्य नियुक्ती राज्यपाल</td></tr>
+<tr><td>राज्य निवडणूक आयोग</td><td>स्थानिक स्वराज्य संस्थांच्या निवडणुका (कलम २४३ट)</td></tr>
+<tr><td>राज्य माहिती आयोग</td><td>RTI कायदा २००५ अंतर्गत अपील</td></tr>
+<tr><td>महाराष्ट्र लोकसेवा हक्क कायदा</td><td>२०१५ — ठराविक वेळेत सेवा मिळण्याचा हक्क; ‘आपले सरकार’ पोर्टल</td></tr></table>
+<ul><li>पोलीस पाटलांची नेमणूक <b>जिल्हाधिकारी</b> करतात (महाराष्ट्र ग्राम पोलीस अधिनियम, १८६७).</li>
+<li>मुंबई उच्च न्यायालयाचे खंडपीठे: नागपूर, छत्रपती संभाजीनगर, पणजी.</li></ul>`,
+rev:["६ महसूल विभाग; मंत्रालय मुंबई; मुख्य सचिव प्रशासकीय प्रमुख.","लोकायुक्त महाराष्ट्र १९७१ — देशात पहिला.","पोलीस पाटील नेमणूक जिल्हाधिकारी; तलाठी महसूल कर्मचारी."],
+q:[["महाराष्ट्रात किती महसूल विभाग आहेत?",["५","६","७","४"],1,"कोकण, पुणे, नाशिक, छ. संभाजीनगर, अमरावती, नागपूर — ६ विभाग."],
+["देशात पहिला लोकायुक्त कोणत्या राज्यात आला?",["महाराष्ट्र","कर्नाटक","मध्य प्रदेश","राजस्थान"],0,"महाराष्ट्रात १९७१ मध्ये पहिला लोकायुक्त आला."],
+["जिल्हा प्रशासनाचा प्रमुख कोण?",["CEO","जिल्हाधिकारी","विभागीय आयुक्त","पोलीस अधीक्षक"],1,"जिल्हाधिकारी जिल्हा प्रशासन प्रमुख असतात."],
+["पोलीस पाटलांची नेमणूक कोण करते?",["पोलीस अधीक्षक","तहसीलदार","जिल्हाधिकारी","सरपंच"],2,"महाराष्ट्र ग्राम पोलीस अधिनियम १८६७ नुसार जिल्हाधिकारी नेमणूक करतात."],
+["राज्य सचिवालयाचे नाव काय?",["विधान भवन","मंत्रालय","सह्याद्री","राजभवन"],1,"मुंबईतील मंत्रालय हे राज्य सचिवालय आहे."],
+["महाराष्ट्र लोकसेवा हक्क कायदा कोणत्या वर्षीचा?",["२०११","२०१५","२०१९","२००५"],1,"२०१५ मध्ये हा कायदा लागू झाला."],
+["तालुका पातळीवर महसूल प्रमुख कोण?",["तलाठी","तहसीलदार","BDO","मंडळ अधिकारी"],1,"तहसीलदार तालुका महसूल प्रमुख असतात."],
+["MPSC चे मुख्यालय कोठे आहे?",["पुणे","नागपूर","मुंबई","छ. संभाजीनगर"],2,"MPSC मुख्यालय मुंबईत आहे."],
+["विभागीय आयुक्त कोणत्या पातळीचा अधिकारी असतो?",["जिल्हा","महसूल विभाग","तालुका","राज्य"],1,"विभागीय आयुक्त महसूल विभागाचे प्रमुख असतात."],
+["गाव पातळीवर महसूल कर्मचारी कोण?",["ग्रामसेवक","तलाठी","पोलीस पाटील","कोतवाल"],1,"तलाठी गावचा महसूल कर्मचारी; ग्रामसेवक ग्रामपंचायतीचा."],
+["राज्य माहिती आयोग कोणत्या कायद्याखाली काम करतो?",["लोकायुक्त कायदा","RTI कायदा २००५","लोकसेवा हक्क कायदा","निवडणूक कायदा"],1,"RTI कायदा २००५ अंतर्गत राज्य माहिती आयोग आहे."],
+["जिल्हा परिषद व जिल्हाधिकारी कार्यालय यांचा संबंध कसा आहे?",["एकच व्यवस्था","समांतर व्यवस्था","ZP जिल्हाधिकाऱ्यांच्या अधीन","जिल्हाधिकारी ZP च्या अधीन"],1,"दोन्ही समांतरपणे जिल्ह्यात काम करतात."]]}
+);
+
+/* ===== सखोल भर (Deep layer): प्रत्येक प्रकरणात उपमुद्दे + कठीण प्रश्न ===== */
+var DEEP=[
+{html:`<h3>सखोल: संविधान सभेच्या समित्या व तथ्ये</h3>
+<table><tr><th>समिती</th><th>अध्यक्ष</th></tr>
+<tr><td>मसुदा समिती</td><td>डॉ. बी. आर. आंबेडकर</td></tr>
+<tr><td>संघराज्य अधिकार समिती / राज्यांशी वाटाघाटी समिती</td><td>पंडित नेहरू</td></tr>
+<tr><td>प्रांतीय घटना समिती / मूलभूत हक्क व अल्पसंख्याक समिती</td><td>सरदार पटेल</td></tr>
+<tr><td>कार्यपद्धती नियम समिती / संचालन समिती</td><td>डॉ. राजेंद्र प्रसाद</td></tr></table>
+<ul><li>संविधान सभेची मूळ सदस्यसंख्या <b>३८९</b>; फाळणीनंतर <b>२९९</b>. महिला सदस्य <b>१५</b>.</li>
+<li>एकूण <b>११ अधिवेशने</b>; घटना तयार होण्यास <b>२ वर्षे ११ महिने १८ दिवस</b>; खर्च सुमारे ₹६४ लाख.</li>
+<li>संविधान सभेचे चिन्ह <b>हत्ती</b>; सचिव <b>एच. व्ही. आर. अय्यंगार</b>, मुख्य आरेखक <b>एस. एन. मुखर्जी</b>, सुलेखनकार <b>प्रेम बिहारी नारायण रायझादा</b>.</li>
+<li>सरनामा न्यायालयात अंमलबजावणीयोग्य नाही, पण <b>केशवानंद भारती खटल्यात</b> तो घटनेचा भाग मानला व दुरुस्तीयोग्य ठरवला.</li>
+<li>सार्वभौम = अंतर्गत-बाह्य बाबतीत स्वतंत्र; प्रजासत्ताक = राष्ट्रप्रमुख निवडून येतो, वंशपरंपरेने नाही.</li></ul>`,
+rev:["संविधान सभा: ३८९ → २९९ सदस्य, १५ महिला, ११ अधिवेशने, चिन्ह हत्ती.","मसुदा–आंबेडकर · संघ अधिकार–नेहरू · प्रांतीय घटना–पटेल · कार्यपद्धती–राजेंद्र प्रसाद."],
+q:[["जोड्या जुळवा: (अ) मसुदा समिती (ब) संघराज्य अधिकार समिती (क) प्रांतीय घटना समिती (ड) कार्यपद्धती नियम समिती — अध्यक्ष अनुक्रमे कोण?",["आंबेडकर, नेहरू, पटेल, राजेंद्र प्रसाद","नेहरू, आंबेडकर, राजेंद्र प्रसाद, पटेल","पटेल, नेहरू, आंबेडकर, राजेंद्र प्रसाद","आंबेडकर, पटेल, नेहरू, राजेंद्र प्रसाद"],0,"मसुदा–आंबेडकर, संघ अधिकार–नेहरू, प्रांतीय–पटेल, कार्यपद्धती–राजेंद्र प्रसाद."],
+["विधाने पाहा: (i) संविधान सभेची मूळ सदस्यसंख्या ३८९ होती. (ii) महिला सदस्य १५ होत्या. (iii) घटना तयार होण्यास २ वर्षे ११ महिने १८ दिवस लागले. बरोबर विधाने कोणती?",["फक्त (i)","फक्त (i) व (ii)","तिन्ही बरोबर","फक्त (iii)"],2,"तिन्ही विधाने बरोबर आहेत; फाळणीनंतर सदस्यसंख्या २९९ झाली."],
+["कालक्रम लावा: (अ) उद्दिष्टांचा ठराव (ब) मसुदा समिती स्थापना (क) कॅबिनेट मिशन योजना (ड) घटना स्वीकार",["(क),(अ),(ब),(ड)","(अ),(क),(ब),(ड)","(क),(ब),(अ),(ड)","(ब),(क),(अ),(ड)"],0,"कॅबिनेट मिशन १९४६ → उद्दिष्टांचा ठराव डिसेंबर १९४६ → मसुदा समिती ऑगस्ट १९४७ → स्वीकार नोव्हेंबर १९४९."],
+["जोड्या जुळवा: (अ) न्यायिक पुनर्विलोकन (ब) अवशिष्ट अधिकार केंद्राकडे (क) समवर्ती सूची (ड) मूलभूत कर्तव्ये — स्रोत अनुक्रमे?",["अमेरिका, कॅनडा, ऑस्ट्रेलिया, USSR","ब्रिटन, अमेरिका, कॅनडा, आयर्लंड","अमेरिका, ऑस्ट्रेलिया, कॅनडा, जर्मनी","आयर्लंड, कॅनडा, अमेरिका, USSR"],0,"न्यायिक पुनर्विलोकन–अमेरिका, अवशिष्ट–कॅनडा, समवर्ती–ऑस्ट्रेलिया, कर्तव्ये–USSR."]]},
+
+{html:`<h3>सखोल: कलम २–३, नागरिकत्व व अनुसूचींची भर</h3>
+<ul><li><b>कलम २</b> नवीन राज्यांचा प्रवेश/स्थापना; <b>कलम ३</b> विद्यमान राज्यांची पुनर्रचना. कलम ३ चा विधेयक राष्ट्रपतींच्या शिफारशीने मांडला जातो; संबंधित राज्य विधानसभेचे मत <b>बंधनकारक नसते</b>.</li>
+<li>भारताचा प्रदेश परदेशाला देण्यासाठी घटनादुरुस्ती लागते (बेरुबारी खटला); <b>१०० व्या दुरुस्तीने (२०१५)</b> बांगलादेशशी एन्क्लेव्हची देवाणघेवाण झाली.</li>
+<li>सध्या <b>२८ राज्ये व ८ केंद्रशासित प्रदेश</b>. तेलंगणा २०१४; जम्मू-काश्मीर व लडाख केंद्रशासित प्रदेश २०१९.</li>
+<li>नागरिकत्व संपणे: स्वेच्छेने त्याग, दुसऱ्या देशाचे नागरिकत्व घेतल्यास समाप्ती, फसवणुकीने मिळवल्यास हिरावणी.</li>
+<li><b>नागरिकत्व दुरुस्ती कायदा २०१९:</b> अफगाणिस्तान, बांगलादेश, पाकिस्तानमधील हिंदू, शीख, बौद्ध, जैन, पारशी, ख्रिश्चन समुदायांना (३१ डिसेंबर २०१४ पूर्वी भारतात आलेले) नागरिकत्वाचा मार्ग सुलभ.</li></ul>
+<table><tr><th>अनुसूची</th><th>कधी घातली</th></tr>
+<tr><td>नववी</td><td>१ ली दुरुस्ती (१९५१)</td></tr>
+<tr><td>दहावी</td><td>५२ वी दुरुस्ती (१९८५)</td></tr>
+<tr><td>अकरावी</td><td>७३ वी दुरुस्ती (१९९२)</td></tr>
+<tr><td>बारावी</td><td>७४ वी दुरुस्ती (१९९२)</td></tr></table>`,
+rev:["कलम ३: राज्य विधानसभेचे मत बंधनकारक नाही; प्रदेश देण्यास दुरुस्ती लागते.","२८ राज्ये, ८ केंद्रशासित प्रदेश; तेलंगणा २०१४, लडाख २०१९."],
+q:[["विधाने पाहा: (i) कलम ३ नुसार राज्यपुनर्रचनेचा विधेयक राष्ट्रपतींच्या शिफारशीने मांडला जातो. (ii) संबंधित राज्य विधानसभेचे मत संसदेवर बंधनकारक असते. बरोबर विधान कोणते?",["फक्त (i)","फक्त (ii)","दोन्ही","एकही नाही"],0,"विधानसभेचे मत मागवले जाते पण ते बंधनकारक नसते."],
+["जोड्या जुळवा: नववी, दहावी, अकरावी, बारावी अनुसूची — अनुक्रमे कोणत्या दुरुस्तीने घातल्या?",["१ ली, ५२ वी, ७३ वी, ७४ वी","५२ वी, १ ली, ७४ वी, ७३ वी","१ ली, ७३ वी, ५२ वी, ७४ वी","४२ वी, ५२ वी, ७३ वी, ७४ वी"],0,"नववी–१ ली, दहावी–५२ वी, अकरावी–७३ वी, बारावी–७४ वी."],
+["नागरिकत्व दुरुस्ती कायदा २०१९ बाबत बरोबर विधान कोणते?",["तो फक्त बांगलादेशातील नागरिकांसाठी आहे","अफगाणिस्तान, बांगलादेश, पाकिस्तानमधील सहा समुदायांसाठी सुलभ मार्ग आहे","तो सर्व धर्मांसाठी समान आहे","त्याने दुहेरी नागरिकत्व दिले"],1,"तीन देशांतील हिंदू, शीख, बौद्ध, जैन, पारशी, ख्रिश्चन समुदायांसाठी (३१ डिसेंबर २०१४ पूर्वी आलेले) मार्ग सुलभ केला."],
+["कालक्रम लावा: (अ) महाराष्ट्र स्थापना (ब) तेलंगणा स्थापना (क) लडाख केंद्रशासित प्रदेश (ड) राज्य पुनर्रचना कायदा",["(ड),(अ),(ब),(क)","(अ),(ड),(ब),(क)","(ड),(ब),(अ),(क)","(अ),(ब),(ड),(क)"],0,"राज्य पुनर्रचना कायदा १९५६ → महाराष्ट्र १९६० → तेलंगणा २०१४ → लडाख २०१९."]]},
+
+{html:`<h3>सखोल: हक्कांचे बारकावे</h3>
+<ul><li><b>कलम १२</b> ‘राज्य’ची व्याख्या: केंद्र/राज्य शासन, संसद, विधिमंडळे व स्थानिक प्राधिकरणे.</li>
+<li><b>फक्त नागरिकांना:</b> कलम १५, १६, १९, २९, ३०. <b>सर्व व्यक्तींना:</b> कलम १४, २०, २१, २३, २५–२८.</li>
+<li><b>कलम २०:</b> (१) भूतलक्षी फौजदारी कायद्यास बंदी, (२) एकाच गुन्ह्यासाठी दोनदा शिक्षा नाही, (३) स्वतःविरुद्ध साक्ष देण्यास सक्ती नाही.</li>
+<li><b>कलम २२:</b> अटकेचे कारण सांगणे, वकिलाचा हक्क, २४ तासांत दंडाधिकाऱ्यांसमोर हजर करणे. प्रतिबंधात्मक स्थानबद्धतेत सल्लागार मंडळाच्या शिफारशीशिवाय <b>३ महिन्यांपेक्षा</b> जास्त ताबा नाही.</li>
+<li><b>कलम ३५९:</b> राष्ट्रीय आणीबाणीत हक्कांची अंमलबजावणी स्थगित करता येते, पण <b>कलम २० व २१ कधीही स्थगित होत नाहीत</b> (४४ वी दुरुस्ती).</li></ul>
+<table><tr><th>रिट</th><th>कोणाविरुद्ध / कधी</th></tr>
+<tr><td>हेबियस कॉर्पस</td><td>बेकायदेशीर ताबा — व्यक्तीला न्यायालयात हजर करणे</td></tr>
+<tr><td>मँडेमस</td><td>सार्वजनिक प्राधिकरणाला कर्तव्य बजावण्याचा आदेश</td></tr>
+<tr><td>प्रोहिबिशन</td><td>कनिष्ठ न्यायालयाला अधिकारक्षेत्राबाहेर जाण्यास मनाई</td></tr>
+<tr><td>सर्शिओरारी</td><td>कनिष्ठ न्यायालयाचा आदेश रद्द करणे</td></tr>
+<tr><td>क्वो वॉरंटो</td><td>सार्वजनिक पदावर बसण्याचा अधिकार तपासणे</td></tr></table>
+<p class="small">कलम २२६ (उच्च न्यायालय) चा व्याप्ती कलम ३२ पेक्षा मोठी: मूलभूत हक्कांसोबत ‘इतर कारणांसाठी’ही रिट देता येतो.</p>`,
+rev:["फक्त नागरिकांना: १५, १६, १९, २९, ३०; सर्व व्यक्तींना: १४, २०, २१, २३.","आणीबाणीतही कलम २० व २१ स्थगित होत नाहीत."],
+q:[["जोड्या जुळवा: (अ) हेबियस कॉर्पस (ब) मँडेमस (क) क्वो वॉरंटो (ड) सर्शिओरारी — अनुक्रमे अर्थ?",["बेकायदेशीर ताब्यातून सुटका, कर्तव्याचा आदेश, पदाचा अधिकार तपासणी, कनिष्ठ न्यायालयाचा आदेश रद्द","कर्तव्याचा आदेश, ताब्यातून सुटका, आदेश रद्द, पद तपासणी","पद तपासणी, आदेश रद्द, ताब्यातून सुटका, कर्तव्याचा आदेश","आदेश रद्द, पद तपासणी, कर्तव्याचा आदेश, ताब्यातून सुटका"],0,"हेबियस–ताबा, मँडेमस–कर्तव्य, क्वो वॉरंटो–पद, सर्शिओरारी–आदेश रद्द."],
+["खालीलपैकी कोणता हक्क फक्त भारतीय नागरिकांनाच आहे?",["कलम १४ समानता","कलम २१ जीवित स्वातंत्र्य","कलम १९ स्वातंत्र्ये","कलम २३ शोषणाविरुद्ध"],2,"कलम १९ ची सहा स्वातंत्र्ये फक्त नागरिकांना; १४, २१, २३ सर्व व्यक्तींना."],
+["विधाने पाहा: (i) राष्ट्रीय आणीबाणीत कलम २० व २१ ची अंमलबजावणी स्थगित करता येत नाही. (ii) कलम २२६ ची व्याप्ती कलम ३२ पेक्षा मोठी आहे. बरोबर विधाने?",["फक्त (i)","फक्त (ii)","दोन्ही बरोबर","एकही नाही"],2,"४४ व्या दुरुस्तीने २० व २१ संरक्षित; २२६ ‘इतर कारणांसाठी’ही वापरता येते."],
+["प्रतिबंधात्मक स्थानबद्धतेबाबत बरोबर विधान कोणते?",["सल्लागार मंडळाशिवाय ३ महिन्यांपेक्षा जास्त ताबा ठेवता येत नाही","ताब्याची कोणतीही मर्यादा नाही","फक्त न्यायालयच स्थानबद्ध करू शकते","अटकेचे कारण सांगणे बंधनकारक नाही"],0,"कलम २२ नुसार सल्लागार मंडळाच्या शिफारशीशिवाय ३ महिन्यांपेक्षा जास्त ताबा नाही."]]},
+
+{html:`<h3>सखोल: तत्त्वांचे वर्गीकरण</h3>
+<table><tr><th>प्रकार</th><th>उदाहरणे</th></tr>
+<tr><td>समाजवादी</td><td>कलम ३८, ३९, ३९अ, ४१, ४२, ४३, ४३अ, ४७</td></tr>
+<tr><td>गांधीवादी</td><td>कलम ४० (ग्रामपंचायत), ४३ (कुटीर उद्योग), ४६, ४७ (दारूबंदी), ४८ (गोसंवर्धन)</td></tr>
+<tr><td>उदारमतवादी-बौद्धिक</td><td>कलम ४४ (समान नागरी संहिता), ४५, ४८अ, ४९, ५०, ५१</td></tr></table>
+<ul><li><b>कलम ३१क–३१ग</b> मार्गदर्शक तत्त्वांच्या अंमलबजावणीसाठी केलेल्या कायद्यांना काही संरक्षण देतात; <b>मिनर्वा मिल्स खटल्यात (१९८०)</b> हक्क व तत्त्वे यांचा समतोल हा मूलभूत रचनेचा भाग मानला.</li>
+<li>४२ व्या दुरुस्तीने घातलेली तत्त्वे: <b>३९अ</b> (मोफत कायदेशीर मदत), <b>४३अ</b> (कामगार सहभाग), <b>४८अ</b> (पर्यावरण). ९७ व्या दुरुस्तीने <b>४३ब</b> (सहकारी संस्था).</li>
+<li>११ कर्तव्ये: घटना पालन, स्वातंत्र्यलढ्याच्या आदर्शांचे पालन, सार्वभौमत्व रक्षण, देशरक्षण, बंधुता, सांस्कृतिक वारसा जपणे, पर्यावरण रक्षण, वैज्ञानिक दृष्टिकोन, सार्वजनिक मालमत्ता रक्षण, उत्कृष्टतेकडे वाटचाल, पाल्याला शिक्षणाची संधी.</li>
+<li>कर्तव्यांबाबत <b>वर्मा समिती (१९९९)</b> ने कायदेशीर तरतुदींची यादी दिली.</li></ul>`,
+rev:["गांधीवादी: ४०, ४६, ४७, ४८ · उदारमतवादी: ४४, ५०, ५१ · समाजवादी: ३८, ३९, ४३.","४२ वी दुरुस्ती: ३९अ, ४३अ, ४८अ · ९७ वी: ४३ब."],
+q:[["जोड्या जुळवा: कलम ४०, ४४, ३९, ५० — अनुक्रमे प्रकार?",["गांधीवादी, उदारमतवादी, समाजवादी, उदारमतवादी","समाजवादी, गांधीवादी, उदारमतवादी, समाजवादी","उदारमतवादी, समाजवादी, गांधीवादी, गांधीवादी","गांधीवादी, समाजवादी, उदारमतवादी, समाजवादी"],0,"४० ग्रामपंचायत–गांधीवादी, ४४–उदारमतवादी, ३९–समाजवादी, ५०–उदारमतवादी."],
+["खालीलपैकी कोणते मार्गदर्शक तत्त्व ४२ व्या दुरुस्तीने घातले नाही?",["कलम ३९अ मोफत कायदेशीर मदत","कलम ४३अ कामगार सहभाग","कलम ४८अ पर्यावरण","कलम ४३ब सहकारी संस्था"],3,"४३ब हे ९७ व्या दुरुस्तीने (२०११) आले; बाकी तिन्ही ४२ व्या दुरुस्तीने."],
+["विधाने पाहा: (i) मूलभूत कर्तव्ये न्यायालयात थेट अंमलबजावणीयोग्य नाहीत. (ii) वर्मा समिती कर्तव्यांशी संबंधित आहे. बरोबर विधाने?",["फक्त (i)","दोन्ही बरोबर","फक्त (ii)","एकही नाही"],1,"दोन्ही विधाने बरोबर आहेत."],
+["मिनर्वा मिल्स खटला (१९८०) कशासाठी प्रसिद्ध आहे?",["मूलभूत हक्क व मार्गदर्शक तत्त्वे यांचा समतोल मूलभूत रचनेचा भाग","मालमत्तेचा हक्क पुनर्स्थापित","कलम ३७० रद्द","पक्षांतरबंदी वैध"],0,"हक्क–तत्त्वे समतोल हा घटनेच्या मूलभूत रचनेचा भाग असल्याचे न्यायालयाने सांगितले."]]},
+
+{html:`<h3>सखोल: राष्ट्रपती निवडणूक, नकाराधिकार व मंत्रिमंडळ</h3>
+<ul><li><b>निर्वाचक मंडळ:</b> संसदेच्या दोन्ही सभागृहांचे <i>निर्वाचित</i> सदस्य + राज्य विधानसभांचे निर्वाचित सदस्य + दिल्ली व पुदुचेरी विधानसभा सदस्य. नामनिर्देशित सदस्य व विधानपरिषद सदस्य मतदान करत नाहीत.</li>
+<li>निवडणूक <b>एकल संक्रमणीय मत</b> पद्धतीने, प्रमाणशीर प्रतिनिधित्वाने; मतांचे मूल्य लोकसंख्येवर आधारित.</li>
+<li><b>महाभियोग (कलम ६१):</b> कोणत्याही सभागृहात सुरुवात, १४ दिवसांची नोटीस, १/४ सदस्यांच्या स्वाक्षऱ्या, प्रत्येक सभागृहात एकूण सदस्यसंख्येच्या २/३ बहुमत.</li>
+<li><b>नकाराधिकार:</b> पूर्ण (absolute), स्थगित करणारा (suspensive — पुन्हा मंजूर झाल्यास सही बंधनकारक), पॉकेट (pocket — निर्णयच न घेणे; ग्यानी झैलसिंग यांनी टपाल विधेयकाबाबत वापरला).</li>
+<li><b>अध्यादेश (कलम १२३):</b> संसद अधिवेशनात नसताना; संसद पुन्हा भरल्यापासून ६ आठवड्यांत मंजुरी न मिळाल्यास रद्द.</li>
+<li><b>कलम ७२</b> क्षमादान: मृत्युदंड व कोर्ट-मार्शल शिक्षेतही राष्ट्रपतींना अधिकार; राज्यपालांना (कलम १६१) नाही.</li>
+<li>मंत्रिमंडळाचा आकार लोकसभेच्या <b>१५%</b> पेक्षा जास्त नाही (९१ वी दुरुस्ती); सामूहिक जबाबदारी कलम ७५(३) — लोकसभेकडे.</li>
+<li><b>महान्यायवादी (कलम ७६):</b> राष्ट्रपतींच्या मर्जीपर्यंत पदावर; संसदेत बोलण्याचा हक्क, मतदानाचा नाही.</li></ul>`,
+rev:["निर्वाचक मंडळ: फक्त निर्वाचित खासदार + निर्वाचित आमदार (दिल्ली-पुदुचेरीसह).","पॉकेट व्हेटो–झैलसिंग · अध्यादेश–कलम १२३ · क्षमादान–कलम ७२."],
+q:[["विधाने पाहा: (i) राष्ट्रपती निवडणुकीत नामनिर्देशित खासदार मतदान करतात. (ii) विधानपरिषद सदस्य मतदान करत नाहीत. (iii) दिल्ली व पुदुचेरीचे निर्वाचित आमदार मतदान करतात. बरोबर विधाने?",["फक्त (ii) व (iii)","फक्त (i) व (ii)","तिन्ही","फक्त (i)"],0,"फक्त निर्वाचित सदस्य मतदान करतात; विधानपरिषद सदस्य नाहीत."],
+["पॉकेट व्हेटोचा वापर कोणत्या राष्ट्रपतींनी केला?",["डॉ. राजेंद्र प्रसाद","ग्यानी झैलसिंग","ए. पी. जे. अब्दुल कलाम","आर. वेंकटरामन"],1,"टपाल विधेयकावर निर्णय न घेऊन झैलसिंग यांनी पॉकेट व्हेटो वापरला."],
+["अध्यादेशाबाबत बरोबर विधान कोणते?",["तो फक्त आणीबाणीत काढता येतो","संसद पुन्हा भरल्यापासून ६ आठवड्यांत मंजुरी न मिळाल्यास तो रद्द होतो","त्याला राज्यसभेचीच मंजुरी लागते","तो घटनादुरुस्तीसाठी वापरता येतो"],1,"कलम १२३ नुसार अध्यादेशाला ६ आठवड्यांत संसदेची मंजुरी लागते."],
+["राष्ट्रपती व राज्यपाल यांच्या क्षमादान अधिकारातील फरक कोणता?",["राज्यपाल मृत्युदंड माफ करू शकतात, राष्ट्रपती नाही","राष्ट्रपती मृत्युदंड व कोर्ट-मार्शल शिक्षा माफ करू शकतात, राज्यपाल नाही","दोघांचे अधिकार समान","राज्यपालांना क्षमादान अधिकारच नाही"],1,"कलम ७२ चा अधिकार कलम १६१ पेक्षा व्यापक आहे."]]},
+
+{html:`<h3>सखोल: संसदेची कार्यपद्धती</h3>
+<ul><li><b>गणपूर्ती:</b> सभागृहाच्या एकूण सदस्यसंख्येचा १/१० भाग. वर्षात किमान दोन अधिवेशने; दोन अधिवेशनांतील अंतर ६ महिन्यांपेक्षा जास्त नाही.</li>
+<li><b>संयुक्त बैठक (कलम १०८):</b> लोकसभा अध्यक्ष अध्यक्षस्थानी; अर्थविधेयक व घटनादुरुस्ती विधेयकासाठी संयुक्त बैठक नाही.</li>
+<li><b>अर्थविधेयक (कलम ११०):</b> फक्त लोकसभेत, राष्ट्रपतींच्या शिफारशीने; राज्यसभा १४ दिवसांत शिफारशींसह परत पाठवू शकते, लोकसभा त्या नाकारू शकते. अर्थविधेयक आहे की नाही हे <b>लोकसभा अध्यक्ष</b> ठरवतात.</li>
+<li><b>अर्थसंकल्प:</b> वार्षिक वित्तीय विवरण कलम ११२; विनियोग विधेयक ११४; लेखानुदान (vote on account) ११६. कपात प्रस्ताव: धोरणात्मक (₹१), काटकसर (ठराविक रक्कम), प्रतीकात्मक (₹१००).</li>
+<li><b>प्रश्नकाळ</b> अधिवेशनाच्या पहिल्या तासात; <b>शून्यकाळ</b> नियमांत नाही, प्रथेने आला. अविश्वास प्रस्तावासाठी ५० सदस्यांचा पाठिंबा लागतो.</li>
+<li>लोकसभा निर्वाचित सदस्य सध्या <b>५४३</b>; राज्यसभा <b>२४५</b> (२३३ निर्वाचित + १२ नामनिर्देशित). अँग्लो-इंडियन नामनिर्देशन १०४ व्या दुरुस्तीने बंद.</li></ul>
+<table><tr><th>समिती</th><th>सदस्य</th><th>ठळक</th></tr>
+<tr><td>लोकलेखा समिती (PAC)</td><td>२२ (१५ लोकसभा + ७ राज्यसभा)</td><td>CAG अहवाल तपासते; अध्यक्ष प्रथेने विरोधी पक्षाचा</td></tr>
+<tr><td>अंदाज समिती</td><td>३० (फक्त लोकसभा)</td><td>खर्चात काटकसर सुचवते</td></tr>
+<tr><td>सार्वजनिक उपक्रम समिती</td><td>२२</td><td>PSU चा कारभार तपासते</td></tr></table>`,
+rev:["संयुक्त बैठक कलम १०८ — अर्थविधेयक व दुरुस्ती विधेयकाला नाही.","PAC २२ सदस्य, CAG अहवाल; अंदाज समिती ३०, फक्त लोकसभा."],
+q:[["विधाने पाहा: (i) संयुक्त बैठकीचे अध्यक्ष लोकसभा अध्यक्ष असतात. (ii) घटनादुरुस्ती विधेयकासाठी संयुक्त बैठक घेता येते. बरोबर विधान?",["फक्त (i)","फक्त (ii)","दोन्ही","एकही नाही"],0,"अर्थविधेयक व घटनादुरुस्ती विधेयकाला संयुक्त बैठक नाही."],
+["अर्थविधेयकाबाबत बरोबर विधान कोणते?",["ते राज्यसभेत मांडता येते","राज्यसभा ते १४ दिवसांत शिफारशींसह परत पाठवू शकते","राष्ट्रपती ते पुनर्विचारासाठी परत पाठवू शकतात","ते संयुक्त बैठकीत मंजूर होते"],1,"राज्यसभा १४ दिवसांत शिफारशी देऊ शकते; लोकसभा त्या नाकारू शकते."],
+["जोड्या जुळवा: लोकलेखा समिती, अंदाज समिती, गणपूर्ती, अविश्वास प्रस्ताव — अनुक्रमे आकडे?",["२२ सदस्य, ३० सदस्य, १/१०, ५० सदस्यांचा पाठिंबा","३० सदस्य, २२ सदस्य, १/५, ५० सदस्य","२२ सदस्य, ३० सदस्य, १/५, १०० सदस्य","१५ सदस्य, ३० सदस्य, १/१०, ५० सदस्य"],0,"PAC–२२, अंदाज–३०, गणपूर्ती–१/१०, अविश्वास–५०."],
+["शून्यकाळाबाबत बरोबर विधान कोणते?",["तो घटनेत नमूद आहे","तो संसदीय नियमांत नाही, प्रथेने आला आहे","तो प्रश्नकाळापूर्वी असतो","तो फक्त राज्यसभेत असतो"],1,"शून्यकाळ नियमपुस्तिकेत नाही; प्रथेने विकसित झाला."]]},
+
+{html:`<h3>सखोल: न्यायव्यवस्थेचे बारकावे</h3>
+<ul><li>सर्वोच्च न्यायालय: सरन्यायाधीशांसह जास्तीत जास्त <b>३४ न्यायाधीश</b> (संसद कायद्याने ठरवते, कलम १२४). निवृत्ती वय <b>६५</b>; उच्च न्यायालय न्यायाधीश <b>६२</b>.</li>
+<li>न्यायाधीश नियुक्ती <b>कॉलेजियम</b> पद्धतीने (दुसरा व तिसरा न्यायाधीश खटला); <b>९९ वी दुरुस्ती (NJAC) २०१५ मध्ये सर्वोच्च न्यायालयाने रद्द</b> केली.</li>
+<li>पदच्युती: सिद्ध गैरवर्तन/असमर्थता, संसदेच्या प्रत्येक सभागृहात विशेष बहुमत (कलम १२४(४)); आजवर कोणताही सर्वोच्च न्यायालय न्यायाधीश पदच्युत झालेला नाही.</li>
+<li><b>अधिकारक्षेत्र:</b> मूळ (कलम १३१ — केंद्र-राज्य वाद), रिट (३२), अपील, सल्लागार (कलम १४३ — राष्ट्रपतींना सल्ला, बंधनकारक नाही).</li>
+<li>सामायिक उच्च न्यायालये: मुंबई (महाराष्ट्र + गोवा), पंजाब व हरियाणा, गुवाहाटी (ईशान्येकडील काही राज्ये). उच्च न्यायालय न्यायाधीशांची बदली कलम २२२ नुसार.</li>
+<li>जिल्हा न्यायाधीश नियुक्ती राज्यपाल उच्च न्यायालयाच्या सल्ल्याने करतात (कलम २३३). ग्राम न्यायालय कायदा २००८.</li>
+<li>न्यायाधिकरणे: कलम ३२३अ (प्रशासकीय) व ३२३ब — ४२ वी दुरुस्ती.</li></ul>`,
+rev:["SC ३४ न्यायाधीश, निवृत्ती ६५ · HC निवृत्ती ६२ · NJAC (९९ वी) रद्द २०१५.","कलम १३१ मूळ अधिकारक्षेत्र · १४३ सल्लागार अधिकारक्षेत्र."],
+q:[["विधाने पाहा: (i) NJAC ची ९९ वी दुरुस्ती सर्वोच्च न्यायालयाने रद्द केली. (ii) न्यायाधीश नियुक्ती कॉलेजियम पद्धतीने होते. बरोबर विधाने?",["फक्त (i)","दोन्ही बरोबर","फक्त (ii)","एकही नाही"],1,"२०१५ मध्ये NJAC रद्द झाले; कॉलेजियम पद्धत कायम आहे."],
+["जोड्या जुळवा: कलम १३१, १४३, २२२, २३३ — अनुक्रमे विषय?",["मूळ अधिकारक्षेत्र, सल्लागार अधिकारक्षेत्र, न्यायाधीश बदली, जिल्हा न्यायाधीश नियुक्ती","सल्लागार, मूळ, जिल्हा न्यायाधीश, बदली","बदली, मूळ, सल्लागार, जिल्हा न्यायाधीश","मूळ, बदली, सल्लागार, जिल्हा न्यायाधीश"],0,"१३१–मूळ, १४३–सल्लागार, २२२–बदली, २३३–जिल्हा न्यायाधीश."],
+["उच्च न्यायालय न्यायाधीशांचे निवृत्ती वय किती?",["६५ वर्षे","६२ वर्षे","६० वर्षे","६८ वर्षे"],1,"उच्च न्यायालय ६२, सर्वोच्च न्यायालय ६५ वर्षे."],
+["सर्वोच्च न्यायालय न्यायाधीश पदच्युतीबाबत बरोबर विधान कोणते?",["राष्ट्रपती स्वतः पदच्युत करू शकतात","संसदेच्या प्रत्येक सभागृहात विशेष बहुमत लागते","फक्त राज्यसभा पदच्युत करू शकते","आजवर अनेक न्यायाधीश पदच्युत झाले आहेत"],1,"कलम १२४(४) नुसार दोन्ही सभागृहांत विशेष बहुमत लागते; आजवर कोणीही पदच्युत झालेले नाही."]]},
+
+{html:`<h3>सखोल: राज्यपाल, मुख्यमंत्री व विधिमंडळ</h3>
+<ul><li>राज्यपाल नियुक्ती राष्ट्रपती करतात (कलम १५५); कार्यकाळ राष्ट्रपतींच्या मर्जीपर्यंत (कलम १५६); पात्रता वय ३५ (कलम १५७). एकच व्यक्ती दोन राज्यांचा राज्यपाल असू शकते (७ वी दुरुस्ती).</li>
+<li>राज्यपालांचे स्वेच्छाधिकार: मुख्यमंत्री नियुक्ती (बहुमत स्पष्ट नसताना), विधेयक राष्ट्रपतींकडे राखून ठेवणे (कलम २००–२०१), अध्यादेश (कलम २१३).</li>
+<li>राज्य मंत्रिमंडळ: विधानसभेच्या १५% पेक्षा जास्त नाही, पण किमान <b>१२</b> मंत्री (९१ वी दुरुस्ती). सामूहिक जबाबदारी विधानसभेकडे (कलम १६४(२)).</li>
+<li>विधानसभा: जास्तीत जास्त ५००, किमान ६० (अपवाद: गोवा ४०, सिक्कीम ३२, मिझोराम ४०). महाराष्ट्र विधानसभा <b>२८८</b>, विधानपरिषद <b>७८</b>.</li>
+<li>विधानपरिषद असलेली <b>६ राज्ये</b>: आंध्र प्रदेश, बिहार, कर्नाटक, महाराष्ट्र, तेलंगणा, उत्तर प्रदेश. परिषद सदस्यसंख्या विधानसभेच्या १/३ पेक्षा जास्त नाही, किमान ४०.</li>
+<li><b>महाधिवक्ता (कलम १६५):</b> राज्यपाल नियुक्ती करतात; राज्य विधिमंडळात बोलण्याचा हक्क, मतदान नाही.</li></ul>`,
+rev:["विधानपरिषद ६ राज्यांत; महाराष्ट्र २८८ + ७८.","राज्य मंत्रिमंडळ किमान १२, कमाल विधानसभेच्या १५%."],
+q:[["विधानपरिषद असलेल्या राज्यांबाबत बरोबर विधान कोणते?",["महाराष्ट्रासह ६ राज्यांत विधानपरिषद आहे","सर्व राज्यांत विधानपरिषद आहे","फक्त उत्तर प्रदेश व बिहारमध्ये आहे","महाराष्ट्रात विधानपरिषद नाही"],0,"आंध्र प्रदेश, बिहार, कर्नाटक, महाराष्ट्र, तेलंगणा, उत्तर प्रदेश — ६ राज्ये."],
+["विधाने पाहा: (i) राज्य मंत्रिमंडळात किमान १२ मंत्री असतात. (ii) मंत्रिमंडळ विधानसभेच्या १५% पेक्षा मोठे असू शकत नाही. बरोबर विधाने?",["फक्त (i)","दोन्ही बरोबर","फक्त (ii)","एकही नाही"],1,"९१ व्या दुरुस्तीने दोन्ही मर्यादा घातल्या."],
+["राज्यपाल विधेयक राष्ट्रपतींकडे कधी राखून ठेवू शकतात?",["कलम २०० नुसार, विशेषतः उच्च न्यायालयाच्या अधिकारांना धक्का लागणारे विधेयक","कधीही नाही","फक्त अर्थविधेयक","मुख्यमंत्र्यांच्या परवानगीने"],0,"कलम २०० नुसार विधेयक राखून ठेवता येते; उच्च न्यायालयाच्या स्थानाला धक्का लागणारे विधेयक राखणे बंधनकारक आहे."],
+["महाधिवक्त्याबाबत बरोबर विधान कोणते?",["त्यांची नियुक्ती मुख्यमंत्री करतात","ते राज्य विधिमंडळात बोलू शकतात पण मतदान करू शकत नाहीत","ते विधानपरिषदेचे सदस्य असतात","त्यांचा कार्यकाळ ५ वर्षे निश्चित आहे"],1,"कलम १६५ नुसार राज्यपाल नियुक्ती करतात; बोलण्याचा हक्क आहे, मतदानाचा नाही."]]},
+
+{html:`<h3>सखोल: याद्या, आणीबाणी व दुरुस्ती प्रक्रिया</h3>
+<ul><li>सातवी अनुसूची: संघ सूची सुमारे <b>१००</b> विषय, राज्य सूची <b>६१</b>, समवर्ती सूची <b>५२</b>. अवशिष्ट अधिकार संसदेकडे (कलम २४८). समवर्ती विषयावर केंद्राचा कायदा वरचढ (कलम २५४). प्रा. एम. व्ही. पायली यांनी समवर्ती सूचीला ‘संधिप्रकाश क्षेत्र’ म्हटले.</li>
+<li>संसद राज्यसूचीवर कायदा करू शकते: कलम २४९ (राज्यसभा २/३ बहुमताने राष्ट्रीय हिताचा ठराव), २५० (राष्ट्रीय आणीबाणी), २५२ (दोन+ राज्यांच्या विनंतीने), २५३ (आंतरराष्ट्रीय करार).</li>
+<li><b>आंतरराज्य परिषद</b> कलम २६३ (सरकारिया आयोगाच्या शिफारशीने १९९० मध्ये स्थापना). विभागीय परिषदा राज्य पुनर्रचना कायदा १९५६ नुसार.</li>
+<li><b>GST परिषद</b> कलम २७९अ — १०१ वी दुरुस्ती (२०१६).</li></ul>
+<table><tr><th>आणीबाणी</th><th>कलम</th><th>ठळक</th></tr>
+<tr><td>राष्ट्रीय</td><td>३५२</td><td>युद्ध, बाह्य आक्रमण, सशस्त्र बंड (४४ वी दुरुस्ती); मंत्रिमंडळाचा लेखी सल्ला; १ महिन्यात विशेष बहुमताने मंजुरी, दर ६ महिन्यांनी नूतनीकरण</td></tr>
+<tr><td>राष्ट्रपती राजवट</td><td>३५६</td><td>२ महिन्यांत मंजुरी; कमाल ३ वर्षे; एस. आर. बोम्मई खटला — न्यायिक तपासणी शक्य</td></tr>
+<tr><td>आर्थिक</td><td>३६०</td><td>आजवर कधीही लागू झालेली नाही</td></tr></table>
+<ul><li><b>घटनादुरुस्ती (कलम ३६८):</b> साधे बहुमत (उदा. राज्यपुनर्रचना), विशेष बहुमत, विशेष बहुमत + निम्म्या राज्यांची मान्यता (उदा. राष्ट्रपती निवडणूक, केंद्र–राज्य अधिकार विभागणी, सर्वोच्च/उच्च न्यायालय).</li></ul>`,
+rev:["याद्या: संघ ~१००, राज्य ६१, समवर्ती ५२; अवशिष्ट अधिकार केंद्राकडे.","३५२ राष्ट्रीय · ३५६ राष्ट्रपती राजवट (कमाल ३ वर्षे) · ३६० आर्थिक (कधीही नाही)."],
+q:[["जोड्या जुळवा: कलम २४९, २५०, २५२, २५३ — संसद राज्यसूचीवर कायदा कधी करू शकते?",["राज्यसभा ठराव, राष्ट्रीय आणीबाणी, राज्यांच्या विनंतीने, आंतरराष्ट्रीय करार","राष्ट्रीय आणीबाणी, राज्यसभा ठराव, करार, विनंती","विनंती, करार, राज्यसभा ठराव, आणीबाणी","करार, विनंती, आणीबाणी, राज्यसभा ठराव"],0,"२४९–राज्यसभा ठराव, २५०–आणीबाणी, २५२–राज्यांची विनंती, २५३–करार."],
+["विधाने पाहा: (i) आर्थिक आणीबाणी आजवर कधीही लागू झालेली नाही. (ii) राष्ट्रपती राजवट कमाल ३ वर्षे राहू शकते. (iii) राष्ट्रीय आणीबाणीसाठी मंत्रिमंडळाचा लेखी सल्ला लागतो. बरोबर विधाने?",["तिन्ही बरोबर","फक्त (i) व (ii)","फक्त (ii)","फक्त (i)"],0,"तिन्ही विधाने बरोबर आहेत (४४ व्या दुरुस्तीनंतरची स्थिती)."],
+["खालीलपैकी कोणत्या दुरुस्तीसाठी निम्म्या राज्यांची मान्यता लागते?",["नवीन राज्याची निर्मिती","केंद्र–राज्य अधिकार विभागणीत बदल","विधानपरिषद रद्द करणे","नागरिकत्व कायदा"],1,"संघराज्य रचनेला धक्का लागणाऱ्या दुरुस्त्यांना निम्म्या राज्यांची मान्यता लागते."],
+["समवर्ती सूचीला ‘संधिप्रकाश क्षेत्र (Twilight Zone)’ असे कोणी म्हटले?",["प्रा. एम. व्ही. पायली","के. सी. व्हिअर","आयव्हर जेनिंग्ज","ग्रॅनव्हिल ऑस्टिन"],0,"प्रा. एम. व्ही. पायली यांनी समवर्ती सूचीचे वर्णन ‘संधिप्रकाश क्षेत्र’ असे केले (गट-क २०२५ मध्ये विचारलेला प्रश्न)."]]},
+
+{html:`<h3>सखोल: पंचायत राज समित्या व ७३ वी दुरुस्ती</h3>
+<table><tr><th>समिती</th><th>वर्ष</th><th>शिफारस</th></tr>
+<tr><td>बलवंतराय मेहता</td><td>१९५७</td><td>त्रिस्तरीय व्यवस्था, लोकशाही विकेंद्रीकरण</td></tr>
+<tr><td>अशोक मेहता</td><td>१९७७</td><td>द्विस्तरीय व्यवस्था</td></tr>
+<tr><td>जी. व्ही. के. राव</td><td>१९८५</td><td>जिल्हा पातळीवर नियोजन</td></tr>
+<tr><td>एल. एम. सिंघवी</td><td>१९८६</td><td>पंचायतींना घटनात्मक दर्जा</td></tr></table>
+<ul><li><b>७३ वी दुरुस्ती (१९९२)</b>, २४ एप्रिल १९९३ पासून अंमलात — म्हणून २४ एप्रिल <b>राष्ट्रीय पंचायत राज दिन</b>. भाग ९, कलम २४३–२४३ण, अकरावी अनुसूची (२९ विषय).</li>
+<li>ग्रामसभा कलम २४३क; आरक्षण: अनुसूचित जाती-जमातींना लोकसंख्येच्या प्रमाणात, महिलांना किमान १/३ (महाराष्ट्रात <b>५०%</b>).</li>
+<li>कार्यकाळ ५ वर्षे; विसर्जन झाल्यास ६ महिन्यांत निवडणूक. राज्य निवडणूक आयोग कलम २४३ट (243K), राज्य वित्त आयोग २४३झ (243I), जिल्हा नियोजन समिती २४३यघ (243ZD).</li>
+<li><b>PESA कायदा १९९६:</b> अनुसूचित क्षेत्रांतील पंचायतींना विशेष अधिकार (ग्रामसभेला वनउपज, जमीन हस्तांतरण इ. बाबत अधिकार).</li>
+<li>महाराष्ट्रात जिल्हा परिषद अध्यक्ष व पंचायत समिती सभापती निवडून येतात; मुख्य कार्यकारी अधिकारी (CEO) जिल्हा परिषदेचे प्रशासकीय प्रमुख.</li></ul>`,
+rev:["बलवंतराय मेहता १९५७ त्रिस्तरीय · सिंघवी १९८६ घटनात्मक दर्जा.","७३ वी दुरुस्ती २४ एप्रिल १९९३ पासून; महाराष्ट्रात महिलांना ५०% आरक्षण."],
+q:[["कालक्रम लावा: अशोक मेहता, बलवंतराय मेहता, एल. एम. सिंघवी, जी. व्ही. के. राव समित्या",["बलवंतराय मेहता, अशोक मेहता, जी. व्ही. के. राव, सिंघवी","अशोक मेहता, बलवंतराय मेहता, सिंघवी, राव","बलवंतराय मेहता, सिंघवी, अशोक मेहता, राव","राव, बलवंतराय मेहता, अशोक मेहता, सिंघवी"],0,"१९५७ → १९७७ → १९८५ → १९८६ असा क्रम आहे."],
+["विधाने पाहा: (i) ७३ व्या दुरुस्तीने महिलांना किमान १/३ आरक्षण दिले. (ii) महाराष्ट्रात हे आरक्षण ५०% आहे. (iii) पंचायत विसर्जित झाल्यास ६ महिन्यांत निवडणूक घ्यावी लागते. बरोबर विधाने?",["तिन्ही बरोबर","फक्त (i)","फक्त (i) व (iii)","फक्त (ii)"],0,"तिन्ही विधाने बरोबर आहेत."],
+["PESA कायदा कशाशी संबंधित आहे?",["अनुसूचित क्षेत्रांतील पंचायतींचे विशेष अधिकार","शहरी स्थानिक स्वराज्य","निवडणूक सुधारणा","सहकारी संस्था"],0,"PESA (१९९६) अनुसूचित क्षेत्रांतील ग्रामसभांना विशेष अधिकार देतो."],
+["जोड्या जुळवा: कलम २४३क, २४३ट, २४३झ, २४३यघ — अनुक्रमे विषय?",["ग्रामसभा, राज्य निवडणूक आयोग, राज्य वित्त आयोग, जिल्हा नियोजन समिती","राज्य वित्त आयोग, ग्रामसभा, जिल्हा नियोजन, निवडणूक आयोग","निवडणूक आयोग, वित्त आयोग, ग्रामसभा, जिल्हा नियोजन","जिल्हा नियोजन, निवडणूक आयोग, वित्त आयोग, ग्रामसभा"],0,"२४३क–ग्रामसभा, २४३ट–राज्य निवडणूक आयोग, २४३झ–वित्त आयोग, २४३यघ–जिल्हा नियोजन समिती."]]},
+
+{html:`<h3>सखोल: ७४ वी दुरुस्ती व शहरी संस्था</h3>
+<ul><li><b>७४ वी दुरुस्ती (१९९२)</b>, १ जून १९९३ पासून अंमलात. भाग ९-अ, कलम २४३त–२४३यछ, बारावी अनुसूची (१८ विषय).</li>
+<li><b>कलम २४३थ (243Q)</b> तीन प्रकार: संक्रमणशील क्षेत्रासाठी <b>नगरपंचायत</b>, लहान शहरासाठी <b>नगरपरिषद</b>, मोठ्या शहरासाठी <b>महानगरपालिका</b>. लहान शहराच्या प्रशासनासाठी नगर क्षेत्र समिती पूर्णपणे निवडलेली, पूर्णपणे नामनिर्देशित किंवा अंशतः दोन्ही असू शकते.</li>
+<li>प्रभाग समित्या (wards committees) कलम २४३द (243S) — ३ लाखांपेक्षा जास्त लोकसंख्येच्या नगरपालिकांत.</li>
+<li>आरक्षण व कार्यकाळ पंचायतींप्रमाणेच: SC/ST प्रमाणात, महिला किमान १/३ (महाराष्ट्रात ५०%), कार्यकाळ ५ वर्षे.</li>
+<li>जिल्हा नियोजन समिती २४३यघ (243ZD), महानगर नियोजन समिती २४३यङ (243ZE).</li>
+<li>महाराष्ट्रात महापौरांचा कार्यकाळ <b>अडीच वर्षे</b>; महानगरपालिका आयुक्त प्रशासकीय प्रमुख. छावणी मंडळे (cantonment boards) संरक्षण मंत्रालयाच्या अखत्यारीत असतात.</li></ul>`,
+rev:["७४ वी दुरुस्ती १ जून १९९३ पासून; नगरपंचायत–नगरपरिषद–महानगरपालिका.","महाराष्ट्र महापौर कार्यकाळ अडीच वर्षे; आयुक्त प्रशासकीय प्रमुख."],
+q:[["नगर क्षेत्र समितीबाबत बरोबर विधान कोणते?",["ती फक्त पूर्णपणे निवडलेली असते","ती फक्त पूर्णपणे नामनिर्देशित असते","ती पूर्णपणे निवडलेली, पूर्णपणे नामनिर्देशित किंवा अंशतः दोन्ही असू शकते","ती फक्त राज्यपाल नियुक्त असते"],2,"नगर क्षेत्र समिती तिन्ही प्रकारची असू शकते (गट-क २०२५ मधील प्रश्न)."],
+["जोड्या जुळवा: कलम २४३थ, २४३द, २४३यघ, २४३यङ — अनुक्रमे विषय?",["नगरपालिकांचे प्रकार, प्रभाग समित्या, जिल्हा नियोजन समिती, महानगर नियोजन समिती","प्रभाग समित्या, प्रकार, महानगर नियोजन, जिल्हा नियोजन","प्रकार, जिल्हा नियोजन, प्रभाग समित्या, महानगर नियोजन","महानगर नियोजन, प्रभाग समित्या, प्रकार, जिल्हा नियोजन"],0,"243Q–प्रकार, 243S–प्रभाग समित्या, 243ZD–जिल्हा नियोजन, 243ZE–महानगर नियोजन."],
+["विधाने पाहा: (i) ७४ वी दुरुस्ती १ जून १९९३ पासून अंमलात आली. (ii) बाराव्या अनुसूचीत १८ विषय आहेत. (iii) महाराष्ट्रात महापौरांचा कार्यकाळ अडीच वर्षे आहे. बरोबर विधाने?",["तिन्ही बरोबर","फक्त (i) व (ii)","फक्त (ii)","फक्त (iii)"],0,"तिन्ही विधाने बरोबर आहेत."],
+["छावणी मंडळे कोणाच्या अखत्यारीत असतात?",["राज्य शासन","संरक्षण मंत्रालय","जिल्हा परिषद","महानगरपालिका"],1,"छावणी मंडळे केंद्राच्या संरक्षण मंत्रालयाच्या अखत्यारीत असतात."]]},
+
+{html:`<h3>सखोल: संस्था — घटनात्मक विरुद्ध वैधानिक</h3>
+<table><tr><th>संस्था</th><th>कलम/कायदा</th><th>ठळक</th></tr>
+<tr><td>निवडणूक आयोग</td><td>कलम ३२४</td><td>मुख्य निवडणूक आयुक्तांची पदच्युती सर्वोच्च न्यायालय न्यायाधीशाप्रमाणे; कार्यकाळ ६ वर्षे/६५ वय</td></tr>
+<tr><td>CAG</td><td>कलम १४८</td><td>६ वर्षे/६५ वय; अहवाल राष्ट्रपतींना (कलम १५१); ‘सार्वजनिक निधीचा रक्षक’</td></tr>
+<tr><td>UPSC</td><td>कलम ३१५</td><td>अध्यक्ष व सदस्य ६ वर्षे/६५ वय; राष्ट्रपती नियुक्ती</td></tr>
+<tr><td>राज्य लोकसेवा आयोग</td><td>कलम ३१६</td><td>राज्यपाल नियुक्ती, पदच्युती राष्ट्रपती; निवृत्ती वय ६२ (४१ वी दुरुस्ती)</td></tr>
+<tr><td>वित्त आयोग</td><td>कलम २८०</td><td>दर ५ वर्षांनी; अध्यक्ष + ४ सदस्य</td></tr>
+<tr><td>राष्ट्रीय अनुसूचित जाती आयोग</td><td>कलम ३३८</td><td>—</td></tr>
+<tr><td>राष्ट्रीय अनुसूचित जमाती आयोग</td><td>कलम ३३८अ</td><td>८९ वी दुरुस्ती</td></tr>
+<tr><td>राष्ट्रीय मागासवर्ग आयोग</td><td>कलम ३३८ब</td><td>१०२ वी दुरुस्ती</td></tr></table>
+<ul><li><b>वैधानिक (घटनात्मक नाहीत):</b> राष्ट्रीय मानवाधिकार आयोग (१९९३), केंद्रीय माहिती आयोग (RTI २००५), लोकपाल (२०१३), केंद्रीय दक्षता आयोग, नीती आयोग (२०१५, कार्यकारी ठरावाने).</li>
+<li>भाषिक अल्पसंख्याकांसाठी विशेष अधिकारी कलम ३५०ब.</li></ul>`,
+rev:["घटनात्मक: EC ३२४, CAG १४८, UPSC ३१५, वित्त आयोग २८०.","वैधानिक: NHRC, CIC, लोकपाल · नीती आयोग कार्यकारी ठरावाने."],
+q:[["खालीलपैकी कोणती संस्था घटनात्मक नाही?",["निवडणूक आयोग","वित्त आयोग","राष्ट्रीय मानवाधिकार आयोग","CAG"],2,"NHRC वैधानिक संस्था आहे (१९९३ चा कायदा); बाकी घटनात्मक."],
+["जोड्या जुळवा: कलम ३२४, १४८, २८०, ३३८अ — अनुक्रमे संस्था?",["निवडणूक आयोग, CAG, वित्त आयोग, राष्ट्रीय अनुसूचित जमाती आयोग","CAG, निवडणूक आयोग, जमाती आयोग, वित्त आयोग","वित्त आयोग, CAG, निवडणूक आयोग, जमाती आयोग","निवडणूक आयोग, वित्त आयोग, CAG, जमाती आयोग"],0,"३२४–EC, १४८–CAG, २८०–वित्त आयोग, ३३८अ–जमाती आयोग."],
+["विधाने पाहा: (i) राज्य लोकसेवा आयोग सदस्यांची नियुक्ती राज्यपाल करतात, पदच्युती राष्ट्रपती करतात. (ii) त्यांचे निवृत्ती वय ६२ आहे. बरोबर विधाने?",["दोन्ही बरोबर","फक्त (i)","फक्त (ii)","एकही नाही"],0,"कलम ३१६–३१७ नुसार दोन्ही विधाने बरोबर; वय ४१ व्या दुरुस्तीने ६२ झाले."],
+["मुख्य निवडणूक आयुक्तांची पदच्युती कशी होते?",["राष्ट्रपतींच्या आदेशाने","सर्वोच्च न्यायालय न्यायाधीशाप्रमाणे संसदेच्या विशेष बहुमताने","पंतप्रधानांच्या शिफारशीने","सरन्यायाधीशांच्या आदेशाने"],1,"कलम ३२४ नुसार CEC ची पदच्युती SC न्यायाधीशाप्रमाणेच होते."]]},
+
+{html:`<h3>सखोल: निवडणूक कायदे, पक्ष व पक्षांतरबंदी</h3>
+<ul><li><b>लोकप्रतिनिधी कायदा १९५०</b> — मतदार यादी व जागा वाटप; <b>१९५१</b> — निवडणूक संचालन, अपात्रता, निवडणूक गुन्हे.</li>
+<li>परिसीमन कलम ८२ व १७०; ८४ व्या दुरुस्तीने जागांची संख्या २०२६ नंतरच्या जनगणनेपर्यंत गोठवली.</li>
+<li><b>NOTA</b> २०१३ पासून (PUCL खटला); EVM चा देशभर वापर २००४ पासून; VVPAT पावती मत पडताळणीसाठी.</li>
+<li><b>राष्ट्रीय पक्ष मान्यता</b> (कोणतीही एक अट): ४ राज्यांत ६% मते + ४ लोकसभा जागा, किंवा लोकसभेच्या २% जागा ३ राज्यांतून, किंवा ४ राज्यांत राज्य पक्ष मान्यता.</li>
+<li><b>पक्षांतरबंदी (दहावी अनुसूची, ५२ वी दुरुस्ती):</b> स्वेच्छेने पक्ष सोडणे किंवा पक्षाच्या निर्देशाविरुद्ध मतदान केल्यास अपात्रता; निर्णय सभागृह अध्यक्ष घेतात; किहोटो होलोहन खटल्यात न्यायिक तपासणी मान्य. ९१ व्या दुरुस्तीने ‘फूट’ (split) ची तरतूद रद्द; २/३ सदस्यांच्या विलीनीकरणास सूट.</li>
+<li>अपात्रता: कलम १०२ (संसद) व १९१ (विधिमंडळ) — लाभाचे पद, मनोविकृती, दिवाळखोरी इ. निवडणूक वाद उच्च न्यायालयात; राष्ट्रपती-उपराष्ट्रपती निवडणूक वाद सर्वोच्च न्यायालयात.</li></ul>`,
+rev:["RPA १९५० मतदार यादी · १९५१ निवडणूक संचालन व अपात्रता.","पक्षांतरबंदी निर्णय अध्यक्ष घेतात; ९१ व्या दुरुस्तीने फुटीची सूट रद्द."],
+q:[["विधाने पाहा: (i) पक्षांतरबंदीखाली अपात्रतेचा निर्णय सभागृह अध्यक्ष घेतात. (ii) ९१ व्या दुरुस्तीने पक्षफुटीची सूट रद्द केली. (iii) २/३ सदस्यांचे विलीनीकरण अपात्रतेतून मुक्त आहे. बरोबर विधाने?",["तिन्ही बरोबर","फक्त (i)","फक्त (i) व (ii)","फक्त (iii)"],0,"तिन्ही विधाने बरोबर आहेत."],
+["राष्ट्रीय पक्ष मान्यतेबाबत बरोबर विधान कोणते?",["फक्त लोकसभेत बहुमत लागते","४ राज्यांत राज्य पक्ष मान्यता मिळाल्यास राष्ट्रीय पक्ष मान्यता मिळते","१० राज्यांत कार्यालये लागतात","राष्ट्रपती मान्यता देतात"],1,"तीन पर्यायी अटींपैकी एक पूर्ण झाल्यास राष्ट्रीय पक्ष मान्यता मिळते; मान्यता निवडणूक आयोग देतो."],
+["जोड्या जुळवा: लोकप्रतिनिधी कायदा १९५०, लोकप्रतिनिधी कायदा १९५१, NOTA, मतदान वय १८ — अनुक्रमे विषय/वर्ष?",["मतदार यादी, निवडणूक संचालन, २०१३, ६१ वी दुरुस्ती","निवडणूक संचालन, मतदार यादी, २००४, ४४ वी दुरुस्ती","मतदार यादी, निवडणूक संचालन, २००४, ६१ वी दुरुस्ती","मतदार यादी, अपात्रता नाही, २०१३, ७३ वी दुरुस्ती"],0,"१९५०–मतदार यादी, १९५१–संचालन, NOTA–२०१३, वय १८–६१ वी दुरुस्ती."],
+["राष्ट्रपती निवडणुकीचा वाद कोणत्या न्यायालयात जातो?",["दिल्ली उच्च न्यायालय","सर्वोच्च न्यायालय","निवडणूक आयोग","संसद"],1,"राष्ट्रपती व उपराष्ट्रपती निवडणूक वाद फक्त सर्वोच्च न्यायालयात जातात."]]},
+
+{html:`<h3>सखोल: आरक्षणाचे कलम-निहाय चित्र</h3>
+<table><tr><th>तरतूद</th><th>कलम / दुरुस्ती</th></tr>
+<tr><td>शैक्षणिक संस्थांत मागासवर्ग आरक्षण</td><td>कलम १५(४) — १ ली दुरुस्ती</td></tr>
+<tr><td>खासगी शैक्षणिक संस्थांत आरक्षण</td><td>कलम १५(५) — ९३ वी दुरुस्ती</td></tr>
+<tr><td>आर्थिकदृष्ट्या दुर्बल (EWS) १०% आरक्षण</td><td>कलम १५(६), १६(६) — १०३ वी दुरुस्ती (२०१९)</td></tr>
+<tr><td>नोकऱ्यांत मागासवर्ग आरक्षण</td><td>कलम १६(४)</td></tr>
+<tr><td>पदोन्नतीत SC/ST आरक्षण</td><td>कलम १६(४अ) — ७७ वी दुरुस्ती</td></tr>
+<tr><td>अनुशेष जागा (backlog)</td><td>कलम १६(४ब) — ८१ वी दुरुस्ती</td></tr>
+<tr><td>लोकसभा/विधानसभांत SC/ST आरक्षण</td><td>कलम ३३०, ३३२ — १०४ व्या दुरुस्तीने २०३० पर्यंत वाढ</td></tr></table>
+<ul><li><b>इंद्रा साहनी खटला (१९९२):</b> आरक्षणाची ५०% मर्यादा, ‘क्रिमी लेयर’ वगळणे, पदोन्नतीत आरक्षण नाही (नंतर दुरुस्तीने आले).</li>
+<li><b>कलम ३७१</b> विशेष तरतुदी: महाराष्ट्र-गुजरात (३७१), नागालँड (३७१क), आसाम (३७१ख), मणिपूर (३७१ग), आंध्र प्रदेश-तेलंगणा (३७१घ), सिक्कीम (३७१च), मिझोराम (३७१छ), अरुणाचल (३७१ज), गोवा (३७१झ), कर्नाटक हैदराबाद-कर्नाटक प्रदेश (३७१ञ — ९८ वी दुरुस्ती).</li>
+<li><b>कलम ३७०</b> जम्मू-काश्मीरचा विशेष दर्जा २०१९ मध्ये निरस्त; राज्य पुनर्रचनेने जम्मू-काश्मीर व लडाख केंद्रशासित प्रदेश झाले.</li>
+<li>पाचवी अनुसूची अनुसूचित क्षेत्रे, सहावी अनुसूची ईशान्येकडील आदिवासी क्षेत्रे (आसाम, मेघालय, त्रिपुरा, मिझोराम).</li></ul>`,
+rev:["EWS १०% — १०३ वी दुरुस्ती, कलम १५(६)/१६(६).","इंद्रा साहनी: ५०% मर्यादा + क्रिमी लेयर · ३७१ञ कर्नाटक (९८ वी)."],
+q:[["जोड्या जुळवा: कलम १५(४), १५(५), १६(४अ), १५(६) — अनुक्रमे दुरुस्त्या?",["१ ली, ९३ वी, ७७ वी, १०३ वी","९३ वी, १ ली, १०३ वी, ७७ वी","१ ली, ७७ वी, ९३ वी, १०३ वी","४२ वी, ९३ वी, ७७ वी, १०२ वी"],0,"१५(४)–१ ली, १५(५)–९३ वी, १६(४अ)–७७ वी, १५(६)–१०३ वी."],
+["इंद्रा साहनी खटल्याबाबत बरोबर विधान कोणते?",["आरक्षण ७०% पर्यंत मान्य केले","आरक्षणाची ५०% मर्यादा व क्रिमी लेयर तत्त्व मांडले","EWS आरक्षण मान्य केले","पदोन्नती आरक्षण कायम केले"],1,"१९९२ च्या खटल्यात ५०% मर्यादा व क्रिमी लेयर तत्त्व आले."],
+["जोड्या जुळवा: कलम ३७१, ३७१क, ३७१च, ३७१ञ — अनुक्रमे राज्ये?",["महाराष्ट्र-गुजरात, नागालँड, सिक्कीम, कर्नाटक","नागालँड, महाराष्ट्र, कर्नाटक, सिक्कीम","महाराष्ट्र, सिक्कीम, नागालँड, गोवा","गोवा, नागालँड, सिक्कीम, महाराष्ट्र"],0,"३७१–महाराष्ट्र-गुजरात, ३७१क–नागालँड, ३७१च–सिक्कीम, ३७१ञ–कर्नाटक."],
+["विधाने पाहा: (i) लोकसभा-विधानसभांतील SC/ST आरक्षण १०४ व्या दुरुस्तीने २०३० पर्यंत वाढवले. (ii) अँग्लो-इंडियन नामनिर्देशन त्याच दुरुस्तीने बंद झाले. बरोबर विधाने?",["दोन्ही बरोबर","फक्त (i)","फक्त (ii)","एकही नाही"],0,"१०४ व्या दुरुस्तीने (२०२०) दोन्ही बदल झाले."]]},
+
+{html:`<h3>सखोल: दुरुस्त्या व खटले — कालरेषा</h3>
+<table><tr><th>दुरुस्ती</th><th>वर्ष</th><th>विषय</th></tr>
+<tr><td>१ ली</td><td>१९५१</td><td>नववी अनुसूची, कलम १५(४)</td></tr>
+<tr><td>७ वी</td><td>१९५६</td><td>राज्य पुनर्रचना, एकच राज्यपाल दोन राज्यांसाठी</td></tr>
+<tr><td>४२ वी</td><td>१९७६</td><td>‘लघु घटना’ — कर्तव्ये, सरनाम्यात शब्द</td></tr>
+<tr><td>४४ वी</td><td>१९७८</td><td>मालमत्ता हक्क बाहेर, आणीबाणी तरतुदी कठोर</td></tr>
+<tr><td>५२ वी</td><td>१९८५</td><td>पक्षांतरबंदी</td></tr>
+<tr><td>६१ वी</td><td>१९८८</td><td>मतदान वय १८</td></tr>
+<tr><td>७३ वी / ७४ वी</td><td>१९९२</td><td>पंचायत / नगरपालिका</td></tr>
+<tr><td>८६ वी</td><td>२००२</td><td>कलम २१अ शिक्षण</td></tr>
+<tr><td>९१ वी</td><td>२००३</td><td>मंत्रिमंडळ १५% मर्यादा</td></tr>
+<tr><td>१०१ वी</td><td>२०१६</td><td>GST</td></tr>
+<tr><td>१०३ वी</td><td>२०१९</td><td>EWS आरक्षण</td></tr>
+<tr><td>१०६ वी</td><td>२०२३</td><td>महिला आरक्षण ३३% (नारी शक्ती वंदन) — परिसीमनानंतर अंमल</td></tr></table>
+<ul><li><b>गोलकनाथ (१९६७):</b> मूलभूत हक्क बदलता येत नाहीत → <b>केशवानंद भारती (१९७३):</b> दुरुस्ती शक्य, पण मूलभूत रचना बदलता येत नाही.</li>
+<li><b>मनेका गांधी (१९७८):</b> कलम २१ चा व्यापक अर्थ. <b>पुट्टस्वामी (२०१७):</b> गोपनीयतेचा हक्क मूलभूत. <b>नवतेज सिंग जोहर (२०१८):</b> कलम ३७७ अंशतः रद्द. <b>शायरा बानो (२०१७):</b> तिहेरी तलाक असंवैधानिक.</li>
+<li><b>एस. आर. बोम्मई (१९९४):</b> कलम ३५६ ची न्यायिक तपासणी; धर्मनिरपेक्षता मूलभूत रचना. <b>विशाखा (१९९७):</b> कामाच्या ठिकाणी लैंगिक छळ मार्गदर्शक तत्त्वे.</li></ul>`,
+rev:["गोलकनाथ १९६७ → केशवानंद १९७३ मूलभूत रचना · पुट्टस्वामी २०१७ गोपनीयता.","१०६ वी दुरुस्ती २०२३ महिला आरक्षण ३३%, परिसीमनानंतर अंमल."],
+q:[["जोड्या जुळवा: केशवानंद भारती, पुट्टस्वामी, बोम्मई, विशाखा — अनुक्रमे विषय?",["मूलभूत रचना, गोपनीयतेचा हक्क, कलम ३५६ तपासणी, कामाच्या ठिकाणी छळ","गोपनीयता, मूलभूत रचना, छळ, कलम ३५६","कलम ३५६, गोपनीयता, मूलभूत रचना, छळ","मूलभूत रचना, कलम ३५६, गोपनीयता, छळ"],0,"केशवानंद–मूलभूत रचना, पुट्टस्वामी–गोपनीयता, बोम्मई–३५६, विशाखा–छळ."],
+["कालक्रम लावा: ५२ वी, ४२ वी, ७३ वी, १०१ वी दुरुस्ती",["४२ वी, ५२ वी, ७३ वी, १०१ वी","५२ वी, ४२ वी, १०१ वी, ७३ वी","४२ वी, ७३ वी, ५२ वी, १०१ वी","७३ वी, ४२ वी, ५२ वी, १०१ वी"],0,"१९७६ → १९८५ → १९९२ → २०१६ असा क्रम."],
+["१०६ व्या दुरुस्तीबाबत बरोबर विधान कोणते?",["महिलांना लोकसभा व विधानसभांत ३३% आरक्षण, परिसीमनानंतर अंमलात येईल","महिलांना नोकऱ्यांत ३३% आरक्षण","ती लगेच अंमलात आली","ती फक्त राज्यसभेसाठी आहे"],0,"नारी शक्ती वंदन कायदा — ३३% आरक्षण परिसीमनानंतर लागू होईल."],
+["गोलकनाथ व केशवानंद खटल्यांबाबत बरोबर विधान कोणते?",["गोलकनाथमध्ये हक्क बदलता येत नाहीत; केशवानंदमध्ये मूलभूत रचना न बदलता दुरुस्ती शक्य","दोन्हींत हक्क बदलण्यास पूर्ण बंदी","केशवानंदमध्ये दुरुस्तीचा अधिकारच रद्द","गोलकनाथमध्ये मूलभूत रचना तत्त्व आले"],0,"गोलकनाथ (१९६७) नंतर केशवानंद (१९७३) मध्ये मूलभूत रचना तत्त्व आले."]]},
+
+{html:`<h3>सखोल: महाराष्ट्र — आकडे व व्यवस्था</h3>
+<ul><li>महाराष्ट्रात <b>३६ जिल्हे</b>, ६ महसूल विभाग. जिल्हा परिषदा <b>३४</b> (मुंबई शहर व मुंबई उपनगर जिल्ह्यांत जिल्हा परिषद नाही).</li>
+<li>मुंबई उच्च न्यायालय स्थापना <b>१८६२</b>; खंडपीठे नागपूर, छत्रपती संभाजीनगर व पणजी (गोवा). लक्षद्वीप केरळ उच्च न्यायालयाच्या अधिकारक्षेत्रात येते.</li>
+<li>विधानसभा <b>२८८</b> जागा (SC २९, ST २५ आरक्षित), विधानपरिषद <b>७८</b>. हिवाळी अधिवेशन नागपूरला (नागपूर कराराची परंपरा).</li>
+<li>महाराष्ट्र लोकायुक्त कायदा <b>१९७१</b> — देशात पहिला; उप-लोकायुक्तही आहे.</li>
+<li>जिल्हा पातळीवर: जिल्हाधिकारी (महसूल व जिल्हा दंडाधिकारी), जिल्हा परिषद CEO, पोलीस अधीक्षक; मोठ्या शहरांत पोलीस आयुक्तालय.</li>
+<li>महाराष्ट्र लोकसेवा हक्क कायदा <b>२०१५</b>; माहितीचा अधिकार कायदा २००५ अंतर्गत राज्य माहिती आयोग.</li>
+<li>राज्य निवडणूक आयोग स्थानिक स्वराज्य संस्थांच्या निवडणुका घेतो; राज्य वित्त आयोग पंचायत-नगरपालिकांना निधी वाटपाची शिफारस करतो.</li></ul>`,
+rev:["३६ जिल्हे, ३४ जिल्हा परिषदा (मुंबईच्या दोन जिल्ह्यांत ZP नाही).","मुंबई उच्च न्यायालय १८६२; विधानसभा २८८ (SC २९, ST २५)."],
+q:[["विधाने पाहा: (i) महाराष्ट्रात ३६ जिल्हे आहेत. (ii) जिल्हा परिषदा ३४ आहेत. (iii) मुंबई शहर जिल्ह्यात जिल्हा परिषद नाही. बरोबर विधाने?",["तिन्ही बरोबर","फक्त (i)","फक्त (i) व (ii)","फक्त (iii)"],0,"मुंबई शहर व उपनगर या दोन जिल्ह्यांत जिल्हा परिषद नाही, म्हणून ३४."],
+["लक्षद्वीपसाठी उच्च न्यायालय कोणते आहे?",["मुंबई उच्च न्यायालय","केरळ उच्च न्यायालय","मद्रास उच्च न्यायालय","कर्नाटक उच्च न्यायालय"],1,"लक्षद्वीप केरळ उच्च न्यायालयाच्या अधिकारक्षेत्रात आहे (गट-क २०२५ मधील विषय)."],
+["जोड्या जुळवा: जिल्हाधिकारी, CEO, पोलीस अधीक्षक, विभागीय आयुक्त — अनुक्रमे भूमिका?",["जिल्हा प्रशासन प्रमुख, जिल्हा परिषद प्रशासकीय प्रमुख, जिल्हा पोलीस प्रमुख, महसूल विभाग प्रमुख","जिल्हा परिषद प्रमुख, जिल्हा प्रशासन, विभाग प्रमुख, पोलीस प्रमुख","पोलीस प्रमुख, विभाग प्रमुख, जिल्हा प्रशासन, जिल्हा परिषद","विभाग प्रमुख, पोलीस प्रमुख, जिल्हा परिषद, जिल्हा प्रशासन"],0,"जिल्हाधिकारी–जिल्हा प्रशासन, CEO–ZP, SP–पोलीस, आयुक्त–विभाग."],
+["महाराष्ट्र विधानसभेबाबत बरोबर विधान कोणते?",["२८८ जागा, त्यांत SC २९ व ST २५ आरक्षित","२८८ जागा, आरक्षण नाही","३०० जागा, SC २९ आरक्षित","२८८ जागा, ST २९ व SC २५ आरक्षित"],0,"विधानसभा २८८; अनुसूचित जाती २९, अनुसूचित जमाती २५ जागा आरक्षित."]]}
+];
+DEEP.forEach(function(d,i){
+  if(!CHAPTERS[i])return;
+  CHAPTERS[i].html+=d.html;
+  CHAPTERS[i].rev=CHAPTERS[i].rev.concat(d.rev);
+  CHAPTERS[i].q=CHAPTERS[i].q.concat(d.q);
+});
+
+var PYQ=[
+["केंद्र व राज्यांमधील अधिकार विभागणी कोणत्या अनुसूचीशी संबंधित आहे?",["आठवी","सातवी","चौथी","अकरावी"],1,"सातव्या अनुसूचीत संघ, राज्य व समवर्ती याद्या आहेत.","गट-क पूर्वपरीक्षा २०२४"],
+["डॉ. आंबेडकरांनी कोणत्या कलमाला ‘हृदय व आत्मा’ म्हटले?",["कलम २१","कलम १९","कलम १४","कलम ३२"],3,"कलम ३२ — घटनात्मक उपायांचा हक्क.","गट-क पूर्वपरीक्षा २०२४"],
+["सरनाम्यात ‘समाजवादी’ व ‘धर्मनिरपेक्षता’ कोणत्या दुरुस्तीने आले?",["४२ वी","४४ वी","५२ वी","७३ वी"],0,"४२ वी घटनादुरुस्ती, १९७६.","गट-क पूर्वपरीक्षा २०२४"],
+["एकाच व्यक्तीची दोन राज्यांसाठी राज्यपाल म्हणून नियुक्ती कोणत्या दुरुस्तीने शक्य झाली?",["४२ वी","४४ वी","७ वी","५२ वी"],2,"७ वी घटनादुरुस्ती, १९५६.","गट-क पूर्वपरीक्षा २०२४"],
+["परमानंद कटारा विरुद्ध भारत सरकार हे प्रकरण कशाशी संबंधित आहे?",["शिक्षणाचा हक्क","आपत्कालीन वैद्यकीय उपचार","मालमत्तेचा हक्क","मतदानाचा हक्क"],1,"अपघातग्रस्ताला तातडीचा वैद्यकीय उपचार मिळणे हा कलम २१ अंतर्गत हक्क आहे.","गट-क पूर्वपरीक्षा २०२४"],
+["विधानसभेच्या रचनेची तरतूद कोणत्या कलमात आहे?",["कलम १६८","कलम १७१","कलम १७०","कलम १७३"],2,"कलम १७० विधानसभा, कलम १७१ विधानपरिषद.","गट-क पूर्वपरीक्षा २०२४"],
+["दरवर्षी २४ एप्रिल हा दिवस कोणता म्हणून साजरा होतो?",["संविधान दिन","राष्ट्रीय पंचायत राज दिन","महाराष्ट्र दिन","मतदार दिन"],1,"७३ वी दुरुस्ती २४ एप्रिल १९९३ पासून अंमलात आली.","गट-ब+क पूर्वपरीक्षा २०२३"],
+["मतदाराचे वय २१ वरून १८ कोणत्या दुरुस्तीने केले?",["४४ वी","४१ वी","७३ वी","६१ वी"],3,"६१ वी घटनादुरुस्ती, १९८८.","गट-ब+क पूर्वपरीक्षा २०२३"],
+["मार्गदर्शक तत्त्वांचा कलम क्रमांकानुसार चढता क्रम कोणता? (अ) पर्यावरण (ब) सार्वजनिक आरोग्य (क) SC/ST हितरक्षण (ड) समान नागरी संहिता",["(ड),(क),(ब),(अ)","(अ),(ब),(क),(ड)","(क),(ड),(अ),(ब)","(ब),(अ),(ड),(क)"],0,"समान नागरी संहिता ४४, SC/ST हितरक्षण ४६, आरोग्य ४७, पर्यावरण ४८अ.","गट-ब+क पूर्वपरीक्षा २०२३"],
+["भारताच्या अधिकृत भाषांची यादी कोणत्या अनुसूचीत आहे?",["सातवी","आठवी","चौथी","दहावी"],1,"आठव्या अनुसूचीत २२ भाषा आहेत.","गट-क पूर्वपरीक्षा २०२५"],
+["४४ व्या दुरुस्तीने मूलभूत हक्कांतून काय वगळले?",["शिक्षणाचा हक्क","धार्मिक स्वातंत्र्य","मालमत्तेचा हक्क","समानतेचा हक्क"],2,"मालमत्तेचा हक्क काढून कलम ३००अ मध्ये कायदेशीर हक्क केला.","गट-क पूर्वपरीक्षा २०२५"],
+["राज्याची कार्यकारी सत्ता राज्यपालांकडे कोणत्या कलमानुसार असते?",["कलम १५३","कलम १५५","कलम १६३","कलम १५४"],3,"कलम १५४ — राज्याची कार्यकारी सत्ता राज्यपालांकडे.","गट-क पूर्वपरीक्षा २०२५"],
+["राष्ट्रपती पदाची पात्रता कोणत्या कलमात आहे व महाभियोगाबाबत बरोबर विधान कोणते?",["पात्रता कलम ५८; घटनेचे उल्लंघन केल्यास महाभियोग","पात्रता कलम ५४; महाभियोग फक्त लोकसभेत","पात्रता कलम ६१; महाभियोग राज्यसभेतच","पात्रता कलम ५६; महाभियोग नाही"],0,"कलम ५८ पात्रता; कलम ६१ महाभियोग — दोन्ही विधाने बरोबर.","गट-क पूर्वपरीक्षा २०२४"],
+["सर्वोच्च न्यायालयातील न्यायाधीशांची संख्या कोण वाढवू शकते?",["राष्ट्रपती","संसद कायद्याने","सरन्यायाधीश","कायदा आयोग"],1,"कलम १२४ नुसार संसद कायदा करून न्यायाधीश संख्या ठरवते.","गट-क पूर्वपरीक्षा २०२४"],
+["योग्य जोड्या जुळवा: कलम १४, १५, १६, १७ — अनुक्रमे कोणते हक्क?",["समानता, भेदभाव बंदी, नोकरीत समान संधी, अस्पृश्यता निर्मूलन","भेदभाव बंदी, समानता, अस्पृश्यता, नोकरी","नोकरी, अस्पृश्यता, समानता, भेदभाव","अस्पृश्यता, नोकरी, भेदभाव, समानता"],0,"१४ समानता · १५ भेदभाव बंदी · १६ नोकरीत संधी · १७ अस्पृश्यता निर्मूलन.","गट-क पूर्वपरीक्षा २०२४"],
+["७३ व्या व ७४ व्या दुरुस्तीबाबत बरोबर विधान कोणते?",["७३ वी पंचायत भाग ९; ७४ वी नगरपालिका भाग ९-अ — दोन्ही बरोबर","फक्त ७३ वी बरोबर","फक्त ७४ वी बरोबर","दोन्ही चूक"],0,"दोन्ही विधाने बरोबर आहेत.","गट-क पूर्वपरीक्षा २०२४"],
+["पोलीस पाटलांची नेमणूक करण्याचा अधिकार कोणाला आहे?",["पोलीस अधीक्षक","जिल्हाधिकारी","तहसीलदार","सरपंच"],1,"महाराष्ट्र ग्राम पोलीस अधिनियम १८६७ नुसार जिल्हाधिकारी नेमणूक करतात.","गट-क पूर्वपरीक्षा २०२५"],
+["ग्रामसभेचा अध्यक्ष कोण असतो?",["ग्रामसेवक","सरपंच","तलाठी","पोलीस पाटील"],1,"ग्रामसभेचे अध्यक्षस्थान सरपंच भूषवतात.","गट-क पूर्वपरीक्षा २०२५"],
+["अयोग्य कथन ओळखा: (i) एच. व्ही. आर. अय्यंगार संविधान सभेचे मुख्य आरेखक होते (ii) एस. एन. मुखर्जी सचिव होते (iii) प्रेम बिहारी रायझादा सुलेखनकार होते",["फक्त (i) अयोग्य","फक्त (ii) अयोग्य","(i) व (ii) अयोग्य","(iii) अयोग्य"],2,"अय्यंगार सचिव व मुखर्जी मुख्य आरेखक होते; रायझादा सुलेखनकार बरोबर.","गट-क पूर्वपरीक्षा २०२५"],
+["लहान शहराच्या प्रशासनासाठी कोणती संस्था असते?",["महानगरपालिका","नगरपरिषद","ग्रामपंचायत","जिल्हा परिषद"],1,"लहान शहरासाठी नगरपरिषद (नगरपालिका) असते.","गट-क पूर्वपरीक्षा २०२५"],
+["लहान शहराच्या प्रशासनासाठी स्थापन होणारी नगर क्षेत्र समिती कशी असू शकते?",["फक्त पूर्णपणे निवडलेली","फक्त पूर्णपणे नामनिर्देशित","पूर्णपणे निवडलेली, पूर्णपणे नामनिर्देशित किंवा अंशतः दोन्ही","फक्त राज्यपाल नियुक्त"],2,"नगर क्षेत्र समिती तिन्ही प्रकारची असू शकते.","गट-क पूर्वपरीक्षा २०२५"],
+["केंद्र व राज्यांच्या समवर्ती सूचीला ‘संधिप्रकाश क्षेत्र (Twilight Zone)’ असे कोण संबोधतात?",["लास्की","प्रा. एम. व्ही. पायली","जेनिंग्ज","ऑस्टिन"],1,"प्रा. एम. व्ही. पायली यांनी समवर्ती सूचीचे वर्णन असे केले.","गट-क पूर्वपरीक्षा २०२५"],
+["त्रिस्तरीय पंचायत राज व्यवस्थेची शिफारस कोणत्या समितीने केली?",["अशोक मेहता समिती","बलवंतराय मेहता समिती","सिंघवी समिती","सरकारिया आयोग"],1,"बलवंतराय मेहता समितीने (१९५७) त्रिस्तरीय व्यवस्था सुचवली.","गट-क पूर्वपरीक्षा २०२५"],
+["प्रतिबंधात्मक स्थानबद्धतेची तरतूद कोणत्या कलमात आहे?",["कलम १९","कलम २०","कलम २१","कलम २२"],3,"कलम २२ मध्ये अटक व प्रतिबंधात्मक स्थानबद्धतेबाबत संरक्षण आहे.","गट-क पूर्वपरीक्षा २०२५"],
+["लक्षद्वीप कोणत्या उच्च न्यायालयाच्या अधिकारक्षेत्रात येते?",["मुंबई","केरळ","मद्रास","कर्नाटक"],1,"लक्षद्वीप केरळ उच्च न्यायालयाच्या अधिकारक्षेत्रात आहे.","गट-क पूर्वपरीक्षा २०२५"],
+["खालीलपैकी कोणत्या राज्यांत विधानपरिषद नाही? (i) बिहार (ii) कर्नाटक (iii) केरळ (iv) राजस्थान",["फक्त (i) व (ii)","फक्त (iii) व (iv)","फक्त (i) व (iii)","सर्वांत आहे"],1,"केरळ व राजस्थानमध्ये विधानपरिषद नाही; बिहार व कर्नाटकमध्ये आहे.","गट-ब+क पूर्वपरीक्षा २०२३"],
+["जोड्या जुळवा: (अ) ६१ वी दुरुस्ती (ब) ४४ वी दुरुस्ती (क) ४१ वी दुरुस्ती (ड) ७३ वी दुरुस्ती — (i) राज्य लोकसेवा आयोग निवृत्ती वय ६२ (ii) त्रिस्तरीय पंचायत राज (iii) मतदान वय १८ (iv) मालमत्ता हक्क वगळला",["अ-iv, ब-iii, क-i, ड-ii","अ-iii, ब-iv, क-i, ड-ii","अ-ii, ब-i, क-iv, ड-iii","अ-iv, ब-i, क-iii, ड-ii"],1,"६१ वी–मतदान वय, ४४ वी–मालमत्ता हक्क, ४१ वी–निवृत्ती वय ६२, ७३ वी–पंचायत राज.","गट-ब+क पूर्वपरीक्षा २०२३"],
+["सरपंचाच्या अधिकार-कर्तव्यांबाबत बरोबर विधाने कोणती? (i) ग्रामसभेच्या ठरावांची अंमलबजावणी (ii) ग्रामपंचायत मालमत्तेचे संरक्षण (iii) प्राथमिक शाळांवर देखरेख",["फक्त (i)","फक्त (i) व (ii)","तिन्ही बरोबर","फक्त (iii)"],2,"तिन्ही सरपंचाची कर्तव्ये आहेत.","गट-ब+क पूर्वपरीक्षा २०२३"],
+["महाधिवक्त्याबाबत असत्य विधान कोणते?",["नियुक्ती राज्यपाल करतात","ते राज्य विधिमंडळात बोलू शकतात","ते विधिमंडळात मतदान करू शकतात","त्यांचा कार्यकाळ राज्यपालांच्या मर्जीपर्यंत असतो"],2,"महाधिवक्त्यांना बोलण्याचा हक्क आहे, मतदानाचा नाही (कलम १६५).","गट-ब+क पूर्वपरीक्षा २०२३"],
+["उच्च न्यायालयाबाबत बरोबर नसलेले विधान कोणते?",["न्यायाधीशांचे निवृत्ती वय ६२ आहे","कलम २२६ नुसार रिट देता येतो","न्यायाधीशांची नियुक्ती राज्यपाल करतात","न्यायाधीशांची बदली राष्ट्रपती करू शकतात"],2,"उच्च न्यायालय न्यायाधीशांची नियुक्ती राष्ट्रपती करतात (कलम २१७).","गट-ब+क पूर्वपरीक्षा २०२३"],
+["संविधान सभेच्या कार्यपद्धती नियम समितीचे अध्यक्ष कोण होते?",["पंडित नेहरू","सरदार पटेल","डॉ. राजेंद्र प्रसाद","डॉ. आंबेडकर"],2,"कार्यपद्धती नियम समिती व संचालन समितीचे अध्यक्ष डॉ. राजेंद्र प्रसाद होते.","गट-ब+क पूर्वपरीक्षा २०२३"],
+["सरकारिया आयोगाबाबत बरोबर विधान कोणते?",["तो केंद्र–राज्य संबंधांचा अभ्यास करण्यासाठी होता","तो पंचायत राजसाठी होता","त्याचे अध्यक्ष अशोक मेहता होते","तो निवडणूक सुधारणांसाठी होता"],0,"सरकारिया आयोग (१९८३) केंद्र–राज्य संबंधांसाठी होता; अध्यक्ष रंजितसिंग सरकारिया.","गट-ब+क पूर्वपरीक्षा २०२३"]
+
+];
+</script>
+<script>
+var MR=["०","१","२","३","४","५","६","७","८","९"];
+function mr(n){return String(n).split("").map(function(c){return MR[c]||c}).join("")}
+var KEYS=["अ","ब","क","ड"];
+function burst(emojis){
+  var box=document.getElementById("burst");box.innerHTML="";
+  for(var i=0;i<26;i++){var s=document.createElement("span");s.textContent=emojis[i%emojis.length];
+    s.style.left=(Math.random()*96)+"vw";s.style.top=(-4-Math.random()*10)+"vh";
+    s.style.animationDelay=(Math.random()*0.35)+"s";s.style.fontSize=(22+Math.random()*22)+"px";
+    box.appendChild(s);}
+  setTimeout(function(){box.innerHTML=""},2200);
+}
+function streakMsg(n){
+  if(n>=5)return "🏆 Outstanding! सलग "+mr(n)+" बरोबर!";
+  if(n===4)return "🔥 Superb! सलग ४ बरोबर!";
+  if(n===3)return "🌟 Excellent! सलग ३ बरोबर!";
+  if(n===2)return "👍 Good! सलग २ बरोबर!";
+  return "";
+}
+/* Generic quiz engine: questions = [q, options, ansIndex, explanation, tag?] */
+function makeQuiz(el,rawQuestions,title,opts){
+  opts=opts||{};
+  /* Rotate options so the correct answer cycles evenly through अ/ब/क/ड */
+  var questions=rawQuestions.map(function(q,i){
+    var target=i%4,shift=(target-q[2]+4)%4,opts=q[1].map(function(_,j){return q[1][(j-shift+4)%4]});
+    return [q[0],opts,target,q[3],q[4]];
+  });
+  var idx=0,answers=new Array(questions.length).fill(-1),streak=0,bestStreak=0;
+  var timeLeft=opts.timer||0,timerId=null,finished=false;
+  function fmt(sec){sec=Math.max(0,sec);return mr(Math.floor(sec/60))+":"+mr(String(sec%60).padStart(2,"0"))}
+  function startTimer(){if(!opts.timer)return;clearInterval(timerId);timerId=setInterval(function(){timeLeft--;var t=el.querySelector(".timer");if(t)t.textContent=fmt(timeLeft);if(timeLeft<=0){clearInterval(timerId);finished=true;render();showResult();}},1000)}
+  function showResult(){
+    clearInterval(timerId);
+    var c=score(),w=0;answers.forEach(function(a,i){if(a>=0&&a!==questions[i][2])w++});
+    var net=opts.neg?c-w*0.25:c,frac=net/questions.length;
+    var msg=frac>=0.95?"🏆 Outstanding! उत्कृष्ट!":frac>=0.75?"🌟 Excellent! खूप छान!":frac>=0.5?"👍 Good! आणखी थोडी उजळणी करा.":"📖 नोट्स पुन्हा वाचून चाचणी द्या — जमेल!";
+    var r=el.querySelector(".result");if(!r)return;
+    var line="बरोबर: <b>"+mr(c)+"</b> · चूक: <b>"+mr(w)+"</b>";
+    if(opts.neg)line+=" · निव्वळ गुण (¼ वजा करून): <b>"+mr(net.toFixed(2).replace(/\.00$/,""))+" / "+mr(questions.length)+"</b>";
+    else line+=" · गुण: <b>"+mr(c)+" / "+mr(questions.length)+"</b>";
+    line+=" · सर्वोत्तम streak: "+mr(bestStreak);
+    r.innerHTML='<div class="feed show ok"><div class="big">'+msg+'</div><p style="margin:.3em 0 0">'+line+'</p></div>';
+    if(frac>=0.5)burst(["🎉","🏆","⭐","🎊","✅"]);
+  }
+  function score(){var s=0;answers.forEach(function(a,i){if(a===questions[i][2])s++});return s}
+  function render(){
+    var q=questions[idx],done=answers[idx]>=0,lock=done||finished;
+    var h='<div class="quiz"><div class="qprog"><b>'+title+'</b><span class="muted">प्रश्न '+mr(idx+1)+' / '+mr(questions.length)+' · गुण '+mr(score())+(opts.timer?' · ⏱️ <span class="timer">'+fmt(timeLeft)+'</span>':"")+'</span></div>';
+    h+='<div class="bar"><i style="width:'+((idx+1)/questions.length*100)+'%"></i></div>';
+    if(q[4])h+='<span class="chip">🏛️ '+q[4]+'</span>';
+    h+='<p class="qtext">'+q[0]+'</p><div class="opts">';
+    q[1].forEach(function(o,i){
+      var cls="opt";if(lock&&i===q[2])cls+=" correct";if(done&&i===answers[idx]&&i!==q[2])cls+=" wrong";
+      h+='<button class="'+cls+'" data-i="'+i+'" '+(lock?"disabled":"")+'><span class="k">'+KEYS[i]+'</span><span>'+o+'</span>'+(lock&&i===q[2]?" ✅":"")+(done&&i===answers[idx]&&i!==q[2]?" ❌":"")+'</button>';
+    });
+    h+='</div>';
+    if(done){
+      var ok=answers[idx]===q[2];
+      h+='<div class="feed show '+(ok?"ok":"no")+'"><div class="big">'+(ok?"🎉✅ बरोबर!":"😞❌ चूक! बरोबर उत्तर: "+KEYS[q[2]])+'</div>';
+      if(ok&&streakMsg(streak))h+='<div class="streak">'+streakMsg(streak)+'</div>';
+      h+='<p style="margin:.4em 0 0">'+q[3]+'</p></div>';
+    }
+    h+='<div class="qnav"><button data-act="prev" '+(idx===0?"disabled":"")+'>← मागील प्रश्न</button>';
+    if(idx<questions.length-1)h+='<button class="primary" data-act="next">पुढील प्रश्न →</button>';
+    else if(answers.every(function(a){return a>=0}))h+='<button class="primary" data-act="result">निकाल पाहा 🏁</button>';
+    h+='<button data-act="restart">↺ पुन्हा सुरू</button></div><div class="result"></div></div>';
+    el.innerHTML=h;
+    el.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+      var i=+b.dataset.i;answers[idx]=i;
+      if(i===q[2]){streak++;if(streak>bestStreak)bestStreak=streak;burst(["🎉","✅","😊","⭐","🎊"]);}
+      else{streak=0;burst(["😞","❌"]);}
+      render();
+    }});
+    el.querySelectorAll(".qnav button").forEach(function(b){b.onclick=function(){
+      var a=b.dataset.act;
+      if(a==="prev"&&idx>0)idx--;
+      if(a==="next"&&idx<questions.length-1)idx++;
+      if(a==="restart"){idx=0;answers=new Array(questions.length).fill(-1);streak=0;bestStreak=0;finished=false;timeLeft=opts.timer||0;startTimer();}
+      render();
+      if(a==="result")showResult();
+    }});
+  }
+  render();startTimer();
+}
+/* Chapter grid + view */
+var grid=document.getElementById("chgrid"),view=document.getElementById("chapterView");
+CHAPTERS.forEach(function(c,i){
+  var b=document.createElement("button");b.className="chbtn";
+  b.innerHTML='<span class="no">'+mr(i+1)+'</span><span><b>'+c.t+'</b><span>'+c.sub+' · '+mr(c.q.length)+' प्रश्न</span></span>';
+  b.onclick=function(){openChapter(i)};
+  grid.appendChild(b);
+});
+document.getElementById("chSearch").addEventListener("input",function(e){
+  var v=e.target.value.trim();
+  grid.querySelectorAll(".chbtn").forEach(function(b){b.style.display=(!v||b.textContent.indexOf(v)>=0)?"":"none"});
+});
+function openChapter(i){
+  var c=CHAPTERS[i];
+  var h='<div class="card"><button class="backbtn" id="backBtn">← सर्व प्रकरणे</button>';
+  h+='<h2 style="margin-top:14px">प्रकरण '+mr(i+1)+' — '+c.t+'</h2><p class="muted small">'+c.sub+'</p>'+c.html;
+  h+='<div class="rev"><h3>⚡ एक-ओळ उजळणी</h3><ul>'+c.rev.map(function(r){return "<li>"+r+"</li>"}).join("")+'</ul></div>';
+  h+='<div id="chQuiz"></div>';
+  h+='<div class="qnav">';
+  if(i>0)h+='<button id="prevCh">← मागील प्रकरण</button>';
+  if(i<CHAPTERS.length-1)h+='<button class="primary" id="nextCh">पुढील प्रकरण →</button>';
+  h+='</div></div>';
+  view.innerHTML=h;
+  makeQuiz(document.getElementById("chQuiz"),c.q,"✍️ प्रकरण "+mr(i+1)+" चाचणी");
+  document.getElementById("backBtn").onclick=function(){view.innerHTML="";grid.scrollIntoView({behavior:"smooth"})};
+  var p=document.getElementById("prevCh"),n=document.getElementById("nextCh");
+  if(p)p.onclick=function(){openChapter(i-1);view.scrollIntoView({behavior:"smooth"})};
+  if(n)n.onclick=function(){openChapter(i+1);view.scrollIntoView({behavior:"smooth"})};
+  view.scrollIntoView({behavior:"smooth"});
+}
+/* PYQ quiz */
+makeQuiz(document.getElementById("pyqQuiz"),PYQ,"🏛️ PYQ चाचणी (२०२३–२०२५)");
+/* Mock test: सर्व प्रकरणांतील कठीण प्रश्न, २५ प्रश्न / १५ मिनिटे / ¼ वजा */
+var mockQ=[];
+CHAPTERS.forEach(function(c,i){var q=c.q[c.q.length-4+(i%4)].slice();q[4]="प्रकरण "+mr(i+1)+" — "+c.t;mockQ.push(q);});
+[1,3,5,7,9,11,13,15,0].forEach(function(i){var c=CHAPTERS[i],q=c.q[c.q.length-4+((i+2)%4)].slice();q[4]="प्रकरण "+mr(i+1)+" — "+c.t;mockQ.push(q);});
+document.getElementById("mockStart").onclick=function(){makeQuiz(document.getElementById("mockQuiz"),mockQ,"⏱️ Mock Test",{neg:true,timer:900});};
+/* Tabs */
+document.querySelectorAll("nav.tabs button").forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll("nav.tabs button").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");
+    ["chapters","syllabus","pyq","mock","limits"].forEach(function(t){
+      document.getElementById("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab);
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+});
+</script>
+<footer class="site-footer">
+  <div class="f-brand"><img src="../logo.svg" alt="" width="32" height="32">MPSC Career Hub</div>
+  <div>राज्यसेवा · गट-ब · गट-क — मराठीत, पूर्ण मोफत</div>
+  <nav aria-label="इतर दुवे">
+    <a href="../about.html">आमच्याबद्दल · संपर्क</a>
+    <a href="https://maharashtra-job-yojana.blogspot.com/" target="_blank" rel="noopener">महाराष्ट्र जॉब योजना ब्लॉग</a>
+    <a href="https://t.me/maharashtrajobyojana" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://youtube.com/@aitihasik-o7n" target="_blank" rel="noopener">YouTube — इतिहास</a>
+    <a href="https://www.youtube.com/@TechSutraAIHindi" target="_blank" rel="noopener">YouTube — TechSutra AI</a>
+    <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग</a>
+    <a href="../privacy.html">गोपनीयता धोरण</a>
+  </nav>
+  <p class="f-small">ही वेबसाइट महाराष्ट्र लोकसेवा आयोगाशी संलग्न नाही. अधिकृत माहितीसाठी mpsc.gov.in पहा.</p>
+</footer>
+<nav class="bottomnav" aria-label="मोबाईल विभाग">
+<a href="../index.html"><span class="ic" aria-hidden="true">🏠</span>मुख्य</a>
+<a href="../abhyaskram.html"><span class="ic" aria-hidden="true">📘</span>अभ्यासक्रम</a>
+<a class="b-notes" href="./" aria-current="page"><span class="ic" aria-hidden="true">📗</span>नोट्स</a>
+<a href="../quiz.html"><span class="ic" aria-hidden="true">✍️</span>प्रश्नसराव</a>
+</nav>
+<script>
+(function(){var btn=document.querySelector('.menu-btn'),panel=document.getElementById('main-menu');if(!btn||!panel)return;
+function close(){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+btn.addEventListener('click',function(e){e.stopPropagation();var open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');});
+document.addEventListener('click',function(e){if(!panel.contains(e.target))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
+</script>
+</body>
+</html>
