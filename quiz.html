@@ -680,6 +680,9 @@ body[data-qstep="4"] section.exam>.stage-row,body[data-qstep="4"] .subject-head{
 body[data-qstep="4"] section.exam .quiz-card{display:none!important}
 body[data-qstep="4"] section.exam .quiz-card.qw-card-on{display:block!important}
 body[data-qstep="4"] section.exam .quiz-card.qw-card-on .quiz-mount{display:block!important}
+body[data-qstep="4"] section.exam .quiz-card.qw-card-on .quiz-mount .small,
+body[data-qstep="4"] .qw-loading{display:block!important}
+.qw-loading{font-size:17px;font-weight:700;padding:18px 6px;text-align:center}
 body[data-qstep="4"] section.exam .quiz-card.qw-card-on{cursor:default}
 body[data-qstep="4"] .tappa-label,body[data-qstep="4"] .tappa-row{display:none!important}
 body[data-qstep="2"] .mpsc-updated,body[data-qstep="3"] .mpsc-updated,body[data-qstep="4"] .mpsc-updated,
@@ -1616,32 +1619,45 @@ window.__fxStreak=function(mount,streak){
 })();
 </script>
 <script>
-/* Lazy-load subject quiz data (~9.4 MB) only when a subject quiz is opened */
+/* Lazy-load subject quiz data (~9.4 MB) — parallel, cache-busted, errors visible with retry */
 (function(){
   var loading=false, done=false;
-  function loadParts(){
-    if(done||loading) return; loading=true;
+  var VER='20261220-5';
+  function showMsg(html){
     document.querySelectorAll('[data-subject-mount]').forEach(function(m){
-      if(!m.innerHTML.trim()) m.innerHTML='<p class="small" role="status">प्रश्न लोड होत आहेत… थोडा वेळ थांबा.</p>';
+      if(!window.MPSC_openSubject) m.innerHTML=html;
     });
+  }
+  function fail(){
+    loading=false; done=false; window.__QP=null;
+    showMsg('<p class="qw-loading" role="alert">प्रश्न लोड झाले नाहीत. इंटरनेट तपासा आणि <button type="button" class="qbtn" onclick="window.MPSC_loadSubjectQuiz(true)">पुन्हा प्रयत्न करा</button></p>');
+  }
+  function loadParts(force){
+    if(done&&window.MPSC_openSubject) return;
+    if(loading&&!force) return;
+    loading=true; done=false; window.__QP=[];
+    showMsg('<p class="qw-loading" role="status">प्रश्न लोड होत आहेत… इंटरनेट मंद असल्यास थोडा वेळ लागू शकतो. कृपया थांबा.</p>');
     var files=['quiz-part-1.js','quiz-part-2.js','quiz-part-3.js','quiz-part-4.js'];
-    (function next(i){
-      if(i>=files.length){
-        try{ eval(window.__QP.join('')); }catch(e){}
-        window.__QP=null; done=true; loading=false; return;
-      }
-      var sc=document.createElement('script'); sc.src=files[i];
-      sc.onload=function(){next(i+1);};
-      sc.onerror=function(){ loading=false;
-        document.querySelectorAll('[data-subject-mount]').forEach(function(m){
-          m.innerHTML='<p class="small">प्रश्न लोड झाले नाहीत. इंटरनेट तपासून पुन्हा विषय उघडा.</p>';});
+    var remaining=files.length, failed=false;
+    files.forEach(function(f){
+      var sc=document.createElement('script');
+      sc.async=false; /* execution order preserved, downloads parallel */
+      sc.src=f+'?v='+VER;
+      sc.onload=function(){
+        if(failed) return;
+        if(--remaining>0) return;
+        try{ eval((window.__QP||[]).join('')); }catch(e){ fail(); return; }
+        window.__QP=null;
+        if(!window.MPSC_openSubject){ fail(); return; }
+        done=true; loading=false;
       };
+      sc.onerror=function(){ if(!failed){ failed=true; fail(); } };
       document.body.appendChild(sc);
-    })(0);
+    });
   }
   window.MPSC_loadSubjectQuiz=loadParts;
   document.addEventListener('click',function(e){
-    if(e.target.closest('.subject-card,[data-stage-subj]')) loadParts();
+    if(e.target.closest('.subject-card,[data-stage-subj],.exam-tab')) loadParts();
   },true);
   if((location.hash||'').indexOf('#subject-block-')===0) loadParts();
 })();
@@ -1723,24 +1739,30 @@ window.__fxStreak=function(mount,streak){
     if(start)start.click();
   }
   function startSubject(read){
+    if(window.MPSC_loadSubjectQuiz)window.MPSC_loadSubjectQuiz();
     var c0=card();
     if(c0&&!window.MPSC_openSubject){
       var m0=c0.querySelector('[data-subject-mount]');
-      if(m0)m0.innerHTML='<p class="small" role="status">प्रश्न लोड होत आहेत… इंटरनेट मंद असल्यास थोडा वेळ लागू शकतो. कृपया थांबा.</p>';
+      if(m0)m0.innerHTML='<p class="qw-loading" role="status">प्रश्न लोड होत आहेत… इंटरनेट मंद असल्यास थोडा वेळ लागू शकतो. कृपया थांबा.</p>';
     }
     var tries=0;
     (function wait(){
       if(window.MPSC_openSubject){
         if(read){window.MPSC_readSubject(state.subject);return;}
         window.MPSC_openSubject(state.subject,state.stage);
-        var c=card();
-        var start=c?c.querySelector('[data-sact="start"]'):null;
-        if(start)start.click();
+        var n=0;
+        (function ensure(){
+          var c=card(); if(!c)return;
+          if(c.querySelector('.qtext'))return;
+          var start=c.querySelector('[data-sact="start"],[data-sact="open"]');
+          if(start){start.click();return;}
+          if(++n<20)setTimeout(ensure,300);
+        })();
         return;
       }
-      if(++tries<120)setTimeout(wait,300);
+      if(++tries<600)setTimeout(wait,300);
       else{var c1=card();var m1=c1?c1.querySelector('[data-subject-mount]'):null;
-        if(m1)m1.innerHTML='<p class="small">प्रश्न लोड झाले नाहीत. इंटरनेट तपासा आणि <button type="button" class="qbtn" onclick="location.reload()">पुन्हा प्रयत्न करा</button></p>';}
+        if(m1)m1.innerHTML='<p class="qw-loading" role="alert">प्रश्न लोड झाले नाहीत. इंटरनेट तपासा आणि <button type="button" class="qbtn" onclick="location.reload()">पुन्हा प्रयत्न करा</button></p>';}
     })();
   }
   document.querySelectorAll('[data-qw-stage]').forEach(function(b){
@@ -1836,6 +1858,6 @@ window.__fxStreak=function(mount,streak){
   scan();
 })();
 </script>
-<script src="site.js?v=20261220-3" defer></script>
+<script src="site.js?v=20261220-5" defer></script>
 </body>
 </html>
