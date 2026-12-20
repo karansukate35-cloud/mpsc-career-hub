@@ -17,7 +17,7 @@
 <title>प्रश्नसराव क्विझ — राज्यसेवा, गट-ब, गट-क | MPSC Career Hub</title>
 <meta name="description" content="MPSC राज्यसेवा, गट-ब आणि गट-क साठी टप्प्यानुसार व विषयानुसार सराव क्विझ मराठीत, स्पष्टीकरणासह, पूर्ण मोफत." />
 <meta name="theme-color" content="#0b2c4a" />
-<link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/" />
+<link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/quiz.html" />
 <!-- Open Graph / WhatsApp / Facebook link preview -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MPSC Career Hub" />
@@ -651,6 +651,8 @@ h1,h2,h3,.qs-title,.qtext{letter-spacing:-.01em}
 .daily-q button{background:#e8760a;color:#fff;border:0;border-radius:11px;padding:11px 20px;font:inherit;font-weight:800;cursor:pointer;min-height:48px}
 .daily-q .dq-links{margin:12px 0 0;font-size:15px}
 </style>
+<link rel="manifest" href="manifest.webmanifest" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "प्रश्नसराव क्विझ — राज्यसेवा, गट-ब, गट-क | MPSC Career Hub", "url": "https://karansukate35-cloud.github.io/mpsc-career-hub/quiz.html", "inLanguage": "mr", "description": "MPSC राज्यसेवा, गट-ब आणि गट-क साठी टप्प्यानुसार व विषयानुसार सराव क्विझ मराठीत, स्पष्टीकरणासह, पूर्ण मोफत.", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "MPSC Career Hub", "url": "https://karansukate35-cloud.github.io/mpsc-career-hub/"}}</script>
 </head>
 <body>
 <div class="wrap">
@@ -1525,6 +1527,7 @@ window.__fxStreak=function(mount,streak){
             if(st.best[st.stage] === undefined || st.score > st.best[st.stage]) st.best[st.stage] = st.score;
           } else { saveHist(st); st.idx++; restoreHist(st); }
         }
+        saveProgress(key);
         renderQuiz(key);
       });
     });
@@ -1549,22 +1552,61 @@ window.__fxStreak=function(mount,streak){
         st.fx = (st.picked === st.queue[st.idx].a) ? 'right' : 'wrong';
         if(st.picked === st.queue[st.idx].a){ st.score++; st.streak++; st.fxStreak = st.streak; }
         else { st.streak = 0; st.fxStreak = 0; }
+        saveProgress(key);
         renderQuiz(key);
       });
     });
   }
 
+  function saveProgress(key){
+    try{ var st=quizState[key];
+      localStorage.setItem('mpsc-quiz-'+key, JSON.stringify({best:st.best,totalScore:st.totalScore,totalQ:st.totalQ,totalRounds:st.totalRounds,totalSkipped:st.totalSkipped,streak:st.streak,stage:st.stage}));
+    }catch(e){}
+  }
+  window.MPSC_saveQuizProgress=saveProgress;
   Object.keys(QUIZZES).forEach(function(key){
     quizState[key] = { stage:0, idx:0, score:0, skipped:0, answered:false, picked:-1, started:false, finished:false, best:{}, round:0, totalScore:0, totalQ:0, totalRounds:0, totalSkipped:0, seen:{}, queue:[], hist:[], skippedQ:false, fx:null, streak:0, fxStreak:0 };
+    try{ var saved=JSON.parse(localStorage.getItem('mpsc-quiz-'+key)||'null');
+      if(saved){ var st=quizState[key];
+        st.best=saved.best||{}; st.totalScore=saved.totalScore||0; st.totalQ=saved.totalQ||0;
+        st.totalRounds=saved.totalRounds||0; st.totalSkipped=saved.totalSkipped||0;
+        st.streak=saved.streak||0; if(saved.stage>=0&&saved.stage<QUIZZES[key].stages.length) st.stage=saved.stage;
+      } }catch(e){}
     renderQuiz(key);
   });
 })();
 </script>
-<script src="quiz-part-1.js"></script>
-<script src="quiz-part-2.js"></script>
-<script src="quiz-part-3.js"></script>
-<script src="quiz-part-4.js"></script>
-<script>eval(window.__QP.join(''));window.__QP=null;</script>
+<script>
+/* Lazy-load subject quiz data (~9.4 MB) only when a subject quiz is opened */
+(function(){
+  var loading=false, done=false;
+  function loadParts(){
+    if(done||loading) return; loading=true;
+    document.querySelectorAll('[data-subject-mount]').forEach(function(m){
+      if(!m.innerHTML.trim()) m.innerHTML='<p class="small" role="status">प्रश्न लोड होत आहेत… थोडा वेळ थांबा.</p>';
+    });
+    var files=['quiz-part-1.js','quiz-part-2.js','quiz-part-3.js','quiz-part-4.js'];
+    (function next(i){
+      if(i>=files.length){
+        try{ eval(window.__QP.join('')); }catch(e){}
+        window.__QP=null; done=true; loading=false; return;
+      }
+      var sc=document.createElement('script'); sc.src=files[i];
+      sc.onload=function(){next(i+1);};
+      sc.onerror=function(){ loading=false;
+        document.querySelectorAll('[data-subject-mount]').forEach(function(m){
+          m.innerHTML='<p class="small">प्रश्न लोड झाले नाहीत. इंटरनेट तपासून पुन्हा विषय उघडा.</p>';});
+      };
+      document.body.appendChild(sc);
+    })(0);
+  }
+  window.MPSC_loadSubjectQuiz=loadParts;
+  document.addEventListener('click',function(e){
+    if(e.target.closest('.subject-card,[data-stage-subj]')) loadParts();
+  },true);
+  if((location.hash||'').indexOf('#subject-block-')===0) loadParts();
+})();
+</script>
 
 <script>
 (function(){
@@ -1674,5 +1716,6 @@ window.__fxStreak=function(mount,streak){
 <a class="b-notes" href="notes/"><span class="ic" aria-hidden="true">📗</span>नोट्स</a>
 <a class="b-quiz" href="quiz.html" aria-current="page"><span class="ic" aria-hidden="true">✍️</span>प्रश्नसराव</a>
 </nav>
+<script src="site.js" defer></script>
 </body>
 </html>
