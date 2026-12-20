@@ -475,10 +475,10 @@
   function buildUI(){
     if(document.getElementById('mpsc-lang-wrap')) return;
     var wrap=document.createElement('span'); wrap.id='mpsc-lang-wrap';
-    wrap.style.cssText='display:flex;align-items:center;gap:8px;margin:10px 0;padding:10px;border:1px solid #e3e0d4;border-radius:12px;background:#fff7ed';
+    wrap.style.cssText='display:inline-flex;align-items:center;flex:0 0 auto;margin-left:auto';
     var sel=document.createElement('select'); sel.id='mpsc-lang-select';
     sel.setAttribute('aria-label','भाषा / Language');
-    sel.style.cssText='font-size:16px;font-weight:700;padding:9px 10px;border-radius:999px;border:2px solid #ff7a1a;background:#fff;color:#0b2c4a;cursor:pointer;width:100%';
+    sel.style.cssText='font-size:14px;font-weight:700;padding:7px 8px;border-radius:999px;border:2px solid #ff7a1a;background:#fff;color:#0b2c4a;cursor:pointer;width:auto;max-width:112px;height:40px';
     [['mr','🌐 मराठी'],['en','🌐 English'],['hi','🌐 हिंदी']].forEach(function(o){
       var op=document.createElement('option'); op.value=o[0]; op.textContent=o[1]; sel.appendChild(op);
     });
@@ -489,10 +489,15 @@
       applyAll();
     });
     wrap.appendChild(sel);
-    var nav=document.querySelector('.topnav,.hubnav,.topbar');
+    var nav=document.querySelector('.topnav,.hubnav,.topbar,.pg-topbar,.np-topbar');
     var panel=document.getElementById('main-menu')||document.querySelector('.menu-panel');
-    if(panel){
-      /* भाषा बटण ☰ मेनूच्या आत — hamburger वर येणार नाही */
+    var btn=nav?nav.querySelector('.menu-btn'):null;
+    if(nav && btn){
+      /* भाषा बटण header मध्ये दिसेल, hamburger च्या आधी — overlap नाही */
+      nav.insertBefore(wrap,btn);
+    }else if(nav){
+      nav.appendChild(wrap);
+    }else if(panel){
       panel.insertBefore(wrap,panel.firstChild);
     }else if(nav && nav.parentNode){
       nav.parentNode.insertBefore(wrap,nav.nextSibling);
@@ -531,14 +536,23 @@
   }
 })();
 
-/* ===== 2026-12-21: no moving/floating navigation (Karan: menu still moved) ===== */
+/* ===== 2026-12-21: bottom nav + language RESTORED, movement fixed (Karan correction) ===== */
 (function(){
-  var st=document.createElement('style'); st.id='mpsc-no-floating-nav';
-  st.textContent='.bottomnav,.mpsc-search-btn{display:none !important}'
-    +'.topnav,.hubnav,.topbar,header{position:static !important;top:auto !important;transform:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}'
-    +'.menu-btn{position:static !important;flex:0 0 auto !important;min-width:48px !important;min-height:48px !important}'
-    +'body{padding-bottom:0 !important}';
+  var st=document.createElement('style'); st.id='mpsc-stable-nav';
+  st.textContent=
+    /* Header: static, no sticky jitter, no blur/transform */
+     '.topnav,.hubnav,.topbar,.pg-topbar,.np-topbar{position:relative !important;top:auto !important;transform:none !important;animation:none !important;transition:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;will-change:auto !important;display:flex !important;align-items:center !important;gap:8px !important;overflow:visible !important}'
+    +'.topnav .brand,.hubnav .brand,.topbar .brand,.pg-brand,.np-title{flex:1 1 auto !important;min-width:0 !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important}'
+    +'#mpsc-lang-wrap{flex:0 0 auto !important;margin-left:auto !important;position:static !important;transform:none !important}'
+    +'#mpsc-lang-select{max-width:112px !important}'
+    +'.menu-btn{position:static !important;flex:0 0 48px !important;width:48px !important;min-width:48px !important;min-height:48px !important;margin-left:0 !important;transform:none !important;animation:none !important}'
+    /* Bottom nav: restored, full-width fixed bar — cannot float/move */
+    +'@media(max-width:760px){'
+    +'body{padding-bottom:calc(78px + env(safe-area-inset-bottom)) !important}'
+    +'html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}'
+    +'.bottomnav{display:flex !important;position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;width:auto !important;max-width:none !important;margin:0 !important;transform:none !important;animation:none !important;transition:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;will-change:auto !important;z-index:90 !important;background:#ffffff !important;border:0 !important;border-top:1px solid #e3e0d4 !important;border-radius:0 !important;box-shadow:0 -2px 10px rgba(10,37,64,.12) !important;padding:6px 4px calc(6px + env(safe-area-inset-bottom)) !important}'
+    +'.bottomnav a{flex:1 1 0 !important;min-width:0 !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:2px !important;padding:6px 2px !important;border-radius:12px !important;font-size:13px !important;font-weight:800 !important;min-height:54px !important;transform:none !important;animation:none !important;transition:none !important}'
+    +'}'
+    +'@media (prefers-color-scheme:dark){@media(max-width:760px){.bottomnav{background:#14243a !important;border-top-color:#27405f !important}}}';
   document.head.appendChild(st);
-  function clean(){ document.querySelectorAll('.bottomnav,.mpsc-search-btn').forEach(function(el){ el.remove(); }); }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',clean); else clean();
 })();
