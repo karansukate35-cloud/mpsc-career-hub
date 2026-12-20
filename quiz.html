@@ -390,7 +390,10 @@ section.exam.folder-open{display:block !important}
 .quiz-card.folder-open-card h3::before{content:"📂 ";}
 .quiz-card.folder-open-card .quiz-mount,.quiz-card.folder-open-card .small{display:block}
 .quiz-card.folder-behind{display:none !important}
-section.exam.card-open .stage-row,section.exam.card-open .subject-head,section.exam.card-open .qs-pick-label{display:none !important}
+section.exam.card-open>.stage-row,section.exam.card-open>.subject-head,section.exam.card-open>.qs-pick-label{display:none !important}
+.quiz-card.folder-open-card .quiz-mount .stage-row{display:flex !important}
+.tappa-label{font-weight:800;margin:14px 0 2px;font-size:17px}
+.tappa-row .stage-btn{border:2px solid #7c3aed}
 .exam-tab h3::before{content:"📁 ";}
 </style>
 <style>
@@ -1412,7 +1415,7 @@ window.__fxStreak=function(mount,streak){
 
   function stageButtons(key, st){
     var quiz = QUIZZES[key];
-    return '<div class="stage-row" role="group" aria-label="क्विझचा टप्पा निवडा">' + quiz.stages.map(function(s, i){
+    return '<p class="qs-pick-label tappa-label">प्रश्नांचा टप्पा निवडा:</p><div class="stage-row tappa-row" role="group" aria-label="क्विझचा टप्पा निवडा">' + quiz.stages.map(function(s, i){
       var best = st.best[i];
       var bestHtml = (best !== undefined) ? '<span class="best">एका फेरीतील सर्वोत्तम गुण: ' + toDevDigits(best) + ' / ' + toDevDigits(ROUND_SIZE) + '</span>' : '';
       return '<button type="button" class="stage-btn" data-stage="' + i + '" aria-pressed="' + String(st.stage === i) + '">' + s.label + '<small>' + s.sub + ' · संचात ' + toDevDigits(s.qs.length) + ' प्रश्न · प्रत्येक फेरीत १०</small>' + bestHtml + '</button>';
@@ -1647,7 +1650,7 @@ window.__fxStreak=function(mount,streak){
       });
       new MutationObserver(function(){b.style.display=card.classList.contains('folder-open-card')?'inline-block':'none';}).observe(card,{attributes:true,attributeFilter:['class']});
     });
-    sec.querySelectorAll('.stage-btn').forEach(function(a){
+    sec.querySelectorAll('a.stage-btn[href^="#subject-block-"]').forEach(function(a){
       a.addEventListener('click',function(e){
         e.preventDefault();
         var id=(a.getAttribute('href')||'').replace('#','');
