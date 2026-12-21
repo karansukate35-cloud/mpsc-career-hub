@@ -474,11 +474,15 @@
   }
   function buildUI(){
     if(document.getElementById('mpsc-lang-wrap')) return;
-    var wrap=document.createElement('span'); wrap.id='mpsc-lang-wrap';
-    wrap.style.cssText='display:inline-flex;align-items:center;flex:0 0 auto;margin-left:auto';
+    var wrap=document.createElement('div'); wrap.id='mpsc-lang-wrap';
+    wrap.style.cssText='display:block;margin:10px 0 4px;padding:10px 12px;border-top:1px solid #e3e0d4';
+    var lab=document.createElement('label'); lab.htmlFor='mpsc-lang-select';
+    lab.textContent='🌐 भाषा / Language';
+    lab.style.cssText='display:block;font-size:14px;font-weight:800;margin-bottom:6px;color:inherit';
+    wrap.appendChild(lab);
     var sel=document.createElement('select'); sel.id='mpsc-lang-select';
     sel.setAttribute('aria-label','भाषा / Language');
-    sel.style.cssText='font-size:14px;font-weight:700;padding:7px 8px;border-radius:999px;border:2px solid #ff7a1a;background:#fff;color:#0b2c4a;cursor:pointer;width:auto;max-width:112px;height:40px';
+    sel.style.cssText='font-size:15px;font-weight:700;padding:9px 10px;border-radius:10px;border:2px solid #ff7a1a;background:#fff;color:#0b2c4a;cursor:pointer;width:100%;max-width:none;height:44px';
     [['mr','🌐 मराठी'],['en','🌐 English'],['hi','🌐 हिंदी']].forEach(function(o){
       var op=document.createElement('option'); op.value=o[0]; op.textContent=o[1]; sel.appendChild(op);
     });
@@ -490,15 +494,11 @@
     });
     wrap.appendChild(sel);
     var nav=document.querySelector('.topnav,.hubnav,.topbar,.pg-topbar,.np-topbar');
-    var panel=document.getElementById('main-menu')||document.querySelector('.menu-panel');
-    var btn=nav?nav.querySelector('.menu-btn'):null;
-    if(nav && btn){
-      /* भाषा बटण header मध्ये दिसेल, hamburger च्या आधी — overlap नाही */
-      nav.insertBefore(wrap,btn);
-    }else if(nav){
-      nav.appendChild(wrap);
-    }else if(panel){
-      panel.insertBefore(wrap,panel.firstChild);
+    var panel=document.getElementById('main-menu')||document.querySelector('.menu-panel')||document.querySelector('.side');
+    if(panel){
+      /* भाषा बटण ☰ मेनूमध्ये (Karan request 2026-12-21) — header स्वच्छ */
+      var inst=panel.querySelector('.mpsc-install-menu');
+      if(inst) panel.insertBefore(wrap,inst); else panel.appendChild(wrap);
     }else if(nav && nav.parentNode){
       nav.parentNode.insertBefore(wrap,nav.nextSibling);
     }else{
@@ -543,8 +543,8 @@
     /* Header: static, no sticky jitter, no blur/transform */
      '.topnav,.hubnav,.topbar,.pg-topbar,.np-topbar{position:relative !important;top:auto !important;transform:none !important;animation:none !important;transition:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;will-change:auto !important;display:flex !important;align-items:center !important;gap:8px !important;overflow:visible !important}'
     +'.topnav .brand,.hubnav .brand,.topbar .brand,.pg-brand,.np-title{flex:1 1 auto !important;min-width:0 !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important}'
-    +'#mpsc-lang-wrap{flex:0 0 auto !important;margin-left:auto !important;position:static !important;transform:none !important}'
-    +'#mpsc-lang-select{max-width:112px !important}'
+    +'#mpsc-lang-wrap{display:block !important;margin:10px 0 4px !important;position:static !important;transform:none !important}'
+    +'#mpsc-lang-select{width:100% !important;max-width:none !important}'
     +'.menu-btn{position:static !important;flex:0 0 48px !important;width:48px !important;min-width:48px !important;min-height:48px !important;margin-left:0 !important;transform:none !important;animation:none !important}'
     /* Bottom nav: restored, full-width fixed bar — cannot float/move */
     +'@media(max-width:760px){'
