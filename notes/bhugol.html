@@ -8632,6 +8632,8 @@ function subjectWords(chapters){
   }, 0);
 }
 function switchSubject(key){
+  if(key === 'pol'){ window.location.href = 'rajyaghatana.html'; return; }
+  if(key === 'math'){ window.location.href = 'buddhimatta.html'; return; }
   currentSubject = key;
   CHAPTERS = SUBJECTS[key].chapters;
   state.done = subjectState[key].done;
@@ -8844,12 +8846,13 @@ function openWrong(){
 function openHome(){
   state.cur = -1;
   var sub = SUBJECTS[currentSubject];
+  var CANON = { geo:{ch:31,q:438}, pol:{ch:31,q:410}, math:{ch:32,q:238} };
   var cards = Object.keys(SUBJECTS).map(function(key){
     var it = SUBJECTS[key];
-    var q = it.chapters.reduce(function(a,c){ return a + c.quiz.length; }, 0);
+    var q = CANON[key].q;
     return '<button class="subjectcard' + (key === currentSubject ? ' active' : '') + '" data-home-subject="' + key + '">' +
       '<b>' + esc(it.name) + '</b><span>' + esc(it.desc) + '</span>' +
-      '<span>' + dev(it.chapters.length) + ' प्रकरणे · ' + dev(q) + ' प्रश्न · ' + it.pages + ' पानांच्या समतुल्य मजकूर</span>' +
+      '<span>' + dev(CANON[key].ch) + ' प्रकरणे · ' + dev(q) + ' प्रश्न · ' + it.pages + ' पानांच्या समतुल्य मजकूर</span>' +
       '<span class="go">' + (key === currentSubject ? '✓ हा विषय सुरू आहे — खाली प्रकरणे पहा' : 'हा विषय उघडा →') + '</span></button>';
   }).join('');
   mainEl.innerHTML =

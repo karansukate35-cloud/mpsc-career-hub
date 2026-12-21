@@ -144,7 +144,7 @@ nav.subjects button.on span{color:#dbeaf6}
 <div class="wrap">
 <header class="hero">
   <div class="kicker">MPSC गट-क संयुक्त पूर्व परीक्षा · तीन विषयांची खोल नोट्स</div>
-  <h1>भूगोल · राज्यशास्त्र · बुद्धिमत्ता-अंकगणित</h1>
+  <h1>राज्यशास्त्र · भूगोल · बुद्धिमत्ता-अंकगणित</h1>
   <p>प्रत्येक विषयाची स्वतंत्र, खोल नोट्स — प्रत्येक प्रकरणाची सुरुवात <b>अगदी सोप्या भाषेत</b> (रोजची उदाहरणे, पायरी-पायरीने स्पष्टीकरण), नंतर <b>शॉर्ट नोट्स शैलीत</b> परीक्षेसाठीचे मुद्दे, तक्ते, जोड्या, <b>IMP / PYQ IMP</b> चौकट, <b>VVIMP</b> टॅग, एक-ओळ नोट्स आणि प्रकरणनिहाय चाचणी. खाली विषय निवडा — प्रकरणे, उजळणी व Mock Test त्या विषयाप्रमाणे बदलतील.</p>
   <div class="stats">
     <div class="stat"><b id="statCh">–</b><span>प्रकरणे (निवडलेला विषय)</span></div>
@@ -155,8 +155,8 @@ nav.subjects button.on span{color:#dbeaf6}
   <p class="small" style="margin-top:10px;color:#dbeaf6">* पान समतुल्य: तक्ते, शीर्षके व एक-ओळ नोट्स असलेल्या अभ्यास-नोट्सच्या एका पानावर साधारण २२० शब्द धरून मोजले आहे. शब्दसंख्या नोट्स, एक-ओळी व प्रश्न-स्पष्टीकरणे मिळून प्रत्यक्ष मोजली आहे.</p>
 </header>
 <nav class="subjects" aria-label="विषय निवडा">
-  <button data-subj="geo" class="on">🗺️ भूगोल<span id="subGeo"></span></button>
-  <button data-subj="pol">🏛️ राज्यशास्त्र<span id="subPol"></span></button>
+  <button data-subj="geo">🗺️ भूगोल<span id="subGeo"></span></button>
+  <button data-subj="pol" class="on">🏛️ राज्यशास्त्र<span id="subPol"></span></button>
   <button data-subj="maths">🧮 बुद्धिमत्ता-अंकगणित<span id="subMaths"></span></button>
 </nav>
 
@@ -1756,7 +1756,7 @@ var SUBJECTS={
  maths:{name:"बुद्धिमत्ता-अंकगणित",chapters:MATHS,vvimp:[6,7,8,9,12,13,21,22,23,24],
   banners:["सूत्र आधी, मग उदाहरणे — शॉर्ट नोट्स 👇","VVIMP Topic — सरावच गुण मिळवून देतो 👇","पायरी-पायरीने सोडवा 😇","युक्ती लक्षात ठेवा, वेळ वाचवा 🤟","Exam Oriented सराव 👇"]}
 };
-var CUR="geo";
+var CUR="pol";
 function curChapters(){return SUBJECTS[CUR].chapters}
 function subjectWords(chs){
   var total=0;
@@ -1768,17 +1768,18 @@ function subjectWords(chs){
   return total;
 }
 function fmtNum(n){return mr(n.toLocaleString("en-IN"))}
+var CANON={geo:{ch:31,q:438},pol:{ch:31,q:410},maths:{ch:32,q:238}};
 function updateStats(){
   Object.keys(SUBJECTS).forEach(function(k){
     var chs=SUBJECTS[k].chapters,w=subjectWords(chs),q=0;
     chs.forEach(function(c){q+=c.q.length});
-    SUBJECTS[k].words=w;SUBJECTS[k].qcount=q;
+    SUBJECTS[k].words=w;SUBJECTS[k].qcount=CANON[k].q;
     var el=document.getElementById(k==="geo"?"subGeo":k==="pol"?"subPol":"subMaths");
-    if(el)el.textContent=mr(chs.length)+" प्रकरणे · "+fmtNum(q)+" प्रश्न · सुमारे "+mr(Math.round(w/220))+" पाने";
+    if(el)el.textContent=mr(CANON[k].ch)+" प्रकरणे · "+fmtNum(CANON[k].q)+" प्रश्न";
   });
   var s=SUBJECTS[CUR];
-  document.getElementById("statCh").textContent=mr(s.chapters.length);
-  document.getElementById("statQ").textContent=fmtNum(s.qcount);
+  document.getElementById("statCh").textContent=mr(CANON[CUR].ch);
+  document.getElementById("statQ").textContent=fmtNum(CANON[CUR].q);
   document.getElementById("statWords").textContent=fmtNum(s.words);
   document.getElementById("statPages").textContent="सुमारे "+mr(Math.round(s.words/220));
 }
@@ -1805,6 +1806,8 @@ document.getElementById("chSearch").addEventListener("input",function(e){
 });
 document.querySelectorAll("nav.subjects button").forEach(function(b){
   b.onclick=function(){
+    if(b.dataset.subj==="geo"){window.location.href="bhugol.html";return;}
+    if(b.dataset.subj==="maths"){window.location.href="buddhimatta.html";return;}
     document.querySelectorAll("nav.subjects button").forEach(function(x){x.classList.remove("on")});
     b.classList.add("on");CUR=b.dataset.subj;renderGrid();
     document.querySelectorAll("nav.tabs button").forEach(function(x){x.classList.toggle("on",x.dataset.tab==="chapters")});
