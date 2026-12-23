@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>महाराष्ट्र भूगोल नोट्स सराव क्विझ | MPSC Career Hub</title><meta name="description" content="MPSC महाराष्ट्र भूगोल नोट्स सराव प्रश्न मराठीत, प्रकरणानुसार स्पष्टीकरणासह, पूर्ण मोफत.">
-<link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/notes-quiz/bhugol.html">
+<title>महाराष्ट्र भूगोल नोट्स सराव क्विझ | MPSC Career Hub</title><meta name="description" content="MPSC महाराष्ट्र भूगोल नोट्स सराव प्रश्न मराठीत, प्रकरणानुसार स्पष्टीकरणासह, पूर्ण मोफत."><link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/notes-quiz/bhugol.html">
 <link rel="icon" href="../logo.svg"><link rel="manifest" href="../manifest.webmanifest">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NKCTBE634E"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NKCTBE634E');</script>
@@ -36,9 +35,10 @@ button{font:inherit;cursor:pointer}
 .bottomnav a{flex:1;text-align:center;padding:9px 2px;text-decoration:none;color:#40566b;font-weight:700;font-size:14.5px}
 .bottomnav a .ic{display:block;font-size:20px}.bottomnav a[aria-current]{color:#177245}
 .upd{text-align:center;color:#40566b;font-size:15.5px;margin-top:26px}
+.opt.pop{animation:pop .45s ease}.opt.shake{animation:shake .45s ease}@keyframes pop{50%{transform:scale(1.04)}}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 </style></head><body><div class="wrap">
 <nav class="topnav"><a href="../index.html">MPSC Career Hub</a><span class="sp"></span><a class="lnk" href="../notes/">📗 नोट्स</a><a class="lnk" href="index.html">📝 नोट्स सराव</a><a class="lnk" href="../quiz.html">✍️ प्रश्नसराव</a></nav>
-<header class="hero"><h1>🗺️ महाराष्ट्र भूगोल — नोट्स सराव</h1><p>31 प्रकरण फोल्डर · 507 प्रश्न · प्रकरण निवडून प्रश्न सोडवा</p></header><div id="app"></div><script src="bhugol-data.js"></script><script>var D=window.NQ,KEYS=['अ','ब','क','ड'],DEV=['०','१','२','३','४','५','६','७','८','९'];
+<header class="hero"><h1>🗺️ महाराष्ट्र भूगोल — नोट्स सराव</h1><p>३२ फोल्डर (३१ प्रकरणे + PYQ) · 545 प्रश्न · रद्द २ PYQ गुणाबाहेर · प्रकरण निवडून प्रश्न सोडवा</p></header><div id="app"></div><script src="bhugol-data.js"></script><script>var D=window.NQ,KEYS=['अ','ब','क','ड'],DEV=['०','१','२','३','४','५','६','७','८','९'];
 function dev(n){return String(n).split('').map(function(c){return DEV[c]||c}).join('')}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
 var app=document.getElementById('app'),st=null;
@@ -49,31 +49,33 @@ function chapters(){st=null;var h='<p><a href="index.html">← नोट्स �
 function shuffleArr(a){var x=a.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=x[i];x[i]=x[j];x[j]=t}return x}
 function makeQueue(ci){return shuffleArr(D.chapters[ci].questions).map(function(q){var order=shuffleArr(q[1].map(function(_,oi){return oi}));var nq=q.slice();nq[1]=order.map(function(oi){return q[1][oi]});nq[2]=order.indexOf(q[2]);return nq})}
 function start(ci){st={ci:ci,i:0,ans:{},streak:0,qs:makeQueue(ci)};render()}
-function score(){var s=0;st.ans&&Object.keys(st.ans).forEach(function(k){if(st.ans[k]===st.qs[k][2])s++});return s}
+function isCancelled(q){return !!(q[4]&&q[4].cancelled)}
+function scoredTotal(){return st.qs.filter(function(q){return !isCancelled(q)}).length}
+function score(){var s=0;st.ans&&Object.keys(st.ans).forEach(function(k){if(!isCancelled(st.qs[k])&&st.ans[k]===st.qs[k][2])s++});return s}
 function render(){var c=D.chapters[st.ci],q=st.qs[st.i],picked=st.ans[st.i];
  var h='<button class="back" onclick="chapters()">← प्रकरण फोल्डर</button><div class="qcard"><div class="meta"><span>📁 '+esc(c.title)+'</span><span>प्रश्न '+dev(st.i+1)+' / '+dev(st.qs.length)+'</span><span>गुण: '+dev(score())+'</span>'+(st.streak>=2?'<span>🔥 '+(st.streak>=5?'🎉🏆 Outstanding!':st.streak===4?'Superb!':st.streak===3?'Excellent!':'Good!')+' सलग '+dev(st.streak)+' बरोबर</span>':'')+'</div>';
  h+='<div class="qtext">'+esc(q[0])+'</div>';
  q[1].forEach(function(o,oi){var cls='opt';if(picked!==undefined){if(oi===q[2])cls+=' right'+(st.fx==='right'?' pop':'');else if(oi===picked)cls+=' wrong'+(st.fx==='wrong'?' shake':'')}
   h+='<button class="'+cls+'" '+(picked!==undefined?'disabled':'')+' onclick="pick('+oi+')">'+KEYS[oi]+') '+esc(o)+'</button>'});
- if(picked!==undefined){var ok=picked===q[2];h+='<div class="exp" aria-live="polite">'+(ok?'🎉✅ बरोबर!':'😞❌ चूक — बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]]))+'<br>🔒 उत्तर lock झाले — आता बदलता येणार नाही.'+(q[3]?'<br>'+esc(q[3]):'')+'</div>'}
+ if(picked!==undefined){var ok=picked===q[2];h+='<div class="exp" aria-live="polite">'+(isCancelled(q)?'⚠️ रद्द प्रश्न — हा प्रश्न गुणांत मोजला जात नाही. अभ्यासासाठी स्पष्टीकरण वाचा.':(ok?'🎉✅ बरोबर!':'😞❌ चूक — बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]])))+'<br>🔒 उत्तर lock झाले — आता बदलता येणार नाही.'+(q[3]?'<br>'+esc(q[3]):'')+'</div>'}
  h+='<div class="navrow"><button class="navbtn" '+(st.i===0?'disabled':'')+' onclick="move(-1)">← मागील प्रश्न</button>';
  h+=st.i<st.qs.length-1?'<button class="navbtn green" onclick="move(1)">पुढील प्रश्न →</button>':'<button class="navbtn green" onclick="result()">निकाल पहा 🏁</button>';
  app.innerHTML=h+'</div></div>';if(!st.keepScroll)window.scrollTo(0,0);st.keepScroll=false;st.fx=null}
 function pick(oi){var q=st.qs[st.i];if(st.ans[st.i]!==undefined)return;st.ans[st.i]=oi;st.keepScroll=true;
- if(oi===q[2]){st.streak++;st.fx='right'}else{st.streak=0;st.fx='wrong'}
- var ok=oi===q[2],sk=st.streak;render();
- if(ok){burst(['🎉','✅','😊','⭐','🥳','👏']);if(sk>=5)setTimeout(function(){burst(['🎉','🏆','🥳','⭐','👏','🎊','🔥'])},350)}
+ if(isCancelled(q)){st.fx=null}else if(oi===q[2]){st.streak++;st.fx='right'}else{st.streak=0;st.fx='wrong'}
+ var ok=oi===q[2]&&!isCancelled(q),sk=st.streak;render();
+ if(isCancelled(q)){}else if(ok){burst(['🎉','✅','😊','⭐','🥳','👏']);if(sk>=5)setTimeout(function(){burst(['🎉','🏆','🥳','⭐','👏','🎊','🔥'])},350)}
  else{burst(['😞','❌','😟','💔'])}}
 function move(d){st.i+=d;render()}
-function result(){var c=D.chapters[st.ci],s=score(),h='<div class="qcard" style="text-align:center"><h2>🏁 निकाल</h2><p style="font-size:26px;font-weight:800">गुण: '+dev(s)+' / '+dev(st.qs.length)+'</p>';
- var wrong=st.qs.map(function(q,i){return i}).filter(function(i){return st.ans[i]!==q2(i)});function q2(i){return st.qs[i][2]}
+function result(){var c=D.chapters[st.ci],s=score(),h='<div class="qcard" style="text-align:center"><h2>🏁 निकाल</h2><p style="font-size:26px;font-weight:800">गुण: '+dev(s)+' / '+dev(scoredTotal())+'</p>'+(st.qs.length>scoredTotal()?'<p>रद्द प्रश्न गुणाबाहेर ठेवले आहेत.</p>':'');
+ var wrong=st.qs.map(function(q,i){return i}).filter(function(i){return !isCancelled(st.qs[i])&&st.ans[i]!==q2(i)});function q2(i){return st.qs[i][2]}
  if(wrong.length){h+='<h3 style="text-align:left">चुकलेल्या प्रश्नांची उजळणी</h3>';wrong.forEach(function(i){var q=st.qs[i];h+='<div class="exp" style="text-align:left"><b>'+esc(q[0])+'</b><br>बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]])+(q[3]?'<br>'+esc(q[3]):'')+'</div>'})}
  else h+='<p>🎉 सर्व उत्तरे बरोबर!</p>';
  h+='<div class="navrow"><button class="navbtn" onclick="chapters()">← प्रकरण फोल्डर</button><button class="navbtn green" onclick="start('+st.ci+')">पुन्हा सोडवा 🔁</button></div></div>';
  app.innerHTML=h;burst(['🎉','🏆','⭐','🥳']);window.scrollTo(0,0)}
 chapters();
 </script>
-<p class="upd">शेवटची अद्ययावत तारीख: २० डिसेंबर २०२६ · अधिकृत माहितीसाठी: <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)</a></p>
+<p class="upd">शेवटची अद्ययावत तारीख: २३ डिसेंबर २०२६ · अधिकृत माहितीसाठी: <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)</a></p>
 </div><div id="burst"></div>
 <nav class="bottomnav"><a href="../index.html"><span class="ic">🏠</span>मुख्य</a><a href="../abhyaskram.html"><span class="ic">📘</span>अभ्यासक्रम</a><a href="../notes/"><span class="ic">📗</span>नोट्स</a><a href="../quiz.html"><span class="ic">✍️</span>प्रश्नसराव</a></nav>
 <script src="../site.js" defer></script></body></html>
