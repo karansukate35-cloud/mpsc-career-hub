@@ -1484,10 +1484,12 @@ window.__fxStreak=function(mount,streak){
     ]}
   };
 
-  /* ===== संच विस्तार: प्रत्येक टप्प्यात १,००० प्रश्न = सलग १०० फेऱ्या, प्रत्येक फेरीत वेगळे १० प्रश्न =====
-     हाताने लिहिलेल्या प्रश्नांबरोबर खालील तयार संच (सामान्य ज्ञान, शब्दसंग्रह, महसूल/RTI घटक)
-     आणि सूत्रावर आधारित अंकगणित-बुद्धिमत्ता प्रश्न (प्रत्येकाचे उत्तर व स्पष्टीकरण सूत्राने पडताळलेले)
-     मिळून प्रत्येक टप्प्याचा संच १,००० प्रश्नांचा होतो. संचातील प्रश्न संपेपर्यंत एकही प्रश्न परत येत नाही. */
+  /* ===== मिश्र क्विझ (24 Dec 2026 fix): अंकगणित-भराव काढला =====
+     आधी प्रत्येक टप्पा ~९०० सूत्र-आधारित अंकगणित प्रश्नांनी भरला जात होता.
+     आता: हाताने लिहिलेले + सामान्य ज्ञान + शब्दसंग्रह हे बीज-प्रश्न राहतात आणि
+     विषय-बँका लोड झाल्यावर __rebuildMixed() प्रत्येक टप्पा ८ विषयांतून संतुलितपणे
+     (प्रति विषय ~१/८, गणितही ~१/८) १,००० प्रश्नांचा बनवतो. टप्पा १/२/३ हे विषय-बँकांच्या
+     सोपा/मध्यम/कठीण तृतीयांशातून येतात. */
   var TARGET_POOL = 1000;
   function D(n){ return toDevDigits(String(n)); }
   function ri(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
@@ -1644,21 +1646,37 @@ window.__fxStreak=function(mount,streak){
     if(kind === 'pl') return QQ('“' + pair[0] + '” या शब्दाचे अनेकवचन (Plural) कोणते?', m.o, m.a, pair[0] + ' → ' + pair[1] + ' असे अनेकवचन होते.');
     return QQ('“' + pair[0] + '” या क्रियापदाचे साधे भूतकाळी रूप (Simple Past) कोणते?', m.o, m.a, pair[0] + ' → ' + pair[1] + ' असे भूतकाळी रूप होते.');
   }
+  function gkExplain(qText, ans){
+    var q=String(qText).replace(/\?\s*$/,'').trim(), a=String(ans).trim(), m, pair;
+    if(m=q.match(/^(.+?)\s+कोणत्या वर्षी\s*(.*)$/)) pair=(m[1]+' '+(m[2]||'')).trim()+' — वर्ष: '+a+'.';
+    else {
+      var dq=q.replace(/कोणत्या/g,'त्या').replace(/कोणते/g,'ते').replace(/कोणती/g,'ती').replace(/कोणता/g,'तो')
+        .replace(/कोणाला/g,'त्याला').replace(/कोणाचा/g,'त्याचा').replace(/कोणाची/g,'त्याची').replace(/कोणाचे/g,'त्याचे')
+        .replace(/कोणामुळे/g,'त्यामुळे').replace(/कोणाच्या/g,'त्याच्या').replace(/कोणी/g,'त्यांनी')
+        .replace(/कुठे/g,'तेथे').replace(/\sकिती\s/g,' ').replace(/\sकाय\s/g,' ते ').replace(/\sकोण\s/g,' ');
+      pair=dq.replace(/म्हणजे काय$/,'म्हणजे').trim()+' — '+a+'.';
+    }
+    var ctx='';
+    if(/कलम/.test(q) || /कलम/.test(a)) ctx='कलम क्रमांकासह तरतूद लक्षात ठेवा; परीक्षेत कलम व विषय यांची जोडी वारंवार विचारली जाते.';
+    else if(/RTI|माहितीचा अधिकार/.test(q)) ctx='RTI कायद्याच्या मुदती व अपील प्रक्रिया यावर प्रश्न वारंवार येतात.';
+    else if(/सातबारा|गाव नमुना|फेरफार|तलाठी|महसूल/.test(q)) ctx='महसूल अभिलेखांतील नमुना क्रमांक व त्यांचा उपयोग जोडीने लक्षात ठेवा.';
+    return ctx ? pair+' '+ctx : pair;
+  }
   Object.keys(QUIZZES).forEach(function(key){
     QUIZZES[key].stages.forEach(function(stage, si){
       var used = {}; stage.qs.forEach(function(x){ used[x.q] = 1; });
       var extra = [];
       function add(q){ if(q && !used[q.q]){ used[q.q] = 1; extra.push(q); } }
-      GK.forEach(function(g, i){ if(i % 3 === si) add(QQ(g[0], [g[1], g[2], g[3], g[4]], 0, 'बरोबर उत्तर: ' + g[1] + '.')); });
+      GK.forEach(function(g, i){ if(i % 3 === si) add(QQ(g[0], [g[1], g[2], g[3], g[4]], 0, gkExplain(g[0], g[1]))); });
       var exList = key === 'gat-b' ? GBX : (key === 'gat-c' ? GCX : []);
-      exList.forEach(function(g, i){ if(i % 3 === si) add(QQ(g[0], [g[1], g[2], g[3], g[4]], 0, 'बरोबर उत्तर: ' + g[1] + '.')); });
+      exList.forEach(function(g, i){ if(i % 3 === si) add(QQ(g[0], [g[1], g[2], g[3], g[4]], 0, gkExplain(g[0], g[1]))); });
       ENG_ANT.forEach(function(p, i){ if(i % 3 === si) add(vocabQ('ant', p, ENG_ANT)); });
       ENG_SYN.forEach(function(p, i){ if(i % 3 === si) add(vocabQ('syn', p, ENG_SYN)); });
       MR_SYN.forEach(function(p, i){ if(i % 3 === si) add(vocabQ('mr', p, MR_SYN)); });
       PLURALS.forEach(function(p, i){ if(i % 3 === si) add(vocabQ('pl', p, PLURALS)); });
       PASTS.forEach(function(p, i){ if(i % 3 === si) add(vocabQ('past', p, PASTS)); });
-      var guard = 0;
-      while(stage.qs.length + extra.length < TARGET_POOL && guard++ < 40000){ add(genQuant(si)); }
+      var guard = 0, quantAdded = 0;
+      while(quantAdded < 12 && guard++ < 4000){ var before = extra.length; add(genQuant(si)); if(extra.length > before) quantAdded++; }
       stage.qs = stage.qs.concat(extra);
     });
   });
@@ -1709,7 +1727,7 @@ window.__fxStreak=function(mount,streak){
     st.queue = picks.map(function(pi){
       var src = pool[pi];
       var order = shuffleArr(src.o.map(function(_, oi){ return oi; }));
-      return { q: src.q, e: src.e, a: order.indexOf(src.a), o: order.map(function(oi){ return src.o[oi]; }) };
+      return { q: src.q, e: src.e, pyq: src.pyq || null, subj: src.subj || null, a: order.indexOf(src.a), o: order.map(function(oi){ return src.o[oi]; }) };
     });
     st.idx = 0; st.score = 0; st.skipped = 0; st.answered = false; st.picked = -1; st.hist = []; st.skippedQ = false; st.fx = null; st.streak = 0; st.fxStreak = 0; st.counted = false;
   }
@@ -1756,6 +1774,8 @@ window.__fxStreak=function(mount,streak){
       var q = st.queue[st.idx];
       html += '<div class="quiz-meta"><span>फेरी <b>' + toDevDigits(st.round) + (st.round <= 100 ? ' / १००' : '') + '</b> · प्रश्न <b>' + toDevDigits(st.idx + 1) + ' / ' + toDevDigits(ROUND_SIZE) + '</b></span><span>या फेरीतील गुण: <b>' + toDevDigits(st.score) + '</b>' + (st.skipped ? ' · सोडलेले: <b>' + toDevDigits(st.skipped) + '</b>' : '') + ' · एकूण गुण: <b>' + toDevDigits(st.totalScore + st.score) + '</b>' + (st.streak >= 1 ? ' <span class="streak-chip">🔥 सलग बरोबर: ' + toDevDigits(st.streak) + '</span>' : '') + '</span></div>'
         + '<div class="qbar" aria-hidden="true"><i style="width:' + (st.idx / ROUND_SIZE * 100) + '%"></i></div>'
+        + (q.pyq ? '<span class="pyq-badge">PYQ · ' + q.pyq + '</span>' : '')
+        + (q.subj ? '<span class="pyq-badge">' + q.subj + '</span>' : '')
         + '<p class="qtext">' + q.q + '</p><div class="opts">'
         + q.o.map(function(opt, i){
             var cls = '';
@@ -1811,18 +1831,8 @@ window.__fxStreak=function(mount,streak){
           } else if(st.idx > 0){ saveHist(st); st.idx--; restoreHist(st); }
         }
         if(act === 'skip'){
-          if(!st.answered && !st.skippedQ){ st.skipped++; st.skippedQ = true; st.streak = 0; }
-          if(st.idx === ROUND_SIZE - 1){
-            saveHist(st);
-            st.finished = true;
-            if(!st.counted){ st.counted = true;
-              st.totalRounds++;
-              st.totalQ += ROUND_SIZE;
-              st.totalScore += st.score;
-              st.totalSkipped += st.skipped;
-              if(st.best[st.stage] === undefined || st.score > st.best[st.stage]) st.best[st.stage] = st.score;
-            }
-          } else { saveHist(st); st.idx++; restoreHist(st); }
+          /* Skip: stay on the question, lock options and show correct answer + explanation; Next advances. */
+          if(!st.answered && !st.skippedQ){ st.skipped++; st.skippedQ = true; st.streak = 0; st.fx = 'wrong'; }
         }
         if(act === 'next'){
           if(st.idx === ROUND_SIZE - 1){
@@ -1856,7 +1866,7 @@ window.__fxStreak=function(mount,streak){
     if(st.fx) st.fx = null;
     mount.querySelectorAll('.opt').forEach(function(b){
       b.addEventListener('click', function(){
-        if(st.answered) return;
+        if(st.answered || st.skippedQ) return;
         st.picked = parseInt(b.getAttribute('data-opt'), 10);
         st.answered = true;
         st.fx = (st.picked === st.queue[st.idx].a) ? 'right' : 'wrong';
@@ -1867,6 +1877,47 @@ window.__fxStreak=function(mount,streak){
       });
     });
   }
+
+  window.__mixedReady = false;
+  window.__rebuildMixed = function(){
+    if(window.__mixedReady || !window.__SUBJECT_POOLS) return false;
+    var pools = window.__SUBJECT_POOLS;
+    Object.keys(QUIZZES).forEach(function(key){
+      var st = quizState[key];
+      if(st && st.started && !st.finished) return; /* do not disturb a running round */
+      var subjects = EXAM_SUBJECTS[key] || [];
+      QUIZZES[key].stages.forEach(function(stage, si){
+        var used = {}, result = [];
+        stage.qs.forEach(function(q){ if(!used[q.q]){ used[q.q] = 1; result.push(q); } });
+        var slices = subjects.map(function(sd){
+          var pool = pools[sd.key] || [];
+          var third = Math.ceil(pool.length / 3);
+          var slice = pool.slice(si * third, Math.min(pool.length, (si + 1) * third)).slice();
+          return { label: sd.label, qs: shuffleArr(slice), pos: 0 };
+        });
+        var progress = true;
+        while(result.length < TARGET_POOL && progress){
+          progress = false;
+          for(var s = 0; s < slices.length && result.length < TARGET_POOL; s++){
+            var sl = slices[s];
+            while(sl.pos < sl.qs.length && used[sl.qs[sl.pos].q]) sl.pos++;
+            if(sl.pos < sl.qs.length){
+              var src = sl.qs[sl.pos++];
+              used[src.q] = 1;
+              result.push({ q: src.q, o: src.o.slice(), a: src.a, e: src.e, pyq: src.pyq || null, subj: sl.label });
+              progress = true;
+            }
+          }
+        }
+        stage.qs = result;
+        if(stage.sub.indexOf('सर्व विषय संतुलित') < 0) stage.sub += ' · सर्व विषय संतुलित';
+      });
+      if(st){ st.seen = {}; }
+      renderQuiz(key);
+    });
+    window.__mixedReady = true;
+    return true;
+  };
 
   function saveProgress(key){
     try{ var st=quizState[key];
@@ -1918,6 +1969,7 @@ window.__fxStreak=function(mount,streak){
         window.__QP=null;
         if(!window.MPSC_openSubject){ fail(); return; }
         done=true; loading=false;
+        if(window.__rebuildMixed) window.__rebuildMixed();
       };
       sc.onerror=function(){ if(!failed){ failed=true; fail(); } };
       document.body.appendChild(sc);
@@ -2013,10 +2065,21 @@ window.__fxStreak=function(mount,streak){
   function startMixed(){
     var mount=document.querySelector('[data-quiz-mount="'+state.exam+'"]');
     if(!mount)return;
-    var sb=mount.querySelector('.stage-btn[data-stage="'+state.stage+'"]');
-    if(sb&&sb.getAttribute('aria-pressed')!=='true')sb.click();
-    var start=mount.querySelector('[data-act="start"]');
-    if(start)start.click();
+    function go(){
+      var sb=mount.querySelector('.stage-btn[data-stage="'+state.stage+'"]');
+      if(sb&&sb.getAttribute('aria-pressed')!=='true')sb.click();
+      var start=mount.querySelector('[data-act="start"]');
+      if(start)start.click();
+    }
+    if(window.__mixedReady){ go(); return; }
+    if(window.MPSC_loadSubjectQuiz)window.MPSC_loadSubjectQuiz();
+    mount.innerHTML='<div class="qs-skel" role="status" aria-label="प्रश्न लोड होत आहेत"><div class="qs-skel-line w40"></div><div class="qs-skel-line w90"></div><div class="qs-skel-line w70"></div><div class="qs-skel-opt"></div><div class="qs-skel-opt"></div><div class="qs-skel-opt"></div><div class="qs-skel-opt"></div><p>सर्व विषयांचे संतुलित प्रश्न लोड होत आहेत… कृपया थांबा.</p></div>';
+    var tries=0;
+    (function wait(){
+      if(window.__mixedReady){ go(); return; }
+      if(++tries<200){ setTimeout(wait,300); return; }
+      go(); /* fallback: seed questions only if parts failed to load */
+    })();
   }
   function startSubject(read){
     if(window.MPSC_loadSubjectQuiz)window.MPSC_loadSubjectQuiz();
@@ -2139,7 +2202,7 @@ window.__fxStreak=function(mount,streak){
   scan();
 })();
 </script>
-<script src="site.js?v=20261220-5" defer></script>
+<script src="site.js?v=20261224" defer></script>
 <script id="layout-d-js">
 /* मांडणी D: “प्रश्न वाचा” mode मध्ये एका वेळी एकच प्रश्न (मागील/पुढील).
    quiz-part मधून आलेले .readq DOM मध्येच राहतात; फक्त लपव/दाखव.
