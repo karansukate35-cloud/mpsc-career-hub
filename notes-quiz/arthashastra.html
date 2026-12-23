@@ -45,26 +45,28 @@ function burst(em){var b=document.getElementById('burst');b.innerHTML='';for(var
 function chapters(){st=null;var h='<p><a href="index.html">← नोट्स सराव फोल्डर</a> · <a href="'+D.notes+'">📗 नोट्स वाचा</a></p><div class="grid">';
  D.chapters.forEach(function(c,i){h+='<button class="chbtn" onclick="start('+i+')"><span>📁 '+esc(c.title)+'</span><span class="n">'+dev(c.questions.length)+' प्रश्न →</span></button>'});
  app.innerHTML=h+'</div>';window.scrollTo(0,0)}
-function start(ci){st={ci:ci,i:0,ans:{},streak:0};render()}
-function score(){var s=0;st.ans&&Object.keys(st.ans).forEach(function(k){if(st.ans[k]===D.chapters[st.ci].questions[k][2])s++});return s}
-function render(){var c=D.chapters[st.ci],q=c.questions[st.i],picked=st.ans[st.i];
- var h='<button class="back" onclick="chapters()">← प्रकरण फोल्डर</button><div class="qcard"><div class="meta"><span>📁 '+esc(c.title)+'</span><span>प्रश्न '+dev(st.i+1)+' / '+dev(c.questions.length)+'</span><span>गुण: '+dev(score())+'</span>'+(st.streak>=2?'<span>🔥 '+(st.streak>=5?'🎉🏆 Outstanding!':st.streak===4?'Superb!':st.streak===3?'Excellent!':'Good!')+' सलग '+dev(st.streak)+' बरोबर</span>':'')+'</div>';
+function shuffleArr(a){var x=a.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=x[i];x[i]=x[j];x[j]=t}return x}
+function makeQueue(ci){return shuffleArr(D.chapters[ci].questions).map(function(q){var order=shuffleArr(q[1].map(function(_,oi){return oi}));var nq=q.slice();nq[1]=order.map(function(oi){return q[1][oi]});nq[2]=order.indexOf(q[2]);return nq})}
+function start(ci){st={ci:ci,i:0,ans:{},streak:0,qs:makeQueue(ci)};render()}
+function score(){var s=0;st.ans&&Object.keys(st.ans).forEach(function(k){if(st.ans[k]===st.qs[k][2])s++});return s}
+function render(){var c=D.chapters[st.ci],q=st.qs[st.i],picked=st.ans[st.i];
+ var h='<button class="back" onclick="chapters()">← प्रकरण फोल्डर</button><div class="qcard"><div class="meta"><span>📁 '+esc(c.title)+'</span><span>प्रश्न '+dev(st.i+1)+' / '+dev(st.qs.length)+'</span><span>गुण: '+dev(score())+'</span>'+(st.streak>=2?'<span>🔥 '+(st.streak>=5?'🎉🏆 Outstanding!':st.streak===4?'Superb!':st.streak===3?'Excellent!':'Good!')+' सलग '+dev(st.streak)+' बरोबर</span>':'')+'</div>';
  h+='<div class="qtext">'+esc(q[0])+'</div>';
  q[1].forEach(function(o,oi){var cls='opt';if(picked!==undefined){if(oi===q[2])cls+=' right'+(st.fx==='right'?' pop':'');else if(oi===picked)cls+=' wrong'+(st.fx==='wrong'?' shake':'')}
   h+='<button class="'+cls+'" '+(picked!==undefined?'disabled':'')+' onclick="pick('+oi+')">'+KEYS[oi]+') '+esc(o)+'</button>'});
  if(picked!==undefined){var ok=picked===q[2];h+='<div class="exp" aria-live="polite">'+(ok?'🎉✅ बरोबर!':'😞❌ चूक — बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]]))+'<br>🔒 उत्तर lock झाले — आता बदलता येणार नाही.'+(q[3]?'<br>'+esc(q[3]):'')+'</div>'}
  h+='<div class="navrow"><button class="navbtn" '+(st.i===0?'disabled':'')+' onclick="move(-1)">← मागील प्रश्न</button>';
- h+=st.i<c.questions.length-1?'<button class="navbtn green" onclick="move(1)">पुढील प्रश्न →</button>':'<button class="navbtn green" onclick="result()">निकाल पहा 🏁</button>';
+ h+=st.i<st.qs.length-1?'<button class="navbtn green" onclick="move(1)">पुढील प्रश्न →</button>':'<button class="navbtn green" onclick="result()">निकाल पहा 🏁</button>';
  app.innerHTML=h+'</div></div>';if(!st.keepScroll)window.scrollTo(0,0);st.keepScroll=false;st.fx=null}
-function pick(oi){var q=D.chapters[st.ci].questions[st.i];if(st.ans[st.i]!==undefined)return;st.ans[st.i]=oi;st.keepScroll=true;
+function pick(oi){var q=st.qs[st.i];if(st.ans[st.i]!==undefined)return;st.ans[st.i]=oi;st.keepScroll=true;
  if(oi===q[2]){st.streak++;st.fx='right'}else{st.streak=0;st.fx='wrong'}
  var ok=oi===q[2],sk=st.streak;render();
  if(ok){burst(['🎉','✅','😊','⭐','🥳','👏']);if(sk>=5)setTimeout(function(){burst(['🎉','🏆','🥳','⭐','👏','🎊','🔥'])},350)}
  else{burst(['😞','❌','😟','💔'])}}
 function move(d){st.i+=d;render()}
-function result(){var c=D.chapters[st.ci],s=score(),h='<div class="qcard" style="text-align:center"><h2>🏁 निकाल</h2><p style="font-size:26px;font-weight:800">गुण: '+dev(s)+' / '+dev(c.questions.length)+'</p>';
- var wrong=c.questions.map(function(q,i){return i}).filter(function(i){return st.ans[i]!==q2(i)});function q2(i){return c.questions[i][2]}
- if(wrong.length){h+='<h3 style="text-align:left">चुकलेल्या प्रश्नांची उजळणी</h3>';wrong.forEach(function(i){var q=c.questions[i];h+='<div class="exp" style="text-align:left"><b>'+esc(q[0])+'</b><br>बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]])+(q[3]?'<br>'+esc(q[3]):'')+'</div>'})}
+function result(){var c=D.chapters[st.ci],s=score(),h='<div class="qcard" style="text-align:center"><h2>🏁 निकाल</h2><p style="font-size:26px;font-weight:800">गुण: '+dev(s)+' / '+dev(st.qs.length)+'</p>';
+ var wrong=st.qs.map(function(q,i){return i}).filter(function(i){return st.ans[i]!==q2(i)});function q2(i){return st.qs[i][2]}
+ if(wrong.length){h+='<h3 style="text-align:left">चुकलेल्या प्रश्नांची उजळणी</h3>';wrong.forEach(function(i){var q=st.qs[i];h+='<div class="exp" style="text-align:left"><b>'+esc(q[0])+'</b><br>बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]])+(q[3]?'<br>'+esc(q[3]):'')+'</div>'})}
  else h+='<p>🎉 सर्व उत्तरे बरोबर!</p>';
  h+='<div class="navrow"><button class="navbtn" onclick="chapters()">← प्रकरण फोल्डर</button><button class="navbtn green" onclick="start('+st.ci+')">पुन्हा सोडवा 🔁</button></div></div>';
  app.innerHTML=h;burst(['🎉','🏆','⭐','🥳']);window.scrollTo(0,0)}
