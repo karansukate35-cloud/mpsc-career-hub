@@ -859,6 +859,13 @@ html body .c-sub{color:#eaf2fb}
 </style>
 <noscript><style>.c-hide{display:revert!important}html.c-subview body .c-home-el{display:revert!important}.c-backrow{display:none!important}</style></noscript>
 <script>if(/^#(pariksha|notes|sarav)$/.test(location.hash))document.documentElement.classList.add('c-subview');</script>
+<style id="quiz-bar-fix2">
+/* Quiz bar fix v2 24 Dec 2026: bar at very bottom, bottomnav hidden during quiz */
+body.qs-bar-on .bottomnav{display:none!important}
+.qs-bar{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:min(920px,calc(100vw - 16px))!important;transition:none!important;animation:none!important;z-index:95!important}
+body.qs-bar-on .wrap{padding-bottom:140px!important}
+body.qs-bar-on .qcard,body.qs-bar-on .quiz-card,.explain,.exp{scroll-margin-bottom:130px!important}
+</style>
 </head>
 <body>
 <div class="wrap">
