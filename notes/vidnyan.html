@@ -80,6 +80,43 @@ button.primary{background:linear-gradient(135deg,var(--gold2),#ea580c);border-co
 
 .points li.imp{background:var(--soft);border-left:4px solid var(--gold2);border-radius:8px;padding:6px 10px;margin-left:-10px;font-weight:600}
 .opt.pop{animation:pop .45s ease}.opt.shake{animation:shake .45s ease}@keyframes pop{50%{transform:scale(1.04)}}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* ===== एका वेळी एक पायरी (layout views) ===== */
+.lx-hidden{display:none!important}
+.lx-stepbar{display:none;align-items:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+body.lx-on .lx-stepbar{display:flex}
+.lx-back{flex:none;font-weight:800;border-color:var(--gold)}
+.lx-crumb{color:var(--mut);font-weight:700;font-size:15px;overflow-wrap:anywhere;min-width:0}
+.lx-home{display:none;gap:12px;margin:16px 0}
+body.lx-on[data-lxview="home"] .lx-home{display:grid}
+@media(min-width:640px){.lx-home{grid-template-columns:1fr 1fr}}
+.lx-home button{text-align:left;border-radius:16px;padding:18px;min-height:76px;background:var(--card);border:1.5px solid var(--line);width:100%}
+.lx-home button b{display:block;font-size:20px;font-family:"Baloo 2",sans-serif}
+.lx-home button span{color:var(--mut);font-size:15px}
+.lx-home button:active{border-color:var(--gold2)}
+.chapter.lx-read .quiz,.chapter.lx-read .lx-quizhead{display:none}
+.chapter.lx-practice .ch-head{display:none}
+.chapter.lx-practice .ch-body>*:not(.quiz){display:none}
+.chapter.lx-done{border-color:var(--good)}
+.chapter.lx-done .num{background:linear-gradient(135deg,#22c55e,var(--good))}
+.lx-practicebar{display:flex;gap:10px;flex-wrap:wrap;padding:0 18px 18px}
+.lx-practicebar button{flex:1 1 200px;min-height:52px;font-size:17px}
+.lx-pager{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.chapter .lx-pager{padding:0 18px 18px;margin-top:0}
+.lx-pager button{min-height:50px;font-weight:800;flex:1 1 130px}
+.lx-pager button:disabled{opacity:.45;cursor:default}
+.lx-pager .lx-prog{flex:1 1 100%;text-align:center;color:var(--mut);font-weight:700;order:-1}
+#pyq.lx-intro h3,#pyq.lx-run h3,#pyq.lx-run>h2,#pyq.lx-run>p{display:none}
+.lx-pyqstart{width:100%;min-height:54px;font-size:18px;margin-top:8px}
+.lx-mockrun>h2,.lx-mockrun>p,.lx-mockrun>#mockBtn{display:none}
+.lx-result{text-align:center}
+.lx-result .lx-score{font-size:44px;font-weight:800;font-family:"Baloo 2",sans-serif;color:var(--navy2);margin:8px 0}
+@media(prefers-color-scheme:dark){.lx-result .lx-score{color:#ffd97a}}
+.lx-result .lx-btns{display:grid;gap:10px;margin-top:16px}
+.lx-result .lx-btns button{min-height:52px;font-size:17px;width:100%}
+.qtext,.opt{overflow-wrap:anywhere}
+.lx-noresult{color:var(--bad);font-weight:700}
+@media(max-width:420px){.lx-practicebar{padding:0 14px 16px}.chapter .lx-pager{padding:0 14px 16px}.lx-home button{padding:16px}}
 </style>
 </head>
 <body>
@@ -544,6 +581,7 @@ function refresh(){
 }
 document.querySelectorAll('.ch-head').forEach(function(h){
  h.addEventListener('click',function(){
+  if(window.__lxOpenChapter){window.__lxOpenChapter(h.parentElement);return}
   var c=h.parentElement,open=c.classList.toggle('open');
   h.setAttribute('aria-expanded',open?'true':'false');
  });
@@ -566,6 +604,7 @@ function wireQuiz(scope){
     if(qz.getAttribute('data-locked'))return;
     qz.setAttribute('data-locked','1');
     var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
     var opts=qz.querySelectorAll('.opt');
     opts.forEach(function(x){x.disabled=true});
     o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
@@ -603,13 +642,272 @@ document.getElementById('mockBtn').addEventListener('click',function(){
   h+='</div><p class="expl" hidden>💡 '+esc(q[4])+'</p></div>';
  });
  box.innerHTML=h;streaks['mock']=0;wireQuiz(box);
- box.scrollIntoView({behavior:'smooth'});
+ /* layout: mock एका वेळी एक प्रश्न दाखवतो */
 });
 var btn=document.querySelector('.menu-btn'),panel=document.getElementById('main-menu');
 if(btn&&panel){btn.addEventListener('click',function(e){e.stopPropagation();var open=panel.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false')});
 document.addEventListener('click',function(e){if(!panel.contains(e.target))panel.classList.remove('open')});}
 if(location.hash){var t=document.querySelector(location.hash);if(t&&t.classList.contains('chapter'))t.classList.add('open')}
 refresh();
+})();
+</script>
+<script>
+/* ===== एका वेळी एक पायरी: views (मजकूर DOM मध्ये तसाच, फक्त लपव/दाखव) ===== */
+(function(){
+"use strict";
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function dev(n){return String(n).replace(/[0-9]/g,function(d){return '०१२३४५६७८९'[d]})}
+var wrap=$('.wrap');if(!wrap)return;
+var hero=$('.hero',wrap),chapters=$$('.chapter',wrap),pyqSec=document.getElementById('pyq');
+var searchSec=null,mockSec=null;
+$$('section.card',wrap).forEach(function(sec){
+ if(sec.querySelector('#chSearch'))searchSec=sec;
+ else if(sec.querySelector('#mockBtn'))mockSec=sec;
+});
+if(!hero||!searchSec||!mockSec||!pyqSec||!chapters.length)return;
+var infoSecs=$$('section.card',wrap).filter(function(sec){return sec!==searchSec&&sec!==mockSec&&sec!==pyqSec});
+var bottomnav=$('.bottomnav'),mockBtn=document.getElementById('mockBtn'),mockBox=document.getElementById('mockBox');
+var searchInput=document.getElementById('chSearch');
+var pyqQuizzes=$$('.quiz',pyqSec);
+var SUBJECT=($('.topbar b')||{}).textContent||'नोट्स';
+var view='home',curCh=null,pIdx=0,pyqIdx=0,mockIdx=0,mockReady=false;
+
+chapters.forEach(function(ch){
+ $$('h3',ch).forEach(function(h){if(h.textContent.indexOf('प्रकरण चाचणी')>-1)h.classList.add('lx-quizhead')});
+});
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function hide(e){if(e)e.classList.add('lx-hidden')}
+function show(e){if(e)e.classList.remove('lx-hidden')}
+function scrollTop(){try{window.scrollTo(0,0)}catch(e){}}
+
+/* --- step bar: ← मागे + breadcrumb --- */
+var stepbar=el('div','lx-stepbar');
+var backBtn=el('button','lx-back','← मागे');backBtn.type='button';
+var crumb=el('span','lx-crumb');
+stepbar.appendChild(backBtn);stepbar.appendChild(crumb);
+wrap.insertBefore(stepbar,wrap.firstChild);
+var backHash='#home';
+backBtn.addEventListener('click',function(){go(backHash)});
+function setStep(hash,crumbText){
+ backHash=hash;crumb.textContent=crumbText;
+ stepbar.style.display=hash?'':'none';
+}
+
+/* --- विषय मुखपृष्ठ निवड --- */
+var homeMenu=el('div','lx-home');
+function homeBtn(title,sub,hash){
+ var b=el('button');b.type='button';
+ b.appendChild(el('b','',title));b.appendChild(el('span','',sub));
+ b.addEventListener('click',function(){go(hash)});
+ homeMenu.appendChild(b);return b;
+}
+homeBtn('📚 प्रकरणे',dev(chapters.length)+' प्रकरणे · शोधासह यादी','#list');
+homeBtn('📜 खरे PYQ',dev(pyqQuizzes.length)+' मागील प्रश्न · एका वेळी एक','#pyq');
+homeBtn('⏱️ Mock Test','२५ यादृच्छिक प्रश्न · निकालासह','#mock');
+homeBtn('⚠️ मर्यादा व स्रोत','आधी वाचा · स्वरूप व संदर्भ','#info');
+hero.parentNode.insertBefore(homeMenu,hero.nextSibling);
+
+/* --- निकाल कार्ड (प्रकरण / PYQ / Mock साठी एकच) --- */
+var resultCard=el('section','card lx-result lx-hidden');
+wrap.appendChild(resultCard);
+function fillResult(title,quizzes,buttons){
+ var total=quizzes.length,answered=0,correct=0;
+ quizzes.forEach(function(q){
+  if(q.getAttribute('data-locked'))answered++;
+  if(q.getAttribute('data-result')==='1')correct++;
+ });
+ resultCard.innerHTML='';
+ resultCard.appendChild(el('h2','',title));
+ resultCard.appendChild(el('p','lx-score',dev(correct)+' / '+dev(total)));
+ var pct=total?Math.round(correct/total*100):0;
+ var msg=pct>=80?'🎉 उत्कृष्ट!':pct>=60?'👍 चांगले — आणखी थोडा सराव करा.':pct>=40?'📖 प्रकरण पुन्हा वाचून सराव करा.':'🌱 हरकत नाही — मुद्दे पुन्हा वाचा व सराव करा.';
+ resultCard.appendChild(el('p','',msg+' (उत्तर दिलेले: '+dev(answered)+' / '+dev(total)+')'));
+ var box=el('div','lx-btns');
+ buttons.forEach(function(cfg){
+  var b=el('button',cfg.primary?'primary':'',cfg.label);b.type='button';
+  b.addEventListener('click',function(){if(cfg.fn)cfg.fn(b);else go(cfg.hash)});
+  box.appendChild(b);
+ });
+ resultCard.appendChild(box);
+}
+
+/* --- प्रकरण वाचनाखालील सराव बटण --- */
+var practiceBar=el('div','lx-practicebar');
+var practiceBtn=el('button','primary');practiceBtn.type='button';
+var nextChBtn=el('button','','पुढील प्रकरण →');nextChBtn.type='button';
+practiceBar.appendChild(practiceBtn);practiceBar.appendChild(nextChBtn);
+practiceBtn.addEventListener('click',function(){if(curCh){pIdx=0;go('#'+curCh.id+'-practice')}});
+nextChBtn.addEventListener('click',function(){var n=chNum(curCh);if(n<chapters.length)go('#ch'+(n+1))});
+
+/* --- एका वेळी एक प्रश्न pager --- */
+function makePager(onPrev,onNext){
+ var bar=el('div','lx-pager');
+ var prog=el('span','lx-prog');
+ var prev=el('button','','← मागील प्रश्न');prev.type='button';
+ var next=el('button','primary','पुढील प्रश्न →');next.type='button';
+ bar.appendChild(prog);bar.appendChild(prev);bar.appendChild(next);
+ prev.addEventListener('click',onPrev);
+ next.addEventListener('click',onNext);
+ return {el:bar,prev:prev,next:next,prog:prog};
+}
+function showQuiz(quizzes,idx,pager){
+ quizzes.forEach(function(q,i){q.style.display=(i===idx)?'':'none'});
+ pager.prog.textContent='प्रश्न '+dev(idx+1)+' / '+dev(quizzes.length);
+ pager.prev.disabled=(idx===0);
+ pager.next.textContent=(idx===quizzes.length-1)?'निकाल पहा →':'पुढील प्रश्न →';
+}
+var chapterPager=makePager(
+ function(){if(pIdx>0){pIdx--;showQuiz(chQuizzes(curCh),pIdx,chapterPager);scrollTop()}},
+ function(){var qs=chQuizzes(curCh);if(pIdx<qs.length-1){pIdx++;showQuiz(qs,pIdx,chapterPager);scrollTop()}else go('#'+curCh.id+'-result')}
+);
+var pyqPager=makePager(
+ function(){if(pyqIdx>0){pyqIdx--;showQuiz(pyqQuizzes,pyqIdx,pyqPager);scrollTop()}},
+ function(){if(pyqIdx<pyqQuizzes.length-1){pyqIdx++;showQuiz(pyqQuizzes,pyqIdx,pyqPager);scrollTop()}else go('#pyq-result')}
+);
+pyqSec.appendChild(pyqPager.el);
+var mockPager=makePager(
+ function(){if(mockIdx>0){mockIdx--;showQuiz(mockQuizzes(),mockIdx,mockPager);scrollTop()}},
+ function(){var qs=mockQuizzes();if(mockIdx<qs.length-1){mockIdx++;showQuiz(qs,mockIdx,mockPager);scrollTop()}else go('#mock-result')}
+);
+mockSec.appendChild(mockPager.el);
+var pyqStart=el('button','primary lx-pyqstart','PYQ सुरू करा →');pyqStart.type='button';
+pyqStart.addEventListener('click',function(){pyqIdx=0;go('#pyq-run')});
+pyqSec.appendChild(pyqStart);
+var noResult=el('p','lx-noresult lx-hidden','या शब्दाचे प्रकरण सापडले नाही. दुसरा शब्द वापरून पहा.');
+searchSec.appendChild(noResult);
+
+function chNum(ch){return ch?parseInt(ch.id.replace('ch',''),10):0}
+function chQuizzes(ch){return ch?$$('.quiz',ch):[]}
+function mockQuizzes(){return $$('.quiz',mockBox)}
+function markDone(){
+ chapters.forEach(function(ch){
+  var b=$('[data-done]',ch);
+  ch.classList.toggle('lx-done',!!(b&&b.classList.contains('done')));
+ });
+}
+function applySearch(){
+ var v=(searchInput.value||'').trim().toLowerCase(),any=false;
+ chapters.forEach(function(c){
+  var hit=!v||c.textContent.toLowerCase().indexOf(v)>-1;
+  c.style.display=hit?'':'none';if(hit)any=true;
+ });
+ noResult.classList.toggle('lx-hidden',any);
+}
+searchInput.addEventListener('input',function(){if(view==='list')applySearch()});
+
+function hideAll(){
+ [hero,searchSec,pyqSec,mockSec,homeMenu,resultCard,bottomnav,practiceBar,
+  chapterPager.el,pyqPager.el,mockPager.el,pyqStart].forEach(hide);
+ infoSecs.forEach(hide);
+ chapters.forEach(function(ch){hide(ch);ch.classList.remove('lx-read','lx-practice')});
+ pyqSec.classList.remove('lx-intro','lx-run');
+ mockSec.classList.remove('lx-mockrun');
+}
+function openChapter(ch,mode){
+ curCh=ch;show(ch);ch.style.display='';ch.classList.add('open');
+ var head=$('.ch-head',ch);if(head)head.setAttribute('aria-expanded','true');
+ if(mode==='read'){
+  ch.classList.add('lx-read');
+  ch.appendChild(practiceBar);show(practiceBar);
+  practiceBtn.textContent='✍️ प्रकरण सराव सुरू करा ('+dev(chQuizzes(ch).length)+' प्रश्न) →';
+  nextChBtn.style.display=(chNum(ch)<chapters.length)?'':'none';
+ }else{
+  ch.classList.add('lx-practice');
+  ch.appendChild(chapterPager.el);show(chapterPager.el);
+  if(pIdx>=chQuizzes(ch).length)pIdx=0;
+  showQuiz(chQuizzes(ch),pIdx,chapterPager);
+ }
+}
+
+function render(){
+ var hash=location.hash||'#home',m;
+ hideAll();markDone();
+ if(hash==='#home'||hash==='#'){
+  view='home';show(hero);show(homeMenu);show(bottomnav);setStep('','');
+ }else if(hash==='#list'){
+  view='list';show(searchSec);
+  chapters.forEach(function(ch){
+   show(ch);ch.classList.remove('open');
+   var head=$('.ch-head',ch);if(head)head.setAttribute('aria-expanded','false');
+  });
+  applySearch();setStep('#home',SUBJECT+' › प्रकरणे');
+ }else if(hash==='#info'){
+  view='info';infoSecs.forEach(show);setStep('#home',SUBJECT+' › मर्यादा व स्रोत');
+ }else if(hash==='#pyq'){
+  view='pyq-intro';show(pyqSec);pyqSec.classList.add('lx-intro');
+  pyqQuizzes.forEach(function(q){q.style.display='none'});
+  show(pyqStart);setStep('#home',SUBJECT+' › खरे PYQ');
+ }else if(hash==='#pyq-run'){
+  view='pyq-run';show(pyqSec);pyqSec.classList.add('lx-run');
+  show(pyqPager.el);showQuiz(pyqQuizzes,pyqIdx,pyqPager);
+  setStep('#pyq',SUBJECT+' › खरे PYQ › सराव');
+ }else if(hash==='#pyq-result'){
+  view='pyq-result';show(resultCard);
+  fillResult('📜 PYQ निकाल',pyqQuizzes,[
+   {label:'📚 प्रकरणे पहा',hash:'#list',primary:true},
+   {label:'🏠 विषय मुखपृष्ठ',hash:'#home'}
+  ]);
+  setStep('#pyq-run',SUBJECT+' › खरे PYQ › निकाल');
+ }else if(hash==='#mock'){
+  view='mock-intro';show(mockSec);hide(mockBox);
+  setStep('#home',SUBJECT+' › Mock Test');
+ }else if(hash==='#mock-run'&&mockReady){
+  view='mock-run';show(mockSec);mockSec.classList.add('lx-mockrun');
+  show(mockBox);show(mockPager.el);showQuiz(mockQuizzes(),mockIdx,mockPager);
+  setStep('#mock',SUBJECT+' › Mock Test › सराव');
+ }else if(hash==='#mock-result'&&mockReady){
+  view='mock-result';show(resultCard);
+  fillResult('⏱️ Mock Test निकाल',mockQuizzes(),[
+   {label:'🔁 पुन्हा Mock Test (नवीन प्रश्न)',primary:true,fn:function(){mockBtn.click()}},
+   {label:'🏠 विषय मुखपृष्ठ',hash:'#home'}
+  ]);
+  setStep('#mock-run',SUBJECT+' › Mock Test › निकाल');
+ }else if((m=hash.match(/^#ch(\d+)(-practice|-result)?$/))&&+m[1]>=1&&+m[1]<=chapters.length){
+  var ch=chapters[+m[1]-1],n=+m[1];
+  if(m[2]==='-practice'){
+   view='practice';openChapter(ch,'practice');
+   setStep('#ch'+n,SUBJECT+' › प्रकरण '+dev(n)+' › सराव');
+  }else if(m[2]==='-result'){
+   view='ch-result';curCh=ch;show(resultCard);
+   var doneBtn=$('[data-done]',ch);
+   var btns=[];
+   if(n<chapters.length)btns.push({label:'पुढील प्रकरण ('+dev(n+1)+') →',hash:'#ch'+(n+1),primary:true});
+   btns.push({label:(doneBtn&&doneBtn.classList.contains('done'))?'✅ प्रकरण पूर्ण झाले (रद्द करण्यासाठी दाबा)':'✅ हे प्रकरण पूर्ण झाले',
+    fn:function(b){if(doneBtn)doneBtn.click();markDone();
+     b.textContent=(doneBtn&&doneBtn.classList.contains('done'))?'✅ प्रकरण पूर्ण झाले (रद्द करण्यासाठी दाबा)':'✅ हे प्रकरण पूर्ण झाले';}});
+   btns.push({label:'📖 प्रकरण पुन्हा वाचा',hash:'#ch'+n});
+   btns.push({label:'📚 प्रकरण यादी',hash:'#list'});
+   fillResult('✍️ प्रकरण '+dev(n)+' सराव निकाल',chQuizzes(ch),btns);
+   setStep('#ch'+n+'-practice',SUBJECT+' › प्रकरण '+dev(n)+' › निकाल');
+  }else{
+   view='chapter';openChapter(ch,'read');
+   setStep('#list',SUBJECT+' › प्रकरण '+dev(n)+' › वाचन');
+  }
+ }else{
+  view='home';show(hero);show(homeMenu);show(bottomnav);setStep('','');
+ }
+ document.body.setAttribute('data-lxview',view);
+ scrollTop();
+}
+function go(hash){
+ if(location.hash===hash)render();
+ else location.hash=hash;
+}
+window.__lxOpenChapter=function(ch){pIdx=0;go('#'+ch.id)};
+$$('a[href^="#ch"]',wrap).forEach(function(a){
+ a.addEventListener('click',function(e){
+  e.preventDefault();pIdx=0;go(a.getAttribute('href'));
+ });
+});
+mockBtn.addEventListener('click',function(){
+ mockReady=true;mockIdx=0;
+ mockBtn.textContent='🔁 नवीन Mock Test सुरू करा →';
+ go('#mock-run');
+});
+window.addEventListener('hashchange',render);
+document.body.classList.add('lx-on');
+render();
 })();
 </script>
 <script src="../site.js" defer></script>
