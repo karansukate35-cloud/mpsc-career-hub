@@ -395,6 +395,20 @@ section.exam.card-open>.stage-row,section.exam.card-open>.subject-head,section.e
 .tappa-label{font-weight:800;margin:14px 0 2px;font-size:17px}
 .tappa-row .stage-btn{border:2px solid #7c3aed}
 .exam-tab h3::before{content:"📁 ";}
+
+/* Quiz button stability + overlap fix 24 Dec 2026 */
+:root{--qs-bar-bottom:104px!important}
+.qs-bar{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:104px!important;transition:none!important;animation:none!important;z-index:85!important}
+.qs-bar .qbtn,.qs-bar .navbtn{flex:1 1 0!important;min-width:0!important;white-space:nowrap}
+.qs-bar .qbtn.prev,.qs-bar .navbtn.qs-prev{flex:0 0 118px!important}
+.qs-prog{flex:0 0 62px!important}
+.qbtn,.navbtn,.opt,.chbtn,.stage-btn,.hp-opt,.hp-prev,.hp-next,button{touch-action:manipulation}
+.qs-enter .qtext,.qs-enter .opts,.qs-enter .quiz-meta{animation:none!important}
+.opt:active:not(:disabled),.qbtn:active,.navbtn:active{transform:none!important}
+body.qs-bar-on .wrap{padding-bottom:300px!important}
+body.qs-bar-on .qcard,body.qs-bar-on .quiz-card{scroll-margin-bottom:220px}
+.explain,.exp{scroll-margin-bottom:220px!important}
+@media(max-width:560px){.qs-bar{bottom:100px!important;width:calc(100vw - 16px)!important}}
 </style>
 <style>
 /* Hamburger menu (3 lines) */
@@ -1260,7 +1274,7 @@ window.__fxStreak=function(mount,streak){
       applyFilters();
       if(currentTab !== 'all'){
         var target = document.getElementById(currentTab);
-        if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+        if(target){ target.scrollIntoView({behavior:'auto', block:'start'}); }
       }
     });
   });
@@ -2036,7 +2050,7 @@ window.__fxStreak=function(mount,streak){
       else if(window.__qsPushStep){window.__qsPushStep(snapshot(),hash)}
       else if(location.hash!==hash)history.replaceState(null,'',hash||location.pathname+location.search);
     }catch(e){}
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo({top:0,behavior:'auto'});
   }
   function snapshot(){return {step:state.step,exam:state.exam,subject:state.subject,subjectLabel:state.subjectLabel,stage:state.stage,mode:state.mode||'quiz'}}
   window.__qwState=snapshot;
@@ -2208,7 +2222,7 @@ window.__fxStreak=function(mount,streak){
    quiz-part मधून आलेले .readq DOM मध्येच राहतात; फक्त लपव/दाखव.
    startMixed/startSubject/loadParts/random/lock/emoji/streak बदल नाही. */
 (function(){
-function ldDev(n){return String(n).replace(/[0-9]/g,function(d){return '०१२३४५६७८९'[+d];});}function ldEl(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}function ldTop(){window.scrollTo({top:0,behavior:'smooth'});}
+function ldDev(n){return String(n).replace(/[0-9]/g,function(d){return '०१२३४५६७८९'[+d];});}function ldEl(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}function ldTop(){window.scrollTo({top:0,behavior:'auto'});}
 function paginate(mount){
   var qs=[].slice.call(mount.querySelectorAll('.readq'));
   if(qs.length<2||mount.querySelector('.ld-readnav'))return;
@@ -2269,7 +2283,7 @@ function measureNav(){
  var off=Math.max(0,window.innerHeight-r.top)+8;
  document.documentElement.style.setProperty('--qs-bar-bottom',off+'px');
 }
-window.addEventListener('resize',measureNav);
+var __qsW=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==__qsW){__qsW=window.innerWidth;measureNav()}});
 window.addEventListener('orientationchange',measureNav);
 setTimeout(measureNav,50);setTimeout(measureNav,400);
 /* ---------- उजळणी overlay ---------- */
@@ -2514,9 +2528,9 @@ function scrollExplain(mount){
  if(sig===lastExplainSig)return;lastExplainSig=sig;
  setTimeout(function(){
   var bar=document.querySelector('.qs-bar');
-  if(!bar||!exp.isConnected)return;
+  if(!exp.isConnected)return; if(!bar||bar.hidden){exp.scrollIntoView({block:'nearest'});return}
   var er=exp.getBoundingClientRect(),br=bar.getBoundingClientRect();
-  if(er.bottom>br.top-8)window.scrollBy({top:er.bottom-br.top+16,behavior:'smooth'});
+  if(er.bottom>br.top-8)window.scrollBy({top:er.bottom-br.top+16,behavior:'auto'});
  },60);
 }
 function clickBtn(sel,mount){
