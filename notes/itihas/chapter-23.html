@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>/* गडद/हलका मोड: रंग येण्याआधीच निवड लावा (flash टाळण्यासाठी) */
+(function(){try{var t=localStorage.getItem('mpsc-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <title>कामगार, शेतकरी व संस्थानिक लोकचळवळी — इतिहास नोट्स प्रकरण २३ | MPSC Career Hub</title>
 <meta name="description" content="MPSC इतिहास नोट्स — प्रकरण २३: कामगार, शेतकरी व संस्थानिक लोकचळवळी. 🌱 सोप्या भाषेत — हे प्रकरण काय सांगते गिरणी कामगारांना रविवारची सुट्टी मिळणे ही मोठी गो">
 <link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/notes/itihas/chapter-23.html">
@@ -59,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,7 +94,7 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">शेतकरी चळवळी: दख्खनचे दंगे ते तेभागा-तेलंगणा</li><li class="imp">⭐ <b>IMP</b> १८७५ मध्ये पुणे-अहमदनगर भागात शेतकऱ्यांनी सावकारांविरुद्ध दख्खनचे दंगे केले; त्यानंतर १८७९ मध्ये डेक्कन अॅग्रिकल्चरिस्ट्स रिलीफ अॅक्ट आला.</li><li>महाराष्ट्रात मुळशी सत्याग्रह (१९२१–१९२४) टाटांच्या धरणामुळे विस्थापित होणाऱ्या शेतकऱ्यांसाठी झाला; सेनापती बापट हे त्याचे नेते होते.</li><li class="vvimp">⭐⭐ <b>VVIMP</b> १९२८ मध्ये गुजरातमधील बार्डोली येथे शेतसारा वाढीविरुद्ध सत्याग्रह झाला; वल्लभभाई पटेल यांच्या नेतृत्वामुळे त्यांना &#x27;सरदार&#x27; ही पदवी मिळाली.</li><li>१९३० च्या दशकात महाराष्ट्रात जंगल सत्याग्रह झाले; वनकायद्यांविरुद्ध आदिवासी व शेतकरी सहभागी झाले.</li><li class="vvimp">⭐⭐ <b>VVIMP</b> १९३६ मध्ये लखनौ येथे अखिल भारतीय किसान सभेची स्थापना झाली; अध्यक्ष स्वामी सहजानंद सरस्वती व सरचिटणीस एन. जी. रंगा होते; इंदुलाल याज्ञिक हे Kisan Bulletin चे संपादक होते.</li><li>शेतकरी चळवळींची मागणी: जमीनदारी निर्मूलन, खंडकपात, कर्जमाफी व शेतसारा कमी करणे; १९३६ च्या फैजपूर अधिवेशनात काँग्रेसने कृषी कार्यक्रम स्वीकारला.</li><li>१९४६–४७ मध्ये बंगालमध्ये तेभागा चळवळ झाली; खंडकरी शेतकऱ्यांनी पिकाचा दोन-तृतीयांश हिस्सा मागितला.</li><li>१९४६–४७ मधील तेभागा (बंगाल) व तेलंगणा (हैदराबाद) या शेतकरी चळवळी स्वातंत्र्याच्या उंबरठ्यावरच्या मोठ्या लढ्या होत्या; तेलंगणा लढा साम्यवाद्यांच्या नेतृत्वाखाली झाला.</li><li class="subhead">कामगार चळवळ व नारायण मेघाजी लोखंडे</li><li class="vvimp">⭐⭐ <b>VVIMP</b> नारायण मेघाजी लोखंडे (१८४८–१८९७) हे भारतातील कामगार चळवळीचे जनक मानले जातात.</li><li class="imp">⭐ <b>IMP</b> लोखंडे यांनी मुंबईतून &#x27;दीनबंधू&#x27; वृत्तपत्राचे संपादन केले आणि गिरणी कामगारांचे प्रश्न मांडले.</li><li class="imp">⭐ <b>IMP</b> १८८४ मध्ये नारायण मेघाजी लोखंडे यांनी बॉम्बे मिल हँड्स असोसिएशनची स्थापना केली (MPSC गट-क २०२२ च्या अंतिम उत्तरतालिकेनुसार); ती भारतातील पहिली कामगार संघटना मानली जाते. १८९० च्या प्रचंड कामगार सभेनंतर गिरणी कामगारांना रविवारची साप्ताहिक सुट्टी मिळाली — काही ग्रंथांत संघटनेचे औपचारिक रूप याच १८९० च्या टप्प्याशी जोडले जाते.</li><li class="imp">⭐ <b>IMP</b> बॉम्बे मिल हँड्स असोसिएशन स्थापन करताना नारायण मेघाजी लोखंडे यांना रघु भिकाजी व गेणू बाबाजी, नारायण सुर्काजी व विठ्ठलराव कोरगांवकर आणि कृष्णाजी अर्जुन केळूसकर, रामचंद्र शिंदे व नारायण पवार यांचे सहकार्य मिळाले (PYQ २०२३); केशवराव बागडे व केशवराव बोले हे नंतरच्या पिढीतील नेते असल्याने या यादीत नाहीत.</li><li>लोखंडे यांच्या प्रयत्नांमुळे गिरणी कामगारांना रविवारची साप्ताहिक सुट्टी मिळाली; १८८१ व १८९१ च्या फॅक्टरी कायद्यांत कामगारांच्या अटींबाबत तरतुदी आल्या.</li><li>लोखंडे यांना ब्रिटिश सरकारने १८९५ मध्ये ‘रावबहादूर’ हा किताब दिला; कामगार चळवळीचे जनक, बॉम्बे मिल हँड्स असोसिएशनचे संस्थापक व रावबहादूर किताबधारी या तीन खुणा त्यांच्याच आहेत — महाराष्ट्र लेबर युनियनची स्थापना त्यांनी केली हे विधान मात्र चुकीचे आहे.</li><li>१९२० मध्ये मुंबईत ऑल इंडिया ट्रेड युनियन काँग्रेस (AITUC) ची स्थापना झाली; पहिले अध्यक्ष लाला लजपत राय होते.</li><li>मुंबईतील गिरणी कामगारांनी १९२८ मध्ये मोठा संप केला; गिरणी कामगार युनियन व श्रीपाद अमृत डांगे हे त्याच्याशी संबंधित होते.</li><li>डांगे हे साम्यवादी चळवळीचे नेते होते; मीरत कट खटल्यात (१९२९) अनेक कामगार नेत्यांवर खटला चालला.</li><li>१९२९ चा ट्रेड डिस्प्यूट्स कायदा व पब्लिक सेफ्टी विधेयक हे कामगार व साम्यवादी चळवळ दडपण्यासाठी आणले गेले; भगतसिंह-दत्त यांनी कायदेमंडळात बॉम्ब टाकताना या कायद्यांचा निषेध केला होता.</li><li>कामगार चळवळीतील फूट: १९२९ मध्ये AITUC मध्ये फूट पडून एन. एम. जोशी यांच्या नेतृत्वाखाली स्वतंत्र गट झाला; पुढे १९४७ मध्ये काँग्रेसप्रणीत INTUC स्थापन झाली.</li><li class="subhead">डावी चळवळ: साम्यवादी व काँग्रेस समाजवादी पक्ष</li><li>डावी चळवळ — साम्यवादी पक्ष: एम. एन. रॉय यांनी १७ ऑक्टोबर १९२० रोजी ताश्कंद येथे भारतीय साम्यवादी पक्षाची स्थापना केली; भारतात डिसेंबर १९२५ मध्ये कानपूर परिषदेत पक्ष औपचारिकरित्या संघटित झाला (अध्यक्ष सिंगारवेलू चेट्टियार, सचिव एस. व्ही. घाटे).</li><li>कामगार-शेतकरी पक्ष (Workers and Peasants Parties) १९२६–२८ दरम्यान प्रांतांत स्थापन झाले; कामगार व शेतकऱ्यांना संघटित करणे हा उद्देश होता.</li><li>काँग्रेस समाजवादी पक्ष (CSP): मे १९३४ मध्ये पाटणा येथे स्थापना; अध्यक्ष आचार्य नरेंद्र देव, सरचिटणीस जयप्रकाश नारायण; राममनोहर लोहिया, अच्युत पटवर्धन, मीनू मसानी व अशोक मेहता हे प्रमुख नेते होते.</li><li>CSP काँग्रेसच्या आत राहून काम करत होता, तर साम्यवादी पक्ष स्वतंत्र होता — हा दोघांतील मुख्य फरक परीक्षेत विचारला जातो.</li><li>१९३४ मध्ये ब्रिटिश सरकारने साम्यवादी पक्षावर बंदी घातली; दुसऱ्या महायुद्धात सोव्हिएत संघ मित्रराष्ट्रांत सामील झाल्यावर १९४२ मध्ये बंदी उठली आणि पक्षाने युद्धप्रयत्नांना पाठिंबा दिला, त्यामुळे तो छोडो भारत चळवळीपासून दूर राहिला.</li><li>जवाहरलाल नेहरू व सुभाषचंद्र बोस हे काँग्रेसमधील डाव्या विचारांचे प्रमुख नेते होते; १९३६ च्या लखनौ अधिवेशनात नेहरूंनी समाजवादाचा पुरस्कार केला.</li><li class="subhead">संस्थानिक प्रजा चळवळ व महिला संघटना</li><li class="imp">⭐ <b>IMP</b> संस्थानांतील प्रजेने जबाबदार शासनासाठी चळवळी केल्या; १९२७ मध्ये अखिल भारतीय संस्थानिक प्रजा परिषद स्थापन झाली.</li><li>हैदराबाद संस्थानात निजामाविरुद्ध चळवळ झाली आणि त्रावणकोर, म्हैसूर यांसारख्या संस्थानांतही प्रजामंडळे सक्रिय होती.</li><li>संस्थानिक प्रजा चळवळ: म्हैसूर, त्रावणकोर, हैदराबाद, राजकोट येथे प्रजामंडळे सक्रिय होती; १९३८ मध्ये हरिपुरा अधिवेशनात काँग्रेसने संस्थानांतील जनतेला पाठिंबा देण्याचा ठराव केला.</li><li>महिला कामगार व महिला संघटना: अखिल भारतीय महिला परिषद (AIWC, १९२७) ही महिलांच्या हक्कांसाठी काम करणारी प्रमुख संघटना होती; मार्गारेट कझिन्स यांचा तिच्या स्थापनेत पुढाकार होता.</li><li class="subhead">सहकार चळवळ व चळवळींच्या एकूण मागण्या</li><li>सहकार चळवळीची सुरुवात १९०४ च्या सहकारी पतसंस्था कायद्याने झाली; १९१२ च्या कायद्याने सहकारी संस्थांचा विस्तार वाढला.</li><li>महाराष्ट्रात सहकारी साखर कारखान्यांची चळवळ वाढली; अहमदनगर जिल्ह्यातील प्रवरानगर (लोणी) येथील प्रवरा सहकारी साखर कारखाना (१९४८–५० च्या सुमारास सुरू) हा आशियातील पहिला सहकारी साखर कारखाना मानला जातो.</li><li>विठ्ठलराव विखे पाटील हे प्रवरा सहकारी साखर कारखान्याचे प्रवर्तक होते.</li><li>स्वातंत्र्यानंतर सहकारी बँका, दूध संघ व साखर कारखान्यांमुळे महाराष्ट्राच्या ग्रामीण अर्थव्यवस्थेत सहकाराचे मोठे स्थान निर्माण झाले.</li><li>शेतकरी चळवळींनी शेतसारा, कर्ज व जमीनदारी यांसारख्या प्रश्नांवर भर दिला; कामगार चळवळींनी वेतन, कामाचे तास व संघटना स्वातंत्र्य मागितले.</li></ul>
 <div class="traps"><h3>⚠️ गोंधळ व फसवे मुद्दे</h3><ul class="plain"><li>दीनबंधूची स्थापना भालेकरांनी केली; लोखंडे हे त्याचे मुंबईतील संपादक होते.</li><li>AITUC ची स्थापना १९२०, मुंबई; पहिले अध्यक्ष लाला लजपत राय.</li><li>बार्डोली सत्याग्रह १९२८ (पटेल); तेभागा १९४६–४७ (बंगाल) — दोन्ही शेतकरी चळवळी पण वेगळ्या काळातील.</li><li>मुळशी सत्याग्रह सेनापती बापट यांचा; तो धरणविस्थापितांसाठी होता.</li><li>सहकारी कायदा १९०४ चा आहे; प्रवरा साखर कारखाना स्वातंत्र्यानंतरचा आहे.</li><li>CPI ची स्थापना ताश्कंद १९२०, भारतात कानपूर १९२५ — दोन्ही वर्षे संदर्भानुसार बरोबर धरली जातात.</li><li>CSP (१९३४) काँग्रेसअंतर्गत, CPI स्वतंत्र पक्ष — गल्लत करू नका.</li><li>साम्यवादी पक्ष १९४२ च्या छोडो भारत चळवळीत सहभागी नव्हता; त्याने युद्धप्रयत्नांना पाठिंबा दिला.</li><li>लोखंड्यांचे सहकारी विचारल्यास केशवराव बागडे-बोले हा गट वगळावा; रघु भिकाजी-गेणू बाबाजी, सुर्काजी-कोरगांवकर, केळूसकर-शिंदे-पवार हे गट बरोबर आहेत.</li><li>रावबहादूर किताब लोखंड्यांना मिळाला होता, पण त्यावरून ते सरकारधार्जिणे होते असा निष्कर्ष काढू नका; किताब हिंदू-मुस्लिम दंगलीतील त्यांच्या कामासाठी दिला गेला असे नोंदवले जाते.</li></ul></div>
 <div class="oneline"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>दख्खनचे दंगे — १८७५, पुणे-अहमदनगर.</li><li>बॉम्बे मिल हँड्स असोसिएशन (१८८४, MPSC PYQ नुसार) — नारायण मेघाजी लोखंडे; १८९० मध्ये रविवारची सुट्टी मिळाली.</li><li>रविवारची साप्ताहिक सुट्टी — लोखंडे यांच्या प्रयत्नांचे फळ.</li><li>AITUC (१९२०) — मुंबई; पहिले अध्यक्ष लाला लजपत राय.</li><li>मुंबई गिरणी कामगारांचा १९२८ चा संप — डांगे संबंधित (१९८२ चा दत्ता सामंत यांचा संप वेगळा).</li><li>बार्डोली सत्याग्रह (१९२८) — वल्लभभाई पटेल, &#x27;सरदार&#x27; पदवी.</li><li>अखिल भारतीय किसान सभा (१९३६) — लखनौ; सहजानंद सरस्वती.</li><li>तेभागा चळवळ (१९४६–४७) — बंगाल, दोन-तृतीयांश हिस्सा मागणी.</li><li>मुळशी सत्याग्रह (१९२१–२४) — सेनापती बापट.</li><li>सहकारी पतसंस्था कायदा — १९०४.</li><li>प्रवरा सहकारी साखर कारखाना — विठ्ठलराव विखे पाटील, लोणी.</li><li>CPI — ताश्कंद १९२० (एम. एन. रॉय), कानपूर १९२५.</li><li>CSP — पाटणा, मे १९३४; नरेंद्र देव अध्यक्ष, जयप्रकाश सरचिटणीस.</li><li>AIWC (अखिल भारतीय महिला परिषद) — १९२७.</li><li>INTUC स्थापना — १९४७.</li><li>लोखंड्यांचे सहकारी — रघु भिकाजी, गेणू बाबाजी, नारायण सुर्काजी, विठ्ठलराव कोरगांवकर, केळूसकर, रामचंद्र शिंदे, नारायण पवार.</li><li>नारायण मेघाजी लोखंडे — रावबहादूर किताब (१८९५).</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
+<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3><div class="quiz" data-ans="3"><p class="qtext">प्रश्न १. भारताच्या कामगार चळवळीचे जनक कोणाला मानले जाते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सेनापती बापट</button><button type="button" class="opt" data-o="1">ब. श्रीपाद अमृत डांगे</button><button type="button" class="opt" data-o="2">क. लाला लजपत राय</button><button type="button" class="opt" data-o="3">ड. नारायण मेघाजी लोखंडे</button></div><p class="expl" hidden>💡 लोखंडे यांनी १८८४ मध्ये बॉम्बे मिल हँड्स असोसिएशन स्थापन केली (MPSC PYQ नुसार); १८९० मध्ये त्यांच्या प्रयत्नांनी रविवारची सुट्टी मिळाली.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न २. विधाने पहा: (१) AITUC ची स्थापना १९२० मध्ये मुंबईत झाली. (२) तिचे पहिले अध्यक्ष लाला लजपत राय होते. बरोबर विधान/ने कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. १ आणि २ दोन्ही</button><button type="button" class="opt" data-o="1">ब. फक्त १</button><button type="button" class="opt" data-o="2">क. दोन्हीही नाही</button><button type="button" class="opt" data-o="3">ड. फक्त २</button></div><p class="expl" hidden>💡 दोन्ही विधाने बरोबर आहेत.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ३. विधाने पहा: (१) बार्डोली सत्याग्रहाचे नेते वल्लभभाई पटेल होते. (२) तेभागा चळवळ महाराष्ट्रात झाली. बरोबर विधान/ने कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. दोन्हीही नाही</button><button type="button" class="opt" data-o="1">ब. फक्त १</button><button type="button" class="opt" data-o="2">क. १ आणि २ दोन्ही</button><button type="button" class="opt" data-o="3">ड. फक्त २</button></div><p class="expl" hidden>💡 तेभागा चळवळ बंगालमध्ये झाली.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ४. योग्य जोड्या लावा: अ) मुळशी सत्याग्रह ब) किसान सभा क) प्रवरा साखर कारखाना — १) विठ्ठलराव विखे पाटील २) सेनापती बापट ३) सहजानंद सरस्वती</p><div class="opts"><button type="button" class="opt" data-o="0">अ. अ-१, ब-३, क-२</button><button type="button" class="opt" data-o="1">ब. अ-२, ब-१, क-३</button><button type="button" class="opt" data-o="2">क. अ-२, ब-३, क-१</button><button type="button" class="opt" data-o="3">ड. अ-३, ब-२, क-१</button></div><p class="expl" hidden>💡 मुळशी बापट, किसान सभा सहजानंद, प्रवरा विखे पाटील यांच्याशी संबंधित आहे.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ५. कालक्रम लावा: १) AITUC स्थापना २) दख्खनचे दंगे ३) तेभागा चळवळ ४) सहकारी पतसंस्था कायदा</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ४-२-१-३</button><button type="button" class="opt" data-o="1">ब. २-१-४-३</button><button type="button" class="opt" data-o="2">क. १-४-२-३</button><button type="button" class="opt" data-o="3">ड. २-४-१-३</button></div><p class="expl" hidden>💡 दंगे १८७५, कायदा १९०४, AITUC १९२०, तेभागा १९४६–४७.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/itihas.html">📝 इतिहास नोट्स सराव क्विझ</a>
@@ -83,5 +105,36 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · इतिहास नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>/* गडद/हलका मोड: रंग येण्याआधीच निवड लावा (flash टाळण्यासाठी) */
+(function(){try{var t=localStorage.getItem('mpsc-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <title>ब्रिटिश आर्थिक धोरण — जमीन महसूल (कायमधारा, रयतवारी, महालवारी), व्यापार, उद्योगांचा ऱ्हास, दुष्काळ धोरण — इतिहास नोट्स प्रकरण १२ | MPSC Career Hub</title>
 <meta name="description" content="MPSC इतिहास नोट्स — प्रकरण १२: ब्रिटिश आर्थिक धोरण — जमीन महसूल (कायमधारा, रयतवारी, महालवारी), व्यापार, उद्योगांचा ऱ्हास, दुष्काळ धोरण. 🌱 सोप्या भाषेत — हे">
 <link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/notes/itihas/chapter-12.html">
@@ -59,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,7 +94,7 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">कायमधारा पद्धत</li><li class="vvimp">⭐⭐ <b>VVIMP</b> कायमधारा पद्धत लॉर्ड कॉर्नवॉलिसने १७९३ मध्ये बंगाल, बिहार व ओडिशा येथे लागू केली.</li><li>कायमधाऱ्यात जमीनदाराला जमिनीचा मालक मानले आणि सरकारला द्यायचा महसूल कायमचा निश्चित केला.</li><li class="imp">⭐ <b>IMP</b> कायमधाऱ्यात &#x27;सूर्यास्त कायदा&#x27; (सनसेट लॉ) होता: ठरलेल्या तारखेला सूर्यास्तापूर्वी महसूल न भरल्यास जमीनदाराची जमीन लिलावात जात असे.</li><li>कायमधाऱ्यामुळे जमीनदार श्रीमंत झाले, पण शेतकऱ्यांवर खंड व करांचा बोजा वाढला; शेतकऱ्यांचे हक्क असुरक्षित राहिले.</li><li class="subhead">रयतवारी आणि महालवारी पद्धत</li><li class="vvimp">⭐⭐ <b>VVIMP</b> रयतवारी पद्धत थॉमस मनरो व अलेक्झांडर रीड यांनी मद्रास प्रांतात विकसित केली; पुढे मुंबई प्रांतातही ती लागू झाली.</li><li>रयतवारीत सरकार थेट शेतकऱ्याशी (रयतेशी) महसूल ठरवत असे; जमीनदार मध्यस्थ नव्हता.</li><li>रयतवारीत जमीन मोजणी व दर्जानुसार महसूल ठरत असे आणि साधारण ३० वर्षांनी त्याची फेरआकारणी होत असे; पिक आले नाही तरी रोख महसूलाची सक्ती शेतकऱ्याला कर्जात ढकलत असे.</li><li>रयतवारीत महसूल जास्त व रोख स्वरूपात असल्याने शेतकरी सावकारांच्या कर्जात अडकले.</li><li class="vvimp">⭐⭐ <b>VVIMP</b> महालवारी पद्धत होल्ट मॅकेन्झी यांनी मांडली; ती उत्तर-पश्चिम प्रांत, पंजाब व मध्य भारताच्या काही भागांत लागू झाली.</li><li>महालवारीत महसूल गाव/महालाच्या समुदायाकडून एकत्रितपणे ठरवला व वसूल केला जाई.</li><li>महालवारीची रूपरेषा १८२२ च्या रेग्युलेशन VII ने आली व १८३३ च्या रेग्युलेशन IX ने ती सुधारली; गावप्रमुख (लंबरदार) महसूल वसुलीस जबाबदार असे.</li><li>तिन्ही पद्धतींचा मुख्य उद्देश सरकारला निश्चित व जास्त महसूल मिळवणे हा होता, शेतकऱ्यांचे कल्याण नव्हे.</li><li class="subhead">व्यापार, उद्योगांचा ऱ्हास आणि संपत्तीचा निचरा</li><li>ब्रिटिश व्यापार धोरणामुळे भारत कच्च्या मालाचा पुरवठादार व ब्रिटिश तयार मालाची बाजारपेठ बनला.</li><li>इंग्लंडमधील यंत्रनिर्मित कापड स्वस्त मिळू लागल्याने भारतातील हातमाग व कापड उद्योगाला मोठा धक्का बसला.</li><li class="imp">⭐ <b>IMP</b> भारतीय मालावर जास्त कर व ब्रिटिश मालाला सवलती अशा असमान धोरणामुळे पारंपरिक उद्योगांचा ऱ्हास झाला; याला अनौद्योगीकरण म्हणतात.</li><li>ढाका-मलमल, सुरत व इतर केंद्रांतील विणकर बेरोजगार झाले; अनेक कारागीर शेतीकडे वळले.</li><li class="imp">⭐ <b>IMP</b> दादाभाई नौरोजी यांनी ‘संपत्तीचा निचरा’ (ड्रेन ऑफ वेल्थ) सिद्धांत मांडला; भारताची संपत्ती इंग्लंडकडे जाते असे त्यांनी दाखवले.</li><li>होम चार्जेस म्हणजे इंग्लंडमध्ये भारताच्या नावे होणारा खर्च — कंपनीच्या भागधारकांचे लाभांश, ब्रिटिश अधिकाऱ्यांचे पगार व पेन्शन, लंडनमधील कार्यालयाचा खर्च; दादाभाई नौरोजींनी यावर टीका केली.</li><li>रेल्वे गॅरंटी पद्धतीत ब्रिटिश कंपन्यांना ५% परताव्याची हमी होती; तोटा झाला तरी तो भारतीय महसुलातून भरला जात असल्याने हा संपत्तीच्या निचऱ्याचा एक मार्ग होता.</li><li>रेल्वे, तार व बंदरे यांचा विकास प्रामुख्याने ब्रिटिश व्यापार व प्रशासनाच्या सोयीसाठी झाला.</li><li class="subhead">शेतीचे व्यापारीकरण आणि शेतकरी उठाव</li><li>शेतीचे व्यापारीकरण झाले: कापूस, निळ, ताग, चहा, अफू अशी नगदी पिके वाढली, पण अन्नधान्याकडे दुर्लक्ष झाले.</li><li class="imp">⭐ <b>IMP</b> निळ उत्पादक शेतकऱ्यांवर युरोपियन मळेवाल्यांनी सक्ती केली; १८५९–६० मध्ये बंगालमध्ये नील उठाव झाला.</li><li>अमेरिकन गृहयुद्धाच्या काळात (१८६१–६५) कापसाच्या मागणीने दख्खनमध्ये तेजी आली, युद्धानंतर भाव कोसळल्याने कर्जबाजारी शेतकऱ्यांचा असंतोष १८७५ च्या दख्खन दंग्यांत दिसला.</li><li>१८७५ च्या शेतकरी उठावांची चौकशी करण्यासाठी मुंबई सरकारने डेक्कन रॉयट्स कमिशन नेमले; त्याच्या अहवालानंतर १८७९ चा डेक्कन अॅग्रिकल्चरिस्ट्स रिलीफ अॅक्ट आला.</li><li>पाबना उठावानंतर बंगाल टेनन्सी अॅक्ट (१८८५) आला; त्याने बंगालमधील कुळांना (रयतांना) काही प्रमाणात वहिवाटीचे हक्क दिले.</li><li>पंजाब लँड अलिएनेशन अॅक्ट (१९००) याने शेतकऱ्यांची जमीन बिगरशेतकरी सावकारांकडे हस्तांतरित होण्यावर निर्बंध घातले.</li><li>सावकारी, कर्जबाजारीपणा व जमीन हस्तांतरण यामुळे शेतकरी चळवळींना चालना मिळाली.</li><li class="subhead">दुष्काळ, दुष्काळ धोरण आणि एकूण परिणाम</li><li class="imp">⭐ <b>IMP</b> १७७० च्या बंगाल दुष्काळात लाखो लोक मरण पावले; कंपनीच्या महसूल धोरणामुळे परिस्थिती अधिक बिकट झाली.</li><li>१८६६ च्या ओडिशा दुष्काळात मोठी जीवितहानी झाली; त्यानंतरच्या चौकशीतून दुष्काळात सरकारी मदतीची जबाबदारी मान्य करण्याकडे धोरण वळले.</li><li>१८७६–७८ चा दुष्काळ दक्षिण भारत व महाराष्ट्रात तीव्र होता; लॉर्ड लिटनच्या काळात मदत अपुरी राहिली.</li><li>स्ट्रॅची दुष्काळ आयोग १८७८ मध्ये नेमला गेला, त्याचा अहवाल १८८० मध्ये आला आणि त्याच्या शिफारशींवर आधारित दुष्काळ संहिता १८८३ मध्ये तयार झाली.</li><li>पुढे लायल आयोग (नेमणूक १८९७, अहवाल १८९८) व मॅकडोनेल आयोग (नेमणूक १९००, अहवाल १९०१) यांनीही दुष्काळ धोरणाबाबत शिफारसी केल्या.</li><li>दुष्काळातही महसूल वसुली व धान्य निर्यात चालू राहिल्याने लोकांचा असंतोष वाढला.</li><li>ब्रिटिश आर्थिक धोरणाचा एकूण परिणाम: शेतीवर ताण, उद्योगांचा ऱ्हास, दारिद्र्य व आर्थिक राष्ट्रवादाची सुरुवात.</li><li>अनौद्योगीकरण म्हणजे पारंपरिक कुटीरोद्योग व हस्तोद्योगांचा ऱ्हास: ब्रिटिश तयार मालाच्या स्पर्धेमुळे भारतीय विणकर व कारागीर बेरोजगार झाले आणि भारत कच्च्या मालाचा निर्यातदार व तयार मालाचा आयातदार बनला — ‘कुटीरोद्योग’ हा शब्द या संकल्पनेचा गाभा आहे.</li></ul>
 <div class="traps"><h3>⚠️ गोंधळ व फसवे मुद्दे</h3><ul class="plain"><li>कायमधारा–कॉर्नवॉलिस–बंगाल; रयतवारी–मनरो–मद्रास/मुंबई; महालवारी–मॅकेन्झी–उत्तर भारत — जोड्या नीट ठेवा.</li><li>रयतवारीत जमीनदार नाही, सरकार थेट शेतकऱ्याशी व्यवहार करते.</li><li>‘संपत्तीचा निचरा’ सिद्धांत दादाभाई नौरोजींचा आहे, गोखलेंचा किंवा रानडेंचा नाही.</li><li>स्ट्रॅची आयोग नेमणूक १८७८, अहवाल १८८०; लायल (१८९७) व मॅकडोनेल (१९००) आयोग त्यानंतरचे आहेत — नेमणूकवर्ष व अहवालवर्ष गोंधळू नका.</li><li>नगदी पिके वाढली म्हणजे शेतकरी श्रीमंत झाले असे नाही; कर्ज व सक्तीही वाढली.</li><li>सूर्यास्त कायदा कायमधाऱ्याशी संबंधित आहे, रयतवारीशी नाही.</li><li>बंगाल टेनन्सी अॅक्ट १८८५ चा आहे; कायमधारा १७९३ चा — दोन्ही बंगालशी संबंधित असले तरी वेगळे आहेत.</li><li>रेल्वे गॅरंटीतील ५% हमीचा बोजा भारतीय महसुलावर पडत होता; रेल्वे केवळ भारतीयांच्या सोयीसाठी बांधली असे म्हणणे बरोबर नाही.</li></ul></div>
 <div class="oneline"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>कायमधारा पद्धत १७९३ मध्ये कॉर्नवॉलिसने लागू केली.</li><li>कायमधारा प्रामुख्याने बंगाल, बिहार व ओडिशात होती.</li><li>रयतवारी पद्धतीशी थॉमस मनरो यांचे नाव जोडले जाते.</li><li>रयतवारीत सरकार थेट शेतकऱ्याशी महसूल ठरवत असे.</li><li>महालवारी पद्धत होल्ट मॅकेन्झी यांनी मांडली.</li><li>ब्रिटिश धोरणामुळे पारंपरिक उद्योगांचा ऱ्हास झाला.</li><li>दादाभाई नौरोजींनी संपत्तीच्या निचऱ्याचा सिद्धांत मांडला.</li><li>नील उठाव १८५९–६० मध्ये बंगालमध्ये झाला.</li><li>१७७० मध्ये बंगालमध्ये भीषण दुष्काळ पडला.</li><li>१८७६–७८ चा दुष्काळ महाराष्ट्र व दक्षिण भारतात तीव्र होता.</li><li>स्ट्रॅची दुष्काळ आयोग १८७८ मध्ये नेमला गेला व अहवाल १८८० मध्ये आला.</li><li>शेतीच्या व्यापारीकरणामुळे नगदी पिके वाढली.</li><li>सूर्यास्त कायदा कायमधारा पद्धतीत होता.</li><li>बंगाल टेनन्सी अॅक्ट १८८५ मध्ये संमत झाला.</li><li>पंजाब लँड अलिएनेशन अॅक्ट १९०० मध्ये आला.</li><li>दख्खन दंग्यांची चौकशी डेक्कन रॉयट्स कमिशनने केली.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
+<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3><div class="quiz" data-ans="0"><p class="qtext">प्रश्न १. कायमधारा पद्धत कोणी लागू केली?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. लॉर्ड कॉर्नवॉलिस</button><button type="button" class="opt" data-o="1">ब. होल्ट मॅकेन्झी</button><button type="button" class="opt" data-o="2">क. थॉमस मनरो</button><button type="button" class="opt" data-o="3">ड. लॉर्ड डलहौसी</button></div><p class="expl" hidden>💡 १७९३ मध्ये कॉर्नवॉलिसने बंगालमध्ये कायमधारा लागू केला.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न २. रयतवारी पद्धतीचे मुख्य वैशिष्ट्य कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. गाव समुदाय एकत्र महसूल देतो</button><button type="button" class="opt" data-o="1">ब. सरकार थेट शेतकऱ्याशी महसूल ठरवते</button><button type="button" class="opt" data-o="2">क. महसूल कायमचा निश्चित असतो</button><button type="button" class="opt" data-o="3">ड. जमीनदार महसूल गोळा करतो</button></div><p class="expl" hidden>💡 रयतवारीत मध्यस्थ जमीनदार नव्हता.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ३. विधानांचा विचार करा: (अ) महालवारीत महसूल गाव/महालाकडून एकत्र ठरवला जाई. (ब) ही पद्धत प्रामुख्याने उत्तर भारतात होती.</p><div class="opts"><button type="button" class="opt" data-o="0">अ. दोन्ही विधाने चुकीची</button><button type="button" class="opt" data-o="1">ब. फक्त अ बरोबर</button><button type="button" class="opt" data-o="2">क. दोन्ही विधाने बरोबर</button><button type="button" class="opt" data-o="3">ड. फक्त ब बरोबर</button></div><p class="expl" hidden>💡 महालवारी पद्धत उत्तर-पश्चिम प्रांत व पंजाब भागात लागू होती.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ४. विधानांचा विचार करा: (अ) ब्रिटिश माल स्वस्त मिळाल्याने हातमाग उद्योगाला धक्का बसला. (ब) याला अनौद्योगीकरण म्हणतात.</p><div class="opts"><button type="button" class="opt" data-o="0">अ. फक्त ब बरोबर</button><button type="button" class="opt" data-o="1">ब. दोन्ही विधाने चुकीची</button><button type="button" class="opt" data-o="2">क. फक्त अ बरोबर</button><button type="button" class="opt" data-o="3">ड. दोन्ही विधाने बरोबर</button></div><p class="expl" hidden>💡 यंत्रनिर्मित ब्रिटिश मालामुळे भारतीय कारागीर बेरोजगार झाले.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न ५. योग्य जोड्या कोणत्या (जमीन महसूल पद्धती)?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कायमधारा–बंगाल, रयतवारी–मद्रास, महालवारी–उत्तर भारत</button><button type="button" class="opt" data-o="1">ब. कायमधारा–मद्रास, रयतवारी–बंगाल, महालवारी–गुजरात</button><button type="button" class="opt" data-o="2">क. कायमधारा–पंजाब, रयतवारी–बंगाल, महालवारी–मद्रास</button><button type="button" class="opt" data-o="3">ड. कायमधारा–मुंबई, रयतवारी–उत्तर भारत, महालवारी–बंगाल</button></div><p class="expl" hidden>💡 या तिन्ही पद्धतींचे प्रमुख प्रदेश बरोबर जुळतात.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/itihas.html">📝 इतिहास नोट्स सराव क्विझ</a>
@@ -83,5 +105,36 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · इतिहास नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

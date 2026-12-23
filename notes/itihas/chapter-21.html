@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>/* गडद/हलका मोड: रंग येण्याआधीच निवड लावा (flash टाळण्यासाठी) */
+(function(){try{var t=localStorage.getItem('mpsc-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <title>क्रांतिकारक चळवळ — इतिहास नोट्स प्रकरण २१ | MPSC Career Hub</title>
 <meta name="description" content="MPSC इतिहास नोट्स — प्रकरण २१: क्रांतिकारक चळवळ. 🌱 सोप्या भाषेत — हे प्रकरण काय सांगते काही तरुणांनी शस्त्र हाती घेऊन स्वातंत्र्य मिळवण्याचा प्रयत्न केला.">
 <link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/notes/itihas/chapter-21.html">
@@ -59,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,7 +94,7 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">महाराष्ट्रातील सुरुवात: फडके, चाफेकर व सावरकर</li><li>वासुदेव बळवंत फडके यांनी १८७९ मध्ये महाराष्ट्रात ब्रिटिशांविरुद्ध सशस्त्र उठावाचा प्रयत्न केला; त्यांना &#x27;आद्य क्रांतिकारक&#x27; मानले जाते.</li><li class="vvimp">⭐⭐ <b>VVIMP</b> २२ जून १८९७ रोजी पुण्यात चाफेकर बंधूंनी प्लेग कमिशनर रँड यांची हत्या केली; दामोदर चाफेकरांना १८९८ मध्ये फाशी झाली.</li><li class="vvimp">⭐⭐ <b>VVIMP</b> विनायक दामोदर सावरकर यांनी नाशिकमध्ये मित्र मेळा (सुमारे १८९९–१९००) स्थापन केला; त्याचेच रूपांतर १९०४ मध्ये अभिनव भारत या गुप्त संघटनेत झाले.</li><li>सावरकर लंडनमध्ये इंडिया हाऊसशी संबंधित होते; इंडिया हाऊसची स्थापना १९०५ मध्ये श्यामजी कृष्ण वर्मा यांनी केली.</li><li>मदनलाल धिंग्रा यांनी १ जुलै १९०९ रोजी लंडनमध्ये भारतमंत्र्यांचे राजकीय सहायक सर कर्झन वायली यांची हत्या केली; १७ ऑगस्ट १९०९ रोजी लंडनच्या पेंटनव्हिल तुरुंगात त्यांना फाशी झाली — इंडिया हाऊस वर्तुळातील ही घटना आहे.</li><li class="imp">⭐ <b>IMP</b> सावरकरांचा &#x27;१८५७ चे स्वातंत्र्यसमर&#x27; हा ग्रंथ १९०९ मध्ये प्रसिद्ध झाला; १८५७ च्या उठावाला स्वातंत्र्ययुद्ध म्हणण्याची संज्ञा त्यांनी प्रथम वापरली (&#x27;First&#x27; हा शब्द नंतरच्या आवृत्तीत आला); परीक्षेत अपेक्षित उत्तर सावरकर हेच आहे.</li><li>१९०९ मध्ये नाशिकचे कलेक्टर जॅक्सन यांची हत्या अनंत कान्हेरे यांनी केली; या नाशिक कट खटल्यात सावरकरांना १९११ मध्ये अंदमानची शिक्षा झाली.</li><li>नाशिक कट खटल्यात कलेक्टर जॅक्सन यांची हत्या करणारे अनंत लक्ष्मण कान्हेरे यांच्यासह कृष्णाजी गोपाळ कर्वे व विनायक नारायण देशपांडे या तिघांनाही १९ एप्रिल १९१० रोजी ठाणे तुरुंगात फाशी देण्यात आली — PYQ मध्ये कान्हेरेंऐवजी कर्वे-देशपांडे ही दोन नावे पर्यायात विचारली जातात.</li><li class="subhead">बंगालमधील क्रांतिकारक: अनुशीलन समिती व अलीपूर खटला</li><li class="imp">⭐ <b>IMP</b> बंगालमध्ये १९०२ मध्ये अनुशीलन समितीची स्थापना झाली; बारींद्रकुमार घोष व भूपेंद्रनाथ दत्त हे त्याच्याशी संबंधित होते.</li><li>&#x27;युगांतर&#x27; हे बंगालमधील क्रांतिकारकांचे वृत्तपत्र होते.</li><li>हेमचंद्र दास (कानुंगो) यांनी बारींद्रकुमार घोष यांच्यासह पूर्व बंगालचे लेफ्टनंट गव्हर्नर जॉन बाम्फिल्ड फुल्लर यांच्यावर हल्ल्याचे प्रयत्न केले, पण ते यशस्वी झाले नाहीत; पुढे ते पॅरिसला जाऊन बॉम्ब बनवण्याचे प्रशिक्षण घेऊन आले आणि अलीपूर बॉम्ब खटल्यात आरोपी झाले.</li><li>३० एप्रिल १९०८ रोजी मुझफ्फरपूरमध्ये खुदीराम बोस व प्रफुल्ल चाकी यांनी न्यायाधीश किंग्जफर्ड यांच्यावर बॉम्ब टाकला; खुदीराम बोस यांना फाशी झाली.</li><li>अलीपूर बॉम्ब खटल्यात (१९०८) अरविंद घोष यांच्यावर खटला चालला; ते निर्दोष सुटले.</li><li class="subhead">परदेशातील गदर चळवळ</li><li class="imp">⭐ <b>IMP</b> १९१३ मध्ये अमेरिकेतील सॅन फ्रान्सिस्को येथे गदर पक्षाची स्थापना झाली; लाला हरदयाळ हे त्याचे प्रमुख नेते व सोहनसिंह भाकना हे अध्यक्ष होते.</li><li>&#x27;गदर&#x27; हे वृत्तपत्र उर्दू व पंजाबी भाषांत निघत असे; परदेशातील भारतीयांना क्रांतीसाठी तयार करणे हा उद्देश होता.</li><li>१९१४ मध्ये कोमागाटा मारू जहाजाला कॅनडातून परत पाठवण्यात आले; कलकत्त्याजवळ बजबज येथे गोळीबार झाला.</li><li>गदर चळवळीचा परिणाम: पहिल्या महायुद्धात परदेशातील भारतीयांनी उठावाचा प्रयत्न केला (१९१५ चा पंजाब उठाव प्रयत्न अपयशी), पण गदर साहित्याने क्रांतिकारक विचार पसरवले.</li><li class="subhead">काकोरी ते HSRA व भगतसिंह</li><li class="imp">⭐ <b>IMP</b> काकोरीनंतर हिंदुस्तान रिपब्लिकन असोसिएशन (HRA, १९२४, सचिंद्रनाथ सान्याल व रामप्रसाद बिस्मिल) हेच पुढे १९२८ मध्ये HSRA झाले.</li><li>९ ऑगस्ट १९२५ रोजी काकोरी येथे क्रांतिकारकांनी रेल्वेतील सरकारी खजिना लुटला.</li><li>काकोरी खटल्यात रामप्रसाद बिस्मिल, अशफाकउल्ला खान, राजेंद्र लाहिरी व रोशनसिंह यांना फाशी झाली.</li><li class="vvimp">⭐⭐ <b>VVIMP</b> १९२८ मध्ये दिल्लीतील फिरोझशाह कोटला येथे हिंदुस्तान सोशालिस्ट रिपब्लिकन असोसिएशन (HSRA) ची स्थापना झाली; चंद्रशेखर आझाद व भगतसिंह हे प्रमुख नेते होते.</li><li>HSRA च्या नावातील &#x27;सोशालिस्ट&#x27; शब्द क्रांतिकारकांवरील समाजवादी विचारांचा प्रभाव दर्शवतो; भगतसिंहांनी तुरुंगात समाजवाद व नास्तिकतेवर लेखन केले (&#x27;मी नास्तिक का आहे?&#x27;).</li><li>१७ डिसेंबर १९२८ रोजी लाहोरमध्ये भगतसिंह व राजगुरू यांनी पोलीस अधिकारी सँडर्स यांची हत्या केली.</li><li>दुर्गावती देवी (दुर्गा भाभी) यांनी भगतसिंह व राजगुरू यांना लाहोरहून पळून जाण्यास मदत केली; त्या HSRA वर्तुळाशी संबंधित होत्या.</li><li>८ एप्रिल १९२९ रोजी भगतसिंह व बटुकेश्वर दत्त यांनी दिल्लीतील केंद्रीय कायदेमंडळात बॉम्ब टाकला; &#x27;इन्कलाब झिंदाबाद&#x27; ही घोषणा प्रसिद्ध झाली.</li><li>जतीन दास यांनी लाहोर तुरुंगात राजकीय कैद्यांच्या हक्कांसाठी ६३ दिवस उपोषण करून १९२९ मध्ये प्राणत्याग केला.</li><li>चंद्रशेखर आझाद यांनी २७ फेब्रुवारी १९३१ रोजी अलाहाबादच्या आल्फ्रेड पार्कमध्ये स्वतःवर गोळी झाडून बलिदान केले.</li><li>२३ मार्च १९३१ रोजी भगतसिंह, राजगुरू व सुखदेव यांना लाहोर तुरुंगात फाशी देण्यात आली.</li><li class="subhead">चितगाव हल्ला व महिला क्रांतिकारक</li><li class="imp">⭐ <b>IMP</b> १८ एप्रिल १९३० रोजी सूर्य सेन यांच्या नेतृत्वाखाली चितगाव शस्त्रागारावर हल्ला झाला.</li><li>चितगाव चळवळीत कल्पना दत्त व प्रीतिलता वड्डेदार यांचा सहभाग होता; प्रीतिलता यांनी १९३२ मध्ये आत्मबलिदान केले.</li><li>सूर्य सेन यांना &#x27;मास्टरदा&#x27; म्हणत; चितगाव हल्ल्यानंतर ते भूमिगत राहिले आणि १९३४ मध्ये त्यांना फाशी देण्यात आली.</li><li>महिला क्रांतिकारक: कल्पना दत्त व प्रीतिलता वड्डेदार (चितगाव, १९३०) यांच्याबरोबरच बीना दास यांनी १९३२ मध्ये बंगालचे गव्हर्नर स्टॅनली जॅक्सन यांच्यावर गोळी झाडण्याचा प्रयत्न केला.</li><li>शांती घोष व सुनीती चौधरी या शाळकरी मुलींनी १९३१ मध्ये कोमिल्लाचे जिल्हाधिकारी स्टीव्हन्स यांची हत्या केली — महिला क्रांतिकारक सहभागाचे हे ठळक उदाहरण आहे.</li><li class="subhead">दडपशाहीचे कायदे-खटले व चळवळीची मर्यादा</li><li>रॉलेट कायदा (१९१९) हा क्रांतिकारक कारवाया दडपण्यासाठी आणला गेला; &#x27;ना वकील, ना अपील, ना दलील&#x27; अशी त्याची टीका झाली.</li><li>कानपूर बोल्शेव्हिक कट खटला (१९२४): एस. ए. डांगे, मुझफ्फर अहमद, शौकत उस्मानी व नलिनी गुप्ता यांना साम्यवादी कारवायांच्या आरोपाखाली शिक्षा झाली.</li><li>मीरत कट खटला (१९२९) हा कामगार-नेते व साम्यवाद्यांवरचा मोठा खटला होता; त्यामुळे कामगार चळवळीचे नेतृत्व काही काळ तुरुंगात गेले.</li><li>क्रांतिकारक चळवळीची मर्यादा: गुप्त संघटना व वैयक्तिक शौर्य असूनही जनआंदोलनाइतका व्यापक पाठिंबा मिळाला नाही; तरीही तरुणांत देशभक्ती जागवण्यात तिची मोठी भूमिका होती.</li></ul>
 <div class="traps"><h3>⚠️ गोंधळ व फसवे मुद्दे</h3><ul class="plain"><li>मित्र मेळा (सुमारे १८९९–१९००) आणि अभिनव भारत (१९०४) — दोन्ही सावरकरांशी संबंधित, वर्षे वेगळी.</li><li>रँड हत्या पुणे (१८९७, चाफेकर); जॅक्सन हत्या नाशिक (१९०९, कान्हेरे).</li><li>गदर पक्ष सॅन फ्रान्सिस्को (१९१३); अध्यक्ष सोहनसिंह भाकना, नेते लाला हरदयाळ.</li><li>काकोरी (१९२५) आणि HSRA स्थापना (१९२८) यांची गल्लत करू नका.</li><li>भगतसिंह-राजगुरू-सुखदेव फाशी २३ मार्च १९३१; चितगाव हल्ला १९३०.</li><li>HRA (१९२४) आणि HSRA (१९२८) — नावात &#x27;सोशालिस्ट&#x27; १९२८ नंतर आला.</li><li>कानपूर कट खटला १९२४, मीरत कट खटला १९२९ — वर्षे उलट करू नका.</li><li>बीना दास (१९३२, जॅक्सनवर हल्ला प्रयत्न) आणि प्रीतिलता वड्डेदार (१९३२, चितगाव) — दोन्ही १९३२ पण घटना वेगळ्या.</li><li>जोड्या नीट ठेवा: धिंग्रा—कर्झन वायली (लंडन, १९०९), कान्हेरे—जॅक्सन (नाशिक, १९०९), हेमचंद्र दास—फुल्लरवर अयशस्वी हल्ला प्रयत्न, सावरकर—मित्र-मेळा/अभिनव भारत.</li><li>जॅक्सन खटल्यात फाशी फक्त कान्हेरेंना झाली असे नाही — कान्हेरे, कर्वे व देशपांडे तिघांनाही फाशी झाली.</li></ul></div>
 <div class="oneline"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>वासुदेव बळवंत फडके — १८७९ चा सशस्त्र उठाव प्रयत्न.</li><li>रँड हत्या (१८९७) — चाफेकर बंधू, पुणे.</li><li>अभिनव भारत (१९०४) — सावरकर, नाशिक.</li><li>इंडिया हाऊस (१९०५) — श्यामजी कृष्ण वर्मा, लंडन.</li><li>जॅक्सन हत्या (१९०९) — अनंत कान्हेरे, नाशिक.</li><li>अनुशीलन समिती (१९०२) — बंगाल.</li><li>खुदीराम बोस — मुझफ्फरपूर बॉम्ब (१९०८).</li><li>गदर पक्ष (१९१३) — सॅन फ्रान्सिस्को; लाला हरदयाळ.</li><li>काकोरी कांड — ९ ऑगस्ट १९२५.</li><li>HSRA (१९२८) — फिरोझशाह कोटला, दिल्ली.</li><li>कायदेमंडळ बॉम्ब (१९२९) — भगतसिंह व बटुकेश्वर दत्त.</li><li>चितगाव शस्त्रागार हल्ला (१९३०) — सूर्य सेन.</li><li>बीना दास — १९३२ मध्ये गव्हर्नर जॅक्सनवर गोळीबाराचा प्रयत्न.</li><li>शांती घोष व सुनीती चौधरी — कोमिल्ला जिल्हाधिकारी हत्या, १९३१.</li><li>जतीन दास — ६३ दिवसांच्या उपोषणानंतर मृत्यू, १९२९.</li><li>HRA ची स्थापना — १९२४; HSRA — १९२८.</li><li>मदनलाल धिंग्रा — कर्झन वायली हत्या, लंडन १९०९, फाशी १७ ऑगस्ट १९०९.</li><li>हेमचंद्र दास — फुल्लरवर हल्ल्याचा अयशस्वी प्रयत्न; पॅरिसमध्ये बॉम्ब प्रशिक्षण.</li><li>कान्हेरे-कर्वे-देशपांडे — तिघांना फाशी, १९ एप्रिल १९१०, ठाणे.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
+<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3><div class="quiz" data-ans="1"><p class="qtext">प्रश्न १. अभिनव भारत या गुप्त संघटनेची स्थापना कोणी केली?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. अनंत कान्हेरे</button><button type="button" class="opt" data-o="1">ब. विनायक दामोदर सावरकर</button><button type="button" class="opt" data-o="2">क. श्यामजी कृष्ण वर्मा</button><button type="button" class="opt" data-o="3">ड. दामोदर चाफेकर</button></div><p class="expl" hidden>💡 सावरकरांच्या मित्र मेळ्याचे रूपांतर १९०४ मध्ये अभिनव भारतमध्ये झाले.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न २. विधाने पहा: (१) गदर पक्षाची स्थापना सॅन फ्रान्सिस्को येथे झाली. (२) सोहनसिंह भाकना हे त्याचे अध्यक्ष होते. बरोबर विधान/ने कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. फक्त २</button><button type="button" class="opt" data-o="1">ब. दोन्हीही नाही</button><button type="button" class="opt" data-o="2">क. १ आणि २ दोन्ही</button><button type="button" class="opt" data-o="3">ड. फक्त १</button></div><p class="expl" hidden>💡 गदर पक्ष १९१३ मध्ये स्थापन झाला; दोन्ही विधाने बरोबर आहेत.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ३. विधाने पहा: (१) काकोरी कांड १९२८ मध्ये झाले. (२) HSRA ची स्थापना १९२५ मध्ये झाली. बरोबर विधान/ने कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. फक्त २</button><button type="button" class="opt" data-o="1">ब. १ आणि २ दोन्ही</button><button type="button" class="opt" data-o="2">क. फक्त १</button><button type="button" class="opt" data-o="3">ड. दोन्हीही नाही</button></div><p class="expl" hidden>💡 काकोरी १९२५, HSRA १९२८ — दोन्ही विधाने चुकीची आहेत.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न ४. योग्य जोड्या लावा: अ) रँड हत्या ब) जॅक्सन हत्या क) सँडर्स हत्या — १) अनंत कान्हेरे २) चाफेकर बंधू ३) भगतसिंह व राजगुरू</p><div class="opts"><button type="button" class="opt" data-o="0">अ. अ-२, ब-१, क-३</button><button type="button" class="opt" data-o="1">ब. अ-२, ब-३, क-१</button><button type="button" class="opt" data-o="2">क. अ-१, ब-२, क-३</button><button type="button" class="opt" data-o="3">ड. अ-३, ब-१, क-२</button></div><p class="expl" hidden>💡 रँड चाफेकर, जॅक्सन कान्हेरे, सँडर्स भगतसिंह-राजगुरू यांच्याशी संबंधित आहेत.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ५. कालक्रम लावा: १) चितगाव हल्ला २) रँड हत्या ३) काकोरी कांड ४) गदर पक्ष</p><div class="opts"><button type="button" class="opt" data-o="0">अ. २-३-४-१</button><button type="button" class="opt" data-o="1">ब. २-४-३-१</button><button type="button" class="opt" data-o="2">क. १-३-४-२</button><button type="button" class="opt" data-o="3">ड. ४-२-३-१</button></div><p class="expl" hidden>💡 रँड १८९७, गदर १९१३, काकोरी १९२५, चितगाव १९३०.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/itihas.html">📝 इतिहास नोट्स सराव क्विझ</a>
@@ -83,5 +105,36 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · इतिहास नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>
