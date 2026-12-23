@@ -133,6 +133,25 @@ body.qs-bar-on .bottomnav{display:none!important}
 body.qs-bar-on .wrap{padding-bottom:140px!important}
 body.qs-bar-on .qcard,body.qs-bar-on .quiz-card,.explain,.exp{scroll-margin-bottom:130px!important}
 </style>
+<style id="quiz-bar-fix3">
+/* Quiz bar fix v3 24 Dec 2026: bar MUST NOT move.
+   Causes removed: transform centering, backdrop-filter repaint,
+   ancestor enter-animations (transform breaks position:fixed),
+   JS auto-scroll after answering, button scale transitions. */
+.qs-bar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+ transform:none!important;animation:none!important;transition:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ width:auto!important;max-width:920px!important;margin:0 auto!important;
+ background:#ffffff!important;border:0!important;border-top:1.5px solid #eadfc6!important;
+ border-radius:0!important;box-shadow:0 -4px 18px rgba(7,21,68,.18)!important;
+ padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;z-index:95!important;
+ will-change:auto!important}
+.qs-bar .qbtn,.qs-bar .navbtn,.qs-bar button{transform:none!important;transition:none!important;animation:none!important}
+.qs-enter,.qs-enter *,.grid .card,#app.qs-enter .qcard{animation:none!important}
+body.qs-bar-on .bottomnav{display:none!important}
+body.qs-bar-on .wrap{padding-bottom:120px!important}
+html{scroll-behavior:auto!important}
+</style>
 </head><body><div class="wrap">
 <nav class="topnav"><a href="../index.html">MPSC Career Hub</a><span class="sp"></span><a class="lnk" href="../notes/">📗 नोट्स</a><a class="lnk" href="index.html">📝 नोट्स सराव</a><a class="lnk" href="../quiz.html">✍️ प्रश्नसराव</a></nav>
 <header class="hero"><h1>📚 मराठी — नोट्स सराव</h1><p>२८ प्रकरण फोल्डर + PYQ फोल्डर · ३२० प्रश्न (२८० सराव + ४० PYQ) · फोल्डर निवडून प्रश्न सोडवा</p></header><div id="app"><div class="qs-skel" role="status" aria-label="प्रश्न लोड होत आहेत"><div class="qs-skel-line w40"></div><div class="qs-skel-line w90"></div><div class="qs-skel-line w70"></div><div class="qs-skel-opt"></div><div class="qs-skel-opt"></div><div class="qs-skel-opt"></div><div class="qs-skel-opt"></div><p>प्रश्न लोड होत आहेत… इंटरनेट मंद असल्यास थोडा वेळ लागू शकतो. कृपया थांबा.</p></div></div><script src="marathi-data.js"></script><script>var D=window.NQ,KEYS=['अ','ब','क','ड'],DEV=['०','१','२','३','४','५','६','७','८','९'];
@@ -374,4 +393,8 @@ updateCounts();
 if(location.hash==='#chukkalele')openRev();
 })();
 </script>
-<script src="../site.js" defer></script></body></html>
+<script src="../site.js" defer></script><script>/* fix3 end: kill auto-scroll + enter animation class */
+window.scrollExp=function(){};window.scrollExplain=function(){};
+try{scrollExp=function(){}}catch(e){} try{scrollExplain=function(){}}catch(e){}
+</script>
+</body></html>
