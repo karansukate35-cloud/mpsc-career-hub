@@ -41,48 +41,316 @@ button{font:inherit;cursor:pointer}
 .wrong-acc{margin-top:16px;text-align:left;border:2px solid #d7e5ef;border-radius:14px;padding:4px 14px}
 .wrong-acc summary{cursor:pointer;font-weight:800;color:#0b2c4a;padding:12px 2px;min-height:44px}
 @media (prefers-color-scheme:dark){.chsearch{background:#16283c;color:#eaf2fb;border-color:#33506e}.wrong-acc{border-color:#33506e}.wrong-acc summary{color:#eaf2fb}}
+</style><style id="demo1-quiz-smooth">
+/* ===== Demo1 quiz smoothness: sticky action bar, skeleton, transitions, 48px targets, revision ===== */
+:root{--qs-bar-bottom:96px}
+button,.opt,.chbtn,.card,.exam-tab,.qw-stage-card,.stage-btn,.bottomnav a{-webkit-tap-highlight-color:transparent}
+.qbtn,.navbtn,.opt,.chbtn,.stage-btn,.folder-back,.exam-tab-btn,.qw-stage-card,.ld-readnav button,.ld-choice,.ld-item,.back,.c-back,.qs-rev-close,.qs-rev-btn{transition:transform .12s ease,background-color .12s ease,border-color .12s ease,box-shadow .12s ease}
+.qbtn:active,.navbtn:active,.chbtn:active,.stage-btn:active,.folder-back:active,.exam-tab-btn:active,.qw-stage-card:active,.ld-readnav button:active,.ld-choice:active,.ld-item:active,.back:active,.c-back:active{transform:scale(.98)}
+.opt:active:not(:disabled){transform:scale(.99)}
+@keyframes qsIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qs-enter .qtext,.qs-enter .opts,.qs-enter .quiz-meta{animation:qsIn .2s ease both}
+#app.qs-enter .qcard,#app.qs-enter .grid,#app.qs-enter .qs-wrong-entry{animation:qsIn .2s ease both}
+body[data-qstep="1"] .exam-folder-picker,body[data-qstep="2"] .qw-head,body[data-qstep="3"] .qw-stage,body[data-qstep="4"] .qw-head{animation:qsIn .2s ease both}
+.qs-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--qs-bar-bottom);z-index:85;width:min(920px,calc(100vw - 20px));display:flex;align-items:center;gap:10px;padding:8px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid #eadfc6;border-radius:18px;box-shadow:0 18px 40px -14px rgba(7,21,68,.45)}
+.qs-bar[hidden]{display:none!important}
+.quiz-actions.qs-bar{margin-top:0}
+.qs-bar .qbtn,.qs-bar .navbtn{min-height:52px!important;flex:1 1 0;margin:0}
+.qs-bar .qbtn.prev,.qs-bar .navbtn.qs-prev{flex:0 1 auto}
+.qs-bar .qbtn:not(.prev):not(.skip){background:linear-gradient(135deg,#ffc61a,#ea8c0a)!important;color:#231600!important;border:0!important}
+.qs-prog{font-weight:900;color:#0a2540;white-space:nowrap;min-width:62px;text-align:center;font-size:17px}
+body.qs-bar-on .wrap{padding-bottom:210px!important}
+.explain,.exp{scroll-margin-bottom:200px}
+.qs-skel{background:#fff;border:1.5px solid #eadfc6;border-radius:18px;padding:22px;margin:14px 0;text-align:left}
+.qs-skel-line{height:18px;border-radius:9px;margin:12px 0;background:linear-gradient(90deg,#eef1f6 25%,#fbf3df 50%,#eef1f6 75%);background-size:200% 100%;animation:qsShimmer 1.2s linear infinite}
+.qs-skel-line.w40{width:40%}.qs-skel-line.w70{width:70%}.qs-skel-line.w90{width:90%}
+.qs-skel-opt{height:52px;border-radius:14px;margin:10px 0;background:linear-gradient(90deg,#eef1f6 25%,#fbf3df 50%,#eef1f6 75%);background-size:200% 100%;animation:qsShimmer 1.2s linear infinite}
+.qs-skel p{font-weight:800;color:#40566b;text-align:center;margin:14px 0 0}
+@keyframes qsShimmer{to{background-position:-200% 0}}
+.qs-wrong-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:inherit;font-weight:800;color:#0a2540;background:linear-gradient(135deg,#fff8e6,#fff);border:2px solid #f2b33d;border-radius:16px;padding:16px 18px;margin:14px 0;cursor:pointer;min-height:56px;box-shadow:0 10px 24px -14px rgba(217,138,18,.7)}
+.qs-wrong-entry small{display:block;font-weight:700;color:#40566b}
+.qs-wrong-entry .n{color:#b96f05;white-space:nowrap}
+body:not([data-qstep="1"]) .qs-wrong-entry.qs-main-entry{display:none}
+.qs-rev-overlay{position:fixed;inset:0;z-index:300;background:rgba(7,21,68,.55);display:none}
+.qs-rev-overlay.open{display:block}
+.qs-rev-panel{max-width:920px;height:100%;height:100dvh;margin:0 auto;background:linear-gradient(180deg,#fdfaf2,#f8f4ea);display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(7,21,68,.5)}
+.qs-rev-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:rgba(255,255,255,.94);border-bottom:1.5px solid #eadfc6}
+.qs-rev-head h2{margin:0;font-size:21px;color:#0a2540;flex:1}
+.qs-rev-close{width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:1.5px solid #eadfc6;background:#fff;font-size:20px;font-weight:900;color:#0a2540;cursor:pointer}
+.qs-rev-body{flex:1;overflow-y:auto;padding:16px;animation:qsIn .2s ease both}
+.qs-rev-bar{display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1.5px solid #eadfc6}
+.qs-rev-bar[hidden]{display:none!important}
+.qs-rev-btn{min-height:52px;flex:1 1 0;border:0;border-radius:14px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#ffc61a,#ea8c0a);color:#231600}
+.qs-rev-btn.alt{background:#fff;color:#0a2540;border:1.5px solid #d7e5ef;flex:0 1 auto}
+.qs-rev-btn:disabled{opacity:.4;cursor:default}
+.qs-rev-meta{color:#40566b;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.qs-rev-q{font-size:20px;font-weight:800;margin:10px 0 14px;white-space:pre-wrap;color:#14213a}
+.qs-rev-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d7e5ef;border-radius:14px;padding:14px 16px;margin:10px 0;color:#14213a;font:inherit;min-height:52px;cursor:pointer}
+.qs-rev-opt.qs-right{background:#e3f6ea!important;border-color:#177245!important;font-weight:800}
+.qs-rev-opt.qs-wrong{background:#fde8e8!important;border-color:#c62828!important;font-weight:800}
+.qs-rev-opt.qs-pop{animation:qsPop .45s ease}.qs-rev-opt.qs-shake{animation:qsShake .45s ease}
+@keyframes qsPop{50%{transform:scale(1.04)}}@keyframes qsShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.qs-rev-exp{background:#fff8e1;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;margin-top:14px;color:#14213a}
+.qs-rev-item{background:#fff;border:1.5px solid #eadfc6;border-radius:14px;padding:14px 16px;margin:10px 0;color:#14213a}
+.qs-rev-item summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center}
+.qs-rev-remove{min-height:48px;border:1.5px solid #e5b4b4;background:#fff;color:#b3261e;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;margin-top:10px}
+.qs-rev-score{text-align:center;font-size:34px;font-weight:900;color:#0a2540;margin:18px 0 6px}
+body.qs-rev-on{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.qs-enter .qtext,.qs-enter .opts,.qs-enter .quiz-meta,#app.qs-enter .qcard,#app.qs-enter .grid,body[data-qstep] .qw-head,body[data-qstep] .exam-folder-picker,body[data-qstep] .qw-stage,.qs-rev-body{animation:none}.qs-skel-line,.qs-skel-opt{animation:none}.qbtn,.navbtn,.opt,.chbtn,.stage-btn,.folder-back,.exam-tab-btn,.qw-stage-card{transition:none}}
+
+/* Demo1 notes-quiz: 48px targets */
+:root{--qs-bar-bottom:86px}
+.navbtn,.opt{min-height:52px}
+.chbtn{min-height:56px}
+.back{min-height:48px;display:inline-flex;align-items:center;padding:8px 12px 8px 0}
+.bottomnav a{min-height:48px}
+.topnav .lnk{min-height:48px;display:inline-flex;align-items:center;padding:0 6px}
+.wrong-acc summary{min-height:48px}
+.chsearch{min-height:52px}
+.card{min-height:64px}
+.c-back{min-height:48px}
+.grid .card{animation:qsIn .2s ease both}
 </style></head><body><div class="wrap">
 <nav class="topnav"><a href="../index.html">MPSC Career Hub</a><span class="sp"></span><a class="lnk" href="../notes/">📗 नोट्स</a><a class="lnk" href="index.html">📝 नोट्स सराव</a><a class="lnk" href="../quiz.html">✍️ प्रश्नसराव</a></nav>
-<header class="hero"><h1>🗺️ महाराष्ट्र भूगोल — नोट्स सराव</h1><p>३२ फोल्डर (३१ प्रकरणे + PYQ) · 545 प्रश्न · रद्द २ PYQ गुणाबाहेर · प्रकरण निवडून प्रश्न सोडवा</p></header><div id="app"></div><script src="bhugol-data.js"></script><script>var D=window.NQ,KEYS=['अ','ब','क','ड'],DEV=['०','१','२','३','४','५','६','७','८','९'];
+<header class="hero"><h1>🗺️ महाराष्ट्र भूगोल — नोट्स सराव</h1><p>३२ फोल्डर (३१ प्रकरणे + PYQ) · 545 प्रश्न · रद्द २ PYQ गुणाबाहेर · प्रकरण निवडून प्रश्न सोडवा</p></header><div id="app"><div class="qs-skel" role="status" aria-label="प्रश्न लोड होत आहेत"><div class="qs-skel-line w40"></div><div class="qs-skel-line w90"></div><div class="qs-skel-line w70"></div><div class="qs-skel-opt"></div><div class="qs-skel-opt"></div><div class="qs-skel-opt"></div><div class="qs-skel-opt"></div><p>प्रश्न लोड होत आहेत… इंटरनेट मंद असल्यास थोडा वेळ लागू शकतो. कृपया थांबा.</p></div></div><script src="bhugol-data.js"></script><script>var D=window.NQ,KEYS=['अ','ब','क','ड'],DEV=['०','१','२','३','४','५','६','७','८','९'];
 function dev(n){return String(n).split('').map(function(c){return DEV[c]||c}).join('')}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
-var app=document.getElementById('app'),st=null;
+var app=document.getElementById('app'),st=null,aid=0;
+function screenAnim(){app.classList.remove('qs-enter');void app.offsetWidth;app.classList.add('qs-enter')}
+function hideBar(){var b=document.getElementById('qs-bar');if(b)b.hidden=true;document.body.classList.remove('qs-bar-on')}
+function pushNq(state){try{history.pushState(state,'',location.href)}catch(e){}}
+function prevQ(){if(st&&st.i>0)history.back()}
+function scrollExp(){setTimeout(function(){var exp=app.querySelector('.exp'),bar=document.getElementById('qs-bar');if(!exp||!bar||bar.hidden)return;var er=exp.getBoundingClientRect(),br=bar.getBoundingClientRect();if(er.height&&er.bottom>br.top-8)window.scrollBy({top:er.bottom-br.top+16,behavior:'smooth'})},60)}
 function burst(em){var b=document.getElementById('burst');b.innerHTML='';for(var i=0;i<22;i++){var s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=(Math.random()*96)+'vw';s.style.top=(-8-Math.random()*10)+'vh';s.style.animationDelay=(Math.random()*.35)+'s';b.appendChild(s)}setTimeout(function(){b.innerHTML=''},2100)}
-function chapters(){st=null;var h='<p><a href="index.html">← नोट्स सराव फोल्डर</a> · <a href="'+D.notes+'">📗 नोट्स वाचा</a></p><input class="chsearch" type="search" placeholder="प्रकरण शोधा — उदा. नद्या, कलम…" aria-label="प्रकरण शोधा" oninput="chFilter(this)"><p class="chnone" style="display:none">हे प्रकरण सापडले नाही. दुसरा शब्द वापरून पहा.</p><div class="grid">';
+function chapters(push){hideBar();var h='<p><a href="index.html">← नोट्स सराव फोल्डर</a> · <a href="'+D.notes+'">📗 नोट्स वाचा</a></p><input class="chsearch" type="search" placeholder="प्रकरण शोधा — उदा. नद्या, कलम…" aria-label="प्रकरण शोधा" oninput="chFilter(this)"><p class="chnone" style="display:none">हे प्रकरण सापडले नाही. दुसरा शब्द वापरून पहा.</p><button class="qs-wrong-entry" data-wrong-open><span>📕 चुकलेले प्रश्न — उजळणी<small>चुकलेले प्रश्न कायम साठवले जातात</small></span><span class="n"><span data-wrong-count>०</span> प्रश्न →</span></button><div class="grid">';
  D.chapters.forEach(function(c,i){h+='<button class="chbtn" onclick="start('+i+')"><span>📁 '+esc(c.title)+'</span><span class="n">'+dev(c.questions.length)+' प्रश्न →</span></button>'});
- app.innerHTML=h+'</div>';window.scrollTo(0,0)}
+ app.innerHTML=h+'</div>';screenAnim();if(window.MPSC_wrongUpdate)MPSC_wrongUpdate();if(push)pushNq({nq:'chapters'});window.scrollTo(0,0)}
 function chFilter(inp){var q=inp.value.trim(),any=false;app.querySelectorAll('.chbtn').forEach(function(b){var hit=!q||b.textContent.indexOf(q)>-1;b.style.display=hit?'':'none';if(hit)any=true});var n=app.querySelector('.chnone');if(n)n.style.display=any?'none':''}
 function shuffleArr(a){var x=a.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=x[i];x[i]=x[j];x[j]=t}return x}
 function makeQueue(ci){return shuffleArr(D.chapters[ci].questions).map(function(q){var order=shuffleArr(q[1].map(function(_,oi){return oi}));var nq=q.slice();nq[1]=order.map(function(oi){return q[1][oi]});nq[2]=order.indexOf(q[2]);return nq})}
-function start(ci){st={ci:ci,i:0,ans:{},streak:0,qs:makeQueue(ci)};render()}
+function start(ci){aid++;st={ci:ci,i:0,ans:{},streak:0,qs:makeQueue(ci)};screenAnim();render();pushNq({nq:'q',ci:ci,i:0,aid:aid})}
 function isCancelled(q){return !!(q[4]&&q[4].cancelled)}
 function scoredTotal(){return st.qs.filter(function(q){return !isCancelled(q)}).length}
 function score(){var s=0;st.ans&&Object.keys(st.ans).forEach(function(k){if(!isCancelled(st.qs[k])&&st.ans[k]===st.qs[k][2])s++});return s}
 function render(){var c=D.chapters[st.ci],q=st.qs[st.i],picked=st.ans[st.i];
- var h='<button class="back" onclick="chapters()">← प्रकरण फोल्डर</button><div class="qcard"><div class="meta"><span>📁 '+esc(c.title)+'</span><span>प्रश्न '+dev(st.i+1)+' / '+dev(st.qs.length)+'</span><span>गुण: '+dev(score())+'</span>'+(st.streak>=2?'<span>🔥 '+(st.streak>=5?'🎉🏆 Outstanding!':st.streak===4?'Superb!':st.streak===3?'Excellent!':'Good!')+' सलग '+dev(st.streak)+' बरोबर</span>':'')+'</div>';
+ var h='<button class="back" onclick="chapters(true)">← प्रकरण फोल्डर</button><div class="qcard"><div class="meta"><span>📁 '+esc(c.title)+'</span><span>प्रश्न '+dev(st.i+1)+' / '+dev(st.qs.length)+'</span><span>गुण: '+dev(score())+'</span>'+(st.streak>=2?'<span>🔥 '+(st.streak>=5?'🎉🏆 Outstanding!':st.streak===4?'Superb!':st.streak===3?'Excellent!':'Good!')+' सलग '+dev(st.streak)+' बरोबर</span>':'')+'</div>';
  h+='<div class="qtext">'+esc(q[0])+'</div>';
  q[1].forEach(function(o,oi){var cls='opt';if(picked!==undefined){if(oi===q[2])cls+=' right'+(st.fx==='right'?' pop':'');else if(oi===picked)cls+=' wrong'+(st.fx==='wrong'?' shake':'')}
   h+='<button class="'+cls+'" '+(picked!==undefined?'disabled':'')+' onclick="pick('+oi+')">'+KEYS[oi]+') '+esc(o)+'</button>'});
  if(picked!==undefined){var ok=picked===q[2];h+='<div class="exp" aria-live="polite">'+(isCancelled(q)?'⚠️ रद्द प्रश्न — हा प्रश्न गुणांत मोजला जात नाही. अभ्यासासाठी स्पष्टीकरण वाचा.':(ok?'🎉✅ बरोबर!':'😞❌ चूक — बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]])))+'<br>🔒 उत्तर lock झाले — आता बदलता येणार नाही.'+(q[3]?'<br>'+esc(q[3]):'')+'</div>'}
- h+='<div class="navrow"><button class="navbtn" '+(st.i===0?'disabled':'')+' onclick="move(-1)">← मागील प्रश्न</button>';
- var nextLabel=picked===undefined?'प्रश्न सोडा →':(st.i<st.qs.length-1?'पुढील प्रश्न →':'निकाल पहा 🏁');
- h+=st.i<st.qs.length-1?'<button class="navbtn green" onclick="move(1)">'+nextLabel+'</button>':'<button class="navbtn green" onclick="result()">'+nextLabel+'</button>';
- app.innerHTML=h+'</div></div>';if(!st.keepScroll)window.scrollTo(0,0);st.keepScroll=false;st.fx=null}
+ var nextLabel=picked===undefined?'सोडा ⏭':(st.i<st.qs.length-1?'पुढील →':'निकाल →');
+ app.innerHTML=h+'</div>';if(!st.keepScroll)window.scrollTo(0,0);st.keepScroll=false;st.fx=null;
+ var bar=document.getElementById('qs-bar');
+ bar.hidden=false;document.body.classList.add('qs-bar-on');
+ bar.innerHTML='<button class="navbtn qs-prev" '+(st.i===0?'disabled':'')+' onclick="prevQ()">← मागील</button>'
+  +'<span class="qs-prog">'+dev(st.i+1)+' / '+dev(st.qs.length)+'</span>'
+  +(st.i<st.qs.length-1?'<button class="navbtn green" onclick="move(1)">'+nextLabel+'</button>':'<button class="navbtn green" onclick="result(true)">'+nextLabel+'</button>')}
 function pick(oi){var q=st.qs[st.i];if(st.ans[st.i]!==undefined)return;st.ans[st.i]=oi;st.keepScroll=true;
  if(isCancelled(q)){st.fx=null}else if(oi===q[2]){st.streak++;st.fx='right'}else{st.streak=0;st.fx='wrong'}
- var ok=oi===q[2]&&!isCancelled(q),sk=st.streak;render();
+ if(st.fx==='wrong'&&window.MPSC_wrongAdd)MPSC_wrongAdd({q:q[0],opts:q[1],a:q[1][q[2]],e:q[3]||'',src:D.chapters[st.ci].title});
+ var ok=oi===q[2]&&!isCancelled(q),sk=st.streak;render();scrollExp();
  if(isCancelled(q)){}else if(ok){burst(['🎉','✅','😊','⭐','🥳','👏']);if(sk>=5)setTimeout(function(){burst(['🎉','🏆','🥳','⭐','👏','🎊','🔥'])},350)}
  else{burst(['😞','❌','😟','💔'])}}
-function move(d){st.i+=d;render()}
-function result(){var c=D.chapters[st.ci],s=score(),h='<div class="qcard" style="text-align:center"><h2>🏁 निकाल</h2><p style="font-size:26px;font-weight:800">गुण: '+dev(s)+' / '+dev(scoredTotal())+'</p>'+(st.qs.length>scoredTotal()?'<p>रद्द प्रश्न गुणाबाहेर ठेवले आहेत.</p>':'');
+function move(d){st.i+=d;screenAnim();render();pushNq({nq:'q',ci:st.ci,i:st.i,aid:aid})}
+function result(push){hideBar();screenAnim();if(push)pushNq({nq:'result',ci:st.ci,aid:aid});var c=D.chapters[st.ci],s=score(),h='<div class="qcard" style="text-align:center"><h2>🏁 निकाल</h2><p style="font-size:26px;font-weight:800">गुण: '+dev(s)+' / '+dev(scoredTotal())+'</p>'+(st.qs.length>scoredTotal()?'<p>रद्द प्रश्न गुणाबाहेर ठेवले आहेत.</p>':'');
  var wrong=st.qs.map(function(q,i){return i}).filter(function(i){return !isCancelled(st.qs[i])&&st.ans[i]!==q2(i)});function q2(i){return st.qs[i][2]}
  if(wrong.length){h+='<details class="wrong-acc"><summary>चुकलेले प्रश्न पहा ('+dev(wrong.length)+')</summary>';wrong.forEach(function(i){var q=st.qs[i];h+='<div class="exp" style="text-align:left"><b>'+esc(q[0])+'</b><br>बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]])+(q[3]?'<br>'+esc(q[3]):'')+'</div>'})}
  if(wrong.length)h+='</details>';else h+='<p>🎉 सर्व उत्तरे बरोबर!</p>';
- h+='<div class="navrow"><button class="navbtn" onclick="chapters()">← प्रकरण फोल्डर</button><button class="navbtn green" onclick="start('+st.ci+')">पुन्हा सोडवा 🔁</button></div></div>';
- app.innerHTML=h;burst(['🎉','🏆','⭐','🥳']);window.scrollTo(0,0)}
-chapters();
+ h+='<button class="qs-wrong-entry" data-wrong-open><span>📕 चुकलेले प्रश्न — उजळणी<small>चुकलेले प्रश्न कायम साठवले जातात</small></span><span class="n"><span data-wrong-count>०</span> प्रश्न →</span></button><div class="navrow"><button class="navbtn" onclick="chapters(true)">← प्रकरण फोल्डर</button><button class="navbtn green" onclick="start('+st.ci+')">पुन्हा सोडवा 🔁</button></div></div>';
+ app.innerHTML=h;if(window.MPSC_wrongUpdate)MPSC_wrongUpdate();if(push)burst(['🎉','🏆','⭐','🥳']);window.scrollTo(0,0)}
+try{history.replaceState({nq:'chapters'},'',location.href)}catch(e){}
+window.addEventListener('popstate',function(e){
+ var s=e.state;if(!s||s.qsRev)return;
+ if(s.nq==='chapters'){chapters(false);return}
+ if((s.nq==='q'||s.nq==='result')&&st&&s.aid===aid&&s.ci===st.ci){
+  if(s.nq==='q'){st.i=s.i;st.fx=null;screenAnim();render()}else result(false);
+  return;
+ }
+ chapters(false);
+});
+chapters(false);
 </script>
 <p class="upd">शेवटची अद्ययावत तारीख: २३ डिसेंबर २०२६ · अधिकृत माहितीसाठी: <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)</a></p>
-</div><div id="burst"></div>
+</div><div id="qs-bar" class="qs-bar" hidden></div><div id="burst"></div>
 <nav class="bottomnav"><a href="../index.html"><span class="ic">🏠</span>मुख्य</a><a href="../abhyaskram.html"><span class="ic">📘</span>अभ्यासक्रम</a><a href="../notes/"><span class="ic">📗</span>नोट्स</a><a href="../quiz.html"><span class="ic">✍️</span>प्रश्नसराव</a></nav>
+
+<script>
+/* Demo1: चुकलेले प्रश्न कायम साठवण (localStorage, dedupe, cap ३००) + उजळणी (revision) */
+(function(){
+var KEY='mpsc-wrong-v1',CAP=300,LETTERS=['अ','ब','क','ड'];
+function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(-CAP)))}catch(e){}}
+function norm(s){return String(s==null?'':s).replace(/\s+/g,' ').trim()}
+function dev(n){return String(n).split('').map(function(c){return '०१२३४५६७८९'[+c]||c}).join('')}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
+function hid(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return 'w'+h.toString(36)}
+function shuffle(a){var x=a.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=x[i];x[i]=x[j];x[j]=t}return x}
+window.MPSC_wrongAdd=function(item){
+ if(!item||!norm(item.q)||!norm(item.a))return;
+ var a=load(),id=hid(norm(item.q)+'|'+norm(item.a)),found=null;
+ a=a.filter(function(x){if(x.id===id){found=x;return false}return true});
+ a.push({id:id,q:norm(item.q),opts:(item.opts||[]).map(norm).filter(Boolean),a:norm(item.a),
+   e:norm(item.e||''),src:norm(item.src||''),t:Date.now(),n:(found?(found.n||1):0)+1});
+ save(a);updateCounts();
+};
+window.MPSC_wrongCount=function(){return load().length};
+function updateCounts(){
+ var n=load().length;
+ document.querySelectorAll('[data-wrong-count]').forEach(function(el){el.textContent=dev(n)});
+}
+window.MPSC_wrongUpdate=updateCounts;
+/* bottom-nav ची उंची मोजून sticky bar त्याच्या वर ठेवा */
+function measureNav(){
+ var nav=document.querySelector('.bottomnav');if(!nav)return;
+ var r=nav.getBoundingClientRect();if(!r.height)return;
+ var off=Math.max(0,window.innerHeight-r.top)+8;
+ document.documentElement.style.setProperty('--qs-bar-bottom',off+'px');
+}
+window.addEventListener('resize',measureNav);
+window.addEventListener('orientationchange',measureNav);
+setTimeout(measureNav,50);setTimeout(measureNav,400);
+/* ---------- उजळणी overlay ---------- */
+var overlay=null,bodyEl=null,barEl=null,rst=null,revAid=0,revDepth=0;
+function ensure(){
+ if(overlay)return;
+ overlay=document.createElement('div');
+ overlay.className='qs-rev-overlay';overlay.id='qs-rev-overlay';
+ overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','चुकलेले प्रश्न उजळणी');
+ overlay.innerHTML='<div class="qs-rev-panel"><div class="qs-rev-head"><h2>📕 चुकलेले प्रश्न — उजळणी</h2>'
+  +'<button type="button" class="qs-rev-close" data-rev-close aria-label="बंद करा">✕</button></div>'
+  +'<div class="qs-rev-body"></div><div class="qs-rev-bar"></div></div>';
+ document.body.appendChild(overlay);
+ bodyEl=overlay.querySelector('.qs-rev-body');barEl=overlay.querySelector('.qs-rev-bar');
+}
+function show(){ensure();overlay.classList.add('open');document.body.classList.add('qs-rev-on')}
+function hide(){if(overlay)overlay.classList.remove('open');document.body.classList.remove('qs-rev-on');updateCounts()}
+function pushRev(state){revDepth=(state.depth||0);try{history.pushState(state,'',location.href)}catch(e){}}
+function openRev(){
+ show();renderList();
+ pushRev({qsRev:'list',depth:1});
+}
+function closeRev(){
+ if(revDepth>0){var d=revDepth;revDepth=0;history.go(-d)}
+ else hide();
+}
+function renderList(){
+ var items=load().slice().reverse();
+ var h='<p><b>एकूण चुकलेले प्रश्न: '+dev(items.length)+'</b> — हे प्रश्न या मोबाईलवर कायम साठवले आहेत. उजळणीत एका वेळी '+dev(10)+' प्रश्न येतील.</p>';
+ if(!items.length){
+  h+='<div class="qs-rev-item">🎉 अजून एकही प्रश्न चुकलेला नाही. क्विझ सोडवा — चुकलेला प्रश्न इथे आपोआप साठवला जाईल.</div>';
+ }else{
+  items.forEach(function(x){
+   h+='<details class="qs-rev-item"><summary>'+esc(x.q)+'</summary>'
+    +'<p>✅ बरोबर उत्तर: <b>'+esc(x.a)+'</b>'+(x.e?'<br>'+esc(x.e):'')
+    +(x.src?'<br><small>'+esc(x.src)+(x.n>1?' · '+dev(x.n)+' वेळा चुकला':'')+'</small>':'')
+    +'</p><button type="button" class="qs-rev-remove" data-rev-remove="'+esc(x.id)+'">हा प्रश्न यादीतून काढा</button></details>';
+  });
+  h+='<p><button type="button" class="qs-rev-remove" data-rev-clear>सर्व चुकलेले प्रश्न काढा</button></p>';
+ }
+ bodyEl.innerHTML=h;bodyEl.scrollTop=0;
+ barEl.hidden=false;
+ barEl.innerHTML='<button type="button" class="qs-rev-btn alt" data-rev-close>← मागे</button>'
+  +(items.length?'<button type="button" class="qs-rev-btn" data-rev-start>उजळणी सुरू करा →</button>':'');
+}
+function startRev(){
+ var items=shuffle(load()).slice(0,10);
+ if(!items.length){renderList();return}
+ rst={aid:++revAid,i:0,ans:{},streak:0,fx:null,qs:items.map(function(x){
+   var opts=x.opts&&x.opts.length>=2?x.opts.slice():[x.a];
+   if(opts.indexOf(x.a)===-1)opts.push(x.a);
+   opts=shuffle(opts);
+   return {q:x.q,opts:opts,a:opts.indexOf(x.a),e:x.e,src:x.src};
+ })};
+ renderQ();
+ pushRev({qsRev:'q',i:0,aid:rst.aid,depth:revDepth+1});
+}
+function renderQ(){
+ var q=rst.qs[rst.i],picked=rst.ans[rst.i];
+ var h='<div class="qs-rev-meta"><span>'+(q.src?esc(q.src):'उजळणी')+'</span><span>प्रश्न '+dev(rst.i+1)+' / '+dev(rst.qs.length)+'</span>'
+  +(rst.streak>=2?'<span>🔥 '+(rst.streak>=5?'🎉🏆 Outstanding!':rst.streak===4?'Superb!':rst.streak===3?'Excellent!':'Good!')+' सलग '+dev(rst.streak)+' बरोबर</span>':'')+'</div>'
+  +'<div class="qs-rev-q">'+esc(q.q)+'</div>';
+ q.opts.forEach(function(o,oi){
+  var cls='qs-rev-opt';
+  if(picked!==undefined&&picked!=='skip'){
+   if(oi===q.a)cls+=' qs-right'+(rst.fx==='right'?' qs-pop':'');
+   else if(oi===picked)cls+=' qs-wrong'+(rst.fx==='wrong'?' qs-shake':'');
+  }else if(picked==='skip'&&oi===q.a)cls+=' qs-right';
+  h+='<button type="button" class="'+cls+'" data-rev-opt="'+oi+'"'+(picked!==undefined?' disabled':'')+'>'+LETTERS[oi]+') '+esc(o)+'</button>';
+ });
+ if(picked!==undefined){
+  var ok=picked===q.a;
+  h+='<div class="qs-rev-exp" aria-live="polite">'+(picked==='skip'
+    ?'⏭ सोडलेला प्रश्न — बरोबर उत्तर: '+LETTERS[q.a]+') '+esc(q.opts[q.a])
+    :(ok?'🎉✅ बरोबर!':'😞❌ चूक — बरोबर उत्तर: '+LETTERS[q.a]+') '+esc(q.opts[q.a])))
+   +'<br>🔒 उत्तर lock झाले — आता बदलता येणार नाही.'+(q.e?'<br>'+esc(q.e):'')+'</div>';
+ }
+ bodyEl.innerHTML=h;bodyEl.scrollTop=0;
+ barEl.hidden=false;
+ var nextLabel=picked===undefined?'सोडा ⏭':(rst.i<rst.qs.length-1?'पुढील →':'निकाल →');
+ barEl.innerHTML='<button type="button" class="qs-rev-btn alt" data-rev-prev'+(rst.i===0?' disabled':'')+'>← मागील</button>'
+  +'<span class="qs-prog">'+dev(rst.i+1)+' / '+dev(rst.qs.length)+'</span>'
+  +'<button type="button" class="qs-rev-btn" data-rev-next>'+nextLabel+'</button>';
+}
+function renderResult(){
+ var s=0;rst.qs.forEach(function(q,i){if(rst.ans[i]===q.a)s++});
+ var h='<div class="qs-rev-score">🏁 '+dev(s)+' / '+dev(rst.qs.length)+'</div>'
+  +'<p style="text-align:center;font-weight:700">'+(s===rst.qs.length?'🎉 सर्व उत्तरे बरोबर!':'चुकलेले प्रश्न यादीत राहतील — पुन्हा उजळणी करा.')+'</p>';
+ rst.qs.forEach(function(q,i){
+  if(rst.ans[i]!==q.a)h+='<div class="qs-rev-item"><b>'+esc(q.q)+'</b><br>✅ बरोबर उत्तर: '+LETTERS[q.a]+') '+esc(q.opts[q.a])+(q.e?'<br>'+esc(q.e):'')+'</div>';
+ });
+ bodyEl.innerHTML=h;bodyEl.scrollTop=0;
+ barEl.hidden=false;
+ barEl.innerHTML='<button type="button" class="qs-rev-btn alt" data-rev-list>📕 यादी पहा</button>'
+  +'<button type="button" class="qs-rev-btn" data-rev-start>पुन्हा उजळणी 🔁</button>';
+}
+function pickRev(oi){
+ if(!rst||rst.ans[rst.i]!==undefined)return;
+ var q=rst.qs[rst.i];rst.ans[rst.i]=oi;
+ if(oi===q.a){rst.streak++;rst.fx='right'}else{rst.streak=0;rst.fx='wrong'}
+ renderQ();
+ if(oi===q.a&&typeof window.burst==='function')window.burst(['🎉','✅','😊','⭐','🥳','👏']);
+ else if(oi!==q.a&&typeof window.burst==='function')window.burst(['😞','❌','😟','💔']);
+}
+document.addEventListener('click',function(e){
+ var t=e.target;
+ if(t.closest&&t.closest('[data-wrong-open]')){openRev();return}
+ if(!overlay||!overlay.classList.contains('open'))return;
+ var b;
+ if(b=t.closest('[data-rev-close]')){closeRev();return}
+ if(b=t.closest('[data-rev-start]')){startRev();return}
+ if(b=t.closest('[data-rev-list]')){renderList();pushRev({qsRev:'list',depth:revDepth+1});return}
+ if(b=t.closest('[data-rev-prev]')){if(rst&&rst.i>0)history.back();return}
+ if(b=t.closest('[data-rev-next]')){
+  if(!rst)return;
+  if(rst.ans[rst.i]===undefined){rst.ans[rst.i]='skip';rst.streak=0;rst.fx=null;renderQ();return}
+  if(rst.i<rst.qs.length-1){rst.i++;rst.fx=null;renderQ();pushRev({qsRev:'q',i:rst.i,aid:rst.aid,depth:revDepth+1})}
+  else{renderResult();pushRev({qsRev:'result',aid:rst.aid,depth:revDepth+1})}
+  return;
+ }
+ if(b=t.closest('[data-rev-opt]')){pickRev(parseInt(b.getAttribute('data-rev-opt'),10));return}
+ if(b=t.closest('[data-rev-remove]')){
+  var id=b.getAttribute('data-rev-remove');
+  save(load().filter(function(x){return x.id!==id}));updateCounts();renderList();return;
+ }
+ if(b=t.closest('[data-rev-clear]')){
+  if(window.confirm('सर्व चुकलेले प्रश्न यादीतून काढायचे का?')){save([]);updateCounts();renderList()}
+  return;
+ }
+});
+window.addEventListener('popstate',function(e){
+ var st=e.state;
+ if(st&&st.qsRev){
+  revDepth=st.depth||1;show();
+  if(st.qsRev==='list')renderList();
+  else if(st.qsRev==='q'&&rst&&st.aid===rst.aid){rst.i=st.i;rst.fx=null;renderQ()}
+  else if(st.qsRev==='result'&&rst&&st.aid===rst.aid)renderResult();
+  else renderList();
+ }else if(overlay&&overlay.classList.contains('open')){
+  revDepth=0;hide();
+ }
+});
+updateCounts();
+if(location.hash==='#chukkalele')openRev();
+})();
+</script>
 <script src="../site.js" defer></script></body></html>

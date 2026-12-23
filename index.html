@@ -13,6 +13,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<script>/* गडद/हलका मोड: रंग येण्याआधीच निवड लावा (flash टाळण्यासाठी) */
+(function(){try{var t=localStorage.getItem('mpsc-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+
 <link rel="icon" href="logo.svg" type="image/svg+xml" />
 <title>MPSC Career Hub — राज्यसेवा, गट-ब, गट-क | पूर्ण मोफत</title>
 <meta name="description" content="MPSC राज्यसेवा, गट-ब आणि गट-क — परीक्षा निवडा, नोट्स वाचा, प्रश्नसराव करा. अभ्यासक्रम, नोट्स, PYQ आणि क्विझ मराठीत, पूर्ण मोफत." />
@@ -1005,32 +1009,32 @@ html body .c-sub{color:#eaf2fb}
   <div class="notes-grid" style="margin-top:14px">
     <a class="note-card" href="notes/bhugol.html"><span class="hp-ic" aria-hidden="true">🗺️</span>
       <h3>महाराष्ट्र भूगोल नोट्स — MPSC गट क</h3>
-      <p>३१ प्रकरणे · ४३८ प्रश्न · ११ विषयवार नकाशे · ७९ PYQ.</p>
+      <p data-mpsc-count="bhugol">३१ प्रकरणे · ४६६ सराव प्रश्न + ७९ PYQ · ११ विषयवार नकाशे.</p>
       <span class="note-open">नोट्स उघडा ↗</span>
     </a>
     <a class="note-card" href="notes/rajyaghatana.html"><span class="hp-ic" aria-hidden="true">⚖️</span>
       <h3>राज्यघटना नोट्स — MPSC गट क</h3>
-      <p>३६ प्रकरणे · ५४१ सराव प्रश्न + ७७ PYQ · सोपे स्पष्टीकरण + शॉर्ट नोट्स.</p>
+      <p data-mpsc-count="rajyaghatana">३६ प्रकरणे · ५४१ सराव प्रश्न + ७७ PYQ · सोपे स्पष्टीकरण + शॉर्ट नोट्स.</p>
       <span class="note-open">नोट्स उघडा ↗</span>
     </a>
     <a class="note-card" href="notes/buddhimatta.html"><span class="hp-ic" aria-hidden="true">🧮</span>
       <h3>बुद्धिमत्ता व अंकगणित नोट्स — MPSC गट क</h3>
-      <p>३२ प्रकरणे · २३८ प्रश्न · ३८४ सोडवलेली उदाहरणे.</p>
+      <p data-mpsc-count="buddhimatta">३६ प्रकरणे · ३०२ सराव प्रश्न + १६ नमुना प्रश्न · ४३२ सोडवलेली उदाहरणे.</p>
       <span class="note-open">नोट्स उघडा ↗</span>
     </a>
     <a class="note-card" href="notes/itihas.html"><span class="hp-ic" aria-hidden="true">🏺</span>
       <h3>इतिहास नोट्स — MPSC गट क</h3>
-      <p>३२ प्रकरणे · ३२० सराव प्रश्न + ७६ खरे PYQ · एक-ओळ उजळणी · mock test.</p>
+      <p data-mpsc-count="itihas">३२ प्रकरणे · ३०० सराव + २० मार्गदर्शन प्रश्न + ७६ खरे PYQ · एक-ओळ उजळणी.</p>
       <span class="note-open">नोट्स उघडा ↗</span>
     </a>
     <a class="note-card" href="notes/arthashastra.html"><span class="hp-ic" aria-hidden="true">📈</span>
       <h3>अर्थशास्त्र नोट्स — MPSC गट क</h3>
-      <p>३२ प्रकरणे · ३२० सराव प्रश्न + ८९ खरे PYQ · एक-ओळ उजळणी · mock test.</p>
+      <p data-mpsc-count="arthashastra">३२ प्रकरणे · ३८४ सराव प्रश्न + ८९ खरे PYQ · एक-ओळ उजळणी.</p>
       <span class="note-open">नोट्स उघडा ↗</span>
     </a>
     <a class="note-card" href="notes/vidnyan.html"><span class="hp-ic" aria-hidden="true">🔬</span>
       <h3>विज्ञान नोट्स — MPSC गट क</h3>
-      <p>३२ प्रकरणे · ३२० सराव प्रश्न + ९३ खरे PYQ · एक-ओळ उजळणी · mock test.</p>
+      <p data-mpsc-count="vidnyan">३२ प्रकरणे · ३८४ सराव प्रश्न + ९३ खरे PYQ · एक-ओळ उजळणी.</p>
       <span class="note-open">नोट्स उघडा ↗</span>
     </a>
     <a class="note-card" href="notes-quiz/"><span class="hp-ic" aria-hidden="true">📝</span><h3>नोट्स सराव</h3><p>नोट्सच्या विषयांचे प्रश्न — प्रकरणानुसार, वेगळ्या फोल्डरमध्ये.</p></a>
@@ -1128,7 +1132,7 @@ html body .c-sub{color:#eaf2fb}
 </script>
 
 <p class="mpsc-updated c-home-el">शेवटची अद्ययावत तारीख: <time datetime="2026-12-23">२३ डिसेंबर २०२६</time> · अधिकृत माहितीसाठी: <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)</a></p>
-<script>(function(){try{function c(k){var o=JSON.parse(localStorage.getItem(k)||'{}');if(Array.isArray(o))return o.length;return Object.keys(o).filter(function(x){return o[x]}).length}var done=c('mpsc-notes-done-bhugol')+c('mpsc-notes-done-rajyaghatana')+c('mpsc-notes-done-buddhimatta')+c('mpsc-notes-done-itihas')+c('mpsc-notes-done-arthashastra')+c('mpsc-notes-done-vidnyan');var pct=Math.min(100,Math.round(done/190*100));var dev=['०','१','२','३','४','५','६','७','८','९'];document.getElementById('v3-ring-pct').textContent=String(pct).replace(/[0-9]/g,function(d){return dev[+d]})+'%';document.getElementById('v3-streak').textContent=done?('पूर्ण प्रकरणे: '+String(done).replace(/[0-9]/g,function(d){return dev[+d]})):'अजून सुरुवात नाही';}catch(e){}})();</script><footer class="site-footer c-home-el">
+<script>(function(){try{function c(k){var o=JSON.parse(localStorage.getItem(k)||'{}');if(Array.isArray(o))return o.length;return Object.keys(o).filter(function(x){return o[x]}).length}var done=c('mpsc-notes-done-bhugol')+c('mpsc-notes-done-rajyaghatana')+c('mpsc-notes-done-buddhimatta')+c('mpsc-notes-done-itihas')+c('mpsc-notes-done-arthashastra')+c('mpsc-notes-done-vidnyan');var pct=Math.min(100,Math.round(done/199*100));var dev=['०','१','२','३','४','५','६','७','८','९'];document.getElementById('v3-ring-pct').textContent=String(pct).replace(/[0-9]/g,function(d){return dev[+d]})+'%';document.getElementById('v3-streak').textContent=done?('पूर्ण प्रकरणे: '+String(done).replace(/[0-9]/g,function(d){return dev[+d]})):'अजून सुरुवात नाही';}catch(e){}})();</script><footer class="site-footer c-home-el">
   <div class="f-brand"><img src="logo.svg" alt="" width="32" height="32">MPSC Career Hub</div>
   <div>राज्यसेवा · गट-ब · गट-क — मराठीत, पूर्ण मोफत</div>
   <nav aria-label="इतर दुवे">
