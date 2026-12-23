@@ -113,8 +113,34 @@ a{color:var(--navy2)}@media (prefers-color-scheme:dark){a{color:#8fc1f5}}
 .bottomnav a svg{width:22px;height:22px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+
+<style id="layout-d-css">
+.ld-hidden{display:none!important}
+.ld-picker{display:grid;gap:12px;margin:18px 0;box-sizing:border-box;max-width:100%}
+.ld-picker h2{margin:4px 0}
+.ld-choice{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;font-weight:800;font-size:18px;padding:18px;border-radius:16px;border:1.5px solid rgba(127,127,127,.4);background:rgba(127,127,127,.08);color:inherit;cursor:pointer;overflow-wrap:anywhere}
+.ld-choice small{display:block;font-weight:600;font-size:14.5px;opacity:.8;margin-top:4px}
+.ld-choice:hover{border-color:#f5b301}
+.ld-back{display:inline-block;font:inherit;font-weight:800;padding:10px 16px;margin:14px 0;border-radius:12px;border:1.5px solid rgba(127,127,127,.4);background:rgba(127,127,127,.08);color:inherit;cursor:pointer;text-decoration:none}
+.ld-list{display:grid;gap:10px;margin:14px 0;box-sizing:border-box;max-width:100%}
+.ld-item{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;font-weight:700;font-size:16.5px;line-height:1.5;padding:15px 16px;border-radius:14px;border:1.5px solid rgba(127,127,127,.4);background:rgba(127,127,127,.06);color:inherit;cursor:pointer;overflow-wrap:anywhere}
+.ld-item:hover{border-color:#f5b301}
+.ld-item small{display:block;font-weight:600;opacity:.75;font-size:13.5px;margin-bottom:3px}
+.ld-toc{display:grid;gap:10px;margin:18px 0;box-sizing:border-box;max-width:100%}
+.ld-toc h2{margin:4px 0}
+.ld-acc-head{cursor:pointer}
+.ld-chev{margin-left:auto;font-weight:900;padding:0 6px}
+.ld-closed>*:not(.pg-card-head){display:none!important}
+.ld-readnav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0;box-sizing:border-box;max-width:100%}
+.ld-readnav .ld-count{font-weight:800}
+.ld-readnav button{font:inherit;font-weight:800;padding:11px 16px;border-radius:12px;border:1.5px solid rgba(127,127,127,.45);background:rgba(127,127,127,.1);color:inherit;cursor:pointer}
+.ld-readnav button:disabled{opacity:.4;cursor:default}
+.sources a{overflow-wrap:anywhere}
+@media(max-width:560px){.ld-choice{font-size:17px;padding:16px}.ld-item{font-size:16px}}
+body.ld-js:not(.ld-ready) section[aria-label],body.ld-js:not(.ld-ready) .note{display:none!important}
+</style>
 </head>
-<body>
+<body><script>document.body.classList.add("ld-js");</script>
 <div class="wrap">
 <nav class="topbar" aria-label="मुख्य विभाग">
   <a class="brand" href="index.html">
@@ -235,5 +261,73 @@ panel.addEventListener('click',function(e){if(e.target.closest('a'))close();});}
 <a href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 12l2 2 4-4"/></svg>प्रश्नसराव</a>
 </nav>
 <script src="site.js" defer></script>
+<script id="layout-d-js">
+/* मांडणी D: विभाग निवडा → त्या विभागाची यादी → एक घडामोड; ← मागे. मजकूर DOM मध्येच. */
+(function(){
+function ldDev(n){return String(n).replace(/[0-9]/g,function(d){return '०१२३४५६७८९'[+d];});}function ldEl(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}function ldTop(){window.scrollTo({top:0,behavior:'smooth'});}
+var secs=[].slice.call(document.querySelectorAll('section[aria-label]'));
+var note=document.querySelector('.note'),hero=document.querySelector('.hero'),footer=document.querySelector('.site-footer');
+if(!secs.length||!hero)return;
+var picker=ldEl('section','ld-picker');picker.setAttribute('aria-label','विभाग निवडा');
+picker.appendChild(ldEl('h2',null,'विभाग निवडा'));
+var back=ldEl('button','ld-back','← मागे');back.type='button';
+var list=ldEl('div','ld-list');list.setAttribute('aria-label','घडामोडींची यादी');
+hero.parentNode.insertBefore(picker,hero.nextSibling);
+hero.parentNode.insertBefore(back,picker.nextSibling);
+hero.parentNode.insertBefore(list,back.nextSibling);
+var cur=null,view='home';
+function items(sec){
+  var cards=[].slice.call(sec.querySelectorAll('article.card'));
+  if(cards.length)return cards;
+  if(sec.id==='ujalani')return [].slice.call(sec.querySelectorAll('.oneliner ol li'));
+  return [];
+}
+function label(sec){var h=sec.querySelector('h2');return h?h.textContent.trim():sec.getAttribute('aria-label');}
+function render(){
+  picker.classList.toggle('ld-hidden',view!=='home');
+  if(note)note.classList.toggle('ld-hidden',view!=='home');
+  if(footer)footer.classList.toggle('ld-hidden',view!=='home');
+  back.classList.toggle('ld-hidden',view==='home');
+  list.classList.toggle('ld-hidden',view!=='list');
+  secs.forEach(function(s){s.classList.toggle('ld-hidden',!(s===cur&&(view==='detail'||view==='plain')));});
+  ldTop();
+}
+secs.forEach(function(sec){
+  var its=items(sec);
+  var small=sec.id==='ujalani'?ldDev(its.length)+' वन-लाइनर मुद्दे':(its.length?ldDev(its.length)+' घडामोडी':'स्रोत दुवे');
+  var b=ldEl('button','ld-choice');b.type='button';
+  b.appendChild(document.createTextNode(label(sec)));b.appendChild(ldEl('small',null,small));
+  b.addEventListener('click',function(){openSec(sec);});
+  picker.appendChild(b);
+});
+function openSec(sec){
+  cur=sec;var its=items(sec);
+  if(!its.length){view='plain';render();return;}
+  view='list';list.innerHTML='';
+  var head=ldEl('h2',null,label(sec));list.appendChild(head);
+  its.forEach(function(it,i){
+    var h=it.querySelector('h3');
+    var badge=it.querySelector('.badge');
+    var b=ldEl('button','ld-item');b.type='button';
+    if(badge)b.appendChild(ldEl('small',null,badge.textContent.trim()));
+    b.appendChild(document.createTextNode(h?h.textContent.trim():it.textContent.trim()));
+    b.addEventListener('click',function(){
+      its.forEach(function(x,j){x.classList.toggle('ld-hidden',j!==i);});
+      view='detail';render();
+    });
+    list.appendChild(b);
+  });
+  render();
+}
+back.addEventListener('click',function(){
+  if(view==='detail'){view='list';render();}
+  else{view='home';cur=null;render();}
+});
+var uj=document.querySelector('a[href="#ujalani"]');
+if(uj)uj.addEventListener('click',function(e){e.preventDefault();var s=document.getElementById('ujalani');if(s)openSec(s);});
+render();
+document.body.classList.add('ld-ready');
+})();
+</script>
 </body>
 </html>

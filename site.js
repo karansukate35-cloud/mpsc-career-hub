@@ -27,6 +27,7 @@
   overlay.innerHTML='<div class="mpsc-search-box"><label style="font-weight:800;display:block;margin-bottom:8px">साइटवर शोधा</label>'
     +'<input type="search" placeholder="उदा. नद्या, कलम ३२, राज्यसेवा क्विझ…" aria-label="शोध शब्द">'
     +'<div class="mpsc-search-results"></div></div>';
+  document.body.appendChild(btn); /* hidden trigger: homepage search form clicks this; without it in DOM search did nothing (fix 2026-12-23) */
   document.body.appendChild(overlay); /* floating search button removed: it overlapped cards while scrolling; search is on homepage + notes */
   var input=overlay.querySelector('input'), results=overlay.querySelector('.mpsc-search-results');
   function render(q){

@@ -507,12 +507,39 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
 .bottomnav a[aria-current="page"]{background:linear-gradient(135deg,#ffc61a,var(--pg-gold2));color:#231600;box-shadow:0 10px 20px -10px rgba(234,140,10,.9)}
 @media(max-width:560px){.bottomnav a{min-width:62px;padding:8px 10px;font-size:12.5px}.pg-title{font-size:16.5px}}
 </style>
+<style id="c-layout-2026-12-23">
+/* गट C: नोट्स यादी क्रमवार — वाचा / सराव निवड, मग फक्त ६ विषय */
+html body .c-hide{display:none!important}
+html body .c-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+html body .c-choice{display:block;background:#fff;border:2px solid #bcd3e8;border-radius:20px;padding:22px 20px;text-decoration:none;color:#0b2c4a;font:inherit;text-align:left;cursor:pointer;width:100%}
+html body .c-choice b{display:block;font-size:23px;margin-bottom:4px}
+html body .c-choice span{color:#40566b}
+html body .c-choice .c-go{display:inline-block;margin-top:12px;background:#177245;color:#fff;font-weight:800;border-radius:999px;padding:9px 20px}
+html body .c-backrow{margin:14px 0}
+html body .c-back{display:inline-flex;align-items:center;min-height:44px;background:#fff;color:#0b2c4a;border:2px solid #bcd3e8;border-radius:999px;padding:9px 20px;font:inherit;font-weight:800;cursor:pointer}
+html body #c-other{margin:18px 0;border:2px solid #d7e5ef;border-radius:16px;background:rgba(255,255,255,.7);padding:6px 14px}
+html body #c-other summary{cursor:pointer;font-weight:800;color:#0b2c4a;padding:12px 4px;min-height:44px}
+html body #c-other .pg-subject-grid{margin-top:10px}
+html body .c-none{color:#40566b;font-weight:700}
+@media (prefers-color-scheme:dark){
+html body .c-choice,html body .c-back{background:#16283c;color:#eaf2fb;border-color:#33506e}
+html body .c-choice span{color:#b9cbdd}
+html body #c-other{background:rgba(22,40,60,.7);border-color:#33506e}
+html body #c-other summary{color:#eaf2fb}
+}
+</style>
+<noscript><style>.c-hide{display:revert!important}.c-choices,.c-backrow{display:none!important}</style></noscript>
 </head>
 <body>
 <div class="wrap">
 <nav class="pg-topbar" aria-label="मुख्य विभाग"><a class="pg-back" href="../index.html" aria-label="मुख्यपृष्ठावर परत">‹</a><a class="pg-brand" href="../index.html"><img src="../logo.svg" alt="" width="42" height="42"><span class="pg-title">नोट्स</span></a><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="../index.html"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="../abhyaskram.html"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="../notes/" aria-current="page"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="../quiz.html"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a><a class="m-about" href="../about.html"><span class="dot" aria-hidden="true"></span>आमच्याबद्दल · संपर्क</a></div></nav>
-<header class="pg-hero"><svg class="pg-motif" viewBox="0 0 300 220" fill="none" aria-hidden="true"><path d="M38 118 L70 74 L118 58 L150 30 L196 44 L238 34 L268 72 L252 112 L272 142 L226 168 L182 156 L140 184 L96 168 L58 182 L30 150 Z" stroke="rgba(245,179,1,.75)" stroke-width="2" fill="rgba(245,179,1,.06)"/><path d="M70 74 L118 58 L150 30 M118 58 L140 184 M196 44 L182 156 M238 34 L226 168" stroke="rgba(255,217,122,.35)" stroke-width="1.4"/><circle cx="168" cy="104" r="7" fill="#f5b301"/><circle cx="168" cy="104" r="15" stroke="rgba(245,179,1,.6)" stroke-width="2"/></svg><span class="pg-chip">📖 MPSC • नोट्स</span><h1>विषयानुसार <span class="gold">नोट्स</span></h1><p class="pg-sub">फक्त वाचन — विषयानुसार नोट्स</p></header>
-<div class="pg-sec-head"><div><span class="kicker">विषय निवडा</span><h2>विषयानुसार नोट्स</h2></div></div><div class="pg-search"><input id="notesSearch" type="search" placeholder="विषय शोधा — उदा. भूगोल, राज्यघटना…" aria-label="विषय शोधा"></div><div class="pg-subject-grid" id="notesGrid"><a class="pg-subject" href="bhugol.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">🗺️</span><h2>महाराष्ट्र भूगोल नोट्स — MPSC गट क</h2><p>३१ प्रकरणे · ४३८ प्रश्न · क्रम-Tricks · ७९ PYQ.</p><span class="open">नोट्स उघडा →</span></a><a class="pg-subject" href="rajyaghatana.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">📜</span><h2>राज्यघटना नोट्स — MPSC गट क</h2><p>३१ प्रकरणे · ४१० प्रश्न · सोपे स्पष्टीकरण + शॉर्ट नोट्स · PYQ.</p><span class="open">नोट्स उघडा →</span></a><a class="pg-subject" href="buddhimatta.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">🧮</span><h2>बुद्धिमत्ता व अंकगणित नोट्स — MPSC गट क</h2><p>३२ प्रकरणे · २३८ प्रश्न · ३८४ सोडवलेली उदाहरणे.</p><span class="open">नोट्स उघडा →</span></a><a class="pg-subject" href="../notes-quiz/"><span class="pg-tag">नोट्स सराव</span><span class="pg-ic" aria-hidden="true">📝</span><h2>नोट्स सराव — वेगळं फोल्डर</h2><p>भूगोल, राज्यघटना, बुद्धिमत्ता-अंकगणित, इतिहास, अर्थशास्त्र, विज्ञान — प्रकरणानुसार प्रश्न, स्पष्टीकरणासह.</p><span class="open">सराव सुरू करा →</span></a><a class="pg-subject" href="itihas.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">🏛️</span><h2>इतिहास नोट्स — MPSC गट क</h2><p>३२ प्रकरणे · ३२० सराव प्रश्न + ७६ खरे PYQ · एक-ओळ उजळणी · mock test.</p><span class="open">नोट्स उघडा →</span></a><a class="pg-subject" href="arthashastra.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">💰</span><h2>अर्थशास्त्र नोट्स — MPSC गट क</h2><p>३२ प्रकरणे · ३२० सराव प्रश्न + ८९ खरे PYQ · एक-ओळ उजळणी · mock test.</p><span class="open">नोट्स उघडा →</span></a><a class="pg-subject" href="vidnyan.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">🔬</span><h2>विज्ञान नोट्स — MPSC गट क</h2><p>३२ प्रकरणे · ३२० सराव प्रश्न + ९३ खरे PYQ · एक-ओळ उजळणी · mock test.</p><span class="open">नोट्स उघडा →</span></a><a class="pg-subject" href="../abhyaskram.html"><span class="pg-tag alt">अभ्यासक्रम</span><span class="pg-ic" aria-hidden="true">🧮</span><h3>गणित व बुद्धिमत्ता</h3><p>या विषयाचा अभ्यासक्रम पहा.</p><span class="open">अभ्यासक्रम पहा →</span></a><a class="pg-subject" href="../chalu-ghadamodi.html"><span class="pg-tag">डिसेंबर २०२६</span><span class="pg-ic" aria-hidden="true">📰</span><h3>चालू घडामोडी</h3><p>मासिक चालू घडामोडी मराठीत.</p><span class="open">वाचा →</span></a><a class="pg-subject" href="../abhyaskram.html"><span class="pg-tag alt">अभ्यासक्रम</span><span class="pg-ic" aria-hidden="true">🌿</span><h3>पर्यावरण</h3><p>या विषयाचा अभ्यासक्रम पहा.</p><span class="open">अभ्यासक्रम पहा →</span></a></div><p style="text-align:center;margin:34px 0 0"><a href="../quiz.html" style="display:inline-flex;align-items:center;min-height:50px;background:#6d28d9;color:#fff;font-weight:800;border-radius:12px;padding:12px 26px;text-decoration:none;font-size:17px">वाचन झालं? आता प्रश्नसराव करा →</a></p>
+<header class="pg-hero" id="c-hero"><svg class="pg-motif" viewBox="0 0 300 220" fill="none" aria-hidden="true"><path d="M38 118 L70 74 L118 58 L150 30 L196 44 L238 34 L268 72 L252 112 L272 142 L226 168 L182 156 L140 184 L96 168 L58 182 L30 150 Z" stroke="rgba(245,179,1,.75)" stroke-width="2" fill="rgba(245,179,1,.06)"/><path d="M70 74 L118 58 L150 30 M118 58 L140 184 M196 44 L182 156 M238 34 L226 168" stroke="rgba(255,217,122,.35)" stroke-width="1.4"/><circle cx="168" cy="104" r="7" fill="#f5b301"/><circle cx="168" cy="104" r="15" stroke="rgba(245,179,1,.6)" stroke-width="2"/></svg><span class="pg-chip">📖 MPSC • नोट्स</span><h1>विषयानुसार <span class="gold">नोट्स</span></h1><p class="pg-sub">फक्त वाचन — विषयानुसार नोट्स</p></header>
+<div class="c-choices" id="c-choices">
+<button type="button" class="c-choice" id="c-vacha-btn"><b>📖 नोट्स वाचा</b><span>६ विषयांच्या नोट्स — फक्त वाचन, प्रकरणानुसार.</span><span class="c-go">विषय निवडा →</span></button>
+<a class="c-choice" href="../notes-quiz/"><b>📝 नोट्स सराव</b><span>नोट्सच्या विषयांचे प्रश्न — प्रकरणानुसार, स्पष्टीकरणासह.</span><span class="c-go">सराव सुरू करा →</span></a>
+</div>
+<p class="c-backrow c-hide" id="c-backrow"><button type="button" class="c-back" id="c-back">← मागे</button></p>
+<div class="pg-sec-head c-hide" id="c-sechead"><div><span class="kicker">विषय निवडा</span><h2>विषयानुसार नोट्स</h2></div></div><div class="pg-search c-hide" id="c-search"><input id="notesSearch" type="search" placeholder="विषय शोधा — उदा. भूगोल, राज्यघटना…" aria-label="विषय शोधा"></div><div class="pg-subject-grid c-hide" id="notesGrid"><a class="pg-subject" href="bhugol.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">🗺️</span><h2>महाराष्ट्र भूगोल नोट्स — MPSC गट क</h2><p>३१ प्रकरणे · ४६६ सराव प्रश्न + ७९ PYQ · क्रम-Tricks.</p><span class="open">नोट्स उघडा →</span></a><a class="pg-subject" href="rajyaghatana.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">📜</span><h2>राज्यघटना नोट्स — MPSC गट क</h2><p>३१ प्रकरणे · ४४६ सराव प्रश्न + ३२ PYQ · सोपे स्पष्टीकरण + शॉर्ट नोट्स.</p><span class="open">नोट्स उघडा →</span></a><a class="pg-subject" href="buddhimatta.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">🧮</span><h2>बुद्धिमत्ता व अंकगणित नोट्स — MPSC गट क</h2><p>३२ प्रकरणे · ३०२ सराव प्रश्न + १६ नमुना प्रश्न · सोडवलेली उदाहरणे.</p><span class="open">नोट्स उघडा →</span></a><a class="pg-subject" href="itihas.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">🏛️</span><h2>इतिहास नोट्स — MPSC गट क</h2><p>३२ प्रकरणे · ३०० सराव + २० मार्गदर्शन प्रश्न + ७६ PYQ · एक-ओळ उजळणी.</p><span class="open">नोट्स उघडा →</span></a><a class="pg-subject" href="arthashastra.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">💰</span><h2>अर्थशास्त्र नोट्स — MPSC गट क</h2><p>३२ प्रकरणे · ३८४ सराव प्रश्न + ८९ PYQ · एक-ओळ उजळणी.</p><span class="open">नोट्स उघडा →</span></a><a class="pg-subject" href="vidnyan.html"><span class="pg-tag">नोट्स उपलब्ध</span><span class="pg-ic" aria-hidden="true">🔬</span><h2>विज्ञान नोट्स — MPSC गट क</h2><p>३२ प्रकरणे · ३८४ सराव प्रश्न + ९३ PYQ · एक-ओळ उजळणी.</p><span class="open">नोट्स उघडा →</span></a></div><details id="c-other" class="c-hide"><summary>इतर विभाग — अभ्यासक्रम, चालू घडामोडी, नोट्स सराव</summary><div class="pg-subject-grid" id="c-other-grid"><a class="pg-subject" href="../notes-quiz/"><span class="pg-tag">नोट्स सराव</span><span class="pg-ic" aria-hidden="true">📝</span><h2>नोट्स सराव — वेगळं फोल्डर</h2><p>भूगोल, राज्यघटना, बुद्धिमत्ता-अंकगणित, इतिहास, अर्थशास्त्र, विज्ञान — प्रकरणानुसार प्रश्न, स्पष्टीकरणासह.</p><span class="open">सराव सुरू करा →</span></a><a class="pg-subject" href="../abhyaskram.html"><span class="pg-tag alt">अभ्यासक्रम</span><span class="pg-ic" aria-hidden="true">🧮</span><h3>गणित व बुद्धिमत्ता</h3><p>या विषयाचा अभ्यासक्रम पहा.</p><span class="open">अभ्यासक्रम पहा →</span></a><a class="pg-subject" href="../chalu-ghadamodi.html"><span class="pg-tag">डिसेंबर २०२६</span><span class="pg-ic" aria-hidden="true">📰</span><h3>चालू घडामोडी</h3><p>मासिक चालू घडामोडी मराठीत.</p><span class="open">वाचा →</span></a><a class="pg-subject" href="../abhyaskram.html"><span class="pg-tag alt">अभ्यासक्रम</span><span class="pg-ic" aria-hidden="true">🌿</span><h3>पर्यावरण</h3><p>या विषयाचा अभ्यासक्रम पहा.</p><span class="open">अभ्यासक्रम पहा →</span></a></div></details><p class="c-none c-hide" id="c-none">हा विषय सापडला नाही. दुसरा शब्द वापरून पहा.</p><p class="c-hide" id="c-cta" style="text-align:center;margin:34px 0 0"><a href="../quiz.html" style="display:inline-flex;align-items:center;min-height:50px;background:#6d28d9;color:#fff;font-weight:800;border-radius:12px;padding:12px 26px;text-decoration:none;font-size:17px">वाचन झालं? आता प्रश्नसराव करा →</a></p>
 <footer class="site-footer">
   <div class="f-brand"><img src="../logo.svg" alt="" width="32" height="32">MPSC Career Hub</div>
   <div>राज्यसेवा · गट-ब · गट-क — मराठीत, पूर्ण मोफत</div>
@@ -546,5 +573,44 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
 <a class="b-quiz" href="../quiz.html"><span class="ic" aria-hidden="true">✍️</span>प्रश्नसराव</a>
 </nav>
 <script src="../site.js" defer></script>
-<script>(function(){var i=document.getElementById('notesSearch'),g=document.getElementById('notesGrid');if(!i||!g)return;i.addEventListener('input',function(){var q=i.value.trim();g.querySelectorAll('.pg-subject').forEach(function(c){c.style.display=(!q||c.textContent.indexOf(q)>-1)?'':'none';});});})();</script><p style="text-align:center;font-size:.85rem;opacity:.75;margin:18px 0">शेवटची अद्ययावत तारीख: २१ डिसेंबर २०२६ · अधिकृत माहितीसाठी: <a href="https://mpsc.gov.in" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)</a></p></body>
+<script>(function(){var i=document.getElementById('notesSearch'),g=document.getElementById('notesGrid');if(!i||!g)return;i.addEventListener('input',function(){var q=i.value.trim();g.querySelectorAll('.pg-subject').forEach(function(c){c.style.display=(!q||c.textContent.indexOf(q)>-1)?'':'none';});});})();</script><p style="text-align:center;font-size:.85rem;opacity:.75;margin:18px 0">शेवटची अद्ययावत तारीख: २१ डिसेंबर २०२६ · अधिकृत माहितीसाठी: <a href="https://mpsc.gov.in" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)</a></p><script>
+/* गट C: नोट्स यादी — वाचा निवडीनंतर फक्त ६ विषय; शोध सध्याच्या यादीत */
+(function(){
+var VACHA=['c-backrow','c-sechead','c-search','notesGrid','c-other','c-cta'];
+function show(vacha){
+  document.getElementById('c-choices').classList.toggle('c-hide',vacha);
+  document.getElementById('c-hero').classList.toggle('c-hide',vacha);
+  VACHA.forEach(function(id){document.getElementById(id).classList.toggle('c-hide',!vacha)});
+  if(!vacha)document.getElementById('c-none').classList.add('c-hide');
+}
+function route(){show(location.hash==='#vacha')}
+document.getElementById('c-vacha-btn').addEventListener('click',function(){
+  history.pushState(null,'','#vacha');show(true);window.scrollTo(0,0);
+  document.getElementById('c-back').focus();
+});
+document.getElementById('c-back').addEventListener('click',function(){
+  history.pushState(null,'','#');show(false);window.scrollTo(0,0);
+});
+window.addEventListener('hashchange',function(){route();window.scrollTo(0,0);});
+/* शोध: ६ विषय + इतर विभाग (जुळल्यास बंद विभाग उघडतो) */
+document.addEventListener('input',function(e){
+  if(e.target.id!=='notesSearch')return;
+  e.stopPropagation();
+  var q=e.target.value.trim(),anySubj=false,anyOther=false;
+  document.querySelectorAll('#notesGrid .pg-subject').forEach(function(c){
+    var hit=!q||c.textContent.indexOf(q)>-1;
+    c.style.display=hit?'':'none'; if(hit)anySubj=true;
+  });
+  document.querySelectorAll('#c-other-grid .pg-subject').forEach(function(c){
+    var hit=!q||c.textContent.indexOf(q)>-1;
+    c.style.display=hit?'':'none'; if(hit&&q)anyOther=true;
+  });
+  var other=document.getElementById('c-other');
+  if(q&&anyOther)other.open=true;
+  document.getElementById('c-none').classList.toggle('c-hide',anySubj||anyOther||!q);
+},true);
+route();
+})();
+</script>
+</body>
 </html>

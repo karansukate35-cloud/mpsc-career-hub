@@ -300,5 +300,146 @@ document.getElementById('startMock').onclick=function(){
  mockTimer=setInterval(function(){st.left--;if(st.left<=0){finish();return}var t=area.querySelector('.timer');if(t)t.textContent='⏱️ '+fmt(st.left)},1000);
 };
 
-</script></body>
+</script><!-- मांडणी दुरुस्ती २३ डिसें. २०२६ (गट B): एका वेळी एकच विभाग/पायरी.
+     मजकूर DOM मधून काढलेला नाही — फक्त views लपवले/दाखवले आहेत.
+     Quiz lock/emoji/streak/मागील प्रश्न व mock प्रश्न+पर्याय random — मूळ logic तसाच. -->
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+img,svg{max-width:100%}
+table{display:block;overflow-x:auto;max-width:100%}
+.lx-hide{display:none!important}
+.lx-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 4px}
+.lx-choice{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink);font-weight:800;font-size:1.05rem;line-height:1.45;min-height:56px}
+.lx-choice span{display:block;font-weight:500;font-size:.9rem;color:var(--mut);margin-top:4px}
+.lx-choice:hover{border-color:var(--acc2)}
+.lx-backrow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.lx-back{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:800;min-height:44px}
+@media(max-width:640px){.lx-menu{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+"use strict";
+var wrap=document.querySelector('.wrap');
+var hero=wrap.querySelector('header.hero');
+var sections=Array.prototype.slice.call(wrap.querySelectorAll(':scope > section, :scope > main'));
+/* क्रम: मर्यादा, शोध, प्रकरणे(main), PYQ, Mock, सूत्रपत्रक, उजळणी, अभ्यासक्रम-checklist, ३६ दिवस क्रम */
+var warn=sections[0],searchCard=sections[1],chaptersMain=document.getElementById('chapters'),
+    pyq=document.getElementById('pyq'),mock=document.getElementById('mock'),
+    formula=sections[5],revision=sections[6],checklist=sections[7],plan=sections[8];
+var view='home';
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+function hide(e){if(e)e.classList.add('lx-hide');}
+function show(e){if(e)e.classList.remove('lx-hide');}
+
+/* प्रत्येक विभागासाठी ← मागे रांग (विभागाच्या आधी, DOM मध्ये) */
+var backRows={};
+function addBack(key,target,label,fn){
+  var row=el('div','lx-backrow');hide(row);
+  var b=el('button','lx-back',label);b.type='button';
+  b.addEventListener('click',fn);row.appendChild(b);
+  wrap.insertBefore(row,target);
+  backRows[key]=row;return row;
+}
+function hideAll(){
+  sections.forEach(hide);
+  Object.keys(backRows).forEach(function(k){hide(backRows[k]);});
+  hide(menu);
+}
+function goHome(){
+  view='home';hideAll();
+  show(hero);show(menu);show(warn);
+  window.scrollTo(0,0);
+}
+function goView(key,targets){
+  view=key;hideAll();hide(hero);
+  targets.forEach(show);
+  if(backRows[key])show(backRows[key]);
+  window.scrollTo(0,0);
+}
+function goChapters(){
+  /* प्रकरण यादी पायरी: शोध + सर्व प्रकरण शीर्षके, bodies बंद */
+  chaptersMain.querySelectorAll('.chapter').forEach(function(s){s.classList.remove('open');});
+  if(typeof applyFilter==='function')applyFilter();
+  goView('chapters',[searchCard,chaptersMain]);
+}
+
+/* मुखपृष्ठ निवडी */
+var menu=el('div','lx-menu');
+var choices=[
+  ['📚 प्रकरणे','३६ प्रकरणे — एक निवडा, वाचन सुरू करा',goChapters],
+  ['📜 PYQ-नमुना','१६ नमुना प्रश्न — एका वेळी एक',function(){goView('pyq',[pyq]);}],
+  ['⏱️ Mock Test','२५ प्रश्न, १५ मिनिटे — random प्रश्न व पर्याय',function(){goView('mock',[mock]);}],
+  ['📋 सूत्रपत्रक','वर्ग, घन, विभाज्यता — पाठांतरासाठी',function(){goView('formula',[formula]);}],
+  ['⚡ एक-ओळ उजळणी','शेवटच्या दिवसासाठी झटपट मुद्दे',function(){goView('revision',[revision]);}],
+  ['✅ अभ्यासक्रम checklist','प्रकरण पूर्ण झाल्यावर ✓ खूण करा',function(){goView('checklist',[checklist]);}],
+  ['🗓️ ३६ दिवसांचा सराव क्रम','रोज काय करायचे याचा क्रम',function(){goView('plan',[plan]);}]
+];
+choices.forEach(function(c){
+  var b=el('button','lx-choice');b.type='button';
+  b.appendChild(document.createTextNode(c[0]));
+  b.appendChild(el('span',null,c[1]));
+  b.addEventListener('click',c[2]);menu.appendChild(b);
+});
+wrap.insertBefore(menu,warn);
+
+addBack('chapters',searchCard,'← मुखपृष्ठ',goHome);
+addBack('pyq',pyq,'← मुखपृष्ठ',goHome);
+addBack('mock',mock,'← मुखपृष्ठ',goHome);
+addBack('formula',formula,'← मुखपृष्ठ',goHome);
+addBack('revision',revision,'← मुखपृष्ठ',goHome);
+addBack('checklist',checklist,'← मुखपृष्ठ',goHome);
+addBack('plan',plan,'← मुखपृष्ठ',goHome);
+var chapterBackRow=addBack('chapter',chaptersMain,'← प्रकरण यादी',goChapters);
+
+/* एक प्रकरण उघडल्यावर: यादी व इतर विभाग लपवले; सराव वेगळा पडदा */
+chaptersMain.querySelectorAll('.chapter').forEach(function(sec){
+  var head=sec.querySelector('.ch-head');
+  var body=sec.querySelector('.ch-body');
+  var quizBox=sec.querySelector('.quiz');
+  var startBtn=sec.querySelector('.startq');
+  /* सराव वाचनापासून वेगळा: वाचनात फक्त सुरू बटण, प्रश्न नाहीत */
+  var quizBackRow=el('div','lx-backrow');hide(quizBackRow);
+  var qb=el('button','lx-back','← वाचनाकडे परत');qb.type='button';
+  quizBackRow.appendChild(qb);
+  if(body)body.insertBefore(quizBackRow,body.firstChild);
+  var readParts=body?Array.prototype.slice.call(body.children).filter(function(c){
+    return c!==quizBox&&c!==quizBackRow;
+  }):[];
+  var qarea=sec.querySelector('.qarea');
+  var resumeBtn=el('button','primary lx-hide','▶️ सराव पुढे सुरू ठेवा');resumeBtn.type='button';
+  if(quizBox)quizBox.appendChild(resumeBtn);
+  resumeBtn.addEventListener('click',function(){setQuizMode(true);});
+  function setQuizMode(on){
+    readParts.forEach(function(c){c.classList.toggle('lx-hide',on);});
+    quizBackRow.classList.toggle('lx-hide',!on);
+    var started=!!(qarea&&qarea.innerHTML.trim());
+    if(qarea)qarea.classList.toggle('lx-hide',!on&&started);
+    resumeBtn.classList.toggle('lx-hide',on||!started);
+    window.scrollTo(0,0);
+  }
+  qb.addEventListener('click',function(){setQuizMode(false);});
+  if(startBtn)startBtn.addEventListener('click',function(){setQuizMode(true);});
+  if(head)head.addEventListener('click',function(){
+    /* मूळ onclick आधी चालतो: open झाले तर वाचन पडदा, बंद झाले तर यादी */
+    if(sec.classList.contains('open')){
+      view='chapter';hideAll();hide(hero);
+      show(chaptersMain);show(chapterBackRow);
+      chaptersMain.querySelectorAll('.chapter').forEach(function(s){
+        s.style.display=(s===sec)?'':'none';
+      });
+      setQuizMode(false);
+      window.scrollTo(0,0);
+    }else if(view==='chapter'){
+      goChapters();
+    }
+  });
+});
+
+/* सुरुवात: मुखपृष्ठ (hero + निवडी + मर्यादा + क्रम), बाकी लपवलेले */
+goHome();
+})();
+</script>
+
+</body>
 </html>

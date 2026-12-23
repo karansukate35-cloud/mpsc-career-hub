@@ -36,6 +36,11 @@ button{font:inherit;cursor:pointer}
 .bottomnav a .ic{display:block;font-size:20px}.bottomnav a[aria-current]{color:#177245}
 .upd{text-align:center;color:#40566b;font-size:15.5px;margin-top:26px}
 .opt.pop{animation:pop .45s ease}.opt.shake{animation:shake .45s ease}@keyframes pop{50%{transform:scale(1.04)}}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.chsearch{width:100%;border:2px solid #bcd3e8;border-radius:12px;padding:13px 16px;font:inherit;margin:0 0 12px;background:#fff;color:#14273a}
+.chnone{color:#40566b;font-weight:700}
+.wrong-acc{margin-top:16px;text-align:left;border:2px solid #d7e5ef;border-radius:14px;padding:4px 14px}
+.wrong-acc summary{cursor:pointer;font-weight:800;color:#0b2c4a;padding:12px 2px;min-height:44px}
+@media (prefers-color-scheme:dark){.chsearch{background:#16283c;color:#eaf2fb;border-color:#33506e}.wrong-acc{border-color:#33506e}.wrong-acc summary{color:#eaf2fb}}
 </style></head><body><div class="wrap">
 <nav class="topnav"><a href="../index.html">MPSC Career Hub</a><span class="sp"></span><a class="lnk" href="../notes/">📗 नोट्स</a><a class="lnk" href="index.html">📝 नोट्स सराव</a><a class="lnk" href="../quiz.html">✍️ प्रश्नसराव</a></nav>
 <header class="hero"><h1>🏛️ राज्यघटना — नोट्स सराव</h1><p>३२ प्रकरण फोल्डर · ४७८ प्रश्न (सराव ४४६ + PYQ ३२; PYQ पैकी काही पुनर्रचित) · प्रकरण निवडून प्रश्न सोडवा</p></header><div id="app"></div><script src="rajyaghatana-data.js"></script><script>var D=window.NQ,KEYS=['अ','ब','क','ड'],DEV=['०','१','२','३','४','५','६','७','८','९'];
@@ -43,9 +48,10 @@ function dev(n){return String(n).split('').map(function(c){return DEV[c]||c}).jo
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
 var app=document.getElementById('app'),st=null;
 function burst(em){var b=document.getElementById('burst');b.innerHTML='';for(var i=0;i<22;i++){var s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=(Math.random()*96)+'vw';s.style.top=(-8-Math.random()*10)+'vh';s.style.animationDelay=(Math.random()*.35)+'s';b.appendChild(s)}setTimeout(function(){b.innerHTML=''},2100)}
-function chapters(){st=null;var h='<p><a href="index.html">← नोट्स सराव फोल्डर</a> · <a href="'+D.notes+'">📗 नोट्स वाचा</a></p><div class="grid">';
+function chapters(){st=null;var h='<p><a href="index.html">← नोट्स सराव फोल्डर</a> · <a href="'+D.notes+'">📗 नोट्स वाचा</a></p><input class="chsearch" type="search" placeholder="प्रकरण शोधा — उदा. नद्या, कलम…" aria-label="प्रकरण शोधा" oninput="chFilter(this)"><p class="chnone" style="display:none">हे प्रकरण सापडले नाही. दुसरा शब्द वापरून पहा.</p><div class="grid">';
  D.chapters.forEach(function(c,i){h+='<button class="chbtn" onclick="start('+i+')"><span>📁 '+esc(c.title)+'</span><span class="n">'+dev(c.questions.length)+' प्रश्न →</span></button>'});
  app.innerHTML=h+'</div>';window.scrollTo(0,0)}
+function chFilter(inp){var q=inp.value.trim(),any=false;app.querySelectorAll('.chbtn').forEach(function(b){var hit=!q||b.textContent.indexOf(q)>-1;b.style.display=hit?'':'none';if(hit)any=true});var n=app.querySelector('.chnone');if(n)n.style.display=any?'none':''}
 function shuffleArr(a){var x=a.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=x[i];x[i]=x[j];x[j]=t}return x}
 function makeQueue(ci){return shuffleArr(D.chapters[ci].questions).map(function(q){var order=shuffleArr(q[1].map(function(_,oi){return oi}));var nq=q.slice();nq[1]=order.map(function(oi){return q[1][oi]});nq[2]=order.indexOf(q[2]);return nq})}
 function start(ci){st={ci:ci,i:0,ans:{},streak:0,qs:makeQueue(ci)};render()}
@@ -57,7 +63,8 @@ function render(){var c=D.chapters[st.ci],q=st.qs[st.i],picked=st.ans[st.i];
   h+='<button class="'+cls+'" '+(picked!==undefined?'disabled':'')+' onclick="pick('+oi+')">'+KEYS[oi]+') '+esc(o)+'</button>'});
  if(picked!==undefined){var ok=picked===q[2];h+='<div class="exp" aria-live="polite">'+(ok?'🎉✅ बरोबर!':'😞❌ चूक — बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]]))+'<br>🔒 उत्तर lock झाले — आता बदलता येणार नाही.'+(q[3]?'<br>'+esc(q[3]):'')+'</div>'}
  h+='<div class="navrow"><button class="navbtn" '+(st.i===0?'disabled':'')+' onclick="move(-1)">← मागील प्रश्न</button>';
- h+=st.i<st.qs.length-1?'<button class="navbtn green" onclick="move(1)">पुढील प्रश्न →</button>':'<button class="navbtn green" onclick="result()">निकाल पहा 🏁</button>';
+ var nextLabel=picked===undefined?'प्रश्न सोडा →':(st.i<st.qs.length-1?'पुढील प्रश्न →':'निकाल पहा 🏁');
+ h+=st.i<st.qs.length-1?'<button class="navbtn green" onclick="move(1)">'+nextLabel+'</button>':'<button class="navbtn green" onclick="result()">'+nextLabel+'</button>';
  app.innerHTML=h+'</div></div>';if(!st.keepScroll)window.scrollTo(0,0);st.keepScroll=false;st.fx=null}
 function pick(oi){var q=st.qs[st.i];if(st.ans[st.i]!==undefined)return;st.ans[st.i]=oi;st.keepScroll=true;
  if(oi===q[2]){st.streak++;st.fx='right'}else{st.streak=0;st.fx='wrong'}
@@ -67,8 +74,8 @@ function pick(oi){var q=st.qs[st.i];if(st.ans[st.i]!==undefined)return;st.ans[st
 function move(d){st.i+=d;render()}
 function result(){var c=D.chapters[st.ci],s=score(),h='<div class="qcard" style="text-align:center"><h2>🏁 निकाल</h2><p style="font-size:26px;font-weight:800">गुण: '+dev(s)+' / '+dev(st.qs.length)+'</p>';
  var wrong=st.qs.map(function(q,i){return i}).filter(function(i){return st.ans[i]!==q2(i)});function q2(i){return st.qs[i][2]}
- if(wrong.length){h+='<h3 style="text-align:left">चुकलेल्या प्रश्नांची उजळणी</h3>';wrong.forEach(function(i){var q=st.qs[i];h+='<div class="exp" style="text-align:left"><b>'+esc(q[0])+'</b><br>बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]])+(q[3]?'<br>'+esc(q[3]):'')+'</div>'})}
- else h+='<p>🎉 सर्व उत्तरे बरोबर!</p>';
+ if(wrong.length){h+='<details class="wrong-acc"><summary>चुकलेले प्रश्न पहा ('+dev(wrong.length)+')</summary>';wrong.forEach(function(i){var q=st.qs[i];h+='<div class="exp" style="text-align:left"><b>'+esc(q[0])+'</b><br>बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]])+(q[3]?'<br>'+esc(q[3]):'')+'</div>'})}
+ if(wrong.length)h+='</details>';else h+='<p>🎉 सर्व उत्तरे बरोबर!</p>';
  h+='<div class="navrow"><button class="navbtn" onclick="chapters()">← प्रकरण फोल्डर</button><button class="navbtn green" onclick="start('+st.ci+')">पुन्हा सोडवा 🔁</button></div></div>';
  app.innerHTML=h;burst(['🎉','🏆','⭐','🥳']);window.scrollTo(0,0)}
 chapters();

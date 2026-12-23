@@ -685,6 +685,163 @@ body{background:#eef2f9 !important;padding-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){.hp-shake,.hp-pop,.hp-burst.go{animation:none}}
 </style>
+<style id="bento-home-fix-2026-12-23-night">
+/* ===== Homepage fix (23 Dec 2026 night): restore Bento+Glass demo look =====
+   Root cause: site.js appends #ds-premium-v2 and #mpsc-stable-nav styles to
+   <head> AFTER this page's bento style, so their !important rules (cream body,
+   navy-indigo hero, white boxed sections/cards, gold kickers, full-width white
+   bottom bar) override the approved morning design. The selectors below use
+   higher specificity (html body ...) so the homepage design wins even with an
+   old cached site.js. No feature removed; other pages untouched. */
+html body{background:#eef2f9 !important;color:#14213d !important;padding-bottom:calc(100px + env(safe-area-inset-bottom)) !important;overflow-x:hidden}
+html{scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+body .wrap{max-width:1040px;padding:0 14px 8px}
+@media(min-width:700px){body .wrap{padding:0 18px 8px}}
+/* Top bar: glass, inset, static (stable), menu anchored to it */
+body .topnav{position:relative !important;top:auto !important;z-index:80 !important;margin:12px 0 0 !important;padding:9px 12px !important;
+  background:rgba(255,255,255,.88) !important;backdrop-filter:blur(14px) !important;-webkit-backdrop-filter:blur(14px) !important;
+  border:1px solid rgba(20,33,61,.08) !important;border-radius:18px !important;box-shadow:0 8px 24px rgba(20,33,61,.10) !important;
+  transform:none !important;animation:none !important;transition:none !important;overflow:visible !important}
+body .topnav .brand{color:#14213d !important;font-size:17px !important}
+body .menu-btn{background:#fff !important;border-radius:13px !important;box-shadow:0 2px 10px rgba(20,33,61,.08);width:48px !important;height:48px !important;min-width:48px !important;min-height:48px !important;position:static !important;transform:none !important}
+body .menu-btn span{background:#14213d !important}
+body .menu-btn:hover,body .menu-btn:focus-visible{background:#eff6ff !important;outline:2px solid #2563eb;outline-offset:2px}
+body .menu-panel{background:#fff !important;border:1px solid rgba(20,33,61,.08) !important;border-radius:16px !important;box-shadow:0 14px 36px rgba(20,33,61,.18) !important;max-width:calc(100vw - 28px);max-height:calc(100dvh - 110px);overflow-y:auto}
+body .menu-panel a{color:#14213d !important}
+body .menu-panel a[aria-current="page"]{background:#eff6ff !important;color:#2563eb !important}
+body .menu-panel a.m-notes{color:#15803d !important}
+body .menu-panel a.m-quiz{color:#7c3aed !important}
+body .menu-panel a[aria-current="page"].m-notes{background:#ecfdf5 !important;color:#15803d !important}
+body .menu-panel a[aria-current="page"].m-quiz{background:#f3e8ff !important;color:#7c3aed !important}
+/* Hero: blue-teal glass gradient from demo */
+body header.hero{position:relative !important;overflow:hidden !important;background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#0d9488 115%) !important;
+  border:none !important;border-radius:26px !important;margin:14px 0 0 !important;padding:24px 20px 20px !important;
+  box-shadow:0 16px 36px -16px rgba(37,99,235,.55) !important;color:#fff !important;transform:none !important}
+@media(min-width:700px){body header.hero{padding:36px 36px 30px !important}}
+body .hero h1{color:#fff !important;font-size:27px !important;line-height:1.3 !important;margin:13px 0 8px !important}
+@media(min-width:700px){body .hero h1{font-size:38px !important}}
+body .hero h1 .hl{color:#fde68a !important}
+body .hero p{color:rgba(255,255,255,.93) !important;font-size:14.5px !important;line-height:1.55 !important;margin:0 !important}
+@media(min-width:700px){body .hero p{font-size:16.5px !important}}
+/* Sections: minimal, no boxed bands */
+body .wrap>section{background:transparent !important;border:none !important;box-shadow:none !important;padding:0 !important;margin:26px 0 !important;border-radius:0 !important}
+body .wrap>section[style]{max-width:none !important}
+body section{scroll-margin-top:16px}
+body .sec-head{border:none !important;margin:0 2px 13px !important;padding:0 !important}
+body .sec-head::before{display:none !important}
+body .sec-head h2{font-size:20px !important;line-height:1.35 !important;margin:0 !important;padding-left:0 !important;border-left:none !important;color:#14213d !important}
+@media(min-width:700px){body .sec-head h2{font-size:24px !important}}
+body .sec-head p{color:#5b6b8c !important;font-size:13.5px !important;margin:3px 0 0 !important}
+body .kicker{background:#eff6ff !important;color:#2563eb !important;border:none !important;border-radius:999px !important;padding:3px 12px !important;font-size:12px !important;font-weight:800 !important;letter-spacing:0 !important;margin-bottom:7px !important}
+body #notes .kicker{background:#ecfdf5 !important;color:#15803d !important}
+body #sarav .kicker{background:#f3e8ff !important;color:#7c3aed !important}
+/* Cards: bento tints, no borders, no hover movement */
+body .hp-step,body .note-card,body .practice-card,body .hp-quiz,body .daily-q{background:#fff !important;border:none !important;box-shadow:0 3px 14px rgba(20,33,61,.06) !important;transform:none !important;transition:none !important}
+body .ocard{border:none !important;border-radius:20px !important;box-shadow:0 3px 14px rgba(20,33,61,.06) !important;padding:17px !important;transform:none !important;transition:none !important}
+body .ocard:nth-child(1){background:linear-gradient(135deg,#eff6ff,#dbeafe) !important}
+body .ocard:nth-child(2){background:linear-gradient(135deg,#ecfdf5,#d1fae5) !important}
+body .ocard:nth-child(3){background:linear-gradient(135deg,#fff7ed,#ffedd5) !important}
+body .ocard:hover,body .note-card:hover,body .practice-card:hover,body .hp-step:hover{transform:none !important;border-color:transparent !important}
+body .ocard h2{font-size:17px !important;color:#14213d !important;margin:0 0 4px !important}
+body .ocard .posts{color:#5b6b8c !important}
+body .ocard .tag{background:rgba(255,255,255,.78) !important;color:#14213d !important;border:none !important;font-size:12px !important;padding:4px 11px !important}
+body .note-card,body .practice-card{border-radius:18px !important}
+body .note-card h3,body .practice-card h3{color:#14213d !important}
+body .note-card p,body .practice-card p{color:#5b6b8c !important}
+body .ocard .tag,body .ocard .hp-ic{align-self:flex-start}
+body .ocard ul li{flex-direction:row !important;justify-content:space-between;gap:10px}
+body .ocard ul li b{text-align:right}
+/* Buttons: demo blue, compact inside small cards */
+body .btnlink{background:#2563eb !important;color:#fff !important;border:none !important;border-radius:13px !important;box-shadow:none !important;
+  min-height:48px !important;padding:10px 16px !important;font-size:15px !important;font-weight:700 !important;transform:none !important;transition:none !important;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;text-align:center}
+body .btnlink:hover{transform:none !important;box-shadow:none !important;filter:brightness(1.06)}
+body .practice-card .btnlink{width:100%;font-size:13.5px !important;padding:9px 6px !important;line-height:1.35}
+body .note-card .note-open{background:#ecfdf5 !important;color:#15803d !important;border:none !important;border-radius:999px !important;box-shadow:none !important;
+  min-height:40px !important;padding:7px 12px !important;font-size:12.5px !important;font-weight:800 !important;display:inline-flex !important;align-items:center !important;justify-content:center !important}
+/* Search + install: white bento card, features kept */
+body #shodh{background:#fff !important;border-radius:20px !important;padding:18px !important;box-shadow:0 3px 14px rgba(20,33,61,.06) !important}
+body #shodh form{margin:4px 0 0 !important}
+body #shodh input[type="search"]{border:2px solid #dbe4f0 !important;border-radius:13px !important;background:#f8fafc !important;color:#14213d !important;font-size:16px !important;min-height:50px}
+body #shodh input[type="search"]:focus{outline:2px solid #2563eb;outline-offset:1px}
+body #shodh button[type="submit"]{background:#2563eb !important;color:#fff !important;border:none !important;border-radius:13px !important;box-shadow:none !important;min-height:50px !important;font-weight:800 !important}
+body .daily-q{border-radius:20px !important;padding:18px !important}
+body .daily-q button{background:#ea580c !important;color:#fff !important;border:none !important;border-radius:13px !important;box-shadow:none !important;min-height:48px}
+body .daily-q .dq-links a{color:#2563eb !important}
+/* Streak banner + footer in demo palette */
+body .wrap>section>div[style*="linear-gradient"]{background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#0d9488) !important;border-radius:20px !important}
+body footer.site-footer{background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#0d9488) !important;color:#dbeafe !important;border:none !important;border-radius:24px !important;box-shadow:none !important;margin-top:30px !important}
+body footer.site-footer a{color:#fde68a !important}
+body .mpsc-updated{color:#5b6b8c !important}
+body .mpsc-updated a{color:#2563eb !important}
+/* Floating glass bottom menu — stable: no transform/animation, fixed inset */
+body .bottomnav{display:flex !important;position:fixed !important;left:12px !important;right:12px !important;bottom:12px !important;
+  width:auto !important;max-width:456px !important;margin:0 auto !important;transform:none !important;animation:none !important;transition:none !important;will-change:auto !important;
+  background:rgba(255,255,255,.88) !important;backdrop-filter:blur(14px) !important;-webkit-backdrop-filter:blur(14px) !important;
+  border:1px solid rgba(20,33,61,.08) !important;border-radius:22px !important;
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom)) !important;box-shadow:0 12px 32px rgba(20,33,61,.16) !important;z-index:90 !important}
+body .bottomnav a{flex:1 1 0 !important;min-width:0 !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;
+  gap:2px !important;padding:5px 0 3px !important;border-radius:14px !important;color:#5b6b8c !important;text-decoration:none !important;
+  font-size:11.5px !important;font-weight:700 !important;line-height:1.2 !important;min-height:48px !important;transform:none !important;transition:none !important}
+body .bottomnav a[aria-current="page"]{background:#eff6ff !important;color:#2563eb !important}
+/* Dark mode counterparts */
+@media (prefers-color-scheme:dark){
+  html body{background:#0c1624 !important;color:#e8eef7 !important}
+  body .topnav{background:rgba(20,36,58,.9) !important;border-color:rgba(255,255,255,.1) !important}
+  body .topnav .brand{color:#e8eef7 !important}
+  body .menu-btn{background:#1c2c3f !important}
+  body .menu-btn span{background:#e8eef7 !important}
+  body .menu-btn:hover,body .menu-btn:focus-visible{background:#22344d !important}
+  body .menu-panel{background:#16283c !important;border-color:#27405f !important}
+  body .menu-panel a{color:#e6eef7 !important}
+  body .menu-panel a[aria-current="page"]{background:#1d3a5f !important;color:#93c5fd !important}
+  body .sec-head h2{color:#e8eef7 !important}
+  body .sec-head p{color:#a9bcd4 !important}
+  body .kicker{background:#1d3a5f !important;color:#93c5fd !important}
+  body #notes .kicker{background:#123528 !important;color:#4ade80 !important}
+  body #sarav .kicker{background:#2e1a47 !important;color:#c4b5fd !important}
+  body .hp-step,body .note-card,body .practice-card,body .hp-quiz,body .daily-q,body #shodh{background:#14243a !important;color:#e8eef7 !important}
+  body .ocard:nth-child(1){background:linear-gradient(135deg,#16283c,#1c3a5e) !important}
+  body .ocard:nth-child(2){background:linear-gradient(135deg,#123528,#17452f) !important}
+  body .ocard:nth-child(3){background:linear-gradient(135deg,#3a2a16,#4a3319) !important}
+  body .ocard h2,body .note-card h3,body .practice-card h3{color:#e8eef7 !important}
+  body .ocard .posts,body .note-card p,body .practice-card p{color:#a9bcd4 !important}
+  body .ocard .tag{background:rgba(255,255,255,.14) !important;color:#e8eef7 !important}
+  body .note-card .note-open{background:#123528 !important;color:#4ade80 !important}
+  body #shodh input[type="search"]{background:#1c2c3f !important;border-color:#2c3f57 !important;color:#e8eef7 !important}
+  body .bottomnav{background:rgba(20,36,58,.9) !important;border-color:rgba(255,255,255,.1) !important}
+  body .bottomnav a{color:#a9bcd4 !important}
+  body .bottomnav a[aria-current="page"]{background:#1d3a5f !important;color:#93c5fd !important}
+  body .mpsc-updated{color:#a9bcd4 !important}
+}
+@media (prefers-reduced-motion:reduce){body .bottomnav,body .topnav{transition:none !important;animation:none !important}}
+</style>
+<style id="c-layout-2026-12-23">
+/* गट C: क्रमवार मांडणी — एका वेळी एक विभाग (२३ डिसेंबर २०२६) */
+html body .c-hide{display:none!important}
+html.c-subview body .c-home-el{display:none!important}
+html body .c-backrow{margin:0 0 14px}
+html body .c-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;background:#fff;color:#0b2c4a;border:2px solid #bcd3e8;border-radius:999px;padding:9px 20px;font:inherit;font-weight:800;cursor:pointer}
+html body .c-back:active{background:#e8f1fa}
+html body .c-sub{margin:20px 0 10px;font-size:19px;color:#0b2c4a}
+html body #aajcha-prashna .hp-quiz{margin-top:6px}
+html body .c-progress{margin-top:16px}
+/* शोध + install: compact utility */
+html body #shodh{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+html body #shodh .sec-head{display:none}
+html body #shodh form{flex:1 1 250px;margin:0!important;gap:8px!important}
+html body #shodh input[type="search"]{font-size:16px!important;padding:11px 14px!important;min-width:0}
+html body #shodh button[type="submit"]{padding:11px 18px!important;font-size:16px!important}
+html body #shodh p{margin:0!important}
+html body #shodh button[data-install-app]{padding:11px 20px!important;font-size:16px!important}
+html body #shodh p.small{flex:1 1 100%;text-align:left}
+@media (prefers-color-scheme:dark){
+html body .c-back{background:#16283c;color:#eaf2fb;border-color:#33506e}
+html body .c-sub{color:#eaf2fb}
+}
+</style>
+<noscript><style>.c-hide{display:revert!important}html.c-subview body .c-home-el{display:revert!important}.c-backrow{display:none!important}</style></noscript>
+<script>if(/^#(pariksha|notes|sarav)$/.test(location.hash))document.documentElement.classList.add('c-subview');</script>
 </head>
 <body>
 <div class="wrap">
@@ -692,7 +849,7 @@ body{background:#eef2f9 !important;padding-bottom:96px}
 <nav class="topnav" aria-label="मुख्य विभाग"><span class="brand"><img src="logo.svg" alt="" width="34" height="34">MPSC Career Hub</span><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="index.html" aria-current="page"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="abhyaskram.html"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="notes/"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="quiz.html"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a><a class="m-about" href="about.html"><span class="dot" aria-hidden="true"></span>आमच्याबद्दल · संपर्क</a></div></nav>
 
 <!-- ================= HERO ================= -->
-<header class="hero">
+<header class="hero c-home-el">
   <span class="hp-badge">✅ पूर्णपणे मोफत</span>
   <h1>MPSC ची तयारी, <span class="hl">एकाच ठिकाणी.</span></h1>
   <p>राज्यसेवा · गट-ब · गट-क — अभ्यासक्रम, नोट्स, प्रश्नसराव. मराठीत, पूर्ण मोफत. मोबाईलवर install केल्यावर offline ही चालते.</p>
@@ -704,7 +861,7 @@ body{background:#eef2f9 !important;padding-bottom:96px}
 </header>
 
 <!-- ================= ३ पायऱ्या ================= -->
-<section aria-label="इथून सुरुवात करा">
+<section class="c-home-el" aria-label="इथून सुरुवात करा">
   <div class="sec-head"><span class="kicker">सुरुवात</span><h2>इथून सुरुवात करा</h2><p>फक्त ३ पायऱ्या</p></div>
   <div class="hp-steps">
     <a class="hp-step" href="#pariksha"><span class="n">१</span><b>परीक्षा निवडा</b><span>राज्यसेवा / गट-ब / गट-क</span></a>
@@ -714,19 +871,12 @@ body{background:#eef2f9 !important;padding-bottom:96px}
 </section>
 
 <!-- ================= शोध + APP INSTALL ================= -->
-<section id="shodh" aria-label="साइटवर शोधा">
-  <div class="sec-head"><span class="kicker">शोधा</span><h2>साइटवर शोधा</h2></div>
-  <form data-site-search role="search" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
-    <input type="search" name="q" placeholder="उदा. नद्या, कलम ३२, राज्यसेवा क्विझ…" aria-label="शोध शब्द" style="flex:1 1 240px;font-size:18px;padding:13px 16px;border:2px solid #0b2c4a;border-radius:12px">
-    <button type="submit" style="background:#0b2c4a;color:#fff;border:0;border-radius:12px;padding:13px 26px;font-size:17px;font-weight:800;cursor:pointer">🔍 शोधा</button>
-  </form>
-  <p style="text-align:center;margin:16px 0 4px"><button type="button" data-install-app style="background:#ff7a1a;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)">📲 App Install करा</button></p>
-  <p class="small" style="text-align:center">मोबाईलवर install केल्यावर नोट्स व पाने offline ही वाचता येतील.</p>
-</section>
+
 
 
 <!-- ================= STEP 1: CHOOSE EXAM ================= -->
-<section id="pariksha" aria-label="परीक्षा निवडा">
+<section class="c-hide" id="pariksha" aria-label="परीक्षा निवडा">
+  <p class="c-backrow"><button type="button" class="c-back" data-c-home>← मुख्य निवडी</button></p>
   <div class="sec-head">
     <span class="kicker">पायरी १</span>
     <h2>तुमची परीक्षा निवडा</h2>
@@ -779,17 +929,42 @@ body{background:#eef2f9 !important;padding-bottom:96px}
 </section>
 
 <!-- ================= आजचा प्रश्न ================= -->
-<section id="aajcha-prashna" aria-label="आजचा प्रश्न">
+<section class="c-home-el" id="aajcha-prashna" aria-label="आजचा सराव">
   <div class="sec-head">
     <span class="kicker">रोजचा सराव</span>
-    <h2>आजचा प्रश्न</h2>
+    <h2>आजचा सराव</h2>
   </div>
+  <h3 class="c-sub">📅 आजचा प्रश्न</h3>
   <div class="daily-q">
     <p class="dq-q" id="dq-q"></p>
     <p class="dq-a" id="dq-a"></p>
     <button type="button" id="dq-btn">उत्तर पहा</button>
     <p class="dq-links">चालू घडामोडी व भरती अपडेट: <a href="https://maharashtra-job-yojana.blogspot.com/" target="_blank" rel="noopener">महाराष्ट्र जॉब योजना ब्लॉग</a> · <a href="https://t.me/maharashtrajobyojana" target="_blank" rel="noopener">Telegram</a></p>
   </div>
+  <h3 class="c-sub">🎯 नमुना quiz</h3>
+  <div class="hp-quiz" id="hp-quiz">
+    <div class="hp-burst" id="hp-burst" aria-hidden="true"></div>
+    <span class="hp-tag">🎯 नमुना प्रश्न — सोडवून बघा</span>
+    <h3 id="hp-qtext"></h3>
+    <div id="hp-opts"></div>
+    <div class="hp-verdict" id="hp-verdict" role="status"></div>
+    <div class="hp-lock" id="hp-lock">🔒 उत्तर lock झाले — आता बदलता येणार नाही</div>
+    <div class="hp-streak" id="hp-streak"></div>
+    <div class="hp-qbtns">
+      <button type="button" class="hp-prev" id="hp-prev">← मागील प्रश्न</button>
+      <button type="button" class="hp-next" id="hp-next">पुढील प्रश्न →</button>
+    </div>
+  </div>
+  <div class="c-progress" style="background:linear-gradient(135deg,#0a2540,#123a63);color:#fff;border-radius:22px;padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h2 style="margin:0 0 6px;color:#fff">🔥 आजपासून सुरुवात</h2><p style="margin:0;color:#c9d9ec">रोजची streak · नोट्स प्रगती — प्रकरणे पूर्ण करा, प्रगती इथे दिसेल.</p><p style="margin:8px 0 0"><a href="notes/" style="color:#ffd97a;font-weight:800">आजचा प्लॅन पहा →</a></p></div><div style="text-align:center"><b id="v3-ring-pct" style="font-size:34px">०%</b><div style="color:#c9d9ec;font-size:.85rem">नोट्स प्रगती</div><div id="v3-streak" style="color:#ffd97a;font-weight:700;margin-top:4px"></div></div></div>
+</section>
+<section class="c-home-el" id="shodh" aria-label="साइटवर शोधा">
+  <div class="sec-head"><span class="kicker">शोधा</span><h2>साइटवर शोधा</h2></div>
+  <form data-site-search role="search" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+    <input type="search" name="q" placeholder="उदा. नद्या, कलम ३२, राज्यसेवा क्विझ…" aria-label="शोध शब्द" style="flex:1 1 240px;font-size:18px;padding:13px 16px;border:2px solid #0b2c4a;border-radius:12px">
+    <button type="submit" style="background:#0b2c4a;color:#fff;border:0;border-radius:12px;padding:13px 26px;font-size:17px;font-weight:800;cursor:pointer">🔍 शोधा</button>
+  </form>
+  <p style="text-align:center;margin:16px 0 4px"><button type="button" data-install-app style="background:#ff7a1a;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)">📲 App Install करा</button></p>
+  <p class="small" style="text-align:center">मोबाईलवर install केल्यावर नोट्स व पाने offline ही वाचता येतील.</p>
 </section>
 <script>
 (function(){
@@ -820,7 +995,8 @@ body{background:#eef2f9 !important;padding-bottom:96px}
 </script>
 
 <!-- ================= STEP 2: NOTES ================= -->
-<section class="notes-section" id="notes" aria-label="नोट्स">
+<section class="c-hide notes-section" id="notes" aria-label="नोट्स">
+  <p class="c-backrow"><button type="button" class="c-back" data-c-home>← मुख्य निवडी</button></p>
   <div class="sec-head">
     <span class="kicker">पायरी २ · फक्त वाचन</span>
     <h2>नोट्स वाचा</h2>
@@ -862,7 +1038,8 @@ body{background:#eef2f9 !important;padding-bottom:96px}
 </section>
 
 <!-- ================= STEP 3: PRACTICE ================= -->
-<section id="sarav" aria-label="प्रश्नसराव">
+<section class="c-hide" id="sarav" aria-label="प्रश्नसराव">
+  <p class="c-backrow"><button type="button" class="c-back" data-c-home>← मुख्य निवडी</button></p>
   <div class="sec-head">
     <span class="kicker">पायरी ३ · फक्त सराव</span>
     <h2>प्रश्नसराव करा</h2>
@@ -892,20 +1069,7 @@ body{background:#eef2f9 !important;padding-bottom:96px}
 
 
 
-  <div class="hp-quiz" id="hp-quiz">
-    <div class="hp-burst" id="hp-burst" aria-hidden="true"></div>
-    <span class="hp-tag">🎯 नमुना प्रश्न — सोडवून बघा</span>
-    <h3 id="hp-qtext"></h3>
-    <div id="hp-opts"></div>
-    <div class="hp-verdict" id="hp-verdict" role="status"></div>
-    <div class="hp-lock" id="hp-lock">🔒 उत्तर lock झाले — आता बदलता येणार नाही</div>
-    <div class="hp-streak" id="hp-streak"></div>
-    <div class="hp-qbtns">
-      <button type="button" class="hp-prev" id="hp-prev">← मागील प्रश्न</button>
-      <button type="button" class="hp-next" id="hp-next">पुढील प्रश्न →</button>
-    </div>
-  </div>
-<script>
+  <script>
 (function(){
   var QUESTIONS=[
     {q:"महाराष्ट्राची राजधानी कोणती?",o:["पुणे","मुंबई","नागपूर","नाशिक"],a:1},
@@ -963,8 +1127,8 @@ body{background:#eef2f9 !important;padding-bottom:96px}
 })();
 </script>
 
-<p class="mpsc-updated">शेवटची अद्ययावत तारीख: <time datetime="2026-12-23">२३ डिसेंबर २०२६</time> · अधिकृत माहितीसाठी: <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)</a></p>
-<section style="max-width:1040px;margin:18px auto;padding:0 16px"><div style="background:linear-gradient(135deg,#0a2540,#123a63);color:#fff;border-radius:22px;padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h2 style="margin:0 0 6px;color:#fff">🔥 आजपासून सुरुवात</h2><p style="margin:0;color:#c9d9ec">रोजची streak · नोट्स प्रगती — प्रकरणे पूर्ण करा, प्रगती इथे दिसेल.</p><p style="margin:8px 0 0"><a href="notes/" style="color:#ffd97a;font-weight:800">आजचा प्लॅन पहा →</a></p></div><div style="text-align:center"><b id="v3-ring-pct" style="font-size:34px">०%</b><div style="color:#c9d9ec;font-size:.85rem">नोट्स प्रगती</div><div id="v3-streak" style="color:#ffd97a;font-weight:700;margin-top:4px"></div></div></div></section><script>(function(){try{function c(k){var o=JSON.parse(localStorage.getItem(k)||'{}');if(Array.isArray(o))return o.length;return Object.keys(o).filter(function(x){return o[x]}).length}var done=c('mpsc-notes-done-bhugol')+c('mpsc-notes-done-rajyaghatana')+c('mpsc-notes-done-buddhimatta')+c('mpsc-notes-done-itihas')+c('mpsc-notes-done-arthashastra')+c('mpsc-notes-done-vidnyan');var pct=Math.min(100,Math.round(done/190*100));var dev=['०','१','२','३','४','५','६','७','८','९'];document.getElementById('v3-ring-pct').textContent=String(pct).replace(/[0-9]/g,function(d){return dev[+d]})+'%';document.getElementById('v3-streak').textContent=done?('पूर्ण प्रकरणे: '+String(done).replace(/[0-9]/g,function(d){return dev[+d]})):'अजून सुरुवात नाही';}catch(e){}})();</script><footer class="site-footer">
+<p class="mpsc-updated c-home-el">शेवटची अद्ययावत तारीख: <time datetime="2026-12-23">२३ डिसेंबर २०२६</time> · अधिकृत माहितीसाठी: <a href="https://mpsc.gov.in/home" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)</a></p>
+<script>(function(){try{function c(k){var o=JSON.parse(localStorage.getItem(k)||'{}');if(Array.isArray(o))return o.length;return Object.keys(o).filter(function(x){return o[x]}).length}var done=c('mpsc-notes-done-bhugol')+c('mpsc-notes-done-rajyaghatana')+c('mpsc-notes-done-buddhimatta')+c('mpsc-notes-done-itihas')+c('mpsc-notes-done-arthashastra')+c('mpsc-notes-done-vidnyan');var pct=Math.min(100,Math.round(done/190*100));var dev=['०','१','२','३','४','५','६','७','८','९'];document.getElementById('v3-ring-pct').textContent=String(pct).replace(/[0-9]/g,function(d){return dev[+d]})+'%';document.getElementById('v3-streak').textContent=done?('पूर्ण प्रकरणे: '+String(done).replace(/[0-9]/g,function(d){return dev[+d]})):'अजून सुरुवात नाही';}catch(e){}})();</script><footer class="site-footer c-home-el">
   <div class="f-brand"><img src="logo.svg" alt="" width="32" height="32">MPSC Career Hub</div>
   <div>राज्यसेवा · गट-ब · गट-क — मराठीत, पूर्ण मोफत</div>
   <nav aria-label="इतर दुवे">
@@ -998,5 +1162,37 @@ body{background:#eef2f9 !important;padding-bottom:96px}
 <a class="b-quiz" href="quiz.html"><span class="ic" aria-hidden="true">✍️</span>प्रश्नसराव</a>
 </nav>
 <script src="site.js" defer></script>
+<script>
+/* गट C: मुख्य पेज क्रमवार दृश्ये — hero+निवडी+आजचा सराव / निवडलेला विभागच */
+(function(){
+  var VIEWS={'#pariksha':'pariksha','#notes':'notes','#sarav':'sarav'};
+  function show(view,focusBack){
+    document.documentElement.classList.toggle('c-subview',view!=='home');
+    ['pariksha','notes','sarav'].forEach(function(id){
+      document.getElementById(id).classList.toggle('c-hide',id!==view);
+    });
+    if(focusBack&&view!=='home'){
+      var b=document.querySelector('#'+view+' .c-back'); if(b)b.focus();
+    }
+  }
+  function route(scroll){
+    var h=location.hash;
+    if(VIEWS[h]){show(VIEWS[h],false); if(scroll)window.scrollTo(0,0);}
+    else if(h==='#aajcha-prashna'||h==='#shodh'){
+      show('home',false);
+      var el=document.querySelector(h); if(el)el.scrollIntoView();
+    } else {show('home',false); if(scroll)window.scrollTo(0,0);}
+  }
+  document.addEventListener('click',function(e){
+    var back=e.target.closest('[data-c-home]');
+    if(back){history.pushState(null,'','#');show('home',false);window.scrollTo(0,0);return;}
+    var a=e.target.closest('a[href="#pariksha"],a[href="#notes"],a[href="#sarav"]');
+    if(a){e.preventDefault();history.pushState(null,'',a.getAttribute('href'));
+      show(VIEWS[a.getAttribute('href')],true);window.scrollTo(0,0);}
+  });
+  window.addEventListener('hashchange',function(){route(true);});
+  route(false);
+})();
+</script>
 </body>
 </html>

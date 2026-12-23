@@ -830,17 +830,45 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
 .bottomnav a[aria-current="page"]{background:linear-gradient(135deg,#ffc61a,var(--pg-gold2));color:#231600;box-shadow:0 10px 20px -10px rgba(234,140,10,.9)}
 @media(max-width:560px){.bottomnav a{min-width:62px;padding:8px 10px;font-size:12.5px}.pg-title{font-size:16.5px}}
 </style>
+<style id="c-layout-2026-12-23">
+/* गट C: अभ्यासक्रम क्रमवार — परीक्षा निवडा → विभाग निवडा → निवडलेला विभागच */
+html body .c-hide{display:none!important}
+html body .exam-nav{display:none}
+html body .topics .mpsc-check{display:none!important}
+html body .c-backbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+html body .c-back{display:inline-flex;align-items:center;min-height:44px;background:#fff;color:#0b2c4a;border:2px solid #bcd3e8;border-radius:999px;padding:9px 20px;font:inherit;font-weight:800;cursor:pointer}
+html body .c-crumb{font-weight:800;color:#0b2c4a}
+html body .c-divnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+html body .c-divbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;background:#fff;color:#0b2c4a;border:2px solid #bcd3e8;border-radius:16px;padding:14px 18px;font:inherit;font-weight:800;cursor:pointer;text-align:left}
+html body .c-divbtn:active{background:#e8f1fa}
+html body .c-mahiti-row{margin:14px 0}
+html body .c-results{display:grid;gap:10px;margin:14px 0}
+html body .c-result{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d7e5ef;border-radius:14px;padding:13px 16px;font:inherit;color:#14273a;cursor:pointer}
+html body .c-result .c-tag{display:inline-block;background:#e8f1fa;color:#0b2c4a;border-radius:999px;padding:2px 11px;font-size:14px;font-weight:800;margin-bottom:5px}
+html body .c-result .c-txt{display:block}
+html body li.c-hit{background:#fff3cd!important;outline:2px solid #f5b301;border-radius:8px}
+html body .card .c-progress-head,html body .card .c-progress-note{display:none}
+html body .card.c-progress-only>*{display:none}
+html body .card.c-progress-only>.c-progress-head,html body .card.c-progress-only>.c-progress-note,html body .card.c-progress-only>.progress,html body .card.c-progress-only>.progress-label{display:block}
+@media (prefers-color-scheme:dark){
+html body .c-back,html body .c-divbtn,html body .c-result{background:#16283c;color:#eaf2fb;border-color:#33506e}
+html body .c-crumb{color:#eaf2fb}
+html body .c-result .c-tag{background:#22384f;color:#cfe2f5}
+html body li.c-hit{background:#4a3d12!important}
+}
+</style>
+<noscript><style>.c-hide{display:revert!important}.exam-nav{display:revert!important}.c-backbar,.c-divnav,.c-mahiti-row{display:none!important}.topics .mpsc-check{display:revert!important}</style></noscript>
 </head>
 <body>
 <div class="wrap">
 <nav class="pg-topbar" aria-label="मुख्य विभाग"><a class="pg-back" href="index.html" aria-label="मुख्यपृष्ठावर परत">‹</a><a class="pg-brand" href="index.html"><img src="logo.svg" alt="" width="42" height="42"><span class="pg-title">अभ्यासक्रम</span></a><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="index.html"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="abhyaskram.html" aria-current="page"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="notes/"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="quiz.html"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a><a class="m-about" href="about.html"><span class="dot" aria-hidden="true"></span>आमच्याबद्दल · संपर्क</a></div></nav>
 
-<header class="pg-hero"><svg class="pg-motif" viewBox="0 0 300 220" fill="none" aria-hidden="true"><path d="M38 118 L70 74 L118 58 L150 30 L196 44 L238 34 L268 72 L252 112 L272 142 L226 168 L182 156 L140 184 L96 168 L58 182 L30 150 Z" stroke="rgba(245,179,1,.75)" stroke-width="2" fill="rgba(245,179,1,.06)"/><path d="M70 74 L118 58 L150 30 M118 58 L140 184 M196 44 L182 156 M238 34 L226 168" stroke="rgba(255,217,122,.35)" stroke-width="1.4"/><circle cx="168" cy="104" r="7" fill="#f5b301"/><circle cx="168" cy="104" r="15" stroke="rgba(245,179,1,.6)" stroke-width="2"/></svg><span class="pg-chip">📘 MPSC • अभ्यासक्रम</span><h1>अभ्यासक्रम — <span class="hl">तिन्ही परीक्षा</span></h1><p class="pg-sub">पॅटर्न · विषयवार अभ्यासक्रम · पुस्तकांची यादी</p></header>
+<header class="pg-hero" id="c-hero"><svg class="pg-motif" viewBox="0 0 300 220" fill="none" aria-hidden="true"><path d="M38 118 L70 74 L118 58 L150 30 L196 44 L238 34 L268 72 L252 112 L272 142 L226 168 L182 156 L140 184 L96 168 L58 182 L30 150 Z" stroke="rgba(245,179,1,.75)" stroke-width="2" fill="rgba(245,179,1,.06)"/><path d="M70 74 L118 58 L150 30 M118 58 L140 184 M196 44 L182 156 M238 34 L226 168" stroke="rgba(255,217,122,.35)" stroke-width="1.4"/><circle cx="168" cy="104" r="7" fill="#f5b301"/><circle cx="168" cy="104" r="15" stroke="rgba(245,179,1,.6)" stroke-width="2"/></svg><span class="pg-chip">📘 MPSC • अभ्यासक्रम</span><h1>अभ्यासक्रम — <span class="hl">तिन्ही परीक्षा</span></h1><p class="pg-sub">पॅटर्न · विषयवार अभ्यासक्रम · पुस्तकांची यादी</p></header>
 <!-- ================= CONTROLS ================= -->
-  <div class="pg-sec-head"><div><span class="kicker">परीक्षा निवडा · घटक शोधा</span><h2>तुमची परीक्षा निवडा</h2></div></div>
-<div class="controls">
+  <div class="pg-sec-head" id="c-sechead"><div><span class="kicker">परीक्षा निवडा · घटक शोधा</span><h2>तुमची परीक्षा निवडा</h2></div></div>
+<div class="controls" id="c-controls">
     <div class="tabs" role="group" aria-label="परीक्षा निवडा">
-      <button class="tab" data-tab="all" aria-pressed="true">सगळ्या परीक्षा</button>
+      
       <button class="tab" data-tab="rajyaseva" aria-pressed="false">राज्यसेवा</button>
       <button class="tab" data-tab="gat-b" aria-pressed="false">गट-ब</button>
       <button class="tab" data-tab="gat-c" aria-pressed="false">गट-क</button>
@@ -850,16 +878,20 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
     </div>
     <p class="search-note" id="searchNote"></p>
   </div>
+  <div class="c-mahiti-row" id="c-mahiti-row"><button type="button" class="tab" id="c-mahiti-btn">अधिक माहिती — पात्रता व स्त्रोत</button></div>
+  <div class="c-backbar c-hide" id="c-backbar"><button type="button" class="c-back" id="c-back">← मागे</button><span class="c-crumb" id="c-crumb"></span></div>
+  <div class="c-results c-hide" id="c-results" aria-live="polite"></div>
 
   <div class="noresult hidden" id="noResult">हा घटक सापडला नाही. दुसरा शब्द वापरून पहा — उदा. “इतिहास”, “अंकगणित”, “चालू घडामोडी”.</div>
 
   <!-- ================= RAJYASEVA ================= -->
-  <section class="exam" id="rajyaseva" data-exam="rajyaseva">
+  <section class="exam c-hide" id="rajyaseva" data-exam="rajyaseva">
     <div class="exam-head">
       <h2>१. राज्यसेवा परीक्षा</h2>
       <p class="sub">महाराष्ट्र नागरी सेवा राजपत्रित संयुक्त पूर्व परीक्षा → राज्यसेवा मुख्य परीक्षा (वर्णनात्मक) → मुलाखत. पूर्व परीक्षा सर्व राजपत्रित गट-अ व गट-ब संवर्गांसाठी एकच असते; तिचे गुण अंतिम निवडीत धरले जात नाहीत, ती फक्त मुख्य परीक्षेची पात्रता ठरवते.</p>
     </div>
     <nav class="exam-nav" aria-label="राज्यसेवा विभाग"><a href="#rajyaseva-pattern">परीक्षा पॅटर्न</a><a href="#rajyaseva-syllabus">अभ्यासक्रम</a><a href="#rajyaseva-books">पुस्तकांची यादी</a></nav>
+    <nav class="c-divnav c-hide" aria-label="राज्यसेवा विभाग निवडा"><button type="button" class="c-divbtn" data-c-div="pattern"><span>📋 पॅटर्न</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="purva"><span>📝 पूर्व परीक्षा</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="mukhya"><span>📚 मुख्य परीक्षा</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="books"><span>📖 पुस्तके</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="pragati"><span>📊 प्रगती</span><span aria-hidden="true">→</span></button></nav>
 
 
     <div class="card" id="rajyaseva-pattern">
@@ -879,8 +911,8 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
       </table>
       <p class="small">नकारात्मक गुण: प्रत्येक चुकीच्या उत्तरासाठी त्या प्रश्नाच्या गुणांपैकी १/४ (२५%) गुण वजा. CSAT मधील “निर्णय क्षमता व समस्या निराकरण” प्रश्नांना आणि न सोडवलेल्या प्रश्नांना हा नियम लागू नाही. दोन्ही पूर्व पेपर देणे बंधनकारक आहे. वैकल्पिक विषय पूर्व परीक्षेचा अर्ज भरतानाच निवडावा लागतो, नंतर बदलता येत नाही.</p>
       <div class="warnbox"><b>आगामी बदल —</b> आयोगाच्या २०२६ मधील सूचनांनुसार <b>२०२७ च्या राज्यसेवा मुख्य परीक्षेपासून वैकल्पिक विषय राहणार नाही</b>; मग गुणवत्तेसाठी ५ पेपर (निबंध + GS १–४ = १२५० गुण) आणि मुलाखत १७५ गुण अशी रचना असेल. अर्ज करण्यापूर्वी त्या वर्षाची अधिकृत जाहिरात व परीक्षा योजना mpsc.gov.in वर नक्की तपासा.</div>
-      <div class="progress" aria-hidden="true"><i data-progress="rajyaseva"></i></div>
-      <p class="progress-label" data-progress-label="rajyaseva">तुमची प्रगती: ० / ० घटक झाले (ही नोंद फक्त या भेटीपुरती राहते)</p>
+      <h3 class="c-progress-head">📊 प्रगती</h3><p class="c-progress-note">पूर्व व मुख्य अभ्यासक्रमातील घटकांवर “झालं ✓” दाबून पूर्ण म्हणून खूण करा — नोंद या मोबाईलवर जतन राहते.</p><div class="progress" aria-hidden="true"><i data-progress="rajyaseva"></i></div>
+      <p class="progress-label" data-progress-label="rajyaseva">तुमची प्रगती: ० / ० घटक झाले (नोंद या मोबाईलवर जतन राहते)</p>
     </div>
 
     <div class="card" id="rajyaseva-syllabus">
@@ -970,12 +1002,13 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
     </section>
 
   <!-- ================= GROUP B ================= -->
-  <section class="exam" id="gat-b" data-exam="gat-b">
+  <section class="exam c-hide" id="gat-b" data-exam="gat-b">
     <div class="exam-head">
       <h2>२. गट-ब संयुक्त परीक्षा (अराजपत्रित)</h2>
       <p class="sub">पदे: सहायक कक्ष अधिकारी (ASO), राज्य कर निरीक्षक (STI), पोलीस उपनिरीक्षक (PSI), दुय्यम निरीक्षक / मुद्रांक निरीक्षक. संयुक्त पूर्व परीक्षा → गट-ब मुख्य परीक्षा. फक्त PSI साठी शारीरिक चाचणी व मुलाखत जास्तीची असते.</p>
     </div>
     <nav class="exam-nav" aria-label="गट-ब विभाग"><a href="#gat-b-pattern">परीक्षा पॅटर्न</a><a href="#gat-b-syllabus">अभ्यासक्रम</a><a href="#gat-b-books">पुस्तकांची यादी</a></nav>
+    <nav class="c-divnav c-hide" aria-label="गट-ब विभाग निवडा"><button type="button" class="c-divbtn" data-c-div="pattern"><span>📋 पॅटर्न</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="purva"><span>📝 पूर्व परीक्षा</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="mukhya"><span>📚 मुख्य परीक्षा</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="books"><span>📖 पुस्तके</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="pragati"><span>📊 प्रगती</span><span aria-hidden="true">→</span></button></nav>
 
 
     <div class="card" id="gat-b-pattern">
@@ -990,8 +1023,8 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
         </tbody>
       </table>
       <p class="small">नकारात्मक गुण: प्रत्येक चुकीच्या उत्तरासाठी १/४ गुण वजा. पूर्व परीक्षेचे माध्यम मराठी व इंग्रजी, दर्जा पदवी स्तर. (परीक्षा योजना: पूर्व — ९ ऑक्टोबर २०२४; मुख्य — ५ डिसेंबर २०२२.)</p>
-      <div class="progress" aria-hidden="true"><i data-progress="gat-b"></i></div>
-      <p class="progress-label" data-progress-label="gat-b">तुमची प्रगती: ० / ० घटक झाले (ही नोंद फक्त या भेटीपुरती राहते)</p>
+      <h3 class="c-progress-head">📊 प्रगती</h3><p class="c-progress-note">पूर्व व मुख्य अभ्यासक्रमातील घटकांवर “झालं ✓” दाबून पूर्ण म्हणून खूण करा — नोंद या मोबाईलवर जतन राहते.</p><div class="progress" aria-hidden="true"><i data-progress="gat-b"></i></div>
+      <p class="progress-label" data-progress-label="gat-b">तुमची प्रगती: ० / ० घटक झाले (नोंद या मोबाईलवर जतन राहते)</p>
     </div>
 
     <div class="card" id="gat-b-syllabus">
@@ -1045,12 +1078,13 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
     </section>
 
   <!-- ================= GROUP C ================= -->
-  <section class="exam" id="gat-c" data-exam="gat-c">
+  <section class="exam c-hide" id="gat-c" data-exam="gat-c">
     <div class="exam-head">
       <h2>३. गट-क संयुक्त परीक्षा (अराजपत्रित)</h2>
       <p class="sub">पदे: तलाठी (ग्राम महसूल अधिकारी), लिपिक-टंकलेखक (मराठी / इंग्रजी), कर सहाय्यक, उद्योग निरीक्षक, दुय्यम निरीक्षक (राज्य उत्पादन शुल्क), तांत्रिक सहाय्यक. संयुक्त पूर्व परीक्षा → गट-क मुख्य परीक्षा. (सहायक मोटार वाहन निरीक्षक — AMVI — या पदाची मुख्य परीक्षा स्वतंत्र ३०० गुणांची असते.)</p>
     </div>
     <nav class="exam-nav" aria-label="गट-क विभाग"><a href="#gat-c-pattern">परीक्षा पॅटर्न</a><a href="#gat-c-syllabus">अभ्यासक्रम</a><a href="#gat-c-books">पुस्तकांची यादी</a></nav>
+    <nav class="c-divnav c-hide" aria-label="गट-क विभाग निवडा"><button type="button" class="c-divbtn" data-c-div="pattern"><span>📋 पॅटर्न</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="purva"><span>📝 पूर्व परीक्षा</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="mukhya"><span>📚 मुख्य परीक्षा</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="books"><span>📖 पुस्तके</span><span aria-hidden="true">→</span></button><button type="button" class="c-divbtn" data-c-div="pragati"><span>📊 प्रगती</span><span aria-hidden="true">→</span></button></nav>
 
 
     <div class="card" id="gat-c-pattern">
@@ -1064,8 +1098,8 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
         </tbody>
       </table>
       <p class="small">नकारात्मक गुण: प्रत्येक चुकीच्या उत्तरासाठी १/४ गुण वजा. लिपिक-टंकलेखक व कर सहाय्यक पदांसाठी विहित गतीचे टंकलेखन प्रमाणपत्र लागते — तपशील जाहिरातीत पहा. (परीक्षा योजना: पूर्व — ९ ऑक्टोबर २०२४; मुख्य — ५ डिसेंबर २०२२.)</p>
-      <div class="progress" aria-hidden="true"><i data-progress="gat-c"></i></div>
-      <p class="progress-label" data-progress-label="gat-c">तुमची प्रगती: ० / ० घटक झाले (ही नोंद फक्त या भेटीपुरती राहते)</p>
+      <h3 class="c-progress-head">📊 प्रगती</h3><p class="c-progress-note">पूर्व व मुख्य अभ्यासक्रमातील घटकांवर “झालं ✓” दाबून पूर्ण म्हणून खूण करा — नोंद या मोबाईलवर जतन राहते.</p><div class="progress" aria-hidden="true"><i data-progress="gat-c"></i></div>
+      <p class="progress-label" data-progress-label="gat-c">तुमची प्रगती: ० / ० घटक झाले (नोंद या मोबाईलवर जतन राहते)</p>
     </div>
 
     <div class="card" id="gat-c-syllabus">
@@ -1120,14 +1154,14 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
     </section>
 
   <!-- ================= STRATEGY + SOURCES ================= -->
-  <section id="mahiti" aria-label="अधिक माहिती">
+  <section class="c-hide" id="mahiti" aria-label="अधिक माहिती">
 <div class="sec-head">
 <span class="kicker">शेवटी</span>
 <h2>अधिक माहिती</h2>
 
 </div>
 </section>
-<div class="foot">
+<div class="foot c-hide" id="c-foot">
     
     <div class="card">
       <h3>पात्रता — थोडक्यात</h3>
@@ -1184,7 +1218,7 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
     var bar = document.querySelector('[data-progress="'+exam+'"]');
     var label = document.querySelector('[data-progress-label="'+exam+'"]');
     if(bar){ bar.style.width = items.length ? (done.length/items.length*100) + '%' : '0%'; }
-    if(label){ label.textContent = 'तुमची प्रगती: ' + toDevDigits(done.length) + ' / ' + toDevDigits(items.length) + ' घटक झाले (ही नोंद फक्त या भेटीपुरती राहते)'; }
+    if(label){ label.textContent = 'तुमची प्रगती: ' + toDevDigits(done.length) + ' / ' + toDevDigits(items.length) + ' घटक झाले (नोंद या मोबाईलवर जतन राहते)'; }
   }
 
   document.querySelectorAll('.done-btn').forEach(function(btn){
@@ -1843,5 +1877,181 @@ section.exam{background:transparent!important;border:0!important;box-shadow:none
 <a class="b-quiz" href="quiz.html"><span class="ic" aria-hidden="true">✍️</span>प्रश्नसराव</a>
 </nav>
 <script src="site.js" defer></script>
-<p style="text-align:center;font-size:.85rem;opacity:.75;margin:18px 0">शेवटची अद्ययावत तारीख: २१ डिसेंबर २०२६ · अधिकृत माहितीसाठी: <a href="https://mpsc.gov.in" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)</a></p></body>
+<p style="text-align:center;font-size:.85rem;opacity:.75;margin:18px 0">शेवटची अद्ययावत तारीख: २१ डिसेंबर २०२६ · अधिकृत माहितीसाठी: <a href="https://mpsc.gov.in" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोग (mpsc.gov.in)</a></p><script>
+/* गट C: अभ्यासक्रम क्रमवार दृश्ये + शोध mode + झालं✓/checkbox एकच control.
+   DOM क्रम बदललेला नाही — फक्त लपव/दाखव (प्रगती key li क्रमावर आहे). */
+(function(){
+var EXAMS={'rajyaseva':'राज्यसेवा','gat-b':'गट-ब','gat-c':'गट-क'};
+var DIVS={'pattern':'पॅटर्न','purva':'पूर्व परीक्षा','mukhya':'मुख्य परीक्षा','books':'पुस्तके','pragati':'प्रगती'};
+var state={step:'exam',exam:null,div:null};
+var $=function(id){return document.getElementById(id)};
+function cardsOf(sec){return Array.prototype.slice.call(sec.querySelectorAll(':scope > .card'))}
+function cardDiv(sec,card){
+  var cards=cardsOf(sec),i=cards.indexOf(card);
+  return ['pattern','purva','mukhya','books'][i]||'pattern';
+}
+function hide(el,on){if(el)el.classList.toggle('c-hide',!!on)}
+function show(step,exam,div){
+  state={step:step,exam:exam||null,div:div||null};
+  var step1=(step==='exam'||step==='search');
+  hide($('c-hero'),!step1); hide($('c-sechead'),!step1);
+  hide($('c-controls'),!(step1));
+  hide($('c-mahiti-row'),step!=='exam');
+  var tabs=document.querySelector('.tabs'); if(tabs)hide(tabs,step==='search');
+  hide($('c-results'),step!=='search');
+  if(step!=='search')hide($('noResult'),true);
+  hide($('c-backbar'),step==='exam');
+  var crumb='';
+  Object.keys(EXAMS).forEach(function(eid){
+    var sec=$(eid), active=(exam===eid&&(step==='divs'||step==='div'));
+    hide(sec,!active);
+    if(!active)return;
+    hide(sec.querySelector('.exam-head'),step==='div');
+    hide(sec.querySelector('.c-divnav'),step!=='divs');
+    cardsOf(sec).forEach(function(card){
+      var cd=cardDiv(sec,card);
+      var on=(step==='div'&&(cd===div||(div==='pragati'&&cd==='pattern')));
+      hide(card,!on);
+      card.classList.toggle('c-progress-only',step==='div'&&div==='pragati'&&cd==='pattern');
+    });
+  });
+  hide($('mahiti'),step!=='mahiti'); hide($('c-foot'),step!=='mahiti');
+  if(step==='divs')crumb=EXAMS[exam]+' — विभाग निवडा';
+  if(step==='div')crumb=EXAMS[exam]+' · '+DIVS[div];
+  if(step==='mahiti')crumb='अधिक माहिती';
+  if(step==='search')crumb='शोध निकाल';
+  $('c-crumb').textContent=crumb;
+  $('c-back').textContent=(step==='div')?'← विभाग निवडा':(step==='divs'||step==='mahiti')?'← परीक्षा निवडा':'← मागे';
+}
+function setHash(h){history.pushState(null,'',h||'#')}
+function go(step,exam,div,hash){
+  show(step,exam,div); setHash(hash); window.scrollTo(0,0);
+}
+function divHash(exam,div){
+  if(div==='pattern')return '#'+exam+'-pattern';
+  if(div==='purva')return '#'+exam+'-syllabus';
+  if(div==='books')return '#'+exam+'-books';
+  return '#'+exam+'-'+div;
+}
+function route(){
+  var h=location.hash.replace('#','');
+  if(!h){show('exam');return}
+  if(h==='mahiti'){show('mahiti');return}
+  var m=h.match(/^(rajyaseva|gat-b|gat-c)(?:-(pattern|syllabus|books|mukhya|pragati))?$/);
+  if(m){
+    if(!m[2])show('divs',m[1]);
+    else show('div',m[1],m[2]==='syllabus'?'purva':m[2]);
+    return;
+  }
+  show('exam');
+}
+/* जुना tab/search handler थांबवा — नवीन क्रमवार logic वापरतो */
+document.addEventListener('click',function(e){
+  var tab=e.target.closest('.tab[data-tab]');
+  if(tab){e.preventDefault();e.stopPropagation();
+    var eid=tab.getAttribute('data-tab');
+    if(EXAMS[eid])go('divs',eid,null,'#'+eid);
+    return;}
+  if(e.target.closest('#c-mahiti-btn')){go('mahiti',null,null,'#mahiti');return}
+  var db=e.target.closest('[data-c-div]');
+  if(db&&state.exam){var d=db.getAttribute('data-c-div');
+    go('div',state.exam,d,divHash(state.exam,d));return}
+  if(e.target.closest('#c-back')){
+    if(state.step==='div')go('divs',state.exam,null,'#'+state.exam);
+    else if(state.step==='search'){var inp=$('search');if(inp)inp.value='';
+      $('searchNote').textContent='';go('exam',null,null,'#');}
+    else go('exam',null,null,'#');
+    return;}
+  var nav=e.target.closest('.exam-nav a');
+  if(nav){e.preventDefault();history.pushState(null,'',nav.getAttribute('href'));route();window.scrollTo(0,0);}
+},true);
+/* ---- शोध: वेगळा mode, निकालात परीक्षा + विभाग ---- */
+var index=[];
+function buildIndex(){
+  index=[];
+  Object.keys(EXAMS).forEach(function(eid){
+    var sec=$(eid);
+    cardsOf(sec).forEach(function(card){
+      var div=cardDiv(sec,card);
+      var lis=card.querySelectorAll('li');
+      lis.forEach(function(li){
+        var t=li.textContent.replace(/झालं ✓/g,'').replace(/\s+/g,' ').trim();
+        if(t)index.push({exam:eid,div:div,text:t,li:li});
+      });
+      if(!lis.length){
+        var h3=card.querySelector('h3');
+        index.push({exam:eid,div:div,text:(h3?h3.textContent.trim():DIVS[div]),
+          cardText:card.textContent.replace(/\s+/g,' '),li:null});
+      }
+    });
+  });
+  document.querySelectorAll('#c-foot .card').forEach(function(card){
+    var h3=card.querySelector('h3');
+    index.push({exam:null,div:'mahiti',text:h3?h3.textContent.trim():'अधिक माहिती',
+      cardText:card.textContent.replace(/\s+/g,' '),li:null});
+  });
+}
+function dev(n){return String(n).replace(/[0-9]/g,function(d){return '०१२३४५६७८९'[d]})}
+function doSearch(){
+  var inp=$('search'),q=inp.value.trim().toLowerCase();
+  if(!q){$('searchNote').textContent='';show('exam');return}
+  var hits=index.filter(function(x){
+    return x.text.toLowerCase().indexOf(q)>-1||
+      (x.cardText&&x.cardText.toLowerCase().indexOf(q)>-1);
+  });
+  show('search');
+  $('searchNote').textContent='“'+inp.value.trim()+'” साठी '+dev(hits.length)+' निकाल सापडले';
+  hide($('noResult'),hits.length>0);
+  var box=$('c-results');box.innerHTML='';
+  hits.slice(0,80).forEach(function(x){
+    var b=document.createElement('button');b.type='button';b.className='c-result';
+    var tag=document.createElement('span');tag.className='c-tag';
+    tag.textContent=x.exam?(EXAMS[x.exam]+' · '+DIVS[x.div]):'अधिक माहिती';
+    var txt=document.createElement('span');txt.className='c-txt';txt.textContent=x.text;
+    b.appendChild(tag);b.appendChild(txt);
+    b.addEventListener('click',function(){
+      if(!x.exam){go('mahiti',null,null,'#mahiti');return}
+      go('div',x.exam,x.div,divHash(x.exam,x.div));
+      if(x.li){x.li.classList.add('c-hit');
+        x.li.scrollIntoView({block:'center'});
+        setTimeout(function(){x.li.classList.remove('c-hit')},3000);}
+    });
+    box.appendChild(b);
+  });
+}
+document.addEventListener('input',function(e){
+  if(e.target.id==='search'){e.stopPropagation();doSearch();}
+},true);
+window.addEventListener('hashchange',function(){route();window.scrollTo(0,0);});
+/* ---- झालं ✓ एकच control: site.js checkbox लपवून त्याच्याशी sync ---- */
+function syncDone(){
+  document.querySelectorAll('.topics li').forEach(function(li){
+    var cb=li.querySelector('input.mpsc-check');
+    var btn=li.querySelector('.done-btn');
+    if(!cb||!btn||btn.dataset.cSynced)return;
+    btn.dataset.cSynced='1';
+    if(cb.checked){btn.setAttribute('aria-pressed','true');li.classList.add('is-done');}
+    btn.addEventListener('click',function(){
+      var on=btn.getAttribute('aria-pressed')==='true';
+      if(cb.checked!==on){cb.checked=on;cb.dispatchEvent(new Event('change'));}
+    });
+  });
+  Object.keys(EXAMS).forEach(function(eid){
+    var items=document.querySelectorAll('.topics[data-topics="'+eid+'"] li');
+    var done=document.querySelectorAll('.topics[data-topics="'+eid+'"] li.is-done');
+    var bar=document.querySelector('[data-progress="'+eid+'"]');
+    var label=document.querySelector('[data-progress-label="'+eid+'"]');
+    if(bar)bar.style.width=items.length?(done.length/items.length*100)+'%':'0%';
+    if(label)label.textContent='तुमची प्रगती: '+dev(done.length)+' / '+dev(items.length)+
+      ' घटक झाले (नोंद या मोबाईलवर जतन राहते)';
+  });
+}
+function init(){buildIndex();syncDone();route();
+  if(!document.querySelector('input.mpsc-check'))
+    window.addEventListener('load',syncDone);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+</body>
 </html>

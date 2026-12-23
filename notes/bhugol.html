@@ -9008,5 +9008,209 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-subject]'), functi
 });
 openHome();
 </script>
-<script src="../site.js"></script></body>
+<script src="../site.js"></script><!-- मांडणी दुरुस्ती २३ डिसें. २०२६ (गट B): एका वेळी एकच विभाग/पायरी.
+     मजकूर DOM मधून काढलेला नाही — फक्त views लपवले/दाखवले आहेत.
+     प्रश्न, उत्तरे, counts, रद्द-PYQ गुणाबाहेर अट, lock/emoji/streak,
+     mock प्रश्न+पर्याय random — मूळ logic तसाच. -->
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+img,svg,table{max-width:100%}
+.lx-hide{display:none!important}
+.lx-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 6px}
+.lx-choice{text-align:left;background:var(--green-soft);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink);font-weight:800;font-size:1.05rem;line-height:1.45;min-height:56px}
+.lx-choice span{display:block;font-weight:500;font-size:.9rem;color:var(--muted);margin-top:4px}
+.lx-choice:hover{border-color:var(--green2)}
+.lx-other{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.lx-other a{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--green);font-weight:700;text-decoration:none;background:var(--card)}
+.lx-backrow{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.lx-back{border:1.5px solid var(--green2);background:var(--card);color:var(--green);border-radius:999px;padding:9px 18px;font-weight:800;font-size:.98rem;min-height:44px}
+.lx-start{width:100%;margin-top:18px;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:1.05rem;background:var(--green2);color:#fff;min-height:52px}
+.lx-qnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.lx-qnav .lx-back{flex:1;min-width:140px}
+.lx-qnav .lx-back:disabled{opacity:.45;cursor:default}
+.lx-qprog{font-weight:800;color:var(--green);width:100%}
+body.lx-single .layout{grid-template-columns:1fr;max-width:920px}
+body.lx-single .side{display:none!important}
+body.lx-list .layout{grid-template-columns:1fr;max-width:920px}
+body.lx-list .main{display:none!important}
+body.lx-list .side{display:block!important;position:static;width:auto;height:auto;max-height:none;border-radius:16px}
+body.lx-list .scrim{display:none!important}
+.topbar .subjectbar{display:none!important}
+#menuBtn,#pyqBtn,#mockBtn,#wrongBtn{display:none!important}
+@media(max-width:860px){.lx-menu{grid-template-columns:1fr}.chapter{margin-top:6px}}
+</style>
+<script>
+(function(){
+"use strict";
+var mainEl=document.getElementById('main');
+var sideEl=document.getElementById('side');
+var footerEl=document.querySelector('footer');
+var view='home'; /* home | list | read | quiz | mock | pyq | wrong */
+var enhancing=false;
+
+function dev(n){return String(n).replace(/[0-9]/g,function(d){return '०१२३४५६७८९'[+d];});}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+function hide(e){if(e)e.classList.add('lx-hide');}
+function show(e){if(e)e.classList.remove('lx-hide');}
+function setChrome(){
+  document.body.classList.toggle('lx-list',view==='list');
+  document.body.classList.toggle('lx-single',view!=='list');
+  if(footerEl)footerEl.classList.toggle('lx-hide',view!=='home');
+}
+function goList(){view='list';setChrome();window.scrollTo(0,0);}
+function goHome(){document.getElementById('wrongBtn');view='home';setChrome();
+  /* मूळ openHome पुन्हा render करतो; observer enhance करेल */
+  if(typeof openHome==='function')openHome(); window.scrollTo(0,0);}
+
+/* प्रकरण यादीच्या वर ← मुखपृष्ठ (एकदाच) */
+if(sideEl&&!sideEl.querySelector('.lx-backrow')){
+  var sb=el('div','lx-backrow');
+  var hb=el('button','lx-back','← मुखपृष्ठ');hb.type='button';
+  hb.addEventListener('click',goHome);sb.appendChild(hb);
+  sideEl.insertBefore(sb,sideEl.firstChild);
+}
+['menuBtn','pyqBtn','mockBtn','wrongBtn'].forEach(function(id){hide(document.getElementById(id));});
+hide(document.querySelector('.subjectbar'));
+var searchEl=document.getElementById('search');
+if(searchEl)searchEl.setAttribute('placeholder','भूगोलात शोधा… उदा. गोदावरी, सह्याद्री, जिल्हे');
+if(footerEl){var fp=footerEl.querySelectorAll('p');if(fp.length>1)hide(fp[0]);} /* तीन-विषय परिच्छेद लपवला, DOM मध्ये आहे */
+
+function backRow(buttons){
+  var row=el('div','lx-backrow');
+  buttons.forEach(function(b){
+    var btn=el('button','lx-back',b[0]);btn.type='button';
+    btn.addEventListener('click',b[1]);row.appendChild(btn);
+  });
+  return row;
+}
+
+/* एका वेळी एक प्रश्न: .q पैकी फक्त idx दाखव, मागील/पुढील प्रश्न बटणे */
+function paginate(section){
+  var qs=Array.prototype.slice.call(section.querySelectorAll('.q'));
+  if(!qs.length)return null;
+  var idx=0;
+  var nav=el('div','lx-qnav');
+  var prog=el('div','lx-qprog');
+  var prev=el('button','lx-back','← मागील प्रश्न');prev.type='button';
+  var next=el('button','lx-back','पुढील प्रश्न →');next.type='button';
+  nav.appendChild(prog);nav.appendChild(prev);nav.appendChild(next);
+  qs[qs.length-1].parentNode.insertBefore(nav,qs[qs.length-1].nextSibling);
+  function render(){
+    qs.forEach(function(q,i){q.classList.toggle('lx-hide',i!==idx);});
+    prog.textContent='प्रश्न '+dev(idx+1)+' / '+dev(qs.length);
+    prev.disabled=(idx===0);
+    next.disabled=(idx===qs.length-1);
+    next.textContent=(idx===qs.length-1)?'शेवटचा प्रश्न':'पुढील प्रश्न →';
+  }
+  prev.addEventListener('click',function(){if(idx>0){idx--;render();}});
+  next.addEventListener('click',function(){if(idx<qs.length-1){idx++;render();}});
+  render();
+  return {nav:nav,render:render};
+}
+
+function enhanceHome(section){
+  view='home';setChrome();
+  hide(section.querySelector('.subjectgrid'));
+  hide(section.querySelector('.plan'));
+  hide(section.querySelector('.navrow'));
+  var ps=section.querySelectorAll(':scope > p');
+  ps.forEach(function(p){hide(p);});
+  var h1=section.querySelector('h1');
+  var intro=el('p',null,'फक्त भूगोल — प्रकरणे क्रमाने वाचा, मग त्या प्रकरणाचा सराव वेगळ्या पडद्यावर एका वेळी एक प्रश्न सोडवा. PYQ, मिश्र चाचणी व चुकलेले प्रश्नही एका वेळी एकच प्रश्न दाखवतात.');
+  if(h1)h1.parentNode.insertBefore(intro,h1.nextSibling);
+  var wrongLabel='चुकलेले प्रश्न';
+  var wb=document.getElementById('wrongBtn');
+  if(wb&&wb.textContent)wrongLabel=wb.textContent.trim();
+  var menu=el('div','lx-menu');
+  var choices=[
+    ['📚 प्रकरण यादी','३१ प्रकरणे — एक निवडा, वाचन सुरू करा',goList],
+    ['🏛️ भूगोल PYQ संच','मागील प्रश्न, वर्षानुसार — एका वेळी एक',function(){openPYQ(0);}],
+    ['⏱️ मिश्र चाचणी (२५ प्रश्न)','सर्व प्रकरणांतून random प्रश्न व पर्याय',function(){openMock();}],
+    ['↺ '+wrongLabel,'चुकलेले प्रश्न पुन्हा सोडवा',function(){openWrong();}]
+  ];
+  choices.forEach(function(c){
+    var b=el('button','lx-choice');b.type='button';
+    b.appendChild(document.createTextNode(c[0]));
+    b.appendChild(el('span',null,c[1]));
+    b.addEventListener('click',c[2]);menu.appendChild(b);
+  });
+  var stats=section.querySelector('.stats');
+  if(stats)section.insertBefore(menu,stats);else section.appendChild(menu);
+  var other=el('div','lx-other');
+  var a1=el('a',null,'🏛️ राज्यघटना नोट्स →');a1.href='rajyaghatana.html';
+  var a2=el('a',null,'🧮 बुद्धिमत्ता व अंकगणित नोट्स →');a2.href='buddhimatta.html';
+  other.appendChild(a1);other.appendChild(a2);section.appendChild(other);
+}
+
+function enhanceChapter(section){
+  view='read';setChrome();
+  section.insertBefore(backRow([['← प्रकरण यादी',goList],['← मुखपृष्ठ',goHome]]),section.firstChild);
+  var quizhead=section.querySelector('.quizhead');
+  var qs=Array.prototype.slice.call(section.querySelectorAll('.q'));
+  var doneBtn=section.querySelector('#doneBtn');
+  var navrow=section.querySelector('.navrow:last-of-type');
+  /* वाचन: फक्त मुद्दे — सराव लपवला */
+  hide(quizhead);qs.forEach(hide);
+  var start=el('button','lx-start','✍️ प्रकरण सराव सुरू करा ('+dev(qs.length)+' प्रश्न) →');
+  start.type='button';
+  if(doneBtn)section.insertBefore(start,doneBtn);else section.appendChild(start);
+  var pager=null;
+  var quizBack=backRow([['← वाचनाकडे परत',function(){setMode(false);}],['← प्रकरण यादी',goList]]);
+  hide(quizBack);
+  section.insertBefore(quizBack,section.firstChild.nextSibling);
+  var readParts=Array.prototype.slice.call(section.querySelectorAll('.notes,.oneline,.aim,.mapfig,#pyqOpenBtn'));
+  function setMode(quiz){
+    view=quiz?'quiz':'read';setChrome();
+    readParts.forEach(function(e){e.classList.toggle('lx-hide',quiz);});
+    /* pyqOpenBtn चा navrow wrapper */
+    var pyqBtn=section.querySelector('#pyqOpenBtn');
+    if(pyqBtn&&pyqBtn.parentNode)pyqBtn.parentNode.classList.toggle('lx-hide',quiz);
+    if(quizhead)quizhead.classList.toggle('lx-hide',!quiz);
+    if(doneBtn)doneBtn.classList.toggle('lx-hide',quiz);
+    if(navrow)navrow.classList.toggle('lx-hide',quiz);
+    start.classList.toggle('lx-hide',quiz);
+    quizBack.classList.toggle('lx-hide',!quiz);
+    if(quiz){
+      if(!pager)pager=paginate(section);else pager.render();
+      if(pager)show(pager.nav);
+    }else{
+      qs.forEach(hide);
+      if(pager)hide(pager.nav);
+    }
+    window.scrollTo(0,0);
+  }
+  start.addEventListener('click',function(){setMode(true);});
+}
+
+function enhanceQuizSection(section,kind){
+  view=kind;setChrome();
+  section.insertBefore(backRow([['← मुखपृष्ठ',goHome],['← प्रकरण यादी',goList]]),section.firstChild);
+  paginate(section);
+}
+
+function enhance(){
+  if(enhancing)return;
+  var section=mainEl.querySelector(':scope > section');
+  if(!section||section.getAttribute('data-lx'))return;
+  enhancing=true;
+  try{
+    section.setAttribute('data-lx','1');
+    if(section.classList.contains('hero'))enhanceHome(section);
+    else if(section.querySelector('#doneBtn'))enhanceChapter(section);
+    else{
+      var h2=section.querySelector('h2');
+      var t=h2?h2.textContent:'';
+      if(t.indexOf('मिश्र चाचणी')>=0)enhanceQuizSection(section,'mock');
+      else if(t.indexOf('मागील वर्षांचे')>=0)enhanceQuizSection(section,'pyq');
+      else if(t.indexOf('चुकलेले')>=0)enhanceQuizSection(section,'wrong');
+      else enhanceQuizSection(section,'read');
+    }
+  }finally{enhancing=false;}
+}
+new MutationObserver(enhance).observe(mainEl,{childList:true});
+enhance();
+})();
+</script>
+
+</body>
 </html>
