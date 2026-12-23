@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>/* गडद/हलका मोड: रंग येण्याआधीच निवड लावा (flash टाळण्यासाठी) */
+(function(){try{var t=localStorage.getItem('mpsc-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <title>उद्योग व औद्योगिक धोरण — १९४८-१९९१ धोरणे, उदारीकरण, सार्वजनिक उपक्रम, निर्गुंतवणूक — अर्थशास्त्र नोट्स प्रकरण १४ | MPSC Career Hub</title>
 <meta name="description" content="MPSC अर्थशास्त्र नोट्स — प्रकरण १४: उद्योग व औद्योगिक धोरण — १९४८-१९९१ धोरणे, उदारीकरण, सार्वजनिक उपक्रम, निर्गुंतवणूक. 🌱 सोप्या भाषेत — हे प्रकरण काय सांग">
 <link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/notes/arthashastra/chapter-14.html">
@@ -59,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,7 +94,7 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">औद्योगिक धोरणे १९४८–१९८०</li><li class="imp">⭐⭐ VVIMP — सन १९४८ चे औद्योगिक धोरण मिश्र अर्थव्यवस्थेचा पाया घालणारे होते.</li><li class="imp">⭐⭐ VVIMP — सन १९५६ चे धोरण सार्वजनिक क्षेत्राला अग्रस्थान देणारे होते.</li><li>सन १९५६ च्या धोरणाला भारताचे आर्थिक संविधान असे म्हटले जाते.</li><li>उद्योगांचे वर्गीकरण अनुसूची अ, ब व क मध्ये करण्यात आले होते.</li><li>परवाना पद्धत (लायसन्स राज) उद्योग सुरू करण्यास सरकारची परवानगी मागे.</li><li class="imp">⭐ IMP — सन १९७७ च्या धोरणात लघु व कुटीर उद्योगांवर भर दिला गेला.</li><li>मक्तेदारी नियंत्रण कायदा (एमआरटीपी) मोठ्या घराण्यांवर नियंत्रण ठेवत असे.</li><li>औद्योगिक विकास व नियमन कायदा सन १९५१ मध्ये करण्यात आला.</li><li>आयात पर्यायीकरण (इम्पोर्ट सब्स्टिट्यूशन) देशांतर्गत उत्पादन वाढवण्यावर भर देत असे.</li><li class="subhead">१९९१ चे उदारीकरण</li><li>सन १९९१ चे नवीन औद्योगिक धोरण उदारीकरणाचा टप्पा ठरले.</li><li class="imp">⭐ IMP — बहुतेक उद्योगांसाठी परवाना पद्धत रद्द करण्यात आली.</li><li>सार्वजनिक क्षेत्रासाठी राखीव उद्योगांची संख्या मोठ्या प्रमाणावर कमी झाली.</li><li>परकीय गुंतवणुकीला (एफडीआय) अधिक क्षेत्रांत परवानगी मिळाली.</li><li>एमआरटीपी कायद्यातील मालमत्ता मर्यादा रद्द झाली.</li><li class="imp">⭐⭐ VVIMP — उदारीकरण, खासगीकरण व जागतिकीकरण यांना एकत्र एलपीजी सुधारणा म्हणतात.</li><li>स्पर्धा वाढल्याने ग्राहकाला निवड व दर्जा मिळाला.</li><li>काही उद्योगांना स्पर्धेत टिकणे कठीण झाले, हा नकारात्मक परिणामही दिसला.</li><li>तंत्रज्ञान आयात सुलभ झाल्याने उत्पादनक्षमता वाढली.</li><li class="subhead">सार्वजनिक उपक्रम</li><li>सार्वजनिक उपक्रम (पीएसयू) सरकारच्या मालकीचे उद्योग असतात.</li><li>मूलभूत व अवजड उद्योग उभारण्यात सार्वजनिक उपक्रमांची मोठी भूमिका होती.</li><li>प्रादेशिक समतोलासाठी मागास भागांत उपक्रम उभारले गेले.</li><li>रोजगारनिर्मिती व आयात पर्याय हे त्यांचे उद्दिष्ट होते.</li><li>काही उपक्रम तोट्यात गेल्याने कार्यक्षमतेचा प्रश्न निर्माण झाला.</li><li class="imp">⭐ IMP — नवरत्न व महारत्न दर्जा चांगल्या उपक्रमांना अधिक स्वायत्तता देतो.</li><li>सार्वजनिक उपक्रमांचे भागभांडवल शेअर बाजारात सूचीबद्ध केले गेले आहे.</li><li>धोरणात्मक क्षेत्रात सरकारची भूमिका कायम ठेवण्याचे धोरण आहे.</li><li>आजारी उपक्रमांचे पुनरुज्जीवन किंवा बंद करणे हा वादाचा विषय राहिला आहे.</li><li class="subhead">निर्गुंतवणूक व खासगीकरण</li><li class="imp">⭐ IMP — निर्गुंतवणूक (डिसइन््व्हेस्टमेंट) म्हणजे सरकारी मालकीचा काही भाग विकणे.</li><li>निर्गुंतवणुकीमुळे सरकारला महसूल मिळतो व बाजारशिस्त येते.</li><li>धोरणात्मक निर्गुंतवणुकीत व्यवस्थापन नियंत्रणही खासगी क्षेत्राकडे जाते.</li><li>खासगीकरण म्हणजे मालकी खासगी क्षेत्राकडे हस्तांतरित करणे.</li><li>निर्गुंतवणूक व खासगीकरण या दोन वेगळ्या संकल्पना आहेत.</li><li>वित्तीय तूट कमी करण्यासाठी निर्गुंतवणूक उत्पन्न वापरले जाते, यावर टीकाही होते.</li><li>राष्ट्रीय मुद्रीकरण पाइपलाइन मालमत्तांच्या वापरातून महसूल मिळवण्याची योजना आहे.</li><li class="imp">⭐ IMP — स्पर्धा कायदा सन २००२ मध्ये मक्तेदारी नियंत्रणाऐवजी स्पर्धा प्रोत्साहनासाठी आला.</li><li>भारतीय स्पर्धा आयोग (सीसीआय) स्पर्धाविरोधी व्यवहारांवर लक्ष ठेवतो.</li><li class="subhead">औद्योगिक धोरणे व कायदे — वर्षे व समित्या</li><li>सन १९४८ चे पहिले औद्योगिक धोरण श्यामाप्रसाद मुखर्जी यांनी मांडले.</li><li>सन १९५६ चे धोरण महालनोबिस प्रतिमानावर आधारित होते.</li><li>औद्योगिक विकास व नियमन कायदा सन १९५१ मध्ये झाला व सन १९५२ पासून लागू झाला.</li><li>मक्तेदारी व प्रतिबंधात्मक व्यापार पद्धती कायदा (एमआरटीपी) सन १९६९ मध्ये झाला व सन १९७० पासून लागू झाला.</li><li class="imp">⭐ IMP — परकीय चलन नियमन कायदा (फेरा) सन १९७३ चा होता; त्याची जागा सन १९९९ मध्ये फेमा कायद्याने घेतली.</li><li>आजारग्रस्त औद्योगिक कंपन्या कायदा (सिका) सन १९८५ मध्ये झाला; बीआयएफआरची स्थापना सन १९८७ मध्ये झाली.</li><li>दिवाळखोरी व नादारी संहिता (आयबीसी) सन २०१६ मध्ये लागू झाली.</li><li>स्पर्धा आयोगाने (सीसीआय) प्रत्यक्ष कामकाज सन २००९ पासून सुरू केले; स्पर्धा कायद्यात सन २०२३ मध्ये दुरुस्ती झाली.</li><li>महाराष्ट्र औद्योगिक विकास महामंडळाची (एमआयडीसी) स्थापना सन १९६२ मध्ये झाली.</li><li>औद्योगिक उत्पादन निर्देशांकाचे (आयआयपी) आधार वर्ष सन २०२२-२३ आहे (नवीन मालिका जून २०२६ पासून; पूर्वी २०११-१२ होते).</li><li class="subhead">सार्वजनिक उपक्रम दर्जा व निर्गुंतवणूक इतिहास</li><li>नवरत्न दर्जा सन १९९७ मध्ये देण्यास सुरुवात झाली; महारत्न दर्जा सन २००९ मध्ये सुरू झाला.</li><li>महारत्न दर्जासाठी उपक्रमाचा सरासरी वार्षिक व्यवसाय २५,००० कोटी रुपयांपेक्षा जास्त असावा लागतो.</li><li>सार्वजनिक उपक्रम विभाग (डीपीई) केंद्रीय सार्वजनिक उपक्रमांचे धोरण ठरवतो.</li><li>उपक्रमांसोबत सामंजस्य करार (एमओयू) पद्धत सन १९८७-८८ पासून वापरली जाते (पहिले करार १९८८ मध्ये).</li><li>रंगराजन समितीने (सन १९९२) निर्गुंतवणुकीबाबत शिफारशी केल्या.</li><li>निर्गुंतवणूक आयोगाची स्थापना सन १९९६ मध्ये जी. व्ही. रामकृष्ण यांच्या अध्यक्षतेखाली झाली.</li><li>निर्गुंतवणूक विभागाचे नाव सन २०१६ मध्ये गुंतवणूक व सार्वजनिक मालमत्ता व्यवस्थापन विभाग (दीपम) असे झाले.</li><li>एअर इंडियाची धोरणात्मक निर्गुंतवणूक सन २०२२ मध्ये पूर्ण झाली व एलआयसीचा आयपीओही सन २०२२ मध्ये आला.</li><li>राष्ट्रीय मुद्रीकरण पाइपलाइन सन २०२१ मध्ये जाहीर झाली; चार वर्षांत ६ लाख कोटी रुपये मिळवण्याचे लक्ष्य होते.</li><li>प्रमुख उद्योगांचा निर्देशांक २०२६ पासून नऊ उद्योगांचा आहे (लोहखनिज नव्याने समाविष्ट) व त्यांचे आयआयपीमधील वजन सुमारे ३३ टक्के आहे; त्यात कोळसा, वीज व पोलाद यांचा समावेश आहे.</li><li class="subhead">औद्योगिक वित्त संस्था जोड्या</li><li>औद्योगिक वित्त संस्था जोड्या — IFCI १९४८, NIDC १९५४, NSIC १९५५ आणि IDBI १९६४.</li><li>NSIC म्हणजे राष्ट्रीय लघु उद्योग महामंडळ; ते सूक्ष्म, लघु व मध्यम उद्योगांना विपणन, पत व तंत्रज्ञान सहाय्य देते. NIDC म्हणजे राष्ट्रीय औद्योगिक विकास महामंडळ; ते मूलभूत उद्योग व औद्योगिक पायाभूत सुविधांच्या विकासासाठी स्थापन झाले होते.</li><li class="subhead">जोड्या व महत्त्वाचे मुद्दे</li><li>सन १९४८ — पहिले औद्योगिक धोरण; सन १९५६ — सार्वजनिक क्षेत्राला अग्रस्थान.</li><li>सन १९७७ — लघु उद्योगांवर भर; सन १९९१ — उदारीकरण.</li><li>परवाना पद्धत — लायसन्स राज; एमआरटीपी — मक्तेदारी नियंत्रण.</li><li>एलपीजी — उदारीकरण, खासगीकरण, जागतिकीकरण.</li><li>नवरत्न-महारत्न — सार्वजनिक उपक्रमांना स्वायत्तता.</li><li>निर्गुंतवणूक — मालकीचा भाग विकणे; खासगीकरण — मालकी हस्तांतरण.</li><li>स्पर्धा कायदा — सन २००२; सीसीआय — स्पर्धा आयोग.</li><li>आयात पर्यायीकरण — देशांतर्गत उत्पादन; निर्यात प्रोत्साहन — परकीय बाजार.</li><li>एफडीआय — परकीय थेट गुंतवणूक.</li></ul>
 <div class="traps"><h3>⚠️ गोंधळ व फसवे मुद्दे</h3><ul class="plain"><li>सन १९५६ चे धोरण खासगीकरणाचे नव्हते, सार्वजनिक क्षेत्राचे होते.</li><li>उदारीकरण म्हणजे सरकार पूर्णपणे बाहेर पडणे नव्हे.</li><li>निर्गुंतवणूक व खासगीकरण एकच नाहीत.</li><li>परवाना पद्धत सर्व उद्योगांसाठी पूर्णपणे रद्द झालेली नाही; काही क्षेत्रांत ती आहे.</li><li>नवरत्न दर्जा खासगी कंपन्यांना मिळत नाही.</li><li>एमआरटीपी कायदा आता अस्तित्वात नाही; स्पर्धा कायदा आला आहे.</li><li>एलपीजीचा अर्थ येथे गॅस नसून उदारीकरण-खासगीकरण-जागतिकीकरण आहे.</li><li>सार्वजनिक उपक्रम सर्वच तोट्यात आहेत असे नाही.</li><li>एफडीआय व एफआयआय यांत फरक आहे; थेट गुंतवणूक दीर्घकालीन असते.</li><li>औद्योगिक धोरण व व्यापार धोरण वेगळे असले तरी संबंधित आहेत.</li><li>एमआरटीपी कायदा सन १९६९ चा, तर स्पर्धा कायदा सन २००२ चा — दोन्हींची वर्षे गोंधळात टाकतात.</li><li>मुद्रीकरण म्हणजे मालमत्ता विकणे नव्हे, तिच्या वापराचा हक्क ठरावीक काळासाठी देऊन महसूल मिळवणे.</li><li>महारत्न-नवरत्न दर्जा खासगी कंपन्यांना नव्हे, फक्त केंद्रीय सार्वजनिक उपक्रमांना मिळतो.</li><li>फेरा नियमनावर भर देत असे, तर फेमा व्यवस्थापनावर — नावातील फरक महत्त्वाचा आहे.</li><li>NSIC १९५५ व NIDC १९५४ — एका वर्षाचा फरक लक्षात ठेवा.</li></ul></div>
 <div class="oneline"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>सन १९४८ चे धोरण मिश्र अर्थव्यवस्थेचे होते.</li><li>सन १९५६ च्या धोरणात सार्वजनिक क्षेत्राला अग्रस्थान होते.</li><li>सन १९५६ च्या धोरणाला आर्थिक संविधान म्हणतात.</li><li>परवाना पद्धतीला लायसन्स राज म्हणतात.</li><li>सन १९७७ च्या धोरणात लघु उद्योगांवर भर होता.</li><li>सन १९९१ मध्ये उदारीकरण सुरू झाले.</li><li>बहुतेक उद्योगांसाठी परवाना रद्द झाला.</li><li>एलपीजी म्हणजे उदारीकरण, खासगीकरण, जागतिकीकरण.</li><li>सार्वजनिक उपक्रम सरकारच्या मालकीचे असतात.</li><li>नवरत्न दर्जा स्वायत्तता देतो.</li><li>महारत्न हा सर्वोच्च दर्जा आहे.</li><li>निर्गुंतवणूक म्हणजे सरकारी भाग विकणे.</li><li>धोरणात्मक निर्गुंतवणुकीत नियंत्रणही जाते.</li><li>स्पर्धा कायदा सन २००२ मध्ये आला.</li><li>सीसीआय स्पर्धेवर लक्ष ठेवतो.</li><li>एफडीआय म्हणजे परकीय थेट गुंतवणूक.</li><li>आयात पर्यायीकरण देशांतर्गत उत्पादन वाढवते.</li><li>एमआरटीपी मक्तेदारी नियंत्रणासाठी होता.</li><li>औद्योगिक विकास कायदा सन १९५१ चा आहे.</li><li>उदारीकरणामुळे स्पर्धा वाढली.</li><li>पहिले औद्योगिक धोरण सन १९४८ मध्ये आले.</li><li>एमआरटीपी कायदा सन १९६९ मध्ये झाला.</li><li>फेमा कायदा सन १९९९ मध्ये झाला व १ जून २००० पासून अंमलात येऊन त्याने फेराची जागा घेतली.</li><li>आयबीसी सन २०१६ मध्ये लागू झाली.</li><li>एमआयडीसीची स्थापना सन १९६२ मध्ये झाली.</li><li>नवरत्न दर्जा सन १९९७ पासून दिला जातो.</li><li>दीपम हे नाव सन २०१६ पासून वापरले जाते.</li><li>एअर इंडियाची निर्गुंतवणूक सन २०२२ मध्ये पूर्ण झाली.</li><li>IFCI १९४८, NIDC १९५४, NSIC १९५५, IDBI १९६४.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
+<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3><div class="quiz" data-ans="2"><p class="qtext">प्रश्न १. भारताचे पहिले औद्योगिक धोरण कोणत्या वर्षी जाहीर झाले?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सन १९९१</button><button type="button" class="opt" data-o="1">ब. सन १९५६</button><button type="button" class="opt" data-o="2">क. सन १९४८</button><button type="button" class="opt" data-o="3">ड. सन १९७७</button></div><p class="expl" hidden>💡 पहिले औद्योगिक धोरण सन १९४८ मध्ये जाहीर झाले.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. कोणत्या धोरणाला भारताचे आर्थिक संविधान म्हटले जाते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सन १९९१ चे धोरण</button><button type="button" class="opt" data-o="1">ब. सन १९४८ चे धोरण</button><button type="button" class="opt" data-o="2">क. सन १९७७ चे धोरण</button><button type="button" class="opt" data-o="3">ड. सन १९५६ चे धोरण</button></div><p class="expl" hidden>💡 सन १९५६ च्या धोरणाने सार्वजनिक क्षेत्राला केंद्रीय भूमिका दिली.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. लायसन्स राज कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. परवाना पद्धत</button><button type="button" class="opt" data-o="1">ब. करपद्धत</button><button type="button" class="opt" data-o="2">क. बँक कर्ज</button><button type="button" class="opt" data-o="3">ड. निर्यात</button></div><p class="expl" hidden>💡 उद्योग सुरू करण्यासाठी परवानगी लागणे म्हणजे परवाना पद्धत.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ४. नवीन औद्योगिक धोरण कोणत्या वर्षी आले?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सन १९८०</button><button type="button" class="opt" data-o="1">ब. सन १९९१</button><button type="button" class="opt" data-o="2">क. सन २०१४</button><button type="button" class="opt" data-o="3">ड. सन २००१</button></div><p class="expl" hidden>💡 सन १९९१ च्या धोरणाने उदारीकरणाची सुरुवात झाली.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ५. एलपीजी सुधारणांत काय समाविष्ट आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. फक्त करसुधारणा</button><button type="button" class="opt" data-o="1">ब. फक्त निर्यात</button><button type="button" class="opt" data-o="2">क. उदारीकरण, खासगीकरण, जागतिकीकरण</button><button type="button" class="opt" data-o="3">ड. फक्त खासगीकरण</button></div><p class="expl" hidden>💡 या तीन सुधारणांना एकत्र एलपीजी म्हटले जाते.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/arthashastra.html">📝 अर्थशास्त्र नोट्स सराव क्विझ</a>
@@ -83,5 +105,36 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · अर्थशास्त्र नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

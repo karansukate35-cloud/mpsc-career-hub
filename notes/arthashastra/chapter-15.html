@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>/* गडद/हलका मोड: रंग येण्याआधीच निवड लावा (flash टाळण्यासाठी) */
+(function(){try{var t=localStorage.getItem('mpsc-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <title>MSME, स्टार्टअप व मेक इन इंडिया — व्याख्या, PLI, औद्योगिक कॉरिडॉर — अर्थशास्त्र नोट्स प्रकरण १५ | MPSC Career Hub</title>
 <meta name="description" content="MPSC अर्थशास्त्र नोट्स — प्रकरण १५: MSME, स्टार्टअप व मेक इन इंडिया — व्याख्या, PLI, औद्योगिक कॉरिडॉर. 🌱 सोप्या भाषेत — हे प्रकरण काय सांगते लहान व मध्यम उ">
 <link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/notes/arthashastra/chapter-15.html">
@@ -59,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,7 +94,7 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">MSME व्याख्या व महत्त्व</li><li>सूक्ष्म, लहान व मध्यम उद्योगांना एकत्र एमएसएमई म्हणतात.</li><li class="imp">⭐⭐ VVIMP — एमएसएमईची व्याख्या गुंतवणूक व उलाढाल या दोन्ही निकषांवर आधारित आहे.</li><li>उद्योग आधार नोंदणीऐवजी आता उद्यम नोंदणी (उद्यम रजिस्ट्रेशन) वापरली जाते.</li><li>एमएसएमई मोठ्या प्रमाणावर रोजगार निर्माण करतात.</li><li>निर्यातीत एमएसएमईचा वाटा महत्त्वाचा आहे.</li><li>अग्रक्रम क्षेत्र कर्जात एमएसएमईचा समावेश आहे.</li><li>पतहमी योजना (सीजीटीएमएसई) तारणाशिवाय कर्जास हमी देते.</li><li>थकीत देयके ही एमएसएमईची मोठी समस्या आहे.</li><li>समाधान पोर्टल थकीत देयकांच्या तक्रारींसाठी आहे.</li><li class="subhead">स्टार्टअप परिसंस्था</li><li>स्टार्टअप म्हणजे नवकल्पनेवर आधारित, वेगाने वाढणारा नवीन व्यवसाय.</li><li>स्टार्टअप इंडिया उपक्रम सन २०१६ मध्ये सुरू झाला.</li><li>मान्यताप्राप्त स्टार्टअपला करसवलत व नियमसुलभता मिळू शकते.</li><li>देवदूत गुंतवणूकदार (एंजेल इन्व्हेस्टर) सुरुवातीच्या टप्प्यात भांडवल देतात.</li><li>धाडसी भांडवल (व्हेंचर कॅपिटल) वाढीच्या टप्प्यात गुंतवणूक करते.</li><li class="imp">⭐ IMP — युनिकॉर्न म्हणजे किमान एक अब्ज डॉलर मूल्यांकन असलेला स्टार्टअप.</li><li>उष्मायन केंद्रे (इन्क्युबेटर) स्टार्टअपला मार्गदर्शन व सुविधा देतात.</li><li>अपयशाचा दर जास्त असल्याने स्टार्टअप गुंतवणूक धोकादायक असते.</li><li>डिजिटल पेमेंट, शिक्षण तंत्रज्ञान व आरोग्य तंत्रज्ञान ही प्रमुख क्षेत्रे आहेत.</li><li class="subhead">मेक इन इंडिया व PLI</li><li>मेक इन इंडिया उपक्रम सन २०१४ मध्ये सुरू झाला.</li><li>उद्देश — भारताला जागतिक उत्पादन केंद्र बनवणे.</li><li>व्यवसाय सुलभता (ईज ऑफ डूइंग बिझनेस) सुधारण्यावर भर दिला गेला.</li><li>उत्पादन-आधारित प्रोत्साहन योजना (पीएलआय) उत्पादन वाढीवर अनुदान देते.</li><li>पीएलआय इलेक्ट्रॉनिक्स, औषधे, वस्त्रोद्योग इत्यादी क्षेत्रांत राबवली जाते.</li><li>पीएलआयमुळे आयात कमी होऊन देशांतर्गत उत्पादन व निर्यात वाढणे अपेक्षित आहे.</li><li>आत्मनिर्भर भारत उपक्रम देशांतर्गत क्षमतेवर भर देतो.</li><li>राष्ट्रीय उत्पादन धोरण उत्पादनाचा जीडीपीतील वाटा वाढवण्याचे लक्ष्य ठेवते.</li><li>गुणवत्ता व तंत्रज्ञानाशिवाय केवळ अनुदानाने स्पर्धात्मकता येत नाही.</li><li class="subhead">औद्योगिक कॉरिडॉर व समूह</li><li>औद्योगिक कॉरिडॉर म्हणजे वाहतूक मार्गालगत विकसित औद्योगिक पट्टा.</li><li>दिल्ली-मुंबई औद्योगिक कॉरिडॉर (डीएमआयसी) हा प्रमुख कॉरिडॉर आहे.</li><li>कॉरिडॉरमध्ये स्मार्ट शहरे, लॉजिस्टिक्स व उद्योग एकत्र विकसित होतात.</li><li>विशेष आर्थिक क्षेत्र (एसईझेड) निर्यातीसाठी सवलती देते.</li><li>राष्ट्रीय औद्योगिक कॉरिडॉर विकास महामंडळ कॉरिडॉर विकासाचे काम पाहते.</li><li>औद्योगिक समूह (क्लस्टर) एकाच क्षेत्रातील उद्योगांना एकत्र आणतो.</li><li>लॉजिस्टिक्स खर्च कमी करणे हे राष्ट्रीय लॉजिस्टिक्स धोरणाचे उद्दिष्ट आहे.</li><li>पीएम गतिशक्ती योजना पायाभूत प्रकल्पांचे एकत्र नियोजन करते.</li><li>बंदर-आधारित विकास सागरमाला उपक्रमाशी संबंधित आहे.</li><li class="subhead">MSME व्याख्या, वित्त व देयक व्यवस्था</li><li>एमएसएमई विकास कायदा सन २००६ मध्ये करण्यात आला.</li><li>सन २०२० मध्ये एमएसएमई व्याख्या गुंतवणूक व उलाढाल या संयुक्त निकषांवर आधारित करण्यात आली.</li><li class="imp">⭐ IMP — सन २०२५ पासून सुधारित मर्यादा — सूक्ष्म उद्योग गुंतवणूक २.५ कोटी व उलाढाल १० कोटी रुपयांपर्यंत.</li><li>सुधारित व्याख्येत लहान उद्योगासाठी गुंतवणूक २५ कोटी व उलाढाल १०० कोटी, मध्यमसाठी १२५ कोटी व ५०० कोटी मर्यादा आहे.</li><li>उद्यम नोंदणी सन २०२० पासून ऑनलाइन व आधार-आधारित झाली.</li><li class="imp">⭐ IMP — भारतीय लघु उद्योग विकास बँकेची (सिडबी) स्थापना सन १९९० मध्ये झाली व मुख्यालय लखनौमध्ये आहे.</li><li class="imp">⭐ IMP — मुद्रा योजना सन २०१५ मध्ये सुरू झाली; तिचे प्रकार शिशु, किशोर व तरुण असे आहेत.</li><li>प्रधानमंत्री रोजगार निर्मिती कार्यक्रम (पीएमईजीपी) सन २००८ पासून खादी व ग्रामोद्योग आयोगामार्फत राबवला जातो.</li><li>स्टँड-अप इंडिया योजना (सन २०१६) अनुसूचित जाती-जमाती व महिला उद्योजकांना १० लाख ते १ कोटी रुपये कर्ज देते.</li><li>व्यापार प्राप्ती सवलत प्रणाली (ट्रेड्स) एमएसएमईच्या बिलांचे सवलतीत पैसे मिळवून देते.</li><li class="subhead">स्टार्टअप, PLI व कॉरिडॉर तपशील</li><li>स्टार्टअप मान्यतेसाठी उद्योग १० वर्षांपेक्षा जुना नसावा व वार्षिक उलाढाल १०० कोटी रुपयांपेक्षा जास्त नसावी.</li><li>मान्यताप्राप्त स्टार्टअपला १० वर्षांतील कोणत्याही सलग ३ वर्षांसाठी करसवलत मिळू शकते (जुन्या आयकर कायद्यात कलम ८०-आयएसी).</li><li>देवदूत कर (एंजेल टॅक्स) सन २०२४ च्या अर्थसंकल्पात रद्द करण्यात आला.</li><li>डेकाकॉर्न म्हणजे १० अब्ज डॉलरपेक्षा जास्त मूल्यांकन असलेला स्टार्टअप.</li><li class="imp">⭐⭐ VVIMP — पीएलआय योजना सन २०२० मध्ये जाहीर झाली व ती १४ क्षेत्रांत राबवली जाते.</li><li>पीएलआयसाठी एकूण सुमारे १.९७ लाख कोटी रुपयांची तरतूद करण्यात आली होती.</li><li>मेक इन इंडिया उपक्रम २५ सप्टेंबर २०१४ रोजी सुरू झाला.</li><li>दिल्ली-मुंबई औद्योगिक कॉरिडॉरची लांबी सुमारे १,५०४ किलोमीटर आहे.</li><li>आशियातील पहिले निर्यात प्रक्रिया क्षेत्र सन १९६५ मध्ये कांडला येथे सुरू झाले.</li><li class="imp">⭐ IMP — विशेष आर्थिक क्षेत्र कायदा सन २००५ मध्ये झाला व सन २००६ पासून लागू झाला.</li><li class="subhead">जोड्या व महत्त्वाचे मुद्दे</li><li>एमएसएमई — गुंतवणूक व उलाढाल निकष; उद्यम नोंदणी — नोंदणी पद्धत.</li><li class="imp">⭐ IMP — स्टार्टअप इंडिया — सन २०१६; मेक इन इंडिया — सन २०१४.</li><li>युनिकॉर्न — किमान एक अब्ज डॉलर मूल्यांकन.</li><li>एंजेल गुंतवणूकदार — सुरुवातीचे भांडवल; व्हेंचर कॅपिटल — वाढीचे भांडवल.</li><li>पीएलआय — उत्पादन-आधारित प्रोत्साहन.</li><li>डीएमआयसी — दिल्ली-मुंबई औद्योगिक कॉरिडॉर.</li><li>एसईझेड — विशेष आर्थिक क्षेत्र.</li><li>समाधान पोर्टल — थकीत देयक तक्रारी.</li><li>पीएम गतिशक्ती — पायाभूत सुविधांचे एकत्र नियोजन.</li></ul>
 <div class="traps"><h3>⚠️ गोंधळ व फसवे मुद्दे</h3><ul class="plain"><li>एमएसएमईची व्याख्या फक्त गुंतवणुकीवर नाही, उलाढालही पाहिली जाते.</li><li>प्रत्येक नवीन व्यवसाय स्टार्टअप नसतो; नवकल्पना व वाढक्षमता आवश्यक आहे.</li><li>मेक इन इंडिया व आत्मनिर्भर भारत एकच उपक्रम नाहीत.</li><li>पीएलआय म्हणजे करमाफी नव्हे, उत्पादनावर आधारित प्रोत्साहन आहे.</li><li>युनिकॉर्नचा संबंध नफ्याशी नाही, मूल्यांकनाशी आहे.</li><li>एसईझेड म्हणजे संपूर्ण राज्य नव्हे, ठरावीक क्षेत्र आहे.</li><li>स्टार्टअप इंडिया सन २०१६ चा, मेक इन इंडिया सन २०१४ चा उपक्रम आहे.</li><li>एंजेल गुंतवणूक व व्हेंचर कॅपिटल वेगळ्या टप्प्यांवर येतात.</li><li>उद्यम नोंदणी व जीएसटी नोंदणी वेगळ्या आहेत.</li><li>औद्योगिक कॉरिडॉर म्हणजे फक्त रस्ता नव्हे, एकत्रित विकास पट्टा आहे.</li><li>एमएसएमई व्याख्या फक्त गुंतवणुकीवर नाही; गुंतवणूक व उलाढाल दोन्ही निकष एकत्र पाहिले जातात.</li><li>मुद्रा बँक स्वतः थेट कर्ज देत नाही; ती बँका व वित्तसंस्थांमार्फत पुनर्वित्त देते.</li><li>पीएलआय अनुदान गुंतवणुकीवर नव्हे, वाढीव विक्री किंवा उत्पादनावर मिळते.</li><li>एसईझेड कायदा सन २००५ चा असला तरी कांडला निर्यात क्षेत्र सन १९६५ पासून होते.</li></ul></div>
 <div class="oneline"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>एमएसएमई म्हणजे सूक्ष्म, लहान व मध्यम उद्योग.</li><li>एमएसएमई व्याख्या गुंतवणूक व उलाढालीवर आहे.</li><li>उद्यम नोंदणी एमएसएमईसाठी वापरली जाते.</li><li>एमएसएमई मोठा रोजगार निर्माण करतात.</li><li>समाधान पोर्टल थकीत देयकांसाठी आहे.</li><li>स्टार्टअप नवकल्पनेवर आधारित असतो.</li><li>स्टार्टअप इंडिया सन २०१६ मध्ये सुरू झाला.</li><li>युनिकॉर्नचे मूल्यांकन किमान एक अब्ज डॉलर असते.</li><li>एंजेल गुंतवणूकदार सुरुवातीचे भांडवल देतात.</li><li>व्हेंचर कॅपिटल वाढीच्या टप्प्यात गुंतवणूक करते.</li><li>मेक इन इंडिया सन २०१४ मध्ये सुरू झाला.</li><li>मेक इन इंडियाचा उद्देश उत्पादन केंद्र बनवणे आहे.</li><li>पीएलआय उत्पादनावर प्रोत्साहन देते.</li><li>आत्मनिर्भर भारत देशांतर्गत क्षमतेवर भर देतो.</li><li>डीएमआयसी दिल्ली-मुंबई कॉरिडॉर आहे.</li><li>एसईझेड निर्यातीसाठी सवलती देते.</li><li>पीएम गतिशक्ती पायाभूत नियोजन करते.</li><li>लॉजिस्टिक्स खर्च कमी करणे महत्त्वाचे आहे.</li><li>औद्योगिक समूह उद्योगांना एकत्र आणतो.</li><li>पतहमी योजना तारणाशिवाय कर्जास मदत करते.</li><li>एमएसएमई विकास कायदा सन २००६ चा आहे.</li><li>सिडबीची स्थापना सन १९९० मध्ये झाली.</li><li>मुद्रा योजना सन २०१५ मध्ये सुरू झाली.</li><li>स्टँड-अप इंडिया सन २०१६ मध्ये सुरू झाली.</li><li>एंजेल टॅक्स सन २०२४ मध्ये रद्द झाला.</li><li>पीएलआय योजना १४ क्षेत्रांत राबवली जाते.</li><li>मेक इन इंडिया २५ सप्टेंबर २०१४ रोजी सुरू झाला.</li><li>कांडला हे आशियातील पहिले निर्यात प्रक्रिया क्षेत्र होते.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
+<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3><div class="quiz" data-ans="3"><p class="qtext">प्रश्न १. एमएसएमईची व्याख्या कोणत्या निकषांवर आधारित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. फक्त कामगार संख्या</button><button type="button" class="opt" data-o="1">ब. फक्त निर्यात</button><button type="button" class="opt" data-o="2">क. फक्त नफा</button><button type="button" class="opt" data-o="3">ड. गुंतवणूक व उलाढाल</button></div><p class="expl" hidden>💡 सध्याच्या व्याख्येत गुंतवणूक व उलाढाल दोन्ही निकष वापरले जातात.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न २. मेक इन इंडिया उपक्रम कोणत्या वर्षी सुरू झाला?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सन २०१४</button><button type="button" class="opt" data-o="1">ब. सन २०२०</button><button type="button" class="opt" data-o="2">क. सन २०१६</button><button type="button" class="opt" data-o="3">ड. सन १९९१</button></div><p class="expl" hidden>💡 मेक इन इंडिया सन २०१४ मध्ये सुरू करण्यात आला.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ३. स्टार्टअप इंडिया कोणत्या वर्षी सुरू झाला?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सन २०१४</button><button type="button" class="opt" data-o="1">ब. सन २०१६</button><button type="button" class="opt" data-o="2">क. सन २०१८</button><button type="button" class="opt" data-o="3">ड. सन २०२१</button></div><p class="expl" hidden>💡 स्टार्टअप इंडिया उपक्रम सन २०१६ मध्ये जाहीर झाला.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ४. युनिकॉर्न म्हणजे काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. निर्यातदार कंपनी</button><button type="button" class="opt" data-o="1">ब. सरकारी उपक्रम</button><button type="button" class="opt" data-o="2">क. किमान एक अब्ज डॉलर मूल्यांकन असलेला स्टार्टअप</button><button type="button" class="opt" data-o="3">ड. नफ्यात असलेली कंपनी</button></div><p class="expl" hidden>💡 मूल्यांकनाच्या आधारे स्टार्टअपला युनिकॉर्न म्हटले जाते.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ५. पीएलआय योजनेचे स्वरूप काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. करमाफी</button><button type="button" class="opt" data-o="1">ब. मोफत जमीन</button><button type="button" class="opt" data-o="2">क. कर्जमाफी</button><button type="button" class="opt" data-o="3">ड. उत्पादन वाढीवर प्रोत्साहन</button></div><p class="expl" hidden>💡 पीएलआयमध्ये वाढीव उत्पादनावर अनुदान दिले जाते.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/arthashastra.html">📝 अर्थशास्त्र नोट्स सराव क्विझ</a>
@@ -83,5 +105,36 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · अर्थशास्त्र नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

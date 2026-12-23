@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>/* गडद/हलका मोड: रंग येण्याआधीच निवड लावा (flash टाळण्यासाठी) */
+(function(){try{var t=localStorage.getItem('mpsc-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <title>सेवा क्षेत्र — IT, पर्यटन, वाहतूक-सेवा, GVA मधील वाटा — अर्थशास्त्र नोट्स प्रकरण १६ | MPSC Career Hub</title>
 <meta name="description" content="MPSC अर्थशास्त्र नोट्स — प्रकरण १६: सेवा क्षेत्र — IT, पर्यटन, वाहतूक-सेवा, GVA मधील वाटा. 🌱 सोप्या भाषेत — हे प्रकरण काय सांगते सेवा क्षेत्रात बँकिंग, माह">
 <link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/notes/arthashastra/chapter-16.html">
@@ -59,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,7 +94,7 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">सेवा क्षेत्राची रचना व वाटा</li><li>अर्थव्यवस्थेचे तीन क्षेत्र — प्राथमिक, द्वितीयक व तृतीयक म्हणजे सेवा क्षेत्र.</li><li class="imp">⭐⭐ VVIMP — सेवा क्षेत्राचा स्थूल मूल्यवर्धनातील (GVA) वाटा निम्म्यापेक्षा जास्त, सुमारे ५३ टक्के आहे (२०२४-२५, नवीन मालिका प्रमाणे; वर्षानुसार बदलतो).</li><li>व्यापार, हॉटेल, वाहतूक, दळणवळण, वित्त व व्यवसाय सेवा यांचा समावेश होतो.</li><li>सेवा क्षेत्राची वाढ औद्योगिक वाढीपेक्षा वेगवान राहिली आहे.</li><li class="imp">⭐ IMP — रोजगारातील वाटा GVA तील वाट्यापेक्षा कमी आहे.</li><li>सेवा निर्यातीत भारत अग्रगण्य देशांपैकी एक आहे.</li><li>शहरीकरणाबरोबर सेवांची मागणी वाढते.</li><li>डिजिटल सेवांमुळे नवीन रोजगार व व्यवसाय निर्माण झाले.</li><li>असंघटित सेवा क्षेत्रात मोठा कामगारवर्ग आहे.</li><li class="subhead">माहिती तंत्रज्ञान उद्योग</li><li class="imp">⭐ IMP — माहिती तंत्रज्ञान (आयटी) उद्योग भारताच्या सेवा निर्यातीचा मुख्य आधार आहे.</li><li>बेंगळुरूला भारताची सिलिकॉन व्हॅली म्हटले जाते.</li><li>सॉफ्टवेअर सेवा, व्यवसाय प्रक्रिया बाह्यस्रोत (बीपीओ) ही प्रमुख क्षेत्रे आहेत.</li><li>नॅसकॉम ही आयटी उद्योगाची प्रमुख संघटना आहे.</li><li>कुशल मनुष्यबळ व इंग्रजी ज्ञान हा भारताचा फायदा आहे.</li><li>डिजिटल इंडिया उपक्रम डिजिटल सेवा विस्तारासाठी आहे.</li><li>फिनटेक म्हणजे वित्त क्षेत्रातील तंत्रज्ञान सेवा.</li><li>कृत्रिम बुद्धिमत्ता व माहिती सुरक्षा ही नवीन वाढक्षेत्रे आहेत.</li><li>आयटी उद्योगामुळे मध्यमवर्गाचा विस्तार झाला.</li><li class="subhead">पर्यटन क्षेत्र</li><li>पर्यटन रोजगार व परकीय चलन मिळवून देते.</li><li>पर्यटनाला धूररहित उद्योग असे म्हटले जाते.</li><li>अतुल्य भारत (इन्क्रेडिबल इंडिया) पर्यटन प्रचाराची मोहीम आहे.</li><li>वैद्यकीय पर्यटनात भारत अग्रगण्य आहे.</li><li>धार्मिक व सांस्कृतिक पर्यटन मोठ्या प्रमाणावर होते.</li><li>पर्यटनामुळे हॉटेल, वाहतूक व हस्तकला व्यवसायांना चालना मिळते.</li><li>पर्यावरणीय पर्यटन (इको टुरिझम) निसर्ग संवर्धनावर भर देते.</li><li>पायाभूत सुविधा व सुरक्षितता पर्यटन वाढीसाठी आवश्यक आहेत.</li><li>देशांतर्गत पर्यटन परकीय पर्यटनापेक्षा संख्येने मोठे आहे.</li><li class="subhead">वाहतूक व इतर सेवा</li><li>रेल्वे, रस्ते, विमान व जलवाहतूक या वाहतूक सेवा आहेत.</li><li>भारतीय रेल्वे जगातील मोठ्या रेल्वे जाळ्यांपैकी एक आहे.</li><li>रस्ते वाहतुकीचा मालवाहतुकीत मोठा वाटा आहे.</li><li>बंदर विकास सागरमाला उपक्रमाशी संबंधित आहे.</li><li>उडान योजना प्रादेशिक विमान संपर्क वाढवण्यासाठी आहे.</li><li>बँकिंग व विमा सेवा वित्त क्षेत्रात येतात.</li><li>आरोग्य व शिक्षण सेवा मानवी भांडवल घडवतात.</li><li>लॉजिस्टिक्स सेवा पुरवठा साखळी कार्यक्षम करते.</li><li>दूरसंचार सेवा डिजिटल अर्थव्यवस्थेचा पाया आहे.</li><li class="subhead">सेवा व्यापार व डिजिटल सेवा</li><li class="imp">⭐⭐ VVIMP — जागतिक व्यापार संघटनेचा सेवा व्यापार करार गॅट्स (जीएटीएस) म्हणून ओळखला जातो.</li><li>गॅट्समध्ये सेवा पुरवठ्याचे चार प्रकार (मोड्स) आहेत; सीमा ओलांडून सेवा देणे हा पहिला प्रकार आहे.</li><li>भारताच्या सेवा निर्यातीत संगणक व माहिती तंत्रज्ञान सेवांचा वाटा सर्वाधिक आहे.</li><li>नॅसकॉमची स्थापना सन १९८८ मध्ये झाली.</li><li>सॉफ्टवेअर टेक्नॉलॉजी पार्क्स ऑफ इंडिया (एसटीपीआय) सन १९९१ मध्ये स्थापन झाली.</li><li>माहिती तंत्रज्ञान कायदा सन २००० चा असून डिजिटल वैयक्तिक माहिती संरक्षण कायदा सन २०२३ चा आहे.</li><li class="imp">⭐ IMP — डिजिटल इंडिया उपक्रम १ जुलै २०१५ रोजी सुरू झाला.</li><li>भारतनेट प्रकल्प ग्रामपंचायतींना ब्रॉडबँड जोडणी देण्यासाठी आहे.</li><li>उमंग अ‍ॅप (सन २०१७) विविध सरकारी सेवा एकाच व्यासपीठावर देते.</li><li>सेवा क्षेत्राचा सकल मूल्यवर्धनातील वाटा सन २०२५-२६ मध्ये सुमारे ५४ टक्के होता (नवीन मालिका प्रमाणे).</li><li class="subhead">पर्यटन व वाहतूक सेवा — योजना व वर्षे</li><li class="imp">⭐ IMP — अतुल्य भारत (इन्क्रेडिबल इंडिया) मोहीम सन २००२ मध्ये सुरू झाली.</li><li>स्वदेश दर्शन योजना सन २०१४-१५ मध्ये विषय-आधारित पर्यटन परिपथांसाठी सुरू झाली.</li><li>प्रसाद योजना (पीआरएएसएचएडी) तीर्थ व अध्यात्मिक स्थळांच्या विकासासाठी आहे.</li><li>ई-पर्यटक व्हिसा सुविधा सन २०१४ पासून सुरू झाली.</li><li>महाराष्ट्र पर्यटन विकास महामंडळाची (एमटीडीसी) स्थापना सन १९७५ मध्ये झाली (राज्य पर्यटन विभाग १९६९ चा आहे).</li><li class="imp">⭐ IMP — उडान योजना २१ ऑक्टोबर २०१६ रोजी सुरू झाली; पहिले उड्डाण सन २०१७ मध्ये शिमला-दिल्ली दरम्यान झाले.</li><li>भारतमाला प्रकल्प सन २०१७ मध्ये राष्ट्रीय महामार्ग विकासासाठी जाहीर झाला.</li><li class="imp">⭐ IMP — सागरमाला उपक्रम सन २०१५ मध्ये बंदर-आधारित विकासासाठी सुरू झाला.</li><li>राष्ट्रीय जलमार्ग कायदा सन २०१६ ने १११ जलमार्ग जाहीर केले.</li><li>दूरसंचार नियामक प्राधिकरणाची (ट्राय) स्थापना सन १९९७ मध्ये झाली व भारतात ५-जी सेवा सन २०२२ मध्ये सुरू झाली.</li><li class="subhead">जोड्या व महत्त्वाचे मुद्दे</li><li>प्राथमिक क्षेत्र — शेती; द्वितीयक — उद्योग; तृतीयक — सेवा.</li><li>बेंगळुरू — सिलिकॉन व्हॅली; नॅसकॉम — आयटी उद्योग संघटना.</li><li>इन्क्रेडिबल इंडिया — पर्यटन प्रचार; सागरमाला — बंदर विकास.</li><li>उडान — प्रादेशिक विमान संपर्क; डिजिटल इंडिया — डिजिटल सेवा.</li><li>बीपीओ — व्यवसाय प्रक्रिया बाह्यस्रोत.</li><li>फिनटेक — वित्त तंत्रज्ञान सेवा.</li><li>सेवा क्षेत्र — GVA मध्ये सर्वाधिक वाटा (२०२४-२५ सुमारे ५३ टक्के).</li><li>पर्यटन — धूररहित उद्योग.</li><li>वैद्यकीय पर्यटन — उपचारासाठी येणारे परकीय रुग्ण.</li></ul>
 <div class="traps"><h3>⚠️ गोंधळ व फसवे मुद्दे</h3><ul class="plain"><li>सेवा क्षेत्राचा GVA तील वाटा मोठा असला तरी (२०२४-२५ सुमारे ५३ टक्के) रोजगारातील वाटा तितका नाही.</li><li>आयटी उद्योग म्हणजे फक्त बीपीओ नव्हे; सॉफ्टवेअर व उत्पादनही त्यात येते.</li><li>पर्यटन म्हणजे फक्त परकीय पर्यटक नव्हेत; देशांतर्गत पर्यटन मोठे आहे.</li><li>बेंगळुरूला सिलिकॉन व्हॅली म्हणतात, मूळ सिलिकॉन व्हॅली अमेरिकेत आहे.</li><li>सेवा क्षेत्र प्राथमिक क्षेत्र नाही, ते तृतीयक क्षेत्र आहे.</li><li>GVA तील वाट्याचे आकडे वर्षानुसार बदलतात, वर्ष व आधार (GVA/GDP) लक्षात ठेवा.</li><li>फिनटेक म्हणजे बँक नव्हे, तंत्रज्ञानाधारित वित्त सेवा आहे.</li><li>वाहतूक सेवा क्षेत्रात येते, उद्योग क्षेत्रात नाही.</li><li>डिजिटल इंडिया व स्टार्टअप इंडिया वेगळे उपक्रम आहेत.</li><li>पर्यटनाला धूररहित म्हटले तरी पर्यावरणावर परिणाम होऊ शकतो.</li><li>सेवा क्षेत्राचा GVA तील वाटा निम्म्यापेक्षा जास्त असला तरी (२०२५-२६ सुमारे ५४ टक्के, नवीन मालिका) रोजगारातील वाटा त्यापेक्षा कमी आहे.</li><li>गॅट्स वस्तू व्यापाराचा नव्हे, सेवा व्यापाराचा करार आहे; वस्तूंसाठी गॅट आहे.</li><li>उडान योजना सन २०१६ मध्ये जाहीर झाली, पण पहिले उड्डाण सन २०१७ मध्ये झाले.</li><li>प्रसाद योजना तीर्थस्थळांसाठी, तर स्वदेश दर्शन विषय-आधारित परिपथांसाठी आहे.</li></ul></div>
 <div class="oneline"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>सेवा क्षेत्र हे तृतीयक क्षेत्र आहे.</li><li>GVA मध्ये सेवा क्षेत्राचा वाटा सर्वाधिक आहे (२०२४-२५ सुमारे ५३ टक्के).</li><li>रोजगारात सेवा क्षेत्राचा वाटा कमी आहे.</li><li>आयटी उद्योग सेवा निर्यातीचा आधार आहे.</li><li>बेंगळुरूला सिलिकॉन व्हॅली म्हणतात.</li><li>नॅसकॉम आयटी उद्योगाची संघटना आहे.</li><li>बीपीओ म्हणजे व्यवसाय प्रक्रिया बाह्यस्रोत.</li><li>डिजिटल इंडिया डिजिटल सेवांसाठी आहे.</li><li>फिनटेक वित्त तंत्रज्ञान सेवा आहे.</li><li>पर्यटन धूररहित उद्योग आहे.</li><li>इन्क्रेडिबल इंडिया पर्यटन मोहीम आहे.</li><li>वैद्यकीय पर्यटनात भारत अग्रगण्य आहे.</li><li>देशांतर्गत पर्यटन संख्येने मोठे आहे.</li><li>भारतीय रेल्वे मोठे जाळे आहे.</li><li>सागरमाला बंदर विकासाशी संबंधित आहे.</li><li>उडान प्रादेशिक विमान संपर्कासाठी आहे.</li><li>बँकिंग व विमा वित्त सेवा आहेत.</li><li>आरोग्य व शिक्षण मानवी भांडवल घडवतात.</li><li>लॉजिस्टिक्स पुरवठा साखळी कार्यक्षम करते.</li><li>दूरसंचार डिजिटल अर्थव्यवस्थेचा पाया आहे.</li><li>गॅट्स हा सेवा व्यापाराचा करार आहे.</li><li>नॅसकॉमची स्थापना सन १९८८ मध्ये झाली.</li><li>एसटीपीआय सन १९९१ मध्ये स्थापन झाली.</li><li>डिजिटल इंडिया १ जुलै २०१५ रोजी सुरू झाला.</li><li>इन्क्रेडिबल इंडिया मोहीम सन २००२ मध्ये सुरू झाली.</li><li>एमटीडीसीची स्थापना सन १९७५ मध्ये झाली.</li><li>उडान योजना २१ ऑक्टोबर २०१६ रोजी सुरू झाली.</li><li>ट्रायची स्थापना सन १९९७ मध्ये झाली.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
+<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3><div class="quiz" data-ans="0"><p class="qtext">प्रश्न १. सेवा क्षेत्राला कोणते क्षेत्र म्हणतात?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. तृतीयक क्षेत्र</button><button type="button" class="opt" data-o="1">ब. प्राथमिक क्षेत्र</button><button type="button" class="opt" data-o="2">क. चतुर्थ क्षेत्र</button><button type="button" class="opt" data-o="3">ड. द्वितीयक क्षेत्र</button></div><p class="expl" hidden>💡 शेती प्राथमिक, उद्योग द्वितीयक व सेवा तृतीयक क्षेत्र आहे.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न २. भारताच्या स्थूल मूल्यवर्धनात (GVA) सर्वाधिक वाटा कोणत्या क्षेत्राचा आहे (२०२४-२५ प्रमाणे)?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. उद्योग</button><button type="button" class="opt" data-o="1">ब. सेवा क्षेत्र</button><button type="button" class="opt" data-o="2">क. खाणकाम</button><button type="button" class="opt" data-o="3">ड. शेती</button></div><p class="expl" hidden>💡 सेवा क्षेत्राचा वाटा GVA मध्ये निम्म्यापेक्षा जास्त, सुमारे ५३ टक्के आहे (२०२४-२५, नवीन मालिका).</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ३. भारताची सिलिकॉन व्हॅली कोणत्या शहराला म्हणतात?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. पुणे</button><button type="button" class="opt" data-o="1">ब. हैदराबाद</button><button type="button" class="opt" data-o="2">क. बेंगळुरू</button><button type="button" class="opt" data-o="3">ड. चेन्नई</button></div><p class="expl" hidden>💡 आयटी उद्योगाच्या केंद्रीकरणामुळे बेंगळुरूला हे नाव मिळाले.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ४. नॅसकॉम कोणत्या उद्योगाची संघटना आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. वाहतूक</button><button type="button" class="opt" data-o="1">ब. वस्त्रोद्योग</button><button type="button" class="opt" data-o="2">क. औषध उद्योग</button><button type="button" class="opt" data-o="3">ड. माहिती तंत्रज्ञान</button></div><p class="expl" hidden>💡 नॅसकॉम आयटी व बीपीओ उद्योगाचे प्रतिनिधित्व करते.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न ५. इन्क्रेडिबल इंडिया मोहीम कशासाठी आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. पर्यटन प्रचार</button><button type="button" class="opt" data-o="1">ब. क्रीडा प्रचार</button><button type="button" class="opt" data-o="2">क. कृषी प्रचार</button><button type="button" class="opt" data-o="3">ड. निर्यात प्रचार</button></div><p class="expl" hidden>💡 ही भारताच्या पर्यटनाची जागतिक प्रचार मोहीम आहे.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/arthashastra.html">📝 अर्थशास्त्र नोट्स सराव क्विझ</a>
@@ -83,5 +105,36 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · अर्थशास्त्र नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

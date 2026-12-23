@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>/* गडद/हलका मोड: रंग येण्याआधीच निवड लावा (flash टाळण्यासाठी) */
+(function(){try{var t=localStorage.getItem('mpsc-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <title>कृषी वित्त, विपणन व MSP — NABARD, सहकारी पत, APMC, e-NAM, पीक विमा — अर्थशास्त्र नोट्स प्रकरण १३ | MPSC Career Hub</title>
 <meta name="description" content="MPSC अर्थशास्त्र नोट्स — प्रकरण १३: कृषी वित्त, विपणन व MSP — NABARD, सहकारी पत, APMC, e-NAM, पीक विमा. 🌱 सोप्या भाषेत — हे प्रकरण काय सांगते शेतकऱ्याला बि">
 <link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/notes/arthashastra/chapter-13.html">
@@ -59,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,7 +94,7 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">कृषी वित्त व नाबार्ड</li><li>कृषी वित्त अल्प, मध्यम व दीर्घ मुदतीचे असते.</li><li class="imp">⭐⭐ VVIMP — राष्ट्रीय कृषी व ग्रामीण विकास बँक (नाबार्ड) सन १९८२ मध्ये स्थापन झाली.</li><li>नाबार्ड कृषी व ग्रामीण विकासासाठी पुनर्वित्त (रिफायनान्स) पुरवते.</li><li>नाबार्ड सहकारी बँका व प्रादेशिक ग्रामीण बँकांचे पर्यवेक्षण करते.</li><li>प्रादेशिक ग्रामीण बँका (आरआरबी) सन १९७५ पासून ग्रामीण भागात काम करतात.</li><li>अग्रक्रम क्षेत्र कर्ज (प्रायॉरिटी सेक्टर लेंडिंग) मध्ये शेतीचा समावेश आहे.</li><li>किसान क्रेडिट कार्ड (केसीसी) शेतकऱ्याला सोपे व स्वस्त कर्ज देते.</li><li>व्याज अनुदानामुळे शेतकऱ्यांना कमी दराने पीक कर्ज मिळते.</li><li>सावकारावरील अवलंबित्व कमी करणे हे संस्थात्मक वित्ताचे उद्दिष्ट आहे.</li><li class="subhead">सहकारी पतव्यवस्था</li><li class="imp">⭐ IMP — सहकारी पतव्यवस्था त्रिस्तरीय आहे — प्राथमिक संस्था, जिल्हा बँक, राज्य बँक.</li><li>प्राथमिक कृषी पतसंस्था (पॅक्स) गावपातळीवर शेतकऱ्यांना कर्ज देते.</li><li>जिल्हा मध्यवर्ती सहकारी बँक पॅक्सना निधी पुरवते.</li><li>राज्य सहकारी बँक ही राज्यातील सर्वोच्च सहकारी बँक असते.</li><li>सहकार तत्त्व — एक सदस्य, एक मत.</li><li>दीर्घ मुदतीच्या कर्जासाठी भूविकास बँका काम करतात.</li><li>सहकारी संस्थांच्या समस्या — थकबाकी, राजकीय हस्तक्षेप व कमकुवत व्यवस्थापन.</li><li>पॅक्सचे संगणकीकरण व बहुउद्देशीय सेवा यांवर भर दिला जात आहे.</li><li>स्वयंसहायता गट (एसएचजी) महिलांना लहान कर्ज मिळवून देतात.</li><li class="subhead">कृषी विपणन व APMC</li><li>कृषी उत्पन्न बाजार समिती (एपीएमसी) बाजारपेठांचे नियमन करते.</li><li>एपीएमसी कायद्यामुळे शेतकऱ्याला ठरावीक बाजारातच विक्री करावी लागत असे.</li><li>मध्यस्थांची साखळी लांब असल्याने शेतकऱ्याला कमी व ग्राहकाला जास्त किंमत मिळते.</li><li>इलेक्ट्रॉनिक राष्ट्रीय कृषी बाजार (ई-नाम) ऑनलाइन व्यापाराचे व्यासपीठ आहे.</li><li>ई-नाममुळे शेतकरी दूरच्या बाजारातील भाव पाहून विक्री करू शकतो.</li><li>शीतगृहे व गोदामे नाशवंत मालाचे नुकसान कमी करतात.</li><li>शेतकरी उत्पादक संघटना (एफपीओ) शेतकऱ्यांची सौदाशक्ती वाढवते.</li><li>प्रक्रिया उद्योग मूल्यवर्धन करून शेतकऱ्याचे उत्पन्न वाढवू शकतो.</li><li>कृषी विपणन हा राज्यांचा विषय आहे.</li><li class="subhead">MSP व किंमत धोरण</li><li>किमान आधारभूत किंमत (एमएसपी) सरकार जाहीर करते.</li><li>एमएसपीमुळे शेतकऱ्याला किमान भावाची हमी मिळते.</li><li class="imp">⭐ IMP — कृषी खर्च व किंमत आयोग (सीएसीपी) एमएसपीची शिफारस करतो.</li><li>भारतीय अन्न महामंडळ (एफसीआय) गहू व तांदळाची खरेदी करते.</li><li>खरेदी केलेले धान्य सार्वजनिक वितरण व्यवस्थेसाठी वापरले जाते.</li><li>एमएसपी उत्पादन खर्चावर आधारित ठरवली जाते.</li><li>सर्व पिकांची खरेदी एमएसपीवर होतेच असे नाही; गहू-तांदळात खरेदी जास्त होते.</li><li>किंमत स्थिरीकरण निधी भावातील चढउतार कमी करण्यास मदत करतो.</li><li class="imp">⭐⭐ VVIMP — बफर साठा अन्नसुरक्षेसाठी राखला जातो.</li><li class="subhead">कृषी पत — संस्था, उद्दिष्टे व योजना तपशील</li><li>नाबार्डची स्थापना शिवरामन समितीच्या (क्रॅफिकार्ड) शिफारशीनुसार झाली व मुख्यालय मुंबईत आहे.</li><li>ग्रामीण पायाभूत सुविधा विकास निधी (आरआयडीएफ) सन १९९५-९६ मध्ये नाबार्डकडे सुरू झाला.</li><li>स्वयंसहायता गट-बँक जोडणी कार्यक्रम सन १९९२ मध्ये प्रायोगिक तत्त्वावर सुरू झाला.</li><li>प्रादेशिक ग्रामीण बँकांच्या भांडवलात केंद्राचा ५० टक्के, राज्याचा १५ टक्के व पुरस्कर्ती बँकेचा ३५ टक्के वाटा असतो.</li><li>पहिल्या पाच प्रादेशिक ग्रामीण बँका २ ऑक्टोबर १९७५ रोजी सुरू झाल्या; नरसिंहम कार्यगटाच्या शिफारशीनुसार त्या स्थापन झाल्या.</li><li class="imp">⭐ IMP — देशांतर्गत बँकांसाठी अग्रक्रम क्षेत्र कर्जाचे उद्दिष्ट ४० टक्के असून त्यात शेतीसाठी १८ टक्के उपउद्दिष्ट आहे.</li><li>किसान क्रेडिट कार्ड योजना सन १९९८ मध्ये सुरू झाली.</li><li>व्याज अनुदान योजनेतील कर्जमर्यादा २०२५-२६ च्या अर्थसंकल्पात ३ लाखांवरून ५ लाख रुपये करण्यात आली; सवलतीचा दर ७ टक्के असून वेळेवर परतफेड केल्यास ३ टक्के अतिरिक्त सवलतीने प्रभावी दर ४ टक्के होतो.</li><li>सहकाराला घटनात्मक दर्जा ९७ व्या घटनादुरुस्तीने (सन २०११) दिला; कलम ४३-ब सहकारी संस्थांशी संबंधित आहे.</li><li>कृषी पायाभूत सुविधा निधी सन २०२० मध्ये १ लाख कोटी रुपयांच्या तरतुदीसह जाहीर झाला.</li><li class="subhead">MSP, विपणन व विम्याचे सूक्ष्म तपशील</li><li>कृषी खर्च व किंमत आयोगाची स्थापना सन १९६५ मध्ये कृषी किंमत आयोग म्हणून झाली; सन १९८५ मध्ये नाव बदलले.</li><li class="imp">⭐⭐ VVIMP — एमएसपी एकूण २२ पिकांसाठी जाहीर होते — १४ खरीप, ६ रब्बी व २ व्यापारी पिके.</li><li class="imp">⭐ IMP — ऊसासाठी एमएसपी नसून रास्त व लाभदायक किंमत (एफआरपी) जाहीर केली जाते.</li><li>सन २०१८-१९ पासून एमएसपी उत्पादन खर्चाच्या (ए२+एफएल) दीडपट किमान ठेवण्याचे धोरण आहे.</li><li>स्वामीनाथन आयोगाने सर्वसमावेशक खर्चाच्या (सी२) दीडपट एमएसपीची शिफारस केली होती.</li><li>भारतीय अन्न महामंडळाची स्थापना सन १९६५ मध्ये झाली व मुख्यालय नवी दिल्लीत आहे.</li><li class="imp">⭐ IMP — ई-नाम योजना १४ एप्रिल २०१६ रोजी सुरू झाली व तिची अंमलबजावणी लघु शेतकरी कृषी व्यवसाय संघटनेमार्फत (एसएफएसी) होते.</li><li>गोदाम विकास व नियमन प्राधिकरण (डब्ल्यूडीआरए) सन २०१० मध्ये स्थापन झाले; ते वाटाघाटीयोग्य गोदाम पावत्यांचे नियमन करते.</li><li class="imp">⭐ IMP — प्रधानमंत्री पीक विमा योजनेत शेतकऱ्याचा हप्ता खरीपासाठी २ टक्के, रब्बीसाठी १.५ टक्के व बागायती पिकांसाठी ५ टक्के आहे.</li><li>पीएम-आशा योजना (सन २०१८) डाळी व तेलबियांसाठी किंमत आधार व किंमत तूट भरपाई देते.</li><li class="subhead">पीक विमा व जोड्या</li><li>प्रधानमंत्री पीक विमा योजना (पीएमएफबीवाय) सन २०१६ पासून राबवली जाते.</li><li>पीक विमा दुष्काळ, पूर व रोगांमुळे झालेले नुकसान भरून देतो.</li><li>हवामान-आधारित पीक विमा हवामान निर्देशांकावर भरपाई देतो.</li><li>नाबार्ड — सन १९८२, पुनर्वित्त व पर्यवेक्षण.</li><li>पॅक्स — गावपातळी; जिल्हा बँक — जिल्हा पातळी; राज्य बँक — राज्य पातळी.</li><li>एपीएमसी — बाजार नियमन; ई-नाम — ऑनलाइन राष्ट्रीय बाजार.</li><li>सीएसीपी — एमएसपी शिफारस; एफसीआय — अन्नधान्य खरेदी व साठा.</li><li>केसीसी — किसान क्रेडिट कार्ड; एफपीओ — शेतकरी उत्पादक संघटना.</li><li>आरआरबी — प्रादेशिक ग्रामीण बँका, सन १९७५ पासून.</li></ul>
 <div class="traps"><h3>⚠️ गोंधळ व फसवे मुद्दे</h3><ul class="plain"><li>नाबार्ड थेट शेतकऱ्याला कर्ज देत नाही; ती पुनर्वित्त पुरवते.</li><li>एमएसपी जाहीर करणे व प्रत्यक्ष खरेदी करणे या वेगळ्या गोष्टी आहेत.</li><li>सीएसीपी शिफारस करते, अंतिम एमएसपी सरकार ठरवते.</li><li>एपीएमसी व ई-नाम एकच नाहीत; ई-नाम ऑनलाइन व्यासपीठ आहे.</li><li>पॅक्स ही बँक नसून प्राथमिक पतसंस्था आहे.</li><li>पीक विमा उत्पन्नाची हमी नाही, नुकसानभरपाईची व्यवस्था आहे.</li><li>किसान क्रेडिट कार्ड म्हणजे अनुदान नव्हे, कर्जसुविधा आहे.</li><li>सहकारी बँकांवर रिझर्व्ह बँक व नाबार्ड दोघांचे नियमन असते.</li><li>एफसीआय सर्व पिके खरेदी करत नाही; मुख्यतः गहू व तांदूळ.</li><li>कर्जमाफी हा कायमस्वरूपी उपाय नाही, असे तज्ज्ञ मानतात.</li><li>ऊसाला एमएसपी नसते, एफआरपी असते — हा नेहमीचा सापळा आहे.</li><li>प्रादेशिक ग्रामीण बँकांचे पर्यवेक्षण नाबार्ड करते, पण परवाना रिझर्व्ह बँक देते.</li><li>पीक विम्यात शेतकऱ्याचा हप्ता कमी असला तरी उरलेला हप्ता केंद्र व राज्य सरकारे भरतात.</li><li>ई-नाम हे एपीएमसी बाजारांचे पर्याय नसून त्यांना ऑनलाइन जोडणारे व्यासपीठ आहे.</li></ul></div>
 <div class="oneline"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>नाबार्ड सन १९८२ मध्ये स्थापन झाली.</li><li>नाबार्ड पुनर्वित्त पुरवते.</li><li>प्रादेशिक ग्रामीण बँका सन १९७५ पासून आहेत.</li><li>किसान क्रेडिट कार्ड सोपे पीक कर्ज देते.</li><li>पॅक्स गावपातळीवर कर्ज देते.</li><li>सहकारी पतव्यवस्था त्रिस्तरीय आहे.</li><li>एक सदस्य, एक मत हे सहकार तत्त्व आहे.</li><li>एपीएमसी बाजारपेठांचे नियमन करते.</li><li>ई-नाम ऑनलाइन कृषी बाजार आहे.</li><li>एफपीओ शेतकऱ्यांची सौदाशक्ती वाढवते.</li><li>एमएसपी म्हणजे किमान आधारभूत किंमत.</li><li>सीएसीपी एमएसपीची शिफारस करतो.</li><li>एफसीआय गहू-तांदळाची खरेदी करते.</li><li>बफर साठा अन्नसुरक्षेसाठी असतो.</li><li>प्रधानमंत्री पीक विमा योजना सन २०१६ पासून आहे.</li><li>पीक विमा नैसर्गिक नुकसान भरून देतो.</li><li>हवामान विमा निर्देशांकावर भरपाई देतो.</li><li>अग्रक्रम कर्जात शेतीचा समावेश आहे.</li><li>शीतगृहे नाशवंत माल वाचवतात.</li><li>कृषी विपणन राज्यांचा विषय आहे.</li><li>नाबार्ड शिवरामन समितीच्या शिफारशीनुसार स्थापन झाली.</li><li>पहिल्या प्रादेशिक ग्रामीण बँका २ ऑक्टोबर १९७५ रोजी सुरू झाल्या.</li><li>अग्रक्रम क्षेत्रात शेतीचे उपउद्दिष्ट १८ टक्के आहे.</li><li>किसान क्रेडिट कार्ड सन १९९८ मध्ये सुरू झाले.</li><li>एमएसपी २२ पिकांसाठी जाहीर होते.</li><li>ऊसासाठी एफआरपी जाहीर केली जाते.</li><li>ई-नाम १४ एप्रिल २०१६ रोजी सुरू झाले.</li><li>पीक विमा हप्ता खरीप २ टक्के व रब्बी १.५ टक्के आहे.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
+<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3><div class="quiz" data-ans="1"><p class="qtext">प्रश्न १. नाबार्ड कोणत्या वर्षी स्थापन झाली?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सन १९९१</button><button type="button" class="opt" data-o="1">ब. सन १९८२</button><button type="button" class="opt" data-o="2">क. सन १९७५</button><button type="button" class="opt" data-o="3">ड. सन २००५</button></div><p class="expl" hidden>💡 नाबार्डची स्थापना सन १९८२ मध्ये झाली.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न २. पॅक्स कोणत्या पातळीवर काम करते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. राष्ट्रीय पातळीवर</button><button type="button" class="opt" data-o="1">ब. जिल्हा पातळीवर</button><button type="button" class="opt" data-o="2">क. गावपातळीवर</button><button type="button" class="opt" data-o="3">ड. राज्य पातळीवर</button></div><p class="expl" hidden>💡 प्राथमिक कृषी पतसंस्था गावात शेतकऱ्यांना कर्ज देते.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ३. एमएसपीची शिफारस कोण करतो?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. नाबार्ड</button><button type="button" class="opt" data-o="1">ब. रिझर्व्ह बँक</button><button type="button" class="opt" data-o="2">क. एफसीआय</button><button type="button" class="opt" data-o="3">ड. कृषी खर्च व किंमत आयोग</button></div><p class="expl" hidden>💡 सीएसीपी उत्पादन खर्च पाहून एमएसपीची शिफारस करतो.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न ४. ई-नाम म्हणजे काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. इलेक्ट्रॉनिक राष्ट्रीय कृषी बाजार</button><button type="button" class="opt" data-o="1">ब. पीक विमा</button><button type="button" class="opt" data-o="2">क. नवीन कर</button><button type="button" class="opt" data-o="3">ड. सहकारी बँक</button></div><p class="expl" hidden>💡 ई-नाम हे ऑनलाइन कृषी व्यापाराचे व्यासपीठ आहे.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ५. प्रधानमंत्री पीक विमा योजना कोणत्या वर्षापासून आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सन २०१९</button><button type="button" class="opt" data-o="1">ब. सन २०१६</button><button type="button" class="opt" data-o="2">क. सन २०१४</button><button type="button" class="opt" data-o="3">ड. सन २०२१</button></div><p class="expl" hidden>💡 पीएमएफबीवाय सन २०१६ च्या खरीप हंगामापासून सुरू झाली.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/arthashastra.html">📝 अर्थशास्त्र नोट्स सराव क्विझ</a>
@@ -83,5 +105,36 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · अर्थशास्त्र नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

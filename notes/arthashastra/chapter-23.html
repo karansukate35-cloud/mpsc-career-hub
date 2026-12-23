@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>/* गडद/हलका मोड: रंग येण्याआधीच निवड लावा (flash टाळण्यासाठी) */
+(function(){try{var t=localStorage.getItem('mpsc-theme');if(t!=='dark'&&t!=='light')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <title>सामाजिक क्षेत्र — शिक्षण, आरोग्य, अन्नसुरक्षा व सामाजिक सुरक्षा — अर्थशास्त्र नोट्स प्रकरण २३ | MPSC Career Hub</title>
 <meta name="description" content="MPSC अर्थशास्त्र नोट्स — प्रकरण २३: सामाजिक क्षेत्र — शिक्षण, आरोग्य, अन्नसुरक्षा व सामाजिक सुरक्षा. 🌱 सोप्या भाषेत — हे प्रकरण काय सांगते शिक्षण, आरोग्य,">
 <link rel="canonical" href="https://karansukate35-cloud.github.io/mpsc-career-hub/notes/arthashastra/chapter-23.html">
@@ -59,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,7 +94,7 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">शिक्षण</li><li>शिक्षण हा समवर्ती सूचीतील विषय आहे; केंद्र व राज्य दोन्ही कायदे करू शकतात.</li><li class="imp">⭐⭐ VVIMP — शिक्षण हक्क कायदा (Right to Education – RTE) सन २००९ मध्ये आला; ६ ते १४ वयोगटातील मुलांना मोफत व सक्तीचे शिक्षण हा हक्क आहे.</li><li>सन २००२ च्या ८६ व्या घटनादुरुस्तीने शिक्षण हा मूलभूत हक्क बनला.</li><li>समग्र शिक्षा अभियान शालेय शिक्षणासाठीची एकात्मिक योजना आहे.</li><li class="imp">⭐ IMP — राष्ट्रीय शैक्षणिक धोरण (National Education Policy – NEP) सन २०२० मध्ये जाहीर झाले.</li><li>NEP मध्ये ५+३+३+४ अशी शालेय रचना सुचवली आहे.</li><li>मध्यान्ह भोजन योजनेला आता प्रधानमंत्री पोषण शक्ती निर्माण (PM POSHAN) असे नाव आहे.</li><li>एकलव्य मॉडेल निवासी शाळा अनुसूचित जमातीच्या विद्यार्थ्यांसाठी आहेत.</li><li>उच्च शिक्षणासाठी विद्यापीठ अनुदान आयोग (UGC) व तंत्रशिक्षणासाठी अखिल भारतीय तंत्रशिक्षण परिषद (AICTE) काम करतात.</li><li class="subhead">आरोग्य</li><li>आरोग्य हा प्रामुख्याने राज्याचा विषय आहे; केंद्र धोरण व कार्यक्रमांत मदत करते.</li><li>राष्ट्रीय आरोग्य अभियान (National Health Mission) ग्रामीण व शहरी आरोग्य सेवा बळकट करते.</li><li class="imp">⭐ IMP — आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना सन २०१८ मध्ये सुरू झाली; गरीब कुटुंबांना आरोग्य विमा संरक्षण मिळते.</li><li>आयुष्मान आरोग्य मंदिरे (पूर्वीची आरोग्य व कल्याण केंद्रे) प्राथमिक आरोग्य सेवा देतात.</li><li>सार्वत्रिक लसीकरण कार्यक्रमात मुलांना मोफत लसी दिल्या जातात.</li><li>जननी सुरक्षा योजना व प्रधानमंत्री मातृ वंदना योजना माता आरोग्यासाठी आहेत.</li><li>खिशातून होणारा आरोग्य खर्च जास्त असणे ही भारतातील मोठी समस्या आहे.</li><li>राष्ट्रीय आरोग्य धोरण सन २०१७ मध्ये जाहीर झाले.</li><li class="subhead">अन्नसुरक्षा व पोषण</li><li class="imp">⭐⭐ VVIMP — राष्ट्रीय अन्नसुरक्षा कायदा सन २०१३ मध्ये आला; सुमारे दोन-तृतीयांश लोकसंख्येला स्वस्त धान्याचा हक्क मिळाला.</li><li>सार्वजनिक वितरण व्यवस्था (Public Distribution System – PDS) स्वस्त धान्य दुकानांमार्फत धान्य देते.</li><li>अंत्योदय अन्न योजना सर्वांत गरीब कुटुंबांसाठी आहे.</li><li>एक देश एक रेशन कार्ड योजनेने स्थलांतरितांना कुठेही धान्य मिळू शकते.</li><li class="imp">⭐ IMP — एकात्मिक बाल विकास सेवा (ICDS) सन १९७५ मध्ये सुरू झाली; अंगणवाड्यांमार्फत बालक व मातांना पोषण मिळते.</li><li>पोषण अभियान (POSHAN Abhiyaan) सन २०१८ मध्ये सुरू झाले; कुपोषण कमी करणे हा उद्देश आहे.</li><li>कुपोषणाची मोजमापे – वयाच्या तुलनेत कमी उंची, उंचीच्या तुलनेत कमी वजन व वयाच्या तुलनेत कमी वजन.</li><li>अन्न महामंडळ (Food Corporation of India – FCI) धान्य खरेदी व साठवण करते; किमान आधारभूत किंमत (MSP) शेतकऱ्यांना दिली जाते.</li><li class="subhead">सामाजिक सुरक्षा</li><li>सामाजिक सुरक्षा म्हणजे वृद्धत्व, आजार, बेरोजगारी अशा धोक्यांपासून संरक्षण.</li><li>प्रधानमंत्री सुरक्षा विमा योजना व जीवन ज्योती विमा योजना सन २०१५ मध्ये सुरू झाल्या.</li><li class="imp">⭐ IMP — अटल पेन्शन योजना सन २०१५ मध्ये सुरू झाली; असंघटित क्षेत्रातील कामगारांसाठी आहे.</li><li>राष्ट्रीय सामाजिक सहाय्य कार्यक्रमांतर्गत वृद्ध, विधवा व दिव्यांग यांना निवृत्तिवेतन मिळते.</li><li>प्रधानमंत्री श्रम योगी मानधन योजना असंघटित कामगारांसाठी निवृत्तिवेतन योजना आहे.</li><li>मातृत्व लाभ कायदा काम करणाऱ्या महिलांना प्रसूती रजा देतो.</li><li>सामाजिक सुरक्षा संहिता सन २०२० मध्ये संमत झाली.</li><li class="subhead">सामाजिक क्षेत्र खर्च व निर्देशांक</li><li>सामाजिक सेवा खर्चात शिक्षण, आरोग्य, पाणी, स्वच्छता व गृहनिर्माण येतात.</li><li>मानव विकास निर्देशांकात आयुर्मान, शिक्षण व उत्पन्न हे तीन घटक असतात.</li><li class="imp">⭐ IMP — शाश्वत विकास उद्दिष्टे (Sustainable Development Goals – SDG) एकूण १७ आहेत; सन २०१५ मध्ये स्वीकारली गेली.</li><li>SDG १ दारिद्र्य, SDG २ भूक, SDG ३ आरोग्य व SDG ४ शिक्षण याबाबत आहेत.</li><li>स्वच्छ भारत अभियान सन २०१४ मध्ये सुरू झाले; शौचालय बांधणी व स्वच्छतेवर भर होता.</li><li>जल जीवन मिशन सन २०१९ मध्ये सुरू झाले; प्रत्येक ग्रामीण घराला नळाने पाणी हे उद्दिष्ट आहे.</li><li class="subhead">शिक्षण व आरोग्य – योजना तपशील</li><li>राष्ट्रीय शैक्षणिक धोरण २०२० मध्ये वय ३ ते ६ वर्षांसाठी अंगणवाडी व पूर्वप्राथमिक शिक्षणाला औपचारिक रचनेत स्थान दिले गेले.</li><li>PARAKH हे राष्ट्रीय मूल्यांकन केंद्र विद्यार्थी मूल्यांकनासाठी समान निकष ठरवण्यासाठी स्थापन करण्यात आले.</li><li>शैक्षणिक बँक ऑफ क्रेडिट्समध्ये विद्यार्थ्यांचे अभ्यास श्रेय साठवून दुसऱ्या संस्थेत वापरता येते.</li><li>पीएम श्री शाळा योजना सन २०२२ मध्ये सुरू झाली; निवडक शाळांना आदर्श शाळा म्हणून विकसित करणे हा उद्देश आहे.</li><li>उच्च शिक्षणातील सकल नोंदणी प्रमाण मोजण्यासाठी अखिल भारतीय उच्च शिक्षण सर्वेक्षण (AISHE) वापरले जाते.</li><li>आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजनेत पात्र कुटुंबाला वर्षाला ५ लाख रुपयांपर्यंत रुग्णालय उपचार संरक्षण मिळते.</li><li>आयुष्मान भारत डिजिटल अभियानात आरोग्य खाते क्रमांक (ABHA) द्वारे आरोग्य नोंदी जोडल्या जातात.</li><li>राष्ट्रीय आरोग्य धोरण २०१७ मध्ये सार्वजनिक आरोग्य खर्च GDP च्या २.५ टक्क्यांपर्यंत नेण्याचे उद्दिष्ट ठेवले गेले.</li><li>राष्ट्रीय कुटुंब आरोग्य सर्वेक्षण-५ (२०१९-२१) नुसार ५ वर्षांखालील मुलांमध्ये खुजेपणा ३५.५ टक्के व कमी वजन ३२.१ टक्के होते; NFHS-६ (२०२३-२४) नुसार खुजेपणा २९.३ टक्के व कमी वजन ३१.८ टक्के झाले.</li><li>NFHS-५ नुसार १५ ते ४९ वयोगटातील महिलांमध्ये रक्तक्षयाचे प्रमाण ५७ टक्के होते (NFHS-६ मध्ये रक्तक्षय मोजलेला नाही, त्यामुळे हा शेवटचा उपलब्ध आकडा आहे).</li><li class="subhead">अन्नसुरक्षा, पोषण व सामाजिक सुरक्षा तपशील</li><li>राष्ट्रीय अन्नसुरक्षा कायद्यांतर्गत ग्रामीण लोकसंख्येच्या ७५ टक्के व शहरी लोकसंख्येच्या ५० टक्के लोकांना स्वस्त धान्याचा हक्क आहे.</li><li>प्राधान्य कुटुंबातील प्रत्येक व्यक्तीला महिन्याला ५ किलो धान्य मिळते.</li><li>अंत्योदय अन्न योजनेच्या कुटुंबाला महिन्याला ३५ किलो धान्य मिळते.</li><li>किमान आधारभूत किंमत (MSP) ठरवण्यासाठी कृषी खर्च व किंमत आयोग (CACP) शिफारस करतो.</li><li class="imp">⭐⭐ VVIMP — राखीव साठा (Buffer Stock) म्हणजे तुटवडा व किंमत वाढीच्या काळासाठी सरकारकडे ठेवलेला धान्यसाठा.</li><li>प्रधानमंत्री जीवन ज्योती विमा योजनेत २ लाख रुपयांचे जीवन विमा संरक्षण मिळते.</li><li>प्रधानमंत्री सुरक्षा विमा योजनेत अपघाती मृत्यू किंवा पूर्ण अपंगत्वासाठी २ लाख रुपयांचे संरक्षण मिळते.</li><li>अटल पेन्शन योजनेत वयाच्या ६० वर्षांनंतर दरमहा १,००० ते ५,००० रुपये निवृत्तिवेतनाचे पर्याय आहेत.</li><li>प्रधानमंत्री श्रम योगी मानधन योजनेत असंघटित कामगाराला वयाच्या ६० वर्षांनंतर दरमहा ३,००० रुपये निवृत्तिवेतनाची तरतूद आहे.</li><li>मातृत्व लाभ कायद्यानुसार पात्र महिला कर्मचाऱ्याला २६ आठवड्यांची प्रसूती रजा मिळते.</li><li class="subhead">जोड्या व तक्ता-मुद्दे</li><li>जोडी – RTE कायदा : सन २००९; ८६ वी घटनादुरुस्ती : सन २००२.</li><li>जोडी – NEP : सन २०२०; आयुष्मान भारत : सन २०१८.</li><li>जोडी – अन्नसुरक्षा कायदा : सन २०१३; ICDS : सन १९७५.</li><li>जोडी – अटल पेन्शन : सन २०१५; स्वच्छ भारत : सन २०१४.</li><li>जोडी – जल जीवन मिशन : सन २०१९; पोषण अभियान : सन २०१८.</li><li>जोडी – SDG : १७ उद्दिष्टे, सन २०१५; राष्ट्रीय आरोग्य धोरण : सन २०१७.</li><li>जोडी – FCI : धान्य खरेदी; PDS : स्वस्त धान्य वितरण.</li></ul>
 <div class="traps"><h3>⚠️ गोंधळ व फसवे मुद्दे</h3><ul class="plain"><li>शिक्षण समवर्ती सूचीत, आरोग्य प्रामुख्याने राज्य सूचीत आहे.</li><li>RTE कायदा सन २००९ चा, अंमल सन २०१० पासून झाला.</li><li>आयुष्मान भारत आरोग्य विमा योजना आहे, थेट रोख अनुदान नाही.</li><li>अन्नसुरक्षा कायद्याने सुमारे दोन-तृतीयांश लोकसंख्येला हक्क मिळाला.</li><li>ICDS सन १९७५ ची जुनी योजना आहे, नवीन नाही.</li><li>NEP सन २०२० मध्ये आले; ५+३+३+४ रचना त्यात आहे.</li><li>SDG एकूण १७ आहेत, ८ नाहीत; ८ ही जुनी सहस्रक उद्दिष्टे होती.</li><li>मध्यान्ह भोजनाचे नवीन नाव PM POSHAN आहे.</li><li>अटल पेन्शन व सुरक्षा विमा दोन्ही सन २०१५ च्या योजना आहेत.</li><li>आयुष्मान संरक्षण ५ लाख रुपये कुटुंबासाठी वर्षाला आहे, प्रत्येक व्यक्तीसाठी वेगळे नाही.</li><li>प्राधान्य कुटुंबाला धान्य व्यक्तीमागे ५ किलो, तर अंत्योदय कुटुंबाला कुटुंबामागे ३५ किलो मिळते.</li><li>MSP ची शिफारस CACP करतो, अंतिम घोषणा सरकार करते.</li><li>खुजेपणा दीर्घकालीन कुपोषण दाखवतो, तर कृशता तीव्र कुपोषण दाखवते.</li></ul></div>
 <div class="oneline"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>शिक्षण समवर्ती सूचीतील विषय आहे.</li><li>RTE कायदा सन २००९ चा आहे.</li><li>६ ते १४ वयोगटाला मोफत शिक्षणाचा हक्क आहे.</li><li>NEP सन २०२० मध्ये जाहीर झाले.</li><li>NEP मध्ये ५+३+३+४ रचना आहे.</li><li>आयुष्मान भारत सन २०१८ मध्ये सुरू झाले.</li><li>राष्ट्रीय आरोग्य धोरण सन २०१७ चे आहे.</li><li>अन्नसुरक्षा कायदा सन २०१३ चा आहे.</li><li>PDS स्वस्त धान्य वितरण करते.</li><li>ICDS सन १९७५ मध्ये सुरू झाली.</li><li>पोषण अभियान सन २०१८ मध्ये सुरू झाले.</li><li>अटल पेन्शन योजना सन २०१५ ची आहे.</li><li>स्वच्छ भारत अभियान सन २०१४ मध्ये सुरू झाले.</li><li>जल जीवन मिशन सन २०१९ मध्ये सुरू झाले.</li><li>SDG एकूण १७ उद्दिष्टे आहेत.</li><li>HDI मध्ये आयुर्मान, शिक्षण व उत्पन्न असते.</li><li>FCI धान्य खरेदी व साठवण करते.</li><li>एक देश एक रेशन कार्ड स्थलांतरितांसाठी उपयुक्त आहे.</li><li>सामाजिक सुरक्षा संहिता सन २०२० ची आहे.</li><li>मध्यान्ह भोजन म्हणजे PM POSHAN.</li><li>पीएम श्री शाळा योजना सन २०२२ ची आहे.</li><li>आयुष्मान संरक्षण कुटुंबाला वर्षाला ५ लाख रुपये आहे.</li><li>राष्ट्रीय आरोग्य धोरण २०१७ चे खर्च उद्दिष्ट GDP च्या २.५ टक्के आहे.</li><li>खुजेपणा NFHS-५ मध्ये ३५.५ टक्के, NFHS-६ मध्ये २९.३ टक्के.</li><li>अन्नसुरक्षा कायद्यात ग्रामीण व्याप्ती ७५ टक्के आहे.</li><li>प्राधान्य व्यक्तीला महिन्याला ५ किलो धान्य मिळते.</li><li>अंत्योदय कुटुंबाला महिन्याला ३५ किलो धान्य मिळते.</li><li>अटल पेन्शन दरमहा १,००० ते ५,००० रुपये आहे.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
+<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3><div class="quiz" data-ans="3"><p class="qtext">प्रश्न १. शिक्षण हक्क कायदा कोणत्या वर्षीचा आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सन २०२०</button><button type="button" class="opt" data-o="1">ब. सन २००२</button><button type="button" class="opt" data-o="2">क. सन २०१३</button><button type="button" class="opt" data-o="3">ड. सन २००९</button></div><p class="expl" hidden>💡 RTE कायदा सन २००९ मध्ये आला.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न २. राष्ट्रीय शैक्षणिक धोरण कधी जाहीर झाले?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सन २०२०</button><button type="button" class="opt" data-o="1">ब. सन २०१५</button><button type="button" class="opt" data-o="2">क. सन १९८६</button><button type="button" class="opt" data-o="3">ड. सन २०१८</button></div><p class="expl" hidden>💡 NEP सन २०२० मध्ये जाहीर झाले.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ३. आयुष्मान भारत योजना कधी सुरू झाली?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सन २०१५</button><button type="button" class="opt" data-o="1">ब. सन २०१८</button><button type="button" class="opt" data-o="2">क. सन २०२०</button><button type="button" class="opt" data-o="3">ड. सन २०१४</button></div><p class="expl" hidden>💡 प्रधानमंत्री जन आरोग्य योजना सन २०१८ मध्ये सुरू झाली.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ४. ICDS कधी सुरू झाली?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सन २०१८</button><button type="button" class="opt" data-o="1">ब. सन २०१३</button><button type="button" class="opt" data-o="2">क. सन १९७५</button><button type="button" class="opt" data-o="3">ड. सन २००९</button></div><p class="expl" hidden>💡 एकात्मिक बाल विकास सेवा सन १९७५ मध्ये सुरू झाली.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ५. मध्यान्ह भोजन योजनेचे सध्याचे नाव काय आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. समग्र शिक्षा अभियान</button><button type="button" class="opt" data-o="1">ब. एकात्मिक बाल विकास सेवा (ICDS)</button><button type="button" class="opt" data-o="2">क. पोषण अभियान</button><button type="button" class="opt" data-o="3">ड. प्रधानमंत्री पोषण शक्ती निर्माण (PM POSHAN)</button></div><p class="expl" hidden>💡 मध्यान्ह भोजन योजनेला आता प्रधानमंत्री पोषण शक्ती निर्माण (PM POSHAN) असे नाव आहे.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/arthashastra.html">📝 अर्थशास्त्र नोट्स सराव क्विझ</a>
@@ -83,5 +105,36 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · अर्थशास्त्र नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>
