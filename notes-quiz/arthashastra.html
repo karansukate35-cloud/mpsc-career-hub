@@ -28,8 +28,8 @@ button{font:inherit;cursor:pointer}
 .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
 .navbtn{background:#0b2c4a;color:#fff;border:0;border-radius:12px;padding:13px 24px;font-weight:800}
 .navbtn:disabled{opacity:.4}.navbtn.green{background:#177245}
-#burst{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
-#burst span{position:absolute;font-size:34px;animation:fall 1.4s ease-in forwards}
+#burst{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}
+#burst span{position:absolute;font-size:40px;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(300deg);opacity:.2}}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #d7e5ef;display:flex;z-index:40}
 .bottomnav a{flex:1;text-align:center;padding:9px 2px;text-decoration:none;color:#40566b;font-weight:700;font-size:14.5px}
@@ -48,17 +48,19 @@ function chapters(){st=null;var h='<p><a href="index.html">← नोट्स �
 function start(ci){st={ci:ci,i:0,ans:{},streak:0};render()}
 function score(){var s=0;st.ans&&Object.keys(st.ans).forEach(function(k){if(st.ans[k]===D.chapters[st.ci].questions[k][2])s++});return s}
 function render(){var c=D.chapters[st.ci],q=c.questions[st.i],picked=st.ans[st.i];
- var h='<button class="back" onclick="chapters()">← प्रकरण फोल्डर</button><div class="qcard"><div class="meta"><span>📁 '+esc(c.title)+'</span><span>प्रश्न '+dev(st.i+1)+' / '+dev(c.questions.length)+'</span><span>गुण: '+dev(score())+'</span>'+(st.streak>=2?'<span>🔥 सलग '+dev(st.streak)+'</span>':'')+'</div>';
+ var h='<button class="back" onclick="chapters()">← प्रकरण फोल्डर</button><div class="qcard"><div class="meta"><span>📁 '+esc(c.title)+'</span><span>प्रश्न '+dev(st.i+1)+' / '+dev(c.questions.length)+'</span><span>गुण: '+dev(score())+'</span>'+(st.streak>=2?'<span>🔥 '+(st.streak>=5?'🎉🏆 Outstanding!':st.streak===4?'Superb!':st.streak===3?'Excellent!':'Good!')+' सलग '+dev(st.streak)+' बरोबर</span>':'')+'</div>';
  h+='<div class="qtext">'+esc(q[0])+'</div>';
- q[1].forEach(function(o,oi){var cls='opt';if(picked!==undefined){if(oi===q[2])cls+=' right';else if(oi===picked)cls+=' wrong'}
+ q[1].forEach(function(o,oi){var cls='opt';if(picked!==undefined){if(oi===q[2])cls+=' right'+(st.fx==='right'?' pop':'');else if(oi===picked)cls+=' wrong'+(st.fx==='wrong'?' shake':'')}
   h+='<button class="'+cls+'" '+(picked!==undefined?'disabled':'')+' onclick="pick('+oi+')">'+KEYS[oi]+') '+esc(o)+'</button>'});
- if(picked!==undefined){var ok=picked===q[2];h+='<div class="exp">'+(ok?'🎉✅ बरोबर!':'😞❌ चूक — बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]]))+(q[3]?'<br>'+esc(q[3]):'')+'</div>'}
+ if(picked!==undefined){var ok=picked===q[2];h+='<div class="exp" aria-live="polite">'+(ok?'🎉✅ बरोबर!':'😞❌ चूक — बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]]))+'<br>🔒 उत्तर lock झाले — आता बदलता येणार नाही.'+(q[3]?'<br>'+esc(q[3]):'')+'</div>'}
  h+='<div class="navrow"><button class="navbtn" '+(st.i===0?'disabled':'')+' onclick="move(-1)">← मागील प्रश्न</button>';
  h+=st.i<c.questions.length-1?'<button class="navbtn green" onclick="move(1)">पुढील प्रश्न →</button>':'<button class="navbtn green" onclick="result()">निकाल पहा 🏁</button>';
- app.innerHTML=h+'</div></div>';window.scrollTo(0,0)}
-function pick(oi){var q=D.chapters[st.ci].questions[st.i];if(st.ans[st.i]!==undefined)return;st.ans[st.i]=oi;
- if(oi===q[2]){st.streak++;burst(['🎉','✅','😊','⭐','🥳','👏']);if(st.streak>=5)setTimeout(function(){burst(['🎉','🏆','🥳','⭐','👏','🎊','🔥'])},350)}
- else{st.streak=0;burst(['😞','❌','😟','💔'])}render()}
+ app.innerHTML=h+'</div></div>';if(!st.keepScroll)window.scrollTo(0,0);st.keepScroll=false;st.fx=null}
+function pick(oi){var q=D.chapters[st.ci].questions[st.i];if(st.ans[st.i]!==undefined)return;st.ans[st.i]=oi;st.keepScroll=true;
+ if(oi===q[2]){st.streak++;st.fx='right'}else{st.streak=0;st.fx='wrong'}
+ var ok=oi===q[2],sk=st.streak;render();
+ if(ok){burst(['🎉','✅','😊','⭐','🥳','👏']);if(sk>=5)setTimeout(function(){burst(['🎉','🏆','🥳','⭐','👏','🎊','🔥'])},350)}
+ else{burst(['😞','❌','😟','💔'])}}
 function move(d){st.i+=d;render()}
 function result(){var c=D.chapters[st.ci],s=score(),h='<div class="qcard" style="text-align:center"><h2>🏁 निकाल</h2><p style="font-size:26px;font-weight:800">गुण: '+dev(s)+' / '+dev(c.questions.length)+'</p>';
  var wrong=c.questions.map(function(q,i){return i}).filter(function(i){return st.ans[i]!==q2(i)});function q2(i){return c.questions[i][2]}

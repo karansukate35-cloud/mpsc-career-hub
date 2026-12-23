@@ -1678,7 +1678,7 @@ window.__fxStreak=function(mount,streak){
           }).join('')
         + '</div>'
         + '<div class="explain' + ((st.answered || st.skippedQ) ? ' show' : '') + '" aria-live="polite">'
-        + (st.answered ? ('<span class="verdict ' + (st.picked === q.a ? 'ok">✓ बरोबर!' : 'no">✗ चूक — बरोबर उत्तर: ' + LETTERS[q.a] + ' · ' + q.o[q.a]) + '</span>' + q.e)
+        + (st.answered ? ('<span class="verdict ' + (st.picked === q.a ? 'ok">🎉✅ बरोबर! 🔒' : 'no">😞❌ चूक — बरोबर उत्तर: ' + LETTERS[q.a] + ' · ' + q.o[q.a]) + '</span>' + q.e)
            : (st.skippedQ ? ('<span class="verdict no">⏭ सोडलेला प्रश्न — बरोबर उत्तर: ' + LETTERS[q.a] + ' · ' + q.o[q.a] + '</span>' + q.e) : ''))
         + '</div>'
         + '<div class="quiz-actions"><button type="button" class="qbtn prev" data-act="prev"' + (st.idx === 0 ? ' disabled' : '') + '>← मागील प्रश्न</button>'

@@ -558,3 +558,23 @@
     +'@media (prefers-color-scheme:dark){@media(max-width:760px){.bottomnav{background:#14243a !important;border-top-color:#27405f !important}}}';
   document.head.appendChild(st);
 })();
+
+/* ===== 2026-12-23: Quiz feedback fix (Karan) — lock + green/red + emoji, every quiz =====
+   Design-system .opt{...!important} was overriding .opt.right/.wrong colours,
+   so correct/wrong answers looked unchanged on mobile. These rules win. */
+(function(){
+  var st=document.createElement('style'); st.id='mpsc-quiz-feedback';
+  st.textContent=
+    '.opt.right,.opt.is-right{background:#dcf5e3 !important;border:2.5px solid #177245 !important;color:#0d4d2a !important;font-weight:800 !important;box-shadow:0 0 0 3px rgba(23,114,69,.22) !important}'
+    +'.opt.wrong,.opt.is-wrong{background:#fde3e3 !important;border:2.5px solid #c62828 !important;color:#7a1010 !important;font-weight:800 !important;box-shadow:0 0 0 3px rgba(198,40,40,.18) !important}'
+    +'.opt.right::after,.opt.is-right::after{content:" ✅";font-weight:900}'
+    +'.opt.wrong::after,.opt.is-wrong::after{content:" ❌";font-weight:900}'
+    +'.opt:disabled{opacity:1 !important;cursor:default !important;-webkit-text-fill-color:currentColor}'
+    +'@keyframes qfxShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-9px)}36%{transform:translateX(8px)}54%{transform:translateX(-6px)}72%{transform:translateX(4px)}90%{transform:translateX(-2px)}}'
+    +'@keyframes qfxPop{0%{transform:scale(1)}35%{transform:scale(1.045)}60%{transform:scale(.99)}100%{transform:scale(1)}}'
+    +'.opt.fx-wrong,.opt.shake{animation:qfxShake .5s ease !important}'
+    +'.opt.fx-right,.opt.pop{animation:qfxPop .6s cubic-bezier(.22,1.4,.36,1) !important}'
+    +'#burst{z-index:9999 !important}'
+    +'@media (prefers-color-scheme:dark){.opt.right,.opt.is-right{background:#123d26 !important;color:#b9f0cd !important}.opt.wrong,.opt.is-wrong{background:#471b1b !important;color:#ffc9c9 !important}}';
+  document.head.appendChild(st);
+})();

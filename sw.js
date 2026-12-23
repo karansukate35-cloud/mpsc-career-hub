@@ -1,5 +1,5 @@
 /* MPSC Career Hub — offline service worker (versioned) */
-var VERSION = 'mpsc-v2026-12-22-16-vidnyan-notes';
+var VERSION = 'mpsc-v2026-12-23-17-quiz-feedback-fix';
 var CORE = ['./','index.html','abhyaskram.html','quiz.html','notes/','notes/index.html','notes/bhugol.html','notes/rajyaghatana.html','notes/buddhimatta.html','notes/itihas.html','notes/arthashastra.html','notes/vidnyan.html','notes-quiz/','notes-quiz/index.html','notes-quiz/bhugol.html','notes-quiz/rajyaghatana.html','notes-quiz/buddhimatta.html','notes-quiz/itihas.html','notes-quiz/itihas-data.js','notes-quiz/arthashastra.html','notes-quiz/arthashastra-data.js','notes-quiz/vidnyan.html','notes-quiz/vidnyan-data.js','chalu-ghadamodi.html','jahirati.html','about.html','privacy.html','rajyaseva.html','gat-b.html','gat-c.html','site.js','logo.svg','icon-192.svg','icon-512.svg','manifest.webmanifest'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){
