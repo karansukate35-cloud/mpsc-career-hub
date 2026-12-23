@@ -1919,5 +1919,194 @@ document.querySelectorAll("nav.tabs button").forEach(function(b){
   };
 });
 </script>
-<script src="../site.js"></script></body>
+<script src="../site.js"></script><!-- मांडणी दुरुस्ती २३ डिसें. २०२६ (गट B): एका वेळी एकच विभाग/पायरी.
+     मजकूर DOM मधून काढलेला नाही — फक्त views लपवले/दाखवले आहेत.
+     makeQuiz lock/emoji/streak/मागील प्रश्न व mock प्रश्न+पर्याय random — मूळ logic तसाच. -->
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+img,svg{max-width:100%}
+table{display:block;overflow-x:auto;max-width:100%}
+.lx-hide{display:none!important}
+nav.subjects{display:none!important}
+.lx-other{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 2px;position:relative;z-index:1}
+.lx-other a{border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 16px;color:#fff;font-weight:700;text-decoration:none}
+.lx-backrow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.lx-back{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:800;min-height:44px}
+.lx-start{width:100%;margin:16px 0 4px;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:1.05rem;background:var(--navy2);color:#fff;min-height:52px}
+.lx-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:14px 0}
+.lx-pick{text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;color:var(--ink);font-weight:700;line-height:1.45;min-height:52px}
+.lx-pick:hover{border-color:var(--teal)}
+@media(max-width:560px){.lx-picker{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+"use strict";
+var hero=document.querySelector('header.hero');
+var tabs=document.querySelector('nav.tabs');
+var footerEl=document.querySelector('footer');
+var TABS=['chapters','revision','syllabus','pyq','mock','limits'];
+var view='home';
+hide(document.querySelector('nav.subjects'));
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+function hide(e){if(e)e.classList.add('lx-hide');}
+function show(e){if(e)e.classList.remove('lx-hide');}
+
+/* --- फक्त राज्यघटना: hero मधील तीन-विषय मजकूर लपवला (DOM मध्ये आहे), नवीन शीर्षक --- */
+if(hero){
+  hide(hero.querySelector('.kicker'));
+  hide(hero.querySelector('h1'));
+  var hp=hero.querySelector(':scope > p');hide(hp);
+  var k=el('div','kicker','MPSC गट-क संयुक्त पूर्व परीक्षा · राज्यघटना');
+  var h1=el('h1',null,'🏛️ राज्यघटना नोट्स');
+  var intro=el('p',null,'फक्त राज्यघटना — प्रकरण निवडा, आधी सोप्या भाषेत वाचा, मग शॉर्ट नोट्स, आणि शेवटी “प्रकरण सराव सुरू करा” वरून वेगळ्या पडद्यावर एका वेळी एक प्रश्न सोडवा.');
+  var stats=hero.querySelector('.stats');
+  hero.insertBefore(k,stats);hero.insertBefore(h1,stats);hero.insertBefore(intro,stats);
+  var statLabel=document.querySelector('#statCh');
+  if(statLabel&&statLabel.nextElementSibling)statLabel.nextElementSibling.textContent='प्रकरणे (राज्यघटना)';
+  var other=el('div','lx-other');
+  var a1=el('a',null,'🗺️ भूगोल नोट्स →');a1.href='bhugol.html';
+  var a2=el('a',null,'🧮 बुद्धिमत्ता व अंकगणित नोट्स →');a2.href='buddhimatta.html';
+  other.appendChild(a1);other.appendChild(a2);hero.appendChild(other);
+}
+
+/* --- अभ्यासक्रम: फक्त राज्यघटना ओळ दिसेल, इतर ओळी DOM मध्ये लपवलेल्या --- */
+var syl=document.getElementById('tab-syllabus');
+if(syl){
+  var card=syl.querySelector('.card');
+  var h2=card.querySelector('h2');hide(h2);
+  var nh=el('h2',null,'अभ्यासक्रम तपासणी यादी — राज्यघटना');
+  card.insertBefore(nh,card.firstChild);
+  var ps=card.querySelectorAll(':scope > p');
+  if(ps.length)hide(ps[0]);
+  var rows=card.querySelectorAll('table tr');
+  rows.forEach(function(r,i){if(i===1||i===3)hide(r);}); /* भूगोल व बुद्धिमत्ता ओळी */
+}
+
+/* --- प्रकरणे विभाग: “कसे वापरावे” (तीन-विषय) कार्ड लपवले --- */
+var chSection=document.getElementById('tab-chapters');
+var howCard=null,searchWrap=null,grid=document.getElementById('chgrid'),chView=document.getElementById('chapterView');
+if(chSection){
+  howCard=chSection.querySelector(':scope > .card');hide(howCard);
+  var search=document.getElementById('chSearch');
+  if(search){search.setAttribute('placeholder','🔍 राज्यघटना प्रकरण शोधा — उदा. कलम ३२, राष्ट्रपती, पंचायत…');searchWrap=search.parentNode;}
+}
+var chSearchEl=document.getElementById('chSearch');
+
+/* --- प्रत्येक विभागावर ← मुखपृष्ठ --- */
+function goHome(){
+  view='home';
+  TABS.forEach(function(t){document.getElementById('tab-'+t).classList.add('hidden');});
+  show(hero);show(tabs);show(footerEl);
+  window.scrollTo(0,0);
+}
+TABS.forEach(function(t){
+  var sec=document.getElementById('tab-'+t);
+  var row=el('div','lx-backrow');
+  var b=el('button','lx-back','← मुखपृष्ठ');b.type='button';
+  b.addEventListener('click',goHome);row.appendChild(b);
+  sec.insertBefore(row,sec.firstChild);
+});
+
+/* tabs = मुखपृष्ठ निवडी; विभाग उघडल्यावर hero/tabs/footer लपवले */
+if(tabs){
+  tabs.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      view=b.getAttribute('data-tab');
+      hide(hero);hide(tabs);hide(footerEl);
+      if(view==='chapters'&&chView&&!chView.innerHTML.trim())showChapterList();
+      if(view==='revision')showRevPicker();
+      window.scrollTo(0,0);
+    });
+  });
+}
+
+/* --- प्रकरण वाचन: यादी/शोध/hero/विषय बटणे लपवले; सराव वेगळा पडदा --- */
+function showChapterList(){
+  show(grid);if(searchWrap)show(searchWrap);
+  hide(chView);
+}
+function enhanceChapter(){
+  if(!chView||!chView.innerHTML.trim()){showChapterList();return;}
+  hide(grid);if(searchWrap)hide(searchWrap);show(chView);
+  hide(hero);hide(tabs);hide(footerEl);
+  var card=chView.querySelector(':scope > .card');
+  if(!card||card.getAttribute('data-lx'))return;
+  card.setAttribute('data-lx','1');
+  var quiz=document.getElementById('chQuiz');
+  var qnav=card.querySelector(':scope > .qnav');
+  hide(quiz);
+  var start=el('button','lx-start','✍️ प्रकरण सराव सुरू करा →');start.type='button';
+  if(qnav)card.insertBefore(start,qnav);else card.appendChild(start);
+  var quizBackRow=el('div','lx-backrow');hide(quizBackRow);
+  var qb=el('button','lx-back','← वाचनाकडे परत');qb.type='button';
+  quizBackRow.appendChild(qb);
+  card.insertBefore(quizBackRow,card.firstChild.nextSibling);
+  /* वाचन भाग = card चे थेट children, quiz/start/qnav/back वगळून */
+  var readParts=Array.prototype.slice.call(card.children).filter(function(c){
+    return c!==quiz&&c!==start&&c!==qnav&&c!==quizBackRow&&!c.classList.contains('lx-backrow');
+  });
+  function setMode(isQuiz){
+    readParts.forEach(function(c){c.classList.toggle('lx-hide',isQuiz);});
+    if(quiz)quiz.classList.toggle('lx-hide',!isQuiz);
+    start.classList.toggle('lx-hide',isQuiz);
+    if(qnav)qnav.classList.toggle('lx-hide',isQuiz);
+    quizBackRow.classList.toggle('lx-hide',!isQuiz);
+    window.scrollTo(0,0);
+  }
+  start.addEventListener('click',function(){setMode(true);});
+  qb.addEventListener('click',function(){setMode(false);});
+  /* मूळ ← सर्व प्रकरणे बटण view रिकामे करते; observer यादी परत दाखवेल */
+  window.scrollTo(0,0);
+}
+if(chView)new MutationObserver(enhanceChapter).observe(chView,{childList:true});
+
+/* --- उजळणी: आधी प्रकरण निवड, मग फक्त त्या प्रकरणाची उजळणी --- */
+var revList=document.getElementById('revList');
+var revPicker=null,revBackRow=null,revBlocks=[];
+function buildRevision(){
+  if(!revList||revPicker)return;
+  var heads=revList.querySelectorAll(':scope > h3.rev-h');
+  if(!heads.length)return;
+  heads.forEach(function(h){
+    var ul=h.nextElementSibling;
+    revBlocks.push({h:h,ul:(ul&&ul.tagName==='UL')?ul:null});
+  });
+  revPicker=el('div','lx-picker');
+  revBlocks.forEach(function(bl,i){
+    var b=el('button','lx-pick',bl.h.textContent.replace(/VVIMP 🔥|IMP ⭐/g,'').trim());
+    b.type='button';
+    b.addEventListener('click',function(){showRevision(i);});
+    revPicker.appendChild(b);
+  });
+  revBackRow=el('div','lx-backrow');hide(revBackRow);
+  var rb=el('button','lx-back','← प्रकरण निवड');rb.type='button';
+  rb.addEventListener('click',showRevPicker);revBackRow.appendChild(rb);
+  revList.parentNode.insertBefore(revPicker,revList);
+  revList.parentNode.insertBefore(revBackRow,revList);
+  showRevPicker();
+}
+function showRevPicker(){
+  buildRevision();
+  if(!revPicker)return;
+  show(revPicker);hide(revBackRow);
+  revBlocks.forEach(function(bl){hide(bl.h);hide(bl.ul);});
+}
+function showRevision(i){
+  hide(revPicker);show(revBackRow);
+  revBlocks.forEach(function(bl,j){
+    var on=(j===i);
+    bl.h.classList.toggle('lx-hide',!on);
+    if(bl.ul)bl.ul.classList.toggle('lx-hide',!on);
+  });
+  window.scrollTo(0,0);
+}
+buildRevision();
+
+/* सुरुवात: मुखपृष्ठ (hero + निवडी), विभाग लपवलेले, footer फक्त इथे */
+goHome();
+})();
+</script>
+
+</body>
 </html>
