@@ -1113,15 +1113,20 @@ body.qs-bar-on .wrap,body.in-exam .wrap{padding-bottom:110px!important}
   <script>
 (function(){
   var QUESTIONS=[
-    {q:"महाराष्ट्राची राजधानी कोणती?",o:["पुणे","मुंबई","नागपूर","नाशिक"],a:1},
-    {q:"पाण्याचे रासायनिक सूत्र कोणते?",o:["CO₂","O₂","H₂O","NaCl"],a:2},
-    {q:"भारतीय राज्यघटना कधी लागू झाली?",o:["१५ ऑगस्ट १९४७","२६ नोव्हेंबर १९४९","२६ जानेवारी १९५०","२ ऑक्टोबर १९५०"],a:2},
-    {q:"सह्याद्रीतील सर्वांत उंच शिखर कोणते?",o:["साल्हेर","हरिश्चंद्रगड","कळसूबाई","राजगड"],a:2}
+    {q:"महाराष्ट्राची राजधानी कोणती?",o:["पुणे","मुंबई","नागपूर","नाशिक"],a:1,e:"मुंबई ही महाराष्ट्राची राजधानी आहे; नागपूर ही उपराजधानी आहे."},
+    {q:"पाण्याचे रासायनिक सूत्र कोणते?",o:["CO₂","O₂","H₂O","NaCl"],a:2,e:"पाण्याच्या एका रेणूत हायड्रोजनचे दोन व ऑक्सिजनचा एक अणू असतो."},
+    {q:"भारतीय राज्यघटना कधी लागू झाली?",o:["१५ ऑगस्ट १९४७","२६ नोव्हेंबर १९४९","२६ जानेवारी १९५०","२ ऑक्टोबर १९५०"],a:2,e:"राज्यघटना २६ नोव्हेंबर १९४९ रोजी स्वीकारली गेली व २६ जानेवारी १९५० पासून लागू झाली."},
+    {q:"सह्याद्रीतील सर्वांत उंच शिखर कोणते?",o:["साल्हेर","हरिश्चंद्रगड","कळसूबाई","राजगड"],a:2,e:"कळसूबाई (सुमारे १,६४६ मी) हे महाराष्ट्रातील सर्वांत उंच शिखर आहे."}
   ];
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  QUESTIONS=shuffle(QUESTIONS).map(function(item){var order=shuffle(item.o.map(function(_,i){return i;}));return{q:item.q,e:item.e,o:order.map(function(i){return item.o[i];}),a:order.indexOf(item.a)};});
+  function dev(n){return String(n).replace(/[0-9]/g,function(d){return "०१२३४५६७८९"[+d];});}
   var idx=0,streak=0,answered={},LABELS=["अ","ब","क","ड"];
   function render(){
     var item=QUESTIONS[idx];
-    document.getElementById('hp-qtext').textContent="प्रश्न "+(idx+1)+". "+item.q;
+    document.getElementById('hp-qtext').textContent="प्रश्न "+dev(idx+1)+". "+item.q;
+    document.getElementById('hp-prev').disabled=(idx===0);
+    document.getElementById('hp-next').disabled=(idx===QUESTIONS.length-1);
     var box=document.getElementById('hp-opts');box.innerHTML="";
     item.o.forEach(function(text,i){
       var b=document.createElement('button');
@@ -1144,7 +1149,7 @@ body.qs-bar-on .wrap,body.in-exam .wrap{padding-bottom:110px!important}
     burst.classList.remove('go');void burst.offsetWidth;burst.classList.add('go');
     var s=document.getElementById('hp-streak');
     var praise={2:"👍 Good! सलग २ बरोबर",3:"🌟 Excellent! सलग ३ बरोबर",4:"🔥 Superb! सलग ४ बरोबर"};
-    if(streak>=5){s.textContent="🎉🏆 Outstanding! सलग "+streak+" बरोबर";s.className="hp-streak show";}
+    if(streak>=5){s.textContent="🎉🏆 Outstanding! सलग "+dev(streak)+" बरोबर";s.className="hp-streak show";}
     else if(praise[streak]){s.textContent=praise[streak];s.className="hp-streak show";}
     else{s.className="hp-streak";}
   }
@@ -1157,7 +1162,7 @@ body.qs-bar-on .wrap,body.in-exam .wrap{padding-bottom:110px!important}
       if(j===i&&!ok){b.classList.add('wrong');if(animate)b.classList.add('hp-shake');}
     });
     var v=document.getElementById('hp-verdict');
-    v.textContent=ok?"🎉✅ बरोबर उत्तर!":"😞❌ चूक — बरोबर उत्तर हिरवे दाखवले आहे";
+    v.textContent=(ok?"🎉✅ बरोबर उत्तर! ":"😞❌ चूक — बरोबर उत्तर हिरवे दाखवले आहे. ")+item.e;
     v.style.color=ok?"#16a34a":"#dc2626";
     v.className="hp-verdict show";
     document.getElementById('hp-lock').className="hp-lock show";
@@ -1173,6 +1178,8 @@ body.qs-bar-on .wrap,body.in-exam .wrap{padding-bottom:110px!important}
   <div class="f-brand"><img src="logo.svg" alt="" width="32" height="32">MPSC Career Hub</div>
   <div>राज्यसेवा · गट-ब · गट-क — मराठीत, पूर्ण मोफत</div>
   <nav aria-label="इतर दुवे">
+    <a href="jahirati.html">📢 जाहिराती व परीक्षा तारखा</a>
+    <a href="chalu-ghadamodi.html">📰 चालू घडामोडी</a>
     <a href="about.html">आमच्याबद्दल · संपर्क</a>
     <a href="https://maharashtra-job-yojana.blogspot.com/" target="_blank" rel="noopener">महाराष्ट्र जॉब योजना ब्लॉग</a>
     <a href="https://t.me/maharashtrajobyojana" target="_blank" rel="noopener">Telegram</a>

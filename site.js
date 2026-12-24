@@ -970,11 +970,11 @@
 
   /* ऑफलाइन: वापरकर्त्याने मागितल्यावरच सर्व नोट्स पाने cache मध्ये (आपोआप नाही) */
   var NOTES_PAGES=['notes/bhugol.html','notes/rajyaghatana.html','notes/buddhimatta.html',
-    'notes/itihas.html','notes/arthashastra.html','notes/vidnyan.html',
+    'notes/itihas.html','notes/arthashastra.html','notes/vidnyan.html','notes/marathi.html','notes/english.html',
     'notes-quiz/bhugol.html','notes-quiz/rajyaghatana.html','notes-quiz/buddhimatta.html',
-    'notes-quiz/itihas.html','notes-quiz/arthashastra.html','notes-quiz/vidnyan.html',
+    'notes-quiz/itihas.html','notes-quiz/arthashastra.html','notes-quiz/vidnyan.html','notes-quiz/marathi.html','notes-quiz/english.html',
     'notes-quiz/bhugol-data.js','notes-quiz/rajyaghatana-data.js','notes-quiz/buddhimatta-data.js',
-    'notes-quiz/itihas-data.js','notes-quiz/arthashastra-data.js','notes-quiz/vidnyan-data.js'];
+    'notes-quiz/itihas-data.js','notes-quiz/arthashastra-data.js','notes-quiz/vidnyan-data.js','notes-quiz/marathi-data.js','notes-quiz/english-data.js'];
   function downloadNotes(btn){
     if(!btn || btn.disabled) return;
     btn.disabled=true;
