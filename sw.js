@@ -9,7 +9,7 @@
      "📥 सर्व नोट्स ऑफलाइन साठवा" बटणाने स्वतः साठवू शकतो (site.js).
    - HTML/JS: network-first (नवीन आवृत्ती लगेच), offline असल्यास cache.
    - जुने cache आवृत्ती बदलल्यावर activate वेळी साफ होतात. */
-var VERSION = 'mpsc-v2026-12-24-32-quizbar3';
+var VERSION = 'mpsc-v2026-12-24-33-quizbar4';
 var CORE_CACHE = VERSION + '-core';
 var RUNTIME_CACHE = VERSION + '-runtime';
 var CORE = [
