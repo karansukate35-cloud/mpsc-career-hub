@@ -62,6 +62,24 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -209,6 +227,8 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <li>कायमधारा बंगालमध्ये, रयतवारी मद्रास-मुंबईत, महालवारी उत्तर भारतात — जोड्या उलट करू नका.</li>
 <li>प्लासी १७५७ मध्ये क्लाइव्ह विरुद्ध सिराज-उद-दौला. बक्सर १७६४ मध्ये मनरो विरुद्ध तीन शक्तींची युती.</li>
 </ul></div><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>१६०० चार्टर, १६१३ सुरत फॅक्टरी — कंपनी व्यापारी म्हणून आली.</li><li>प्लासी १७५७ क्लाइव्ह, बक्सर १७६४ मनरो, दिवाणी १७६५ अलाहाबाद तह.</li><li>दुहेरी शासन क्लाइव्ह १७६५–७२; हेस्टिंग्जने रद्द केले.</li><li>हेस्टिंग्ज पहिले गव्हर्नर-जनरल; कॉर्नवॉलिस कायमधारा व संहिता १७९३.</li><li>तैनाती फौज वेलस्ली, हैदराबाद १७९८ पहिले; खालसा धोरण डलहौसी.</li><li>सातारा १८४८, झाशी-नागपूर १८५४; अवध १८५६ कुशासनामुळे खालसा.</li><li>१८५७ उठावानंतर १८५८ मध्ये राजमुकुटाचे राज्य; कॅनिंग पहिला व्हाइसरॉय.</li><li>महसूल: कायमधारा बंगाल, रयतवारी मद्रास-मुंबई, महालवारी उत्तर भारत.</li><li>मेकॉले १८३५ इंग्रजी, वूड १८५४ मॅग्ना कार्टा, हंटर १८८२ प्राथमिक शिक्षण.</li><li>रॅले १९०२ विद्यापीठ, सॅडलर १९१७–१९ कलकत्ता विद्यापीठ आयोग.</li><li>वर्नाक्युलर प्रेस अॅक्ट १८७८ लिटन, रद्द १८८२ रिपन; मेटकाफ मुक्तिदाता.</li><li>रेग्युलेटिंग १७७३ पहिले नियंत्रण; १८१३ मक्तेदारी संपली, १८३३ व्यापार बंद.</li><li>१८६१ नामनिर्देशन, १८९२ अप्रत्यक्ष निवडणूक, १९०९ स्वतंत्र मतदारसंघ.</li><li>१९१९ प्रांतांत द्विदल शासन; १९३५ प्रांत स्वायत्तता व तीन याद्या.</li><li>क्रिप्स १९४२, वेव्हेल १९४५, कॅबिनेट मिशन १९४६, माउंटबॅटन ३ जून १९४७.</li></ul>
+
+<h3>📝 प्रकरण चाचणी — पहिले ५ सराव प्रश्न (पूर्ण संच मुख्य पानावर व नोट्स-सरावमध्ये)</h3><div class="quiz" data-ans="0"><p class="qtext">प्रश्न १. ईस्ट इंडिया कंपनीला चार्टर कोणत्या वर्षी मिळाला?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. १६००</button><button type="button" class="opt" data-o="1">ब. १५९९</button><button type="button" class="opt" data-o="2">क. १६१३</button><button type="button" class="opt" data-o="3">ड. १६५७</button></div><p class="expl" hidden>💡 ३१ डिसेंबर १६०० रोजी राणी एलिझाबेथ पहिली हिने चार्टर दिला.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न २. सुरत येथे पहिली फॅक्टरी कोणत्या वर्षी स्थापन झाली?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. १६०८</button><button type="button" class="opt" data-o="1">ब. १६१३</button><button type="button" class="opt" data-o="2">क. १६३९</button><button type="button" class="opt" data-o="3">ड. १६९०</button></div><p class="expl" hidden>💡 १६१३ मध्ये सुरत येथे पहिली फॅक्टरी स्थापन झाली.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ३. योग्य जोडी निवडा.</p><div class="opts"><button type="button" class="opt" data-o="0">अ. प्लासी — १७६४</button><button type="button" class="opt" data-o="1">ब. बक्सर — १७५७</button><button type="button" class="opt" data-o="2">क. दिवाणी — १७६५</button><button type="button" class="opt" data-o="3">ड. दुहेरी शासन रद्द — १७६५</button></div><p class="expl" hidden>💡 दिवाणी १७६५ मध्ये मिळाली. प्लासी १७५७, बक्सर १७६४, दुहेरी शासन रद्द १७७२.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ४. बक्सरच्या लढाईत इंग्रज सैन्याचे नेतृत्व कोणी केले?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. रॉबर्ट क्लाइव्ह</button><button type="button" class="opt" data-o="1">ब. वॉरन हेस्टिंग्ज</button><button type="button" class="opt" data-o="2">क. लॉर्ड कॉर्नवॉलिस</button><button type="button" class="opt" data-o="3">ड. हेक्टर मनरो</button></div><p class="expl" hidden>💡 मेजर हेक्टर मनरोने १७६४ मध्ये बक्सर जिंकले.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न ५. विधाने पहा: (अ) दुहेरी शासन क्लाइव्हने सुरू केले. (ब) ते १७७२ मध्ये हेस्टिंग्जने रद्द केले.</p><div class="opts"><button type="button" class="opt" data-o="0">अ. दोन्ही बरोबर</button><button type="button" class="opt" data-o="1">ब. फक्त अ बरोबर</button><button type="button" class="opt" data-o="2">क. फक्त ब बरोबर</button><button type="button" class="opt" data-o="3">ड. दोन्ही चूक</button></div><p class="expl" hidden>💡 दुहेरी शासन १७६५–७२ पर्यंत होते.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/rajyaghatana.html">📝 राज्यघटना नोट्स सराव क्विझ</a>
@@ -219,5 +239,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · राज्यघटना नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रश्न व पर्याय क्रम random (प्रत्येक वेळी वेगळा) */
+(function(){
+ function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ var labels=['अ','ब','क','ड'];
+ var quizzes=[].slice.call(document.querySelectorAll('.quiz[data-ans]'));
+ if(!quizzes.length)return;
+ var parent=quizzes[0].parentNode;
+ sh(quizzes).forEach(function(qz){parent.appendChild(qz);});
+ quizzes.forEach(function(qz,qi){
+  var qt=qz.querySelector('.qtext');
+  if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न\s*[०-९0-9]+\./,'प्रश्न '+String(qi+1).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]})+'.');
+  var opts=[].slice.call(qz.querySelectorAll('.opt'));
+  var ans=+qz.getAttribute('data-ans');
+  var order=sh(opts.map(function(_,i){return i;}));
+  var box=qz.querySelector('.opts');
+  order.forEach(function(origIdx,newIdx){
+   var o=opts[origIdx];
+   o.setAttribute('data-o',newIdx);
+   o.textContent=labels[newIdx]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+   if(origIdx===ans)qz.setAttribute('data-ans',newIdx);
+   box.appendChild(o);
+  });
+ });
+})();
+
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>
