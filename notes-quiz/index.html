@@ -137,43 +137,18 @@ body.qs-rev-on{overflow:hidden}
 .c-back{min-height:48px}
 .grid .card{animation:qsIn .2s ease both}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "नोट्स सराव — भूगोल, राज्यघटना, बुद्धिमत्ता, इतिहास, अर्थशास्त्र, विज्ञान | MPSC Career Hub", "url": "https://karansukate35-cloud.github.io/mpsc-career-hub/notes-quiz/", "inLanguage": "mr", "description": "MPSC नोट्सच्या विषयांचा सराव क्विझ मराठीत — भूगोल, राज्यघटना, बुद्धिमत्ता व अंकगणित, इतिहास, अर्थशास्त्र, विज्ञान, प्रकरणानुसार, स्पष्टीकरणासह, पूर्ण मोफत.", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "MPSC Career Hub", "url": "https://karansukate35-cloud.github.io/mpsc-career-hub/"}}</script><style id="quiz-bar-fix2">
-/* Quiz bar fix v2 24 Dec 2026: bar at very bottom, bottomnav hidden during quiz */
-body.qs-bar-on .bottomnav{display:none!important}
-.qs-bar{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:min(920px,calc(100vw - 16px))!important;transition:none!important;animation:none!important;z-index:95!important}
-body.qs-bar-on .wrap{padding-bottom:140px!important}
-body.qs-bar-on .qcard,body.qs-bar-on .quiz-card,.explain,.exp{scroll-margin-bottom:130px!important}
-</style>
-<style id="quiz-bar-fix3">
-/* Quiz bar fix v3 24 Dec 2026: bar MUST NOT move.
-   Causes removed: transform centering, backdrop-filter repaint,
-   ancestor enter-animations (transform breaks position:fixed),
-   JS auto-scroll after answering, button scale transitions. */
-.qs-bar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;
- transform:none!important;animation:none!important;transition:none!important;
- backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
- width:auto!important;max-width:920px!important;margin:0 auto!important;
- background:#ffffff!important;border:0!important;border-top:1.5px solid #eadfc6!important;
- border-radius:0!important;box-shadow:0 -4px 18px rgba(7,21,68,.18)!important;
- padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;z-index:95!important;
- will-change:auto!important}
-.qs-bar .qbtn,.qs-bar .navbtn,.qs-bar button{transform:none!important;transition:none!important;animation:none!important}
-.qs-enter,.qs-enter *,.grid .card,#app.qs-enter .qcard{animation:none!important}
-body.qs-bar-on .bottomnav{display:none!important}
-body.qs-bar-on .wrap{padding-bottom:120px!important}
-html{scroll-behavior:auto!important}
-</style>
-<style id="quiz-bar-fix5">
-/* Fix v4 24 Dec 2026 ROOT CAUSE: bar lived INSIDE quiz card; card/section
-   enter-animations + hover transforms make position:fixed relative to that
-   ancestor, so bar travelled with card on scroll. JS now portals the ONE
-   bar to <body>; CSS below is the only positioning. No sticky/JS offsets. */
-body>.qs-bar,body>.action-bar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;transform:none!important;animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;width:auto!important;max-width:920px!important;margin:0 auto!important;background:#ffffff!important;border:0!important;border-top:1.5px solid #eadfc6!important;border-radius:0!important;box-shadow:0 -4px 18px rgba(7,21,68,.18)!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;z-index:999!important;will-change:auto!important}
-body>.qs-bar button,body>.action-bar button{transform:none!important;transition:none!important;animation:none!important}
-body.qs-bar-on .bottomnav,body.in-exam .bottomnav{display:none!important}
-body.qs-bar-on,body.in-exam{padding-bottom:120px!important}
-body.qs-bar-on .wrap,body.qs-bar-on section,body.qs-bar-on #app,body.qs-bar-on .qcard,body.qs-bar-on .quiz-card{transform:none!important;animation:none!important;filter:none!important}
-html{scroll-behavior:auto!important}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "नोट्स सराव — भूगोल, राज्यघटना, बुद्धिमत्ता, इतिहास, अर्थशास्त्र, विज्ञान | MPSC Career Hub", "url": "https://karansukate35-cloud.github.io/mpsc-career-hub/notes-quiz/", "inLanguage": "mr", "description": "MPSC नोट्सच्या विषयांचा सराव क्विझ मराठीत — भूगोल, राज्यघटना, बुद्धिमत्ता व अंकगणित, इतिहास, अर्थशास्त्र, विज्ञान, प्रकरणानुसार, स्पष्टीकरणासह, पूर्ण मोफत.", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "MPSC Career Hub", "url": "https://karansukate35-cloud.github.io/mpsc-career-hub/"}}</script><style id="quiz-inline-v6">
+/* v6 24 Dec 2026: NO fixed/portal/sticky quiz bar. Prev/next buttons are
+   INLINE in normal flow below the explanation, inside the quiz card.
+   They scroll naturally and cannot move, disappear or overlap. */
+.qs-bar,.action-bar{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;transform:none!important;animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;width:auto!important;max-width:none!important;z-index:auto!important;will-change:auto!important}
+.quiz-actions,.qs-inline-nav{display:flex!important;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.quiz-actions .qbtn,.qs-inline-nav .navbtn{flex:1 1 0;min-height:56px!important;font-size:17px}
+.qs-prog{font-weight:900;white-space:nowrap;text-align:center}
+body.qs-bar-on .bottomnav,body.in-exam .bottomnav{display:grid!important}
+body.qs-bar-on,body.in-exam{padding-bottom:0!important}
+body.qs-bar-on .wrap,body.in-exam .wrap{padding-bottom:110px!important}
+#qs-bar{display:none!important}
 </style>
 </head><body><div class="wrap">
 <nav class="topnav"><a href="../index.html">MPSC Career Hub</a><span class="sp"></span><a class="lnk" href="../notes/">📗 नोट्स</a><a class="lnk" href="index.html">📝 नोट्स सराव</a><a class="lnk" href="../quiz.html">✍️ प्रश्नसराव</a></nav>
@@ -367,51 +342,5 @@ if(location.hash==='#chukkalele')openRev();
 <script src="../site.js" defer></script><script>/* fix3 end: kill auto-scroll + enter animation class */
 window.scrollExp=function(){};window.scrollExplain=function(){};
 try{scrollExp=function(){}}catch(e){} try{scrollExplain=function(){}}catch(e){}
-</script>
-<script id="quiz-bar-fix5-js">
-/* Fix v5 24 Dec 2026 ROOT CAUSE of v4: portal DELETED the bar when body
-   class qs-bar-on was momentarily absent (render transition). The bar was
-   the quiz-actions element itself (main quiz) / persistent #qs-bar
-   (notes-quiz), so deletion left user stuck with no next button.
-   v5 NEVER deletes the kept bar: it portals it to <body> once, hides it
-   when no quiz is active, and self-heals visibility from question UI. */
-(function(){
- var busy=false;
- function questionVisible(){
-  if(document.querySelector('.quiz-result'))return false;
-  var q=document.querySelector('.qtext');
-  return !!q;
- }
- function sync(){
-  if(busy)return;busy=true;
-  try{
-   var bars=[].slice.call(document.querySelectorAll('.qs-bar,.action-bar'));
-   if(!bars.length)return;
-   var fresh=bars.filter(function(b){return b.parentNode!==document.body});
-   var keep=fresh.length?fresh[fresh.length-1]:bars[bars.length-1];
-   bars.forEach(function(b){
-    if(b===keep)return;
-    /* remove only true duplicates: a fresh replacement exists, or extra body copies */
-    if(fresh.length||b.parentNode===document.body){if(b.parentNode)b.parentNode.removeChild(b)}
-   });
-   if(keep.parentNode!==document.body)document.body.appendChild(keep);
-   var active=document.body.classList.contains('qs-bar-on')
-     ||document.body.classList.contains('in-exam')
-     ||questionVisible();
-   if(active){
-    if(!document.body.classList.contains('in-exam'))
-      document.body.classList.add('qs-bar-on');
-    keep.hidden=false;
-    if(keep.style.display==='none')keep.style.display='';
-   }else{
-    keep.style.display='none';
-   }
-  }finally{busy=false}
- }
- new MutationObserver(sync).observe(document.documentElement,
-  {childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
- document.addEventListener('click',function(){setTimeout(sync,0)},true);
- sync();
-})();
 </script>
 </body></html>

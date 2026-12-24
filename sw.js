@@ -9,7 +9,7 @@
      "📥 सर्व नोट्स ऑफलाइन साठवा" बटणाने स्वतः साठवू शकतो (site.js).
    - HTML/JS: network-first (नवीन आवृत्ती लगेच), offline असल्यास cache.
    - जुने cache आवृत्ती बदलल्यावर activate वेळी साफ होतात. */
-var VERSION = 'mpsc-v2026-12-24-33-quizbar5';
+var VERSION = 'mpsc-v2026-12-24-34-quizinline6';
 var CORE_CACHE = VERSION + '-core';
 var RUNTIME_CACHE = VERSION + '-runtime';
 var CORE = [
@@ -72,7 +72,7 @@ self.addEventListener('fetch', function (e) {
     /* HTML: network-first — नवीन आवृत्ती लगेच; offline असल्यास cache,
        तेही नसेल तर मुख्य पेज (app shell) */
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req.url, {cache:'no-store', credentials:'same-origin'}).then(function (res) {
         putRuntime(req, res);
         return res;
       }).catch(function () {
@@ -89,7 +89,7 @@ self.addEventListener('fetch', function (e) {
      पहिल्या वापरावर runtime-cache, म्हणून नंतर offline चालते. */
   if (/\.(js|css|json|webmanifest)(\?|$)/.test(url.pathname + url.search)) {
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req.url, {cache:'no-store', credentials:'same-origin'}).then(function (res) {
         putRuntime(req, res);
         return res;
       }).catch(function () { return matchAny(req); })
