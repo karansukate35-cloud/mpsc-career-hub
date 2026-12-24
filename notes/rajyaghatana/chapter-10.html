@@ -62,6 +62,24 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -144,6 +162,8 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <p>ग्रामसभेत लाभार्थ्यांची निवड, मागील वर्षाचा हिशेब, विकास आराखडा व कामांची प्राधान्ययादी यांवर चर्चा व्हावी, अशी अपेक्षा आहे. निवडणुका वेळेत न झाल्यास संस्थेवर <b>प्रशासक</b> नेमला जातो; पण प्रशासक हा निवडून आलेला प्रतिनिधी नसतो, त्यामुळे लोकशाहीच्या दृष्टीने निवडणुका वेळेत होणे महत्त्वाचे आहे.</p>
 <div class="mean"><b>शब्द सोपे:</b> पदसिद्ध सदस्य = पदामुळे आपोआप सदस्य. फिरते आरक्षण = राखीव जागा दर निवडणुकीला वेगळ्या प्रभागात जाणे. लेखापरीक्षण = हिशेब बरोबर आहे का, याची तपासणी.</div>
 </div><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>बलवंतराय मेहता १९५७ — त्रिस्तरीय; महाराष्ट्र पंचायत राज १ मे १९६२.</li><li>७३ वी दुरुस्ती, भाग ९, अकरावी अनुसूची २९ विषय, अंमल २४ एप्रिल १९९३.</li><li>ग्रामपंचायत–सरपंच · पंचायत समिती–सभापती/BDO · जिल्हा परिषद–अध्यक्ष/CEO.</li><li>कार्यकाळ ५ वर्षे; महिला आरक्षण किमान १/३, महाराष्ट्रात ५०%.</li><li>पेसा कायदा १९९६ — अनुसूचित क्षेत्रातील पंचायती; ग्रामसभा अध्यक्ष सरपंच.</li><li>बलवंतराय मेहता १९५७ त्रिस्तरीय · सिंघवी १९८६ घटनात्मक दर्जा.</li><li>७३ वी दुरुस्ती २४ एप्रिल १९९३ पासून; महाराष्ट्रात महिलांना ५०% आरक्षण.</li><li>पहिली पंचायत नागौर, राजस्थान — २ ऑक्टोबर १९५९; महाराष्ट्रात वसंतराव नाईक समिती १९६०.</li><li>महाराष्ट्रात सरपंच थेट निवडला जातो; जिल्हा परिषद अध्यक्ष व पंचायत समिती सभापती अडीच वर्षे.</li><li>पंचायत सदस्यासाठी किमान वय २१ वर्षे (कलम २४३च).</li><li>२० लाखांपेक्षा कमी लोकसंख्येच्या राज्यात मधली पंचायत बंधनकारक नाही.</li><li>स्थानिक OBC आरक्षणासाठी तिहेरी कसोटी; महाराष्ट्रात बांठिया आयोग.</li></ul>
+
+<h3>📝 प्रकरण चाचणी — पहिले ५ सराव प्रश्न (पूर्ण संच मुख्य पानावर व नोट्स-सरावमध्ये)</h3><div class="quiz" data-ans="1"><p class="qtext">प्रश्न १. पंचायत राजला घटनात्मक दर्जा कोणत्या दुरुस्तीने मिळाला?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ७५ वी</button><button type="button" class="opt" data-o="1">ब. ७३ वी</button><button type="button" class="opt" data-o="2">क. ७४ वी</button><button type="button" class="opt" data-o="3">ड. ७२ वी</button></div><p class="expl" hidden>💡 ७३ व्या दुरुस्तीने (१९९२) भाग ९ घातला.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. राष्ट्रीय पंचायत राज दिन कधी साजरा होतो?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. १ मे</button><button type="button" class="opt" data-o="1">ब. १५ ऑगस्ट</button><button type="button" class="opt" data-o="2">क. २ ऑक्टोबर</button><button type="button" class="opt" data-o="3">ड. २४ एप्रिल</button></div><p class="expl" hidden>💡 ७३ वी दुरुस्ती २४ एप्रिल १९९३ पासून अंमलात आली, म्हणून तो दिवस.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ३. त्रिस्तरीय पंचायत राजची शिफारस कोणत्या समितीने केली?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. जी. व्ही. के. राव</button><button type="button" class="opt" data-o="1">ब. एल. एम. सिंघवी</button><button type="button" class="opt" data-o="2">क. बलवंतराय मेहता</button><button type="button" class="opt" data-o="3">ड. अशोक मेहता</button></div><p class="expl" hidden>💡 बलवंतराय मेहता समितीने (१९५७) त्रिस्तरीय रचना सुचवली.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ४. जिल्हा परिषदेचा प्रशासकीय प्रमुख कोण?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. गटविकास अधिकारी</button><button type="button" class="opt" data-o="1">ब. मुख्य कार्यकारी अधिकारी (CEO)</button><button type="button" class="opt" data-o="2">क. जिल्हाधिकारी</button><button type="button" class="opt" data-o="3">ड. तहसीलदार</button></div><p class="expl" hidden>💡 जिल्हा परिषदेचे CEO हे प्रशासकीय प्रमुख असतात.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ५. ग्रामपंचायतीचा प्रमुख कोण असतो?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ग्रामसेवक</button><button type="button" class="opt" data-o="1">ब. सभापती</button><button type="button" class="opt" data-o="2">क. अध्यक्ष</button><button type="button" class="opt" data-o="3">ड. सरपंच</button></div><p class="expl" hidden>💡 ग्रामपंचायत प्रमुख सरपंच; ग्रामसेवक प्रशासकीय कर्मचारी.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/rajyaghatana.html">📝 राज्यघटना नोट्स सराव क्विझ</a>
@@ -154,5 +174,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · राज्यघटना नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रश्न व पर्याय क्रम random (प्रत्येक वेळी वेगळा) */
+(function(){
+ function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ var labels=['अ','ब','क','ड'];
+ var quizzes=[].slice.call(document.querySelectorAll('.quiz[data-ans]'));
+ if(!quizzes.length)return;
+ var parent=quizzes[0].parentNode;
+ sh(quizzes).forEach(function(qz){parent.appendChild(qz);});
+ quizzes.forEach(function(qz,qi){
+  var qt=qz.querySelector('.qtext');
+  if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न\s*[०-९0-9]+\./,'प्रश्न '+String(qi+1).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]})+'.');
+  var opts=[].slice.call(qz.querySelectorAll('.opt'));
+  var ans=+qz.getAttribute('data-ans');
+  var order=sh(opts.map(function(_,i){return i;}));
+  var box=qz.querySelector('.opts');
+  order.forEach(function(origIdx,newIdx){
+   var o=opts[origIdx];
+   o.setAttribute('data-o',newIdx);
+   o.textContent=labels[newIdx]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+   if(origIdx===ans)qz.setAttribute('data-ans',newIdx);
+   box.appendChild(o);
+  });
+ });
+})();
+
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

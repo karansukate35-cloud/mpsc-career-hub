@@ -62,6 +62,24 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,15 +90,80 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h1>राज्यशास्त्र संज्ञा कोश</h1><p>३० महत्त्वाच्या संज्ञा सोप्या भाषेत</p></header>
 <article class="chapter">
 <div class="simple"><h3>🌱 अगदी सोप्या भाषेत — आधी हे वाचा</h3><p>संज्ञा म्हणजे विशेष शब्दाचा अर्थ. उदाहरण: 'संघराज्य' म्हणजे केंद्र व राज्यांत सत्ता वाटलेली व्यवस्था.</p><p class="words"><b>कठीण शब्द:</b> संज्ञा = विशेष शब्द · व्याख्या = अर्थ स्पष्ट करणे</p></div><div class="easy"><h3>🌱 अगदी सोप्या भाषेत समजून घ्या</h3><p>संज्ञा समजली की विधान-प्रकारचे प्रश्न सोपे होतात. प्रत्येक संज्ञेचा अर्थ एका ओळीत दिला आहे.</p><p class="trick"><b>🧠 लक्षात ठेवण्याची युक्ती:</b> संज्ञा उदाहरणासह लक्षात ठेवा.</p></div><h3>📌 आता परीक्षेसाठीचे मुद्दे</h3><h3>संज्ञा व अर्थ</h3><ul><li><b>सार्वभौम</b> — देश स्वतःचे निर्णय स्वतः घेतो.</li><li><b>धर्मनिरपेक्ष</b> — सरकारचा स्वतःचा धर्म नाही.</li><li><b>लोकशाही</b> — लोक मतदानाने सरकार निवडतात.</li><li><b>प्रजासत्ताक</b> — प्रमुख निवडून येतो, वंशाने नाही.</li><li><b>संघराज्य</b> — केंद्र व राज्यांत सत्ता विभागणी.</li><li><b>संसदीय पद्धत</b> — मंत्रिमंडळ विधिमंडळाला जबाबदार.</li><li><b>न्यायिक पुनर्विलोकन</b> — न्यायालय कायदा घटनाविरुद्ध ठरवू शकते.</li><li><b>मूलभूत हक्क</b> — न्यायालयात मागता येणारे हक्क.</li><li><b>मार्गदर्शक तत्त्वे</b> — सरकारसाठी दिशा, न्यायालयात मागता येत नाहीत.</li><li><b>अध्यादेश</b> — विधिमंडळ अधिवेशन नसताना काढलेला तात्पुरता कायदा.</li><li><b>महाभियोग</b> — राष्ट्रपतींना पदावरून हटवण्याची प्रक्रिया.</li><li><b>अविश्वास ठराव</b> — मंत्रिमंडळावर विश्वास नसल्याचा ठराव.</li><li><b>अर्थविधेयक</b> — कर व खर्चाशी संबंधित विधेयक.</li><li><b>संयुक्त बैठक</b> — दोन्ही सभागृहांची एकत्र बैठक.</li><li><b>पक्षांतर</b> — निवडून आल्यानंतर पक्ष बदलणे.</li><li><b>रिट</b> — न्यायालयाचा विशेष आदेश.</li><li><b>आणीबाणी</b> — विशेष संकटात केंद्राला जास्त अधिकार.</li><li><b>राष्ट्रपती राजवट</b> — राज्यात केंद्राचे थेट शासन.</li><li><b>घटनादुरुस्ती</b> — घटनेत बदल करण्याची प्रक्रिया.</li><li><b>आरक्षण</b> — दुर्बल घटकांसाठी जागा राखीव ठेवणे.</li><li><b>प्रौढ मताधिकार</b> — १८ वर्षांवरील सर्वांना मतदान हक्क.</li><li><b>आचारसंहिता</b> — निवडणूक काळातील वर्तन नियम.</li><li><b>मतदारसंघ</b> — प्रतिनिधी निवडण्याचा भौगोलिक भाग.</li><li><b>परिसीमन</b> — मतदारसंघांच्या सीमा ठरवणे.</li><li><b>वित्त आयोग</b> — केंद्र-राज्य महसूल वाटप शिफारस.</li><li><b>CAG</b> — सरकारी हिशेब तपासणारा प्रमुख.</li><li><b>लोकपाल</b> — भ्रष्टाचार तक्रारी तपासणारी संस्था.</li><li><b>माहिती अधिकार</b> — सरकारी माहिती मागण्याचा हक्क (RTI).</li><li><b>समान नागरी संहिता</b> — सर्व नागरिकांसाठी समान नागरी कायदा.</li><li><b>कल्याणकारी राज्य</b> — नागरिक कल्याणासाठी काम करणारे राज्य.</li></ul><h3>संज्ञा कोश</h3><table><tr><th>संज्ञा</th><th>अर्थ</th></tr><tr><td>सार्वभौम</td><td>देश स्वतःचे निर्णय स्वतः घेतो</td></tr><tr><td>धर्मनिरपेक्ष</td><td>सरकारचा स्वतःचा धर्म नाही</td></tr><tr><td>लोकशाही</td><td>लोक मतदानाने सरकार निवडतात</td></tr><tr><td>प्रजासत्ताक</td><td>प्रमुख निवडून येतो, वंशाने नाही</td></tr><tr><td>संघराज्य</td><td>केंद्र व राज्यांत सत्ता विभागणी</td></tr><tr><td>संसदीय पद्धत</td><td>मंत्रिमंडळ विधिमंडळाला जबाबदार</td></tr><tr><td>न्यायिक पुनर्विलोकन</td><td>न्यायालय कायदा घटनाविरुद्ध ठरवू शकते</td></tr><tr><td>मूलभूत हक्क</td><td>न्यायालयात मागता येणारे हक्क</td></tr><tr><td>मार्गदर्शक तत्त्वे</td><td>सरकारसाठी दिशा, न्यायालयात मागता येत नाहीत</td></tr><tr><td>अध्यादेश</td><td>विधिमंडळ अधिवेशन नसताना काढलेला तात्पुरता कायदा</td></tr><tr><td>महाभियोग</td><td>राष्ट्रपतींना पदावरून हटवण्याची प्रक्रिया</td></tr><tr><td>अविश्वास ठराव</td><td>मंत्रिमंडळावर विश्वास नसल्याचा ठराव</td></tr><tr><td>अर्थविधेयक</td><td>कर व खर्चाशी संबंधित विधेयक</td></tr><tr><td>संयुक्त बैठक</td><td>दोन्ही सभागृहांची एकत्र बैठक</td></tr><tr><td>पक्षांतर</td><td>निवडून आल्यानंतर पक्ष बदलणे</td></tr><tr><td>रिट</td><td>न्यायालयाचा विशेष आदेश</td></tr><tr><td>आणीबाणी</td><td>विशेष संकटात केंद्राला जास्त अधिकार</td></tr><tr><td>राष्ट्रपती राजवट</td><td>राज्यात केंद्राचे थेट शासन</td></tr><tr><td>घटनादुरुस्ती</td><td>घटनेत बदल करण्याची प्रक्रिया</td></tr><tr><td>आरक्षण</td><td>दुर्बल घटकांसाठी जागा राखीव ठेवणे</td></tr><tr><td>प्रौढ मताधिकार</td><td>१८ वर्षांवरील सर्वांना मतदान हक्क</td></tr><tr><td>आचारसंहिता</td><td>निवडणूक काळातील वर्तन नियम</td></tr><tr><td>मतदारसंघ</td><td>प्रतिनिधी निवडण्याचा भौगोलिक भाग</td></tr><tr><td>परिसीमन</td><td>मतदारसंघांच्या सीमा ठरवणे</td></tr><tr><td>वित्त आयोग</td><td>केंद्र-राज्य महसूल वाटप शिफारस</td></tr><tr><td>CAG</td><td>सरकारी हिशेब तपासणारा प्रमुख</td></tr><tr><td>लोकपाल</td><td>भ्रष्टाचार तक्रारी तपासणारी संस्था</td></tr><tr><td>माहिती अधिकार</td><td>सरकारी माहिती मागण्याचा हक्क (RTI)</td></tr><tr><td>समान नागरी संहिता</td><td>सर्व नागरिकांसाठी समान नागरी कायदा</td></tr><tr><td>कल्याणकारी राज्य</td><td>नागरिक कल्याणासाठी काम करणारे राज्य</td></tr></table><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>अध्यादेश तात्पुरता कायदा असतो.</li><li>महाभियोग राष्ट्रपतींना हटवण्याची प्रक्रिया आहे.</li></ul>
+
+<h3>📝 प्रकरण चाचणी — पहिले ५ सराव प्रश्न (पूर्ण संच मुख्य पानावर व नोट्स-सरावमध्ये)</h3><div class="quiz" data-ans="2"><p class="qtext">प्रश्न १. ‘आरक्षण’ म्हणजे काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. केंद्र-राज्य महसूल वाटप शिफारस</button><button type="button" class="opt" data-o="1">ब. केंद्र व राज्यांत सत्ता विभागणी</button><button type="button" class="opt" data-o="2">क. दुर्बल घटकांसाठी जागा राखीव ठेवणे</button><button type="button" class="opt" data-o="3">ड. लोक मतदानाने सरकार निवडतात</button></div><p class="expl" hidden>💡 आरक्षण — दुर्बल घटकांसाठी जागा राखीव ठेवणे.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. ‘कल्याणकारी राज्य’ म्हणजे काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सरकारी माहिती मागण्याचा हक्क (RTI)</button><button type="button" class="opt" data-o="1">ब. न्यायालयाचा विशेष आदेश</button><button type="button" class="opt" data-o="2">क. सरकारचा स्वतःचा धर्म नाही</button><button type="button" class="opt" data-o="3">ड. नागरिक कल्याणासाठी काम करणारे राज्य</button></div><p class="expl" hidden>💡 कल्याणकारी राज्य — नागरिक कल्याणासाठी काम करणारे राज्य.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ३. ‘CAG’ म्हणजे काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कर व खर्चाशी संबंधित विधेयक</button><button type="button" class="opt" data-o="1">ब. सरकारी हिशेब तपासणारा प्रमुख</button><button type="button" class="opt" data-o="2">क. न्यायालयाचा विशेष आदेश</button><button type="button" class="opt" data-o="3">ड. न्यायालय कायदा घटनाविरुद्ध ठरवू शकते</button></div><p class="expl" hidden>💡 CAG — सरकारी हिशेब तपासणारा प्रमुख.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ४. ‘मार्गदर्शक तत्त्वे’ म्हणजे काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सरकारचा स्वतःचा धर्म नाही</button><button type="button" class="opt" data-o="1">ब. सरकारसाठी दिशा, न्यायालयात मागता येत नाहीत</button><button type="button" class="opt" data-o="2">क. न्यायालयात मागता येणारे हक्क</button><button type="button" class="opt" data-o="3">ड. दोन्ही सभागृहांची एकत्र बैठक</button></div><p class="expl" hidden>💡 मार्गदर्शक तत्त्वे — सरकारसाठी दिशा, न्यायालयात मागता येत नाहीत.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ५. ‘परिसीमन’ म्हणजे काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. दुर्बल घटकांसाठी जागा राखीव ठेवणे</button><button type="button" class="opt" data-o="1">ब. देश स्वतःचे निर्णय स्वतः घेतो</button><button type="button" class="opt" data-o="2">क. मतदारसंघांच्या सीमा ठरवणे</button><button type="button" class="opt" data-o="3">ड. सरकारचा स्वतःचा धर्म नाही</button></div><p class="expl" hidden>💡 परिसीमन — मतदारसंघांच्या सीमा ठरवणे.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/rajyaghatana.html">📝 राज्यघटना नोट्स सराव क्विझ</a>
 <a class="notes" href="../rajyaghatana.html">📖 सर्व राज्यघटना प्रकरणे (इंटरॲक्टिव्ह नोट्स)</a>
 <a class="all" href="../">सर्व विषयांच्या नोट्स</a>
 </div>
+<section class="card" style="border-left:5px solid #e8760a;padding:12px 16px;margin:16px 0">
+<h2>⚠️ सापळा व एका ओळीत उजळणी</h2>
+<p>⚠️ <b>सापळा:</b> कलम-क्रमांक व दुरुस्ती-क्रमांक गोंधळू नका — कलम म्हणजे नियम, दुरुस्ती म्हणजे त्या नियमातील बदल. क्रमांक + वर्ष ही जोडी एकत्र पाठ करा.</p>
+<p>📌 <b>एका ओळीत:</b> राज्यशास्त्र संज्ञा कोश — या प्रकरणातील नाव-जोडी, तारीख/कलम व क्रमांक हीच परीक्षेत विचारली जातात; ती जोडी म्हणून पाठ करा.</p>
+<p>⭐ <b>IMP:</b> वरील यादीतील प्रत्येक जोडी (नाव–कलम / नाव–वर्ष / विषय–क्रमांक) स्वतंत्रपणे पाठ करा.</p>
+<p>⭐⭐ <b>VVIMP:</b> या प्रकरणाचा विषय मागील प्रश्नांत वारंवार आला आहे — उजळणीत पहिले हेच प्रकरण तपासा.</p>
+</section>
 <nav class="navrow" aria-label="प्रकरण नेव्हिगेशन"><a class="prev" href="chapter-26.html"><span>← मागील प्रकरण २६</span>स्थानिक स्वराज्य — २९ व १८ विषयांची यादी</a><a class="next" href="chapter-28.html"><span>पुढील प्रकरण २८ →</span>महाराष्ट्र प्रशासन खोल अभ्यास</a></nav>
 <footer>MPSC Career Hub · राज्यघटना नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रश्न व पर्याय क्रम random (प्रत्येक वेळी वेगळा) */
+(function(){
+ function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ var labels=['अ','ब','क','ड'];
+ var quizzes=[].slice.call(document.querySelectorAll('.quiz[data-ans]'));
+ if(!quizzes.length)return;
+ var parent=quizzes[0].parentNode;
+ sh(quizzes).forEach(function(qz){parent.appendChild(qz);});
+ quizzes.forEach(function(qz,qi){
+  var qt=qz.querySelector('.qtext');
+  if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न\s*[०-९0-9]+\./,'प्रश्न '+String(qi+1).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]})+'.');
+  var opts=[].slice.call(qz.querySelectorAll('.opt'));
+  var ans=+qz.getAttribute('data-ans');
+  var order=sh(opts.map(function(_,i){return i;}));
+  var box=qz.querySelector('.opts');
+  order.forEach(function(origIdx,newIdx){
+   var o=opts[origIdx];
+   o.setAttribute('data-o',newIdx);
+   o.textContent=labels[newIdx]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+   if(origIdx===ans)qz.setAttribute('data-ans',newIdx);
+   box.appendChild(o);
+  });
+ });
+})();
+
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

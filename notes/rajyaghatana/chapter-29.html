@@ -62,6 +62,24 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,15 +90,80 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h1>महत्त्वाचे न्यायालयीन खटले खोल अभ्यास</h1><p>केशवानंद भारती · बोम्मई · पुट्टस्वामी</p></header>
 <article class="chapter">
 <div class="simple"><h3>🌱 अगदी सोप्या भाषेत — आधी हे वाचा</h3><p>खटला म्हणजे न्यायालयाचा मोठा निर्णय. उदाहरण: केशवानंद भारती खटल्याने घटनेचा पाया सुरक्षित राहिला.</p><p class="words"><b>कठीण शब्द:</b> खटला = न्यायालयीन वाद · निर्णय = निकाल</p></div><div class="easy"><h3>🌱 अगदी सोप्या भाषेत समजून घ्या</h3><p>खटल्याचे नाव व त्याचा निर्णय ही जोडी विचारली जाते. केशवानंद भारती मूलभूत संरचना, बोम्मई राष्ट्रपती राजवट, इंदिरा साहनी OBC आरक्षण, पुट्टस्वामी खाजगीपणा — या चार जोड्या सर्वात महत्त्वाच्या आहेत.</p><p class="trick"><b>🧠 लक्षात ठेवण्याची युक्ती:</b> खटला-विषय जोडी पाठ करा; वर्षासह लक्षात ठेवा.</p></div><h3>📌 आता परीक्षेसाठीचे मुद्दे</h3><h3>खटले तपशील</h3><ul><li><b>केशवानंद भारती (१९७३)</b> — मूलभूत संरचना सिद्धांत — संसद घटनेची मूलभूत संरचना बदलू शकत नाही.</li><li><b>गोलकनाथ (१९६७)</b> — मूलभूत हक्कांत दुरुस्ती करता येत नाही असा निर्णय (नंतर बदलला).</li><li><b>मिनर्वा मिल्स (१९८०)</b> — मूलभूत संरचना व न्यायिक पुनर्विलोकन महत्त्वाचे.</li><li><b>मेनका गांधी (१९७८)</b> — कलम २१ चा व्यापक अर्थ — प्रक्रिया न्याय्य असावी.</li><li><b>एस. आर. बोम्मई (१९९४)</b> — राष्ट्रपती राजवट (कलम ३५६) न्यायालयीन तपासणीखाली.</li><li><b>इंदिरा साहनी (१९९२)</b> — OBC आरक्षण २७%, एकूण आरक्षण साधारण ५०% मर्यादा.</li><li><b>विशाखा (१९९७)</b> — कामाच्या ठिकाणी महिलांवरील लैंगिक छळ प्रतिबंध मार्गदर्शक तत्त्वे.</li><li><b>नवतेज सिंग जोहर (२०१८)</b> — समलैंगिक संबंध गुन्हा नाही (कलम ३७७ अंशतः रद्द).</li><li><b>जोसेफ शाइन (२०१८)</b> — व्यभिचार गुन्हा नाही (कलम ४९७ रद्द).</li><li><b>पुट्टस्वामी (२०१७)</b> — खाजगीपणाचा हक्क मूलभूत हक्क आहे.</li><li><b>शायरा बानो (२०१७)</b> — तीन तलाक असंवैधानिक.</li><li><b>एम. सी. मेहता खटले</b> — पर्यावरण संरक्षण व प्रदूषण नियंत्रण.</li><li><b>परमानंद कटारा</b> — आपत्कालीन वैद्यकीय उपचार हा कलम २१ चा हक्क.</li><li><b>उन्नीकृष्णन (१९९३)</b> — शिक्षणाचा हक्क कलम २१ मध्ये.</li><li><b>चंपकम दोरायराजन (१९५१)</b> — आरक्षण व मूलभूत हक्क; पहिल्या दुरुस्तीची पार्श्वभूमी.</li><li><b>शंकरी प्रसाद (१९५१)</b> — घटनादुरुस्तीने हक्क बदलता येतात असा सुरुवातीचा निर्णय.</li><li><b>आय. आर. कोएलो (२००७)</b> — नवव्या अनुसूचीतील कायदेही न्यायालयीन तपासणीखाली येऊ शकतात.</li><li><b>निवडणूक रोखे खटला (२०२४)</b> — निवडणूक रोखे योजना असंवैधानिक ठरवली.</li><li><b>कलम ३७० खटला (२०२३)</b> — जम्मू-काश्मीर विशेष दर्जा रद्द करण्याचा निर्णय कायम.</li><li><b>EWS खटला (२०२२)</b> — आर्थिक दुर्बल घटक १०% आरक्षण कायम.</li></ul><h3>खटला-निर्णय</h3><table><tr><th>खटला</th><th>निर्णय / महत्त्व</th></tr><tr><td>केशवानंद भारती (१९७३)</td><td>मूलभूत संरचना सिद्धांत — संसद घटनेची मूलभूत संरचना बदलू शकत नाही</td></tr><tr><td>गोलकनाथ (१९६७)</td><td>मूलभूत हक्कांत दुरुस्ती करता येत नाही असा निर्णय (नंतर बदलला)</td></tr><tr><td>मिनर्वा मिल्स (१९८०)</td><td>मूलभूत संरचना व न्यायिक पुनर्विलोकन महत्त्वाचे</td></tr><tr><td>मेनका गांधी (१९७८)</td><td>कलम २१ चा व्यापक अर्थ — प्रक्रिया न्याय्य असावी</td></tr><tr><td>एस. आर. बोम्मई (१९९४)</td><td>राष्ट्रपती राजवट (कलम ३५६) न्यायालयीन तपासणीखाली</td></tr><tr><td>इंदिरा साहनी (१९९२)</td><td>OBC आरक्षण २७%, एकूण आरक्षण साधारण ५०% मर्यादा</td></tr><tr><td>विशाखा (१९९७)</td><td>कामाच्या ठिकाणी महिलांवरील लैंगिक छळ प्रतिबंध मार्गदर्शक तत्त्वे</td></tr><tr><td>नवतेज सिंग जोहर (२०१८)</td><td>समलैंगिक संबंध गुन्हा नाही (कलम ३७७ अंशतः रद्द)</td></tr><tr><td>जोसेफ शाइन (२०१८)</td><td>व्यभिचार गुन्हा नाही (कलम ४९७ रद्द)</td></tr><tr><td>पुट्टस्वामी (२०१७)</td><td>खाजगीपणाचा हक्क मूलभूत हक्क आहे</td></tr><tr><td>शायरा बानो (२०१७)</td><td>तीन तलाक असंवैधानिक</td></tr><tr><td>एम. सी. मेहता खटले</td><td>पर्यावरण संरक्षण व प्रदूषण नियंत्रण</td></tr><tr><td>परमानंद कटारा</td><td>आपत्कालीन वैद्यकीय उपचार हा कलम २१ चा हक्क</td></tr><tr><td>उन्नीकृष्णन (१९९३)</td><td>शिक्षणाचा हक्क कलम २१ मध्ये</td></tr><tr><td>चंपकम दोरायराजन (१९५१)</td><td>आरक्षण व मूलभूत हक्क; पहिल्या दुरुस्तीची पार्श्वभूमी</td></tr><tr><td>शंकरी प्रसाद (१९५१)</td><td>घटनादुरुस्तीने हक्क बदलता येतात असा सुरुवातीचा निर्णय</td></tr><tr><td>आय. आर. कोएलो (२००७)</td><td>नवव्या अनुसूचीतील कायदेही न्यायालयीन तपासणीखाली येऊ शकतात</td></tr><tr><td>निवडणूक रोखे खटला (२०२४)</td><td>निवडणूक रोखे योजना असंवैधानिक ठरवली</td></tr><tr><td>कलम ३७० खटला (२०२३)</td><td>जम्मू-काश्मीर विशेष दर्जा रद्द करण्याचा निर्णय कायम</td></tr><tr><td>EWS खटला (२०२२)</td><td>आर्थिक दुर्बल घटक १०% आरक्षण कायम</td></tr></table><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>केशवानंद भारती खटल्यातून मूलभूत संरचना सिद्धांत आला.</li><li>बोम्मई खटला कलम ३५६ शी संबंधित आहे.</li><li>पुट्टस्वामी खटल्यात खाजगीपणा मूलभूत हक्क ठरला.</li></ul>
+
+<h3>📝 प्रकरण चाचणी — पहिले ५ सराव प्रश्न (पूर्ण संच मुख्य पानावर व नोट्स-सरावमध्ये)</h3><div class="quiz" data-ans="0"><p class="qtext">प्रश्न १. मेनका गांधी (१९७८) हा खटला कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कलम २१ चा व्यापक अर्थ — प्रक्रिया न्याय्य असावी</button><button type="button" class="opt" data-o="1">ब. मूलभूत संरचना सिद्धांत — संसद घटनेची मूलभूत संरचना बदलू शकत नाही</button><button type="button" class="opt" data-o="2">क. मूलभूत हक्कांत दुरुस्ती करता येत नाही असा निर्णय (नंतर बदलला)</button><button type="button" class="opt" data-o="3">ड. नवव्या अनुसूचीतील कायदेही न्यायालयीन तपासणीखाली येऊ शकतात</button></div><p class="expl" hidden>💡 मेनका गांधी (१९७८) — कलम २१ चा व्यापक अर्थ — प्रक्रिया न्याय्य असावी.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न २. केशवानंद भारती (१९७३) हा खटला कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. आपत्कालीन वैद्यकीय उपचार हा कलम २१ चा हक्क</button><button type="button" class="opt" data-o="1">ब. मूलभूत संरचना सिद्धांत — संसद घटनेची मूलभूत संरचना बदलू शकत नाही</button><button type="button" class="opt" data-o="2">क. आरक्षण व मूलभूत हक्क; पहिल्या दुरुस्तीची पार्श्वभूमी</button><button type="button" class="opt" data-o="3">ड. व्यभिचार गुन्हा नाही (कलम ४९७ रद्द)</button></div><p class="expl" hidden>💡 केशवानंद भारती (१९७३) — मूलभूत संरचना सिद्धांत — संसद घटनेची मूलभूत संरचना बदलू शकत नाही.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ३. आय. आर. कोएलो (२००७) हा खटला कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कलम २१ चा व्यापक अर्थ — प्रक्रिया न्याय्य असावी</button><button type="button" class="opt" data-o="1">ब. नवव्या अनुसूचीतील कायदेही न्यायालयीन तपासणीखाली येऊ शकतात</button><button type="button" class="opt" data-o="2">क. घटनादुरुस्तीने हक्क बदलता येतात असा सुरुवातीचा निर्णय</button><button type="button" class="opt" data-o="3">ड. व्यभिचार गुन्हा नाही (कलम ४९७ रद्द)</button></div><p class="expl" hidden>💡 आय. आर. कोएलो (२००७) — नवव्या अनुसूचीतील कायदेही न्यायालयीन तपासणीखाली येऊ शकतात.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ४. EWS खटला (२०२२) हा खटला कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. नवव्या अनुसूचीतील कायदेही न्यायालयीन तपासणीखाली येऊ शकतात</button><button type="button" class="opt" data-o="1">ब. मूलभूत हक्कांत दुरुस्ती करता येत नाही असा निर्णय (नंतर बदलला)</button><button type="button" class="opt" data-o="2">क. आपत्कालीन वैद्यकीय उपचार हा कलम २१ चा हक्क</button><button type="button" class="opt" data-o="3">ड. आर्थिक दुर्बल घटक १०% आरक्षण कायम</button></div><p class="expl" hidden>💡 EWS खटला (२०२२) — आर्थिक दुर्बल घटक १०% आरक्षण कायम.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ५. जोसेफ शाइन (२०१८) हा खटला कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. समलैंगिक संबंध गुन्हा नाही (कलम ३७७ अंशतः रद्द)</button><button type="button" class="opt" data-o="1">ब. व्यभिचार गुन्हा नाही (कलम ४९७ रद्द)</button><button type="button" class="opt" data-o="2">क. नवव्या अनुसूचीतील कायदेही न्यायालयीन तपासणीखाली येऊ शकतात</button><button type="button" class="opt" data-o="3">ड. आरक्षण व मूलभूत हक्क; पहिल्या दुरुस्तीची पार्श्वभूमी</button></div><p class="expl" hidden>💡 जोसेफ शाइन (२०१८) — व्यभिचार गुन्हा नाही (कलम ४९७ रद्द).</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/rajyaghatana.html">📝 राज्यघटना नोट्स सराव क्विझ</a>
 <a class="notes" href="../rajyaghatana.html">📖 सर्व राज्यघटना प्रकरणे (इंटरॲक्टिव्ह नोट्स)</a>
 <a class="all" href="../">सर्व विषयांच्या नोट्स</a>
 </div>
+<section class="card" style="border-left:5px solid #e8760a;padding:12px 16px;margin:16px 0">
+<h2>⚠️ सापळा व एका ओळीत उजळणी</h2>
+<p>⚠️ <b>सापळा:</b> कलम-क्रमांक व दुरुस्ती-क्रमांक गोंधळू नका — कलम म्हणजे नियम, दुरुस्ती म्हणजे त्या नियमातील बदल. क्रमांक + वर्ष ही जोडी एकत्र पाठ करा.</p>
+<p>📌 <b>एका ओळीत:</b> महत्त्वाचे न्यायालयीन खटले खोल अभ्यास — या प्रकरणातील नाव-जोडी, तारीख/कलम व क्रमांक हीच परीक्षेत विचारली जातात; ती जोडी म्हणून पाठ करा.</p>
+<p>⭐ <b>IMP:</b> वरील यादीतील प्रत्येक जोडी (नाव–कलम / नाव–वर्ष / विषय–क्रमांक) स्वतंत्रपणे पाठ करा.</p>
+<p>⭐⭐ <b>VVIMP:</b> या प्रकरणाचा विषय मागील प्रश्नांत वारंवार आला आहे — उजळणीत पहिले हेच प्रकरण तपासा.</p>
+</section>
 <nav class="navrow" aria-label="प्रकरण नेव्हिगेशन"><a class="prev" href="chapter-28.html"><span>← मागील प्रकरण २८</span>महाराष्ट्र प्रशासन खोल अभ्यास</a><a class="next" href="chapter-30.html"><span>पुढील प्रकरण ३० →</span>निवडणूक व्यवस्था खोल अभ्यास</a></nav>
 <footer>MPSC Career Hub · राज्यघटना नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रश्न व पर्याय क्रम random (प्रत्येक वेळी वेगळा) */
+(function(){
+ function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ var labels=['अ','ब','क','ड'];
+ var quizzes=[].slice.call(document.querySelectorAll('.quiz[data-ans]'));
+ if(!quizzes.length)return;
+ var parent=quizzes[0].parentNode;
+ sh(quizzes).forEach(function(qz){parent.appendChild(qz);});
+ quizzes.forEach(function(qz,qi){
+  var qt=qz.querySelector('.qtext');
+  if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न\s*[०-९0-9]+\./,'प्रश्न '+String(qi+1).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]})+'.');
+  var opts=[].slice.call(qz.querySelectorAll('.opt'));
+  var ans=+qz.getAttribute('data-ans');
+  var order=sh(opts.map(function(_,i){return i;}));
+  var box=qz.querySelector('.opts');
+  order.forEach(function(origIdx,newIdx){
+   var o=opts[origIdx];
+   o.setAttribute('data-o',newIdx);
+   o.textContent=labels[newIdx]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+   if(origIdx===ans)qz.setAttribute('data-ans',newIdx);
+   box.appendChild(o);
+  });
+ });
+})();
+
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

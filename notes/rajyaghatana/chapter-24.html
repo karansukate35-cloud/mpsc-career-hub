@@ -62,6 +62,24 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,15 +90,80 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h1>भाग व अनुसूची — निवडक यादी</h1><p>२२ भाग · १२ अनुसूची</p></header>
 <article class="chapter">
 <div class="simple"><h3>🌱 अगदी सोप्या भाषेत — आधी हे वाचा</h3><p>भाग म्हणजे पुस्तकाचे प्रकरण, अनुसूची म्हणजे शेवटीची यादी. उदाहरण: आठवी अनुसूची म्हणजे भाषांची यादी.</p><p class="words"><b>कठीण शब्द:</b> अनुसूची = शेवटी दिलेली यादी · भाग = प्रकरण</p><p><b>प्रामाणिक नोंद:</b> ही निवडक यादी आहे — १२ अनुसूची व महत्त्वाचे भाग दिले आहेत; सर्व भागांचा तपशील नाही.</p></div><div class="easy"><h3>🌱 अगदी सोप्या भाषेत समजून घ्या</h3><p>भाग म्हणजे घटनेचे प्रकरण, अनुसूची म्हणजे शेवटी दिलेली यादी. सातवी अनुसूची अधिकार विभागणी, आठवी भाषा, दहावी पक्षांतरबंदी, अकरावी पंचायत व बारावी नगरपालिका — या पाच अनुसूची सर्वात जास्त विचारल्या जातात.</p><p class="trick"><b>🧠 लक्षात ठेवण्याची युक्ती:</b> ७ अधिकार, ८ भाषा, १० पक्षांतर, ११ पंचायत, १२ नगरपालिका.</p></div><h3>📌 आता परीक्षेसाठीचे मुद्दे</h3><h3>अनुसूची तपशील</h3><ul><li><b>पहिली अनुसूची</b> — राज्ये व केंद्रशासित प्रदेश व त्यांचे क्षेत्र.</li><li><b>दुसरी अनुसूची</b> — राष्ट्रपती, राज्यपाल, न्यायाधीश इत्यादींचे वेतन-भत्ते.</li><li><b>तिसरी अनुसूची</b> — शपथांचे नमुने.</li><li><b>चौथी अनुसूची</b> — राज्यसभेतील जागा वाटप.</li><li><b>पाचवी अनुसूची</b> — अनुसूचित क्षेत्रे व जमाती प्रशासन.</li><li><b>सहावी अनुसूची</b> — आसाम, मेघालय, त्रिपुरा, मिझोरम आदिवासी क्षेत्रे.</li><li><b>सातवी अनुसूची</b> — संघ, राज्य व समवर्ती सूची.</li><li><b>आठवी अनुसूची</b> — २२ अधिकृत भाषा.</li><li><b>नववी अनुसूची</b> — जमीन सुधारणा कायदे.</li><li><b>दहावी अनुसूची</b> — पक्षांतरबंदी.</li><li><b>अकरावी अनुसूची</b> — पंचायतींचे २९ विषय.</li><li><b>बारावी अनुसूची</b> — नगरपालिकांचे १८ विषय.</li></ul><h3>भाग तपशील</h3><ul><li><b>भाग १</b> — संघ व प्रदेश (१–४).</li><li><b>भाग २</b> — नागरिकत्व (५–११).</li><li><b>भाग ३</b> — मूलभूत हक्क (१२–३५).</li><li><b>भाग ४</b> — मार्गदर्शक तत्त्वे (३६–५१).</li><li><b>भाग ४-अ</b> — मूलभूत कर्तव्ये (५१अ).</li><li><b>भाग ५</b> — संघ (५२–१५१).</li><li><b>भाग ६</b> — राज्ये (१५२–२३७).</li><li><b>भाग ८</b> — केंद्रशासित प्रदेश (२३९–२४२).</li><li><b>भाग ९</b> — पंचायती (२४३–२४३ण).</li><li><b>भाग ९-अ</b> — नगरपालिका (२४३त–२४३यछ).</li><li><b>भाग ९-ब</b> — सहकारी संस्था.</li><li><b>भाग ११</b> — केंद्र-राज्य संबंध (२४५–२६३).</li><li><b>भाग १२</b> — वित्त, मालमत्ता, करार (२६४–३००अ).</li><li><b>भाग १३</b> — व्यापार-वाणिज्य (३०१–३०७).</li><li><b>भाग १४</b> — नागरी सेवा (३०८–३२३).</li><li><b>भाग १४-अ</b> — न्यायाधिकरणे (३२३अ–३२३ब).</li><li><b>भाग १५</b> — निवडणुका (३२४–३२९).</li><li><b>भाग १६</b> — विशेष तरतुदी (३३०–३४२).</li><li><b>भाग १७</b> — अधिकृत भाषा (३४३–३५१).</li><li><b>भाग १८</b> — आणीबाणी (३५२–३६०).</li><li><b>भाग १९</b> — संकीर्ण (३६१–३६७).</li><li><b>भाग २०</b> — घटनादुरुस्ती (३६८).</li><li><b>भाग २१</b> — तात्पुरत्या व विशेष तरतुदी (३६९–३९२).</li><li><b>भाग २२</b> — संक्षिप्त नाव व प्रारंभ (३९३–३९५).</li></ul><h3>अनुसूची</h3><table><tr><th>अनुसूची</th><th>विषय</th></tr><tr><td>पहिली</td><td>राज्ये व केंद्रशासित प्रदेश व त्यांचे क्षेत्र</td></tr><tr><td>दुसरी</td><td>राष्ट्रपती, राज्यपाल, न्यायाधीश इत्यादींचे वेतन-भत्ते</td></tr><tr><td>तिसरी</td><td>शपथांचे नमुने</td></tr><tr><td>चौथी</td><td>राज्यसभेतील जागा वाटप</td></tr><tr><td>पाचवी</td><td>अनुसूचित क्षेत्रे व जमाती प्रशासन</td></tr><tr><td>सहावी</td><td>आसाम, मेघालय, त्रिपुरा, मिझोरम आदिवासी क्षेत्रे</td></tr><tr><td>सातवी</td><td>संघ, राज्य व समवर्ती सूची</td></tr><tr><td>आठवी</td><td>२२ अधिकृत भाषा</td></tr><tr><td>नववी</td><td>जमीन सुधारणा कायदे</td></tr><tr><td>दहावी</td><td>पक्षांतरबंदी</td></tr><tr><td>अकरावी</td><td>पंचायतींचे २९ विषय</td></tr><tr><td>बारावी</td><td>नगरपालिकांचे १८ विषय</td></tr></table><h3>भाग</h3><table><tr><th>भाग</th><th>विषय</th></tr><tr><td>भाग १</td><td>संघ व प्रदेश (१–४)</td></tr><tr><td>भाग २</td><td>नागरिकत्व (५–११)</td></tr><tr><td>भाग ३</td><td>मूलभूत हक्क (१२–३५)</td></tr><tr><td>भाग ४</td><td>मार्गदर्शक तत्त्वे (३६–५१)</td></tr><tr><td>भाग ४-अ</td><td>मूलभूत कर्तव्ये (५१अ)</td></tr><tr><td>भाग ५</td><td>संघ (५२–१५१)</td></tr><tr><td>भाग ६</td><td>राज्ये (१५२–२३७)</td></tr><tr><td>भाग ८</td><td>केंद्रशासित प्रदेश (२३९–२४२)</td></tr><tr><td>भाग ९</td><td>पंचायती (२४३–२४३ण)</td></tr><tr><td>भाग ९-अ</td><td>नगरपालिका (२४३त–२४३यछ)</td></tr><tr><td>भाग ९-ब</td><td>सहकारी संस्था</td></tr><tr><td>भाग ११</td><td>केंद्र-राज्य संबंध (२४५–२६३)</td></tr><tr><td>भाग १२</td><td>वित्त, मालमत्ता, करार (२६४–३००अ)</td></tr><tr><td>भाग १३</td><td>व्यापार-वाणिज्य (३०१–३०७)</td></tr><tr><td>भाग १४</td><td>नागरी सेवा (३०८–३२३)</td></tr><tr><td>भाग १४-अ</td><td>न्यायाधिकरणे (३२३अ–३२३ब)</td></tr><tr><td>भाग १५</td><td>निवडणुका (३२४–३२९)</td></tr><tr><td>भाग १६</td><td>विशेष तरतुदी (३३०–३४२)</td></tr><tr><td>भाग १७</td><td>अधिकृत भाषा (३४३–३५१)</td></tr><tr><td>भाग १८</td><td>आणीबाणी (३५२–३६०)</td></tr><tr><td>भाग १९</td><td>संकीर्ण (३६१–३६७)</td></tr><tr><td>भाग २०</td><td>घटनादुरुस्ती (३६८)</td></tr><tr><td>भाग २१</td><td>तात्पुरत्या व विशेष तरतुदी (३६९–३९२)</td></tr><tr><td>भाग २२</td><td>संक्षिप्त नाव व प्रारंभ (३९३–३९५)</td></tr></table><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>सातवी अनुसूची अधिकार विभागणीशी संबंधित आहे.</li><li>आठव्या अनुसूचीत २२ भाषा आहेत.</li><li>दहावी अनुसूची पक्षांतरबंदीशी संबंधित आहे.</li></ul>
+
+<h3>📝 प्रकरण चाचणी — पहिले ५ सराव प्रश्न (पूर्ण संच मुख्य पानावर व नोट्स-सरावमध्ये)</h3><div class="quiz" data-ans="1"><p class="qtext">प्रश्न १. पहिली अनुसूची कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. संघ, राज्य व समवर्ती सूची</button><button type="button" class="opt" data-o="1">ब. राज्ये व केंद्रशासित प्रदेश व त्यांचे क्षेत्र</button><button type="button" class="opt" data-o="2">क. शपथांचे नमुने</button><button type="button" class="opt" data-o="3">ड. राज्यसभेतील जागा वाटप</button></div><p class="expl" hidden>💡 पहिली — राज्ये व केंद्रशासित प्रदेश व त्यांचे क्षेत्र.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. नववी अनुसूची कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. राष्ट्रपती, राज्यपाल, न्यायाधीश इत्यादींचे वेतन-भत्ते</button><button type="button" class="opt" data-o="1">ब. संघ, राज्य व समवर्ती सूची</button><button type="button" class="opt" data-o="2">क. अनुसूचित क्षेत्रे व जमाती प्रशासन</button><button type="button" class="opt" data-o="3">ड. जमीन सुधारणा कायदे</button></div><p class="expl" hidden>💡 नववी — जमीन सुधारणा कायदे.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ३. पाचवी अनुसूची कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. आसाम, मेघालय, त्रिपुरा, मिझोरम आदिवासी क्षेत्रे</button><button type="button" class="opt" data-o="1">ब. अनुसूचित क्षेत्रे व जमाती प्रशासन</button><button type="button" class="opt" data-o="2">क. संघ, राज्य व समवर्ती सूची</button><button type="button" class="opt" data-o="3">ड. जमीन सुधारणा कायदे</button></div><p class="expl" hidden>💡 पाचवी — अनुसूचित क्षेत्रे व जमाती प्रशासन.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न ४. सातवी अनुसूची कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. संघ, राज्य व समवर्ती सूची</button><button type="button" class="opt" data-o="1">ब. राज्ये व केंद्रशासित प्रदेश व त्यांचे क्षेत्र</button><button type="button" class="opt" data-o="2">क. राज्यसभेतील जागा वाटप</button><button type="button" class="opt" data-o="3">ड. अनुसूचित क्षेत्रे व जमाती प्रशासन</button></div><p class="expl" hidden>💡 सातवी — संघ, राज्य व समवर्ती सूची.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न ५. तिसरी अनुसूची कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. शपथांचे नमुने</button><button type="button" class="opt" data-o="1">ब. अनुसूचित क्षेत्रे व जमाती प्रशासन</button><button type="button" class="opt" data-o="2">क. पक्षांतरबंदी</button><button type="button" class="opt" data-o="3">ड. जमीन सुधारणा कायदे</button></div><p class="expl" hidden>💡 तिसरी — शपथांचे नमुने.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/rajyaghatana.html">📝 राज्यघटना नोट्स सराव क्विझ</a>
 <a class="notes" href="../rajyaghatana.html">📖 सर्व राज्यघटना प्रकरणे (इंटरॲक्टिव्ह नोट्स)</a>
 <a class="all" href="../">सर्व विषयांच्या नोट्स</a>
 </div>
+<section class="card" style="border-left:5px solid #e8760a;padding:12px 16px;margin:16px 0">
+<h2>⚠️ सापळा व एका ओळीत उजळणी</h2>
+<p>⚠️ <b>सापळा:</b> कलम-क्रमांक व दुरुस्ती-क्रमांक गोंधळू नका — कलम म्हणजे नियम, दुरुस्ती म्हणजे त्या नियमातील बदल. क्रमांक + वर्ष ही जोडी एकत्र पाठ करा.</p>
+<p>📌 <b>एका ओळीत:</b> भाग व अनुसूची — या प्रकरणातील नाव-जोडी, तारीख/कलम व क्रमांक हीच परीक्षेत विचारली जातात; ती जोडी म्हणून पाठ करा.</p>
+<p>⭐ <b>IMP:</b> वरील यादीतील प्रत्येक जोडी (नाव–कलम / नाव–वर्ष / विषय–क्रमांक) स्वतंत्रपणे पाठ करा.</p>
+<p>⭐⭐ <b>VVIMP:</b> या प्रकरणाचा विषय मागील प्रश्नांत वारंवार आला आहे — उजळणीत पहिले हेच प्रकरण तपासा.</p>
+</section>
 <nav class="navrow" aria-label="प्रकरण नेव्हिगेशन"><a class="prev" href="chapter-23.html"><span>← मागील प्रकरण २३</span>तुलना तक्ते महासंग्रह</a><a class="next" href="chapter-25.html"><span>पुढील प्रकरण २५ →</span>रिट, हक्क व व्यावहारिक उदाहरणे</a></nav>
 <footer>MPSC Career Hub · राज्यघटना नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रश्न व पर्याय क्रम random (प्रत्येक वेळी वेगळा) */
+(function(){
+ function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ var labels=['अ','ब','क','ड'];
+ var quizzes=[].slice.call(document.querySelectorAll('.quiz[data-ans]'));
+ if(!quizzes.length)return;
+ var parent=quizzes[0].parentNode;
+ sh(quizzes).forEach(function(qz){parent.appendChild(qz);});
+ quizzes.forEach(function(qz,qi){
+  var qt=qz.querySelector('.qtext');
+  if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न\s*[०-९0-9]+\./,'प्रश्न '+String(qi+1).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]})+'.');
+  var opts=[].slice.call(qz.querySelectorAll('.opt'));
+  var ans=+qz.getAttribute('data-ans');
+  var order=sh(opts.map(function(_,i){return i;}));
+  var box=qz.querySelector('.opts');
+  order.forEach(function(origIdx,newIdx){
+   var o=opts[origIdx];
+   o.setAttribute('data-o',newIdx);
+   o.textContent=labels[newIdx]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+   if(origIdx===ans)qz.setAttribute('data-ans',newIdx);
+   box.appendChild(o);
+  });
+ });
+})();
+
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

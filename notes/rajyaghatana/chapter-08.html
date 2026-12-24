@@ -62,6 +62,24 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -197,6 +215,8 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <p>महाराष्ट्र मोठे राज्य असल्यामुळे प्रशासन विभाग, जिल्हा व तालुका पातळीवर विभागले आहे. त्यामुळे सरकारी कामे लोकांच्या जवळ पोहोचतात व तक्रारी लवकर सोडवता येतात.</p>
 <p>हेच चांगल्या प्रशासनाचे लक्षण आहे.</p>
 </div><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>राज्यपाल — कलम १५३, नियुक्ती राष्ट्रपती, कार्यकारी सत्ता कलम १५४.</li><li>क्षमा कलम १६१; वटहुकूम कलम २१३; महाधिवक्ता कलम १६५.</li><li>महाराष्ट्र: विधानसभा २८८ · परिषद ७८ · लोकसभा ४८ · राज्यसभा १९.</li><li>विधानसभा कलम १७०, वय २५; विधानपरिषद कलम १७१, वय ३०.</li><li>विधानसभा अध्यक्ष कलम १७८; विधानपरिषद सभापती कलम १८२.</li><li>विधानपरिषद ६ राज्यांत; महाराष्ट्र २८८ + ७८.</li><li>राज्य मंत्रिमंडळ किमान १२, कमाल विधानसभेच्या १५%.</li><li>कलम २०० — राज्यपालांचे चार पर्याय; अर्थविधेयक परत पाठवता येत नाही.</li><li>विधानपरिषद विधेयक ३ महिने + १ महिना थांबवू शकते; अर्थविधेयक १४ दिवस.</li><li>कलम १६९ — विधानपरिषद निर्माण/रद्द: विधानसभा विशेष बहुमत + संसद साधे बहुमत.</li><li>महाराष्ट्राचे पहिले राज्यपाल श्री प्रकाश; पहिले मुख्यमंत्री यशवंतराव चव्हाण.</li><li>राज्य लोकसेवा आयोग कलम ३१५; अध्यक्षांना हटवण्याचा अधिकार राष्ट्रपतींना.</li></ul>
+
+<h3>📝 प्रकरण चाचणी — पहिले ५ सराव प्रश्न (पूर्ण संच मुख्य पानावर व नोट्स-सरावमध्ये)</h3><div class="quiz" data-ans="2"><p class="qtext">प्रश्न १. राज्यपालांची नियुक्ती कोण करते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. मुख्यमंत्री</button><button type="button" class="opt" data-o="1">ब. पंतप्रधान</button><button type="button" class="opt" data-o="2">क. राष्ट्रपती</button><button type="button" class="opt" data-o="3">ड. विधानसभा</button></div><p class="expl" hidden>💡 कलम १५५ नुसार राष्ट्रपती राज्यपालांची नियुक्ती करतात.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. महाराष्ट्र विधानसभेची सदस्यसंख्या किती?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ४८</button><button type="button" class="opt" data-o="1">ब. १९</button><button type="button" class="opt" data-o="2">क. ७८</button><button type="button" class="opt" data-o="3">ड. २८८</button></div><p class="expl" hidden>💡 विधानसभा २८८, विधानपरिषद ७८, लोकसभा ४८, राज्यसभा १९.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ३. विधानसभेच्या रचनेची तरतूद कोणत्या कलमात आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कलम १७१</button><button type="button" class="opt" data-o="1">ब. कलम १७०</button><button type="button" class="opt" data-o="2">क. कलम १७३</button><button type="button" class="opt" data-o="3">ड. कलम १६८</button></div><p class="expl" hidden>💡 कलम १७० विधानसभा, कलम १७१ विधानपरिषद रचना.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ४. महाधिवक्ता कोणत्या कलमात आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कलम १६१</button><button type="button" class="opt" data-o="1">ब. कलम ७६</button><button type="button" class="opt" data-o="2">क. कलम १६५</button><button type="button" class="opt" data-o="3">ड. कलम १६४</button></div><p class="expl" hidden>💡 कलम १६५ महाधिवक्ता; कलम ७६ महान्यायवादी.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ५. राज्याची कार्यकारी सत्ता कोणत्या कलमानुसार राज्यपालांकडे असते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कलम १५५</button><button type="button" class="opt" data-o="1">ब. कलम १५३</button><button type="button" class="opt" data-o="2">क. कलम १६३</button><button type="button" class="opt" data-o="3">ड. कलम १५४</button></div><p class="expl" hidden>💡 कलम १५४ — राज्याची कार्यकारी सत्ता राज्यपालांकडे.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/rajyaghatana.html">📝 राज्यघटना नोट्स सराव क्विझ</a>
@@ -207,5 +227,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · राज्यघटना नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रश्न व पर्याय क्रम random (प्रत्येक वेळी वेगळा) */
+(function(){
+ function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ var labels=['अ','ब','क','ड'];
+ var quizzes=[].slice.call(document.querySelectorAll('.quiz[data-ans]'));
+ if(!quizzes.length)return;
+ var parent=quizzes[0].parentNode;
+ sh(quizzes).forEach(function(qz){parent.appendChild(qz);});
+ quizzes.forEach(function(qz,qi){
+  var qt=qz.querySelector('.qtext');
+  if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न\s*[०-९0-9]+\./,'प्रश्न '+String(qi+1).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]})+'.');
+  var opts=[].slice.call(qz.querySelectorAll('.opt'));
+  var ans=+qz.getAttribute('data-ans');
+  var order=sh(opts.map(function(_,i){return i;}));
+  var box=qz.querySelector('.opts');
+  order.forEach(function(origIdx,newIdx){
+   var o=opts[origIdx];
+   o.setAttribute('data-o',newIdx);
+   o.textContent=labels[newIdx]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+   if(origIdx===ans)qz.setAttribute('data-ans',newIdx);
+   box.appendChild(o);
+  });
+ });
+})();
+
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

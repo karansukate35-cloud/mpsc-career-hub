@@ -62,6 +62,24 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -203,6 +221,8 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 </ul>
 <p>घटनेची आणखी वैशिष्ट्ये — एकच एकात्मिक न्यायव्यवस्था, अखिल भारतीय सेवा, आणि संकटासाठी आणीबाणीच्या तरतुदी. त्यामुळे देश एकसंध राहतो.</p>
 </div><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>संविधान सभा पहिली बैठक — ९ डिसेंबर १९४६; तात्पुरते अध्यक्ष सच्चिदानंद सिन्हा.</li><li>मसुदा समिती अध्यक्ष — डॉ. आंबेडकर (२९ ऑगस्ट १९४७).</li><li>घटना स्वीकार — २६ नोव्हेंबर १९४९; अंमल — २६ जानेवारी १९५०.</li><li>मूळ घटना — ३९५ कलमे, २२ भाग, ८ अनुसूची.</li><li>समाजवादी/धर्मनिरपेक्ष शब्द — ४२ वी दुरुस्ती, १९७६.</li><li>मार्गदर्शक तत्त्वे — आयर्लंड; मूलभूत कर्तव्ये — USSR.</li><li>संविधान सभेचे सचिव एच. व्ही. आर. अय्यंगार; मुख्य आरेखक एस. एन. मुखर्जी; सुलेखनकार प्रेम बिहारी नारायण रायझादा.</li><li>संविधान सभा: ३८९ → २९९ सदस्य, १५ महिला, ११ अधिवेशने, चिन्ह हत्ती.</li><li>मसुदा–आंबेडकर · संघ अधिकार–नेहरू · प्रांतीय घटना–पटेल · कार्यपद्धती–राजेंद्र प्रसाद.</li><li>संविधान सभा अप्रत्यक्ष निवडली गेली; मूळ जागा २९२ + ९३ + ४ = ३८९.</li><li>१५ ऑगस्ट १९४७ नंतर सभा सार्वभौम झाली व कायदेमंडळ म्हणूनही काम केले.</li><li>राष्ट्रीय ध्वज — २२ जुलै १९४७; राष्ट्रगीत व राष्ट्रीय गीत — २४ जानेवारी १९५०.</li><li>फ्रान्स — स्वातंत्र्य, समानता, बंधुता; जपान — कायद्याने प्रस्थापित प्रक्रिया.</li><li>२६ जानेवारीची निवड १९३० च्या पूर्ण स्वराज दिवसामुळे झाली.</li></ul>
+
+<h3>📝 प्रकरण चाचणी — पहिले ५ सराव प्रश्न (पूर्ण संच मुख्य पानावर व नोट्स-सरावमध्ये)</h3><div class="quiz" data-ans="2"><p class="qtext">प्रश्न १. संविधान सभेची पहिली बैठक कधी झाली?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. १५ ऑगस्ट १९४७</button><button type="button" class="opt" data-o="1">ब. २६ नोव्हेंबर १९४९</button><button type="button" class="opt" data-o="2">क. ९ डिसेंबर १९४६</button><button type="button" class="opt" data-o="3">ड. ९ डिसेंबर १९४७</button></div><p class="expl" hidden>💡 पहिली बैठक ९ डिसेंबर १९४६ रोजी झाली; तात्पुरते अध्यक्ष सच्चिदानंद सिन्हा होते.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न २. मसुदा समितीचे अध्यक्ष कोण होते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. पंडित नेहरू</button><button type="button" class="opt" data-o="1">ब. डॉ. बी. आर. आंबेडकर</button><button type="button" class="opt" data-o="2">क. सरदार पटेल</button><button type="button" class="opt" data-o="3">ड. डॉ. राजेंद्र प्रसाद</button></div><p class="expl" hidden>💡 २९ ऑगस्ट १९४७ रोजी स्थापन झालेल्या मसुदा समितीचे अध्यक्ष डॉ. आंबेडकर होते.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ३. भारतीय राज्यघटना कधी स्वीकारण्यात आली?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. १५ ऑगस्ट १९४७</button><button type="button" class="opt" data-o="1">ब. ९ डिसेंबर १९४६</button><button type="button" class="opt" data-o="2">क. २६ नोव्हेंबर १९४९</button><button type="button" class="opt" data-o="3">ड. २६ जानेवारी १९५०</button></div><p class="expl" hidden>💡 २६ नोव्हेंबर १९४९ रोजी स्वीकारली म्हणून तो संविधान दिन; अंमल २६ जानेवारी १९५० पासून.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ४. सरनाम्यात ‘समाजवादी’ व ‘धर्मनिरपेक्ष’ हे शब्द कोणत्या दुरुस्तीने घातले?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ४४ वी</button><button type="button" class="opt" data-o="1">ब. ७३ वी</button><button type="button" class="opt" data-o="2">क. ४२ वी</button><button type="button" class="opt" data-o="3">ड. ५२ वी</button></div><p class="expl" hidden>💡 ४२ व्या घटनादुरुस्तीने (१९७६) हे शब्द व ‘अखंडता’ घातले.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न ५. संविधान सभेचे तात्पुरते अध्यक्ष कोण होते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सच्चिदानंद सिन्हा</button><button type="button" class="opt" data-o="1">ब. जे. बी. कृपलानी</button><button type="button" class="opt" data-o="2">क. एच. सी. मुखर्जी</button><button type="button" class="opt" data-o="3">ड. डॉ. राजेंद्र प्रसाद</button></div><p class="expl" hidden>💡 सर्वात ज्येष्ठ सदस्य सच्चिदानंद सिन्हा तात्पुरते अध्यक्ष होते; नंतर राजेंद्र प्रसाद कायम अध्यक्ष झाले.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/rajyaghatana.html">📝 राज्यघटना नोट्स सराव क्विझ</a>
@@ -213,5 +233,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · राज्यघटना नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रश्न व पर्याय क्रम random (प्रत्येक वेळी वेगळा) */
+(function(){
+ function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ var labels=['अ','ब','क','ड'];
+ var quizzes=[].slice.call(document.querySelectorAll('.quiz[data-ans]'));
+ if(!quizzes.length)return;
+ var parent=quizzes[0].parentNode;
+ sh(quizzes).forEach(function(qz){parent.appendChild(qz);});
+ quizzes.forEach(function(qz,qi){
+  var qt=qz.querySelector('.qtext');
+  if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न\s*[०-९0-9]+\./,'प्रश्न '+String(qi+1).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]})+'.');
+  var opts=[].slice.call(qz.querySelectorAll('.opt'));
+  var ans=+qz.getAttribute('data-ans');
+  var order=sh(opts.map(function(_,i){return i;}));
+  var box=qz.querySelector('.opts');
+  order.forEach(function(origIdx,newIdx){
+   var o=opts[origIdx];
+   o.setAttribute('data-o',newIdx);
+   o.textContent=labels[newIdx]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+   if(origIdx===ans)qz.setAttribute('data-ans',newIdx);
+   box.appendChild(o);
+  });
+ });
+})();
+
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

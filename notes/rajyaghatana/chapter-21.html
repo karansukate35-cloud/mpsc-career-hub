@@ -62,6 +62,24 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,15 +90,80 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h1>घटनादुरुस्त्या — निवडक महत्त्वाच्या (५३ दुरुस्त्या)</h1><p>१ ली ते १०७ वी · महत्त्वाच्या दुरुस्त्या</p></header>
 <article class="chapter">
 <div class="simple"><h3>🌱 अगदी सोप्या भाषेत — आधी हे वाचा</h3><p>दुरुस्ती म्हणजे नियमपुस्तकात केलेला बदल. उदाहरण: मतदान वय २१ वरून १८ झाले, ही ६१ वी दुरुस्ती.</p><p class="words"><b>कठीण शब्द:</b> दुरुस्ती = बदल · विधेयक = कायद्याचा मसुदा</p><p><b>प्रामाणिक नोंद:</b> १ ते १०७ सर्व दुरुस्त्या नाहीत — परीक्षेसाठी महत्त्वाच्या <b>५३ दुरुस्त्या</b> निवडून दिल्या आहेत.</p></div><div class="easy"><h3>🌱 अगदी सोप्या भाषेत समजून घ्या</h3><p>घटनादुरुस्त्यांचे प्रश्न क्रमांक व विषय या जोडीवर येतात. सर्वात महत्त्वाच्या: ४२ वी, ४४ वी, ५२ वी, ६१ वी, ७३ वी, ७४ वी, ८६ वी, १०१ वी, १०३ वी, १०६ वी. या आधी पक्क्या करा, मग बाकीच्या.</p><p class="trick"><b>🧠 लक्षात ठेवण्याची युक्ती:</b> ४२-४४ जोडी, ७३-७४ जोडी, ८६ शिक्षण, १०१ GST, १०६ महिला आरक्षण.</p></div><h3>📌 आता परीक्षेसाठीचे मुद्दे</h3><h3>दुरुस्तीवार माहिती</h3><ul><li><b>१ ली (१९५१) घटनादुरुस्ती</b> — भाषण स्वातंत्र्यावर निर्बंध, जमीन सुधारणा, नववी अनुसूची.</li><li><b>७ वी (१९५६) घटनादुरुस्ती</b> — राज्य पुनर्रचना, एक व्यक्ती दोन राज्यांची राज्यपाल.</li><li><b>९ वी (१९६०) घटनादुरुस्ती</b> — भारत-पाकिस्तान करारानुसार प्रदेश हस्तांतरण.</li><li><b>१० वी (१९६१) घटनादुरुस्ती</b> — दादरा-नगर हवेली केंद्रशासित प्रदेश.</li><li><b>१२ वी (१९६२) घटनादुरुस्ती</b> — गोवा, दमण-दीव केंद्रशासित प्रदेश.</li><li><b>१४ वी (१९६२) घटनादुरुस्ती</b> — पुदुच्चेरी केंद्रशासित प्रदेश.</li><li><b>१५ वी (१९६३) घटनादुरुस्ती</b> — उच्च न्यायालय न्यायाधीश निवृत्ती वय ६२.</li><li><b>१८ वी (१९६६) घटनादुरुस्ती</b> — पंजाब पुनर्रचना.</li><li><b>२१ वी (१९६७) घटनादुरुस्ती</b> — सिंधी भाषा आठव्या अनुसूचीत.</li><li><b>२४ वी (१९७१) घटनादुरुस्ती</b> — घटनादुरुस्ती अधिकार स्पष्ट.</li><li><b>२५ वी (१९७१) घटनादुरुस्ती</b> — मालमत्ता हक्क मर्यादा.</li><li><b>२६ वी (१९७१) घटनादुरुस्ती</b> — संस्थानिकांचे तनखे व विशेषाधिकार समाप्त.</li><li><b>३१ वी (१९७३) घटनादुरुस्ती</b> — लोकसभा सदस्यसंख्या वाढ.</li><li><b>३६ वी (१९७५) घटनादुरुस्ती</b> — सिक्कीम पूर्ण राज्य.</li><li><b>३८ वी (१९७५) घटनादुरुस्ती</b> — आणीबाणी घोषणा न्यायालयीन तपासणीबाहेर (नंतर बदल).</li><li><b>३९ वी (१९७५) घटनादुरुस्ती</b> — पंतप्रधान निवड वाद न्यायालयाबाहेर (नंतर रद्द).</li><li><b>४१ वी (१९७६) घटनादुरुस्ती</b> — राज्य लोकसेवा आयोग निवृत्ती वय ६२.</li><li><b>४२ वी (१९७६) घटनादुरुस्ती</b> — समाजवादी-धर्मनिरपेक्ष, कर्तव्ये, मार्गदर्शक तत्त्वांना प्राधान्य.</li><li><b>४३ वी (१९७७) घटनादुरुस्ती</b> — ४२ व्या दुरुस्तीतील काही तरतुदी रद्द.</li><li><b>४४ वी (१९७८) घटनादुरुस्ती</b> — मालमत्ता हक्क वगळला, आणीबाणी तरतुदी सुधारल्या.</li><li><b>४५ वी (१९८०) घटनादुरुस्ती</b> — SC/ST आरक्षण मुदत वाढ.</li><li><b>५२ वी (१९८५) घटनादुरुस्ती</b> — पक्षांतरबंदी कायदा, दहावी अनुसूची.</li><li><b>५३ वी (१९८६) घटनादुरुस्ती</b> — मिझोरम राज्य.</li><li><b>५५ वी (१९८६) घटनादुरुस्ती</b> — अरुणाचल प्रदेश राज्य.</li><li><b>५६ वी (१९८७) घटनादुरुस्ती</b> — गोवा राज्य.</li><li><b>५८ वी (१९८७) घटनादुरुस्ती</b> — हिंदी घटनेची अधिकृत प्रत.</li><li><b>६१ वी (१९८८) घटनादुरुस्ती</b> — मतदान वय २१ वरून १८.</li><li><b>६५ वी (१९९०) घटनादुरुस्ती</b> — राष्ट्रीय SC/ST आयोग.</li><li><b>६९ वी (१९९१) घटनादुरुस्ती</b> — दिल्लीला NCT दर्जा.</li><li><b>७१ वी (१९९२) घटनादुरुस्ती</b> — कोंकणी, मणिपुरी, नेपाळी भाषा अनुसूचीत.</li><li><b>७३ वी (१९९२) घटनादुरुस्ती</b> — पंचायत राज, भाग ९, अकरावी अनुसूची.</li><li><b>७४ वी (१९९२) घटनादुरुस्ती</b> — नगरपालिका, भाग ९-अ, बारावी अनुसूची.</li><li><b>७७ वी (१९९५) घटनादुरुस्ती</b> — SC/ST पदोन्नती आरक्षण.</li><li><b>८१ वी (२०००) घटनादुरुस्ती</b> — रिक्त जागा पुढे नेणे.</li><li><b>८२ वी (२०००) घटनादुरुस्ती</b> — SC/ST परीक्षेत सवलत.</li><li><b>८५ वी (२००१) घटनादुरुस्ती</b> — पदोन्नतीत ज्येष्ठता.</li><li><b>८६ वी (२००२) घटनादुरुस्ती</b> — शिक्षणाचा हक्क कलम २१अ.</li><li><b>८९ वी (२००३) घटनादुरुस्ती</b> — SC व ST आयोग वेगळे.</li><li><b>९१ वी (२००३) घटनादुरुस्ती</b> — मंत्रिमंडळ आकार मर्यादा १५%.</li><li><b>९२ वी (२००३) घटनादुरुस्ती</b> — बोडो, डोगरी, मैथिली, संथाली भाषा.</li><li><b>९४ वी (२००६) घटनादुरुस्ती</b> — झारखंड-छत्तीसगड आदिवासी कल्याण मंत्री.</li><li><b>९६ वी (२०११) घटनादुरुस्ती</b> — ओडिया भाषेचे नाव बदल.</li><li><b>९७ वी (२०११) घटनादुरुस्ती</b> — सहकारी संस्था.</li><li><b>९८ वी (२०१२) घटनादुरुस्ती</b> — कर्नाटक-हैदराबाद प्रदेश विशेष तरतूद.</li><li><b>९९ वी (२०१४) घटनादुरुस्ती</b> — NJAC (नंतर सर्वोच्च न्यायालयाने रद्द).</li><li><b>१०० वी (२०१५) घटनादुरुस्ती</b> — भारत-बांगलादेश भूसीमा करार.</li><li><b>१०१ वी (२०१६) घटनादुरुस्ती</b> — GST.</li><li><b>१०२ वी (२०१८) घटनादुरुस्ती</b> — राष्ट्रीय OBC आयोग घटनात्मक.</li><li><b>१०३ वी (२०१९) घटनादुरुस्ती</b> — आर्थिक दुर्बल घटकांना १०% आरक्षण (EWS).</li><li><b>१०४ वी (२०१९) घटनादुरुस्ती</b> — SC/ST आरक्षण मुदत वाढ, आंग्ल-भारतीय नामनिर्देशन समाप्त.</li><li><b>१०५ वी (२०२१) घटनादुरुस्ती</b> — राज्यांना OBC यादी अधिकार.</li><li><b>१०६ वी (२०२३) घटनादुरुस्ती</b> — महिला आरक्षण (नारी शक्ती वंदन).</li><li><b>१०७ वी (२०२६) घटनादुरुस्ती</b> — परिसीमनानंतर जागा ५०% वाढ, लोकसभा कमाल ८५०.</li></ul><h3>दुरुस्ती-विषय</h3><table><tr><th>दुरुस्ती</th><th>विषय</th></tr><tr><td>१ ली (१९५१)</td><td>भाषण स्वातंत्र्यावर निर्बंध, जमीन सुधारणा, नववी अनुसूची</td></tr><tr><td>७ वी (१९५६)</td><td>राज्य पुनर्रचना, एक व्यक्ती दोन राज्यांची राज्यपाल</td></tr><tr><td>९ वी (१९६०)</td><td>भारत-पाकिस्तान करारानुसार प्रदेश हस्तांतरण</td></tr><tr><td>१० वी (१९६१)</td><td>दादरा-नगर हवेली केंद्रशासित प्रदेश</td></tr><tr><td>१२ वी (१९६२)</td><td>गोवा, दमण-दीव केंद्रशासित प्रदेश</td></tr><tr><td>१४ वी (१९६२)</td><td>पुदुच्चेरी केंद्रशासित प्रदेश</td></tr><tr><td>१५ वी (१९६३)</td><td>उच्च न्यायालय न्यायाधीश निवृत्ती वय ६२</td></tr><tr><td>१८ वी (१९६६)</td><td>पंजाब पुनर्रचना</td></tr><tr><td>२१ वी (१९६७)</td><td>सिंधी भाषा आठव्या अनुसूचीत</td></tr><tr><td>२४ वी (१९७१)</td><td>घटनादुरुस्ती अधिकार स्पष्ट</td></tr><tr><td>२५ वी (१९७१)</td><td>मालमत्ता हक्क मर्यादा</td></tr><tr><td>२६ वी (१९७१)</td><td>संस्थानिकांचे तनखे व विशेषाधिकार समाप्त</td></tr><tr><td>३१ वी (१९७३)</td><td>लोकसभा सदस्यसंख्या वाढ</td></tr><tr><td>३६ वी (१९७५)</td><td>सिक्कीम पूर्ण राज्य</td></tr><tr><td>३८ वी (१९७५)</td><td>आणीबाणी घोषणा न्यायालयीन तपासणीबाहेर (नंतर बदल)</td></tr><tr><td>३९ वी (१९७५)</td><td>पंतप्रधान निवड वाद न्यायालयाबाहेर (नंतर रद्द)</td></tr><tr><td>४१ वी (१९७६)</td><td>राज्य लोकसेवा आयोग निवृत्ती वय ६२</td></tr><tr><td>४२ वी (१९७६)</td><td>समाजवादी-धर्मनिरपेक्ष, कर्तव्ये, मार्गदर्शक तत्त्वांना प्राधान्य</td></tr><tr><td>४३ वी (१९७७)</td><td>४२ व्या दुरुस्तीतील काही तरतुदी रद्द</td></tr><tr><td>४४ वी (१९७८)</td><td>मालमत्ता हक्क वगळला, आणीबाणी तरतुदी सुधारल्या</td></tr><tr><td>४५ वी (१९८०)</td><td>SC/ST आरक्षण मुदत वाढ</td></tr><tr><td>५२ वी (१९८५)</td><td>पक्षांतरबंदी कायदा, दहावी अनुसूची</td></tr><tr><td>५३ वी (१९८६)</td><td>मिझोरम राज्य</td></tr><tr><td>५५ वी (१९८६)</td><td>अरुणाचल प्रदेश राज्य</td></tr><tr><td>५६ वी (१९८७)</td><td>गोवा राज्य</td></tr><tr><td>५८ वी (१९८७)</td><td>हिंदी घटनेची अधिकृत प्रत</td></tr><tr><td>६१ वी (१९८८)</td><td>मतदान वय २१ वरून १८</td></tr><tr><td>६५ वी (१९९०)</td><td>राष्ट्रीय SC/ST आयोग</td></tr><tr><td>६९ वी (१९९१)</td><td>दिल्लीला NCT दर्जा</td></tr><tr><td>७१ वी (१९९२)</td><td>कोंकणी, मणिपुरी, नेपाळी भाषा अनुसूचीत</td></tr><tr><td>७३ वी (१९९२)</td><td>पंचायत राज, भाग ९, अकरावी अनुसूची</td></tr><tr><td>७४ वी (१९९२)</td><td>नगरपालिका, भाग ९-अ, बारावी अनुसूची</td></tr><tr><td>७७ वी (१९९५)</td><td>SC/ST पदोन्नती आरक्षण</td></tr><tr><td>८१ वी (२०००)</td><td>रिक्त जागा पुढे नेणे</td></tr><tr><td>८२ वी (२०००)</td><td>SC/ST परीक्षेत सवलत</td></tr><tr><td>८५ वी (२००१)</td><td>पदोन्नतीत ज्येष्ठता</td></tr><tr><td>८६ वी (२००२)</td><td>शिक्षणाचा हक्क कलम २१अ</td></tr><tr><td>८९ वी (२००३)</td><td>SC व ST आयोग वेगळे</td></tr><tr><td>९१ वी (२००३)</td><td>मंत्रिमंडळ आकार मर्यादा १५%</td></tr><tr><td>९२ वी (२००३)</td><td>बोडो, डोगरी, मैथिली, संथाली भाषा</td></tr><tr><td>९४ वी (२००६)</td><td>झारखंड-छत्तीसगड आदिवासी कल्याण मंत्री</td></tr><tr><td>९६ वी (२०११)</td><td>ओडिया भाषेचे नाव बदल</td></tr><tr><td>९७ वी (२०११)</td><td>सहकारी संस्था</td></tr><tr><td>९८ वी (२०१२)</td><td>कर्नाटक-हैदराबाद प्रदेश विशेष तरतूद</td></tr><tr><td>९९ वी (२०१४)</td><td>NJAC (नंतर सर्वोच्च न्यायालयाने रद्द)</td></tr><tr><td>१०० वी (२०१५)</td><td>भारत-बांगलादेश भूसीमा करार</td></tr><tr><td>१०१ वी (२०१६)</td><td>GST</td></tr><tr><td>१०२ वी (२०१८)</td><td>राष्ट्रीय OBC आयोग घटनात्मक</td></tr><tr><td>१०३ वी (२०१९)</td><td>आर्थिक दुर्बल घटकांना १०% आरक्षण (EWS)</td></tr><tr><td>१०४ वी (२०१९)</td><td>SC/ST आरक्षण मुदत वाढ, आंग्ल-भारतीय नामनिर्देशन समाप्त</td></tr><tr><td>१०५ वी (२०२१)</td><td>राज्यांना OBC यादी अधिकार</td></tr><tr><td>१०६ वी (२०२३)</td><td>महिला आरक्षण (नारी शक्ती वंदन)</td></tr><tr><td>१०७ वी (२०२६)</td><td>परिसीमनानंतर जागा ५०% वाढ, लोकसभा कमाल ८५०, विधानसभा कमाल ६५०, महिला आरक्षण पहिल्या परिसीमनानंतर</td></tr></table><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>४२ वी दुरुस्ती १९७६, ४४ वी १९७८.</li><li>७३ वी पंचायत, ७४ वी नगरपालिका.</li><li>८६ वी शिक्षण हक्क, १०१ वी GST.</li><li>१०६ वी महिला आरक्षण २०२३.</li></ul>
+
+<h3>📝 प्रकरण चाचणी — पहिले ५ सराव प्रश्न (पूर्ण संच मुख्य पानावर व नोट्स-सरावमध्ये)</h3><div class="quiz" data-ans="2"><p class="qtext">प्रश्न १. ४१ वी (१९७६) घटनादुरुस्ती कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. राज्य पुनर्रचना, एक व्यक्ती दोन राज्यांची राज्यपाल</button><button type="button" class="opt" data-o="1">ब. सहकारी संस्था</button><button type="button" class="opt" data-o="2">क. राज्य लोकसेवा आयोग निवृत्ती वय ६२</button><button type="button" class="opt" data-o="3">ड. राज्यांना OBC यादी अधिकार</button></div><p class="expl" hidden>💡 ४१ वी (१९७६) — राज्य लोकसेवा आयोग निवृत्ती वय ६२.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न २. १०२ वी (२०१८) घटनादुरुस्ती कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. SC/ST परीक्षेत सवलत</button><button type="button" class="opt" data-o="1">ब. आणीबाणी घोषणा न्यायालयीन तपासणीबाहेर (नंतर बदल)</button><button type="button" class="opt" data-o="2">क. राष्ट्रीय OBC आयोग घटनात्मक</button><button type="button" class="opt" data-o="3">ड. पक्षांतरबंदी कायदा, दहावी अनुसूची</button></div><p class="expl" hidden>💡 १०२ वी (२०१८) — राष्ट्रीय OBC आयोग घटनात्मक.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ३. १०३ वी (२०१९) घटनादुरुस्ती कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. SC/ST आरक्षण मुदत वाढ</button><button type="button" class="opt" data-o="1">ब. GST</button><button type="button" class="opt" data-o="2">क. सिक्कीम पूर्ण राज्य</button><button type="button" class="opt" data-o="3">ड. आर्थिक दुर्बल घटकांना १०% आरक्षण (EWS)</button></div><p class="expl" hidden>💡 १०३ वी (२०१९) — आर्थिक दुर्बल घटकांना १०% आरक्षण (EWS).</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न ४. ६५ वी (१९९०) घटनादुरुस्ती कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. पुदुच्चेरी केंद्रशासित प्रदेश</button><button type="button" class="opt" data-o="1">ब. पंजाब पुनर्रचना</button><button type="button" class="opt" data-o="2">क. राष्ट्रीय SC/ST आयोग</button><button type="button" class="opt" data-o="3">ड. आर्थिक दुर्बल घटकांना १०% आरक्षण (EWS)</button></div><p class="expl" hidden>💡 ६५ वी (१९९०) — राष्ट्रीय SC/ST आयोग.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ५. ४५ वी (१९८०) घटनादुरुस्ती कशाशी संबंधित आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. पदोन्नतीत ज्येष्ठता</button><button type="button" class="opt" data-o="1">ब. घटनादुरुस्ती अधिकार स्पष्ट</button><button type="button" class="opt" data-o="2">क. भारत-पाकिस्तान करारानुसार प्रदेश हस्तांतरण</button><button type="button" class="opt" data-o="3">ड. SC/ST आरक्षण मुदत वाढ</button></div><p class="expl" hidden>💡 ४५ वी (१९८०) — SC/ST आरक्षण मुदत वाढ.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/rajyaghatana.html">📝 राज्यघटना नोट्स सराव क्विझ</a>
 <a class="notes" href="../rajyaghatana.html">📖 सर्व राज्यघटना प्रकरणे (इंटरॲक्टिव्ह नोट्स)</a>
 <a class="all" href="../">सर्व विषयांच्या नोट्स</a>
 </div>
+<section class="card" style="border-left:5px solid #e8760a;padding:12px 16px;margin:16px 0">
+<h2>⚠️ सापळा व एका ओळीत उजळणी</h2>
+<p>⚠️ <b>सापळा:</b> कलम-क्रमांक व दुरुस्ती-क्रमांक गोंधळू नका — कलम म्हणजे नियम, दुरुस्ती म्हणजे त्या नियमातील बदल. क्रमांक + वर्ष ही जोडी एकत्र पाठ करा.</p>
+<p>📌 <b>एका ओळीत:</b> घटनादुरुस्त्या — या प्रकरणातील नाव-जोडी, तारीख/कलम व क्रमांक हीच परीक्षेत विचारली जातात; ती जोडी म्हणून पाठ करा.</p>
+<p>⭐ <b>IMP:</b> वरील यादीतील प्रत्येक जोडी (नाव–कलम / नाव–वर्ष / विषय–क्रमांक) स्वतंत्रपणे पाठ करा.</p>
+<p>⭐⭐ <b>VVIMP:</b> या प्रकरणाचा विषय मागील प्रश्नांत वारंवार आला आहे — उजळणीत पहिले हेच प्रकरण तपासा.</p>
+</section>
 <nav class="navrow" aria-label="प्रकरण नेव्हिगेशन"><a class="prev" href="chapter-20.html"><span>← मागील प्रकरण २०</span>कलम-निहाय निवडक यादी — भाग २ (महत्त्वाची कलमे २३९–३९५)</a><a class="next" href="chapter-22.html"><span>पुढील प्रकरण २२ →</span>समित्या व आयोग महासंग्रह</a></nav>
 <footer>MPSC Career Hub · राज्यघटना नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रश्न व पर्याय क्रम random (प्रत्येक वेळी वेगळा) */
+(function(){
+ function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ var labels=['अ','ब','क','ड'];
+ var quizzes=[].slice.call(document.querySelectorAll('.quiz[data-ans]'));
+ if(!quizzes.length)return;
+ var parent=quizzes[0].parentNode;
+ sh(quizzes).forEach(function(qz){parent.appendChild(qz);});
+ quizzes.forEach(function(qz,qi){
+  var qt=qz.querySelector('.qtext');
+  if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न\s*[०-९0-9]+\./,'प्रश्न '+String(qi+1).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]})+'.');
+  var opts=[].slice.call(qz.querySelectorAll('.opt'));
+  var ans=+qz.getAttribute('data-ans');
+  var order=sh(opts.map(function(_,i){return i;}));
+  var box=qz.querySelector('.opts');
+  order.forEach(function(origIdx,newIdx){
+   var o=opts[origIdx];
+   o.setAttribute('data-o',newIdx);
+   o.textContent=labels[newIdx]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+   if(origIdx===ans)qz.setAttribute('data-ans',newIdx);
+   box.appendChild(o);
+  });
+ });
+})();
+
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

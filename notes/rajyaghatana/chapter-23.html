@@ -62,6 +62,24 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -72,15 +90,80 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <h1>तुलना तक्ते महासंग्रह</h1><p>लोकसभा-राज्यसभा · हक्क-तत्त्वे · ७३-७४ वी</p></header>
 <article class="chapter">
 <div class="simple"><h3>🌱 अगदी सोप्या भाषेत — आधी हे वाचा</h3><p>तुलना म्हणजे दोन गोष्टी शेजारी ठेवून फरक पाहणे. उदाहरण: लोकसभा व राज्यसभा यांची तुलना केल्याने फरक लगेच लक्षात राहतो.</p><p class="words"><b>कठीण शब्द:</b> तुलना = फरक पाहणे · कार्यकाळ = पदावर राहण्याचा काळ</p></div><div class="easy"><h3>🌱 अगदी सोप्या भाषेत समजून घ्या</h3><p>तुलना करून अभ्यास केला की फरक लगेच लक्षात राहतो आणि 'योग्य विधान ओळखा' प्रकारचे प्रश्न सोपे होतात. प्रत्येक तुलना वाचताना फरकाचे कारणही समजून घ्या.</p><p class="trick"><b>🧠 लक्षात ठेवण्याची युक्ती:</b> फरक पाठ करण्यापेक्षा कारण समजून घ्या — उदा. अर्थविधेयक लोकसभेतच कारण ती लोकांची थेट सभा आहे.</p></div><h3>📌 आता परीक्षेसाठीचे मुद्दे</h3><h3>तुलना तपशील</h3><ul><li><b>लोकसभा विरुद्ध राज्यसभा:</b> रचना — थेट निवड / राज्य विधिमंडळांकडून अप्रत्यक्ष निवड; कार्यकाळ — ५ वर्षे / कायम सभागृह; दर २ वर्षांनी १/३ निवृत्त; अर्थविधेयक — प्रथम लोकसभेतच / अर्थविधेयक मांडता येत नाही; मंत्रिमंडळ जबाबदारी — लोकसभेला / राज्यसभेला नाही; विशेष अधिकार — अविश्वास ठराव / राज्य सूचीवर कायदा व अखिल भारतीय सेवा निर्मिती (कलम २४९, ३१२).</li><li><b>मूलभूत हक्क विरुद्ध मार्गदर्शक तत्त्वे:</b> स्वरूप — न्यायालयात मागता येतात / न्यायालयात मागता येत नाहीत; उद्देश — व्यक्ती स्वातंत्र्य / कल्याणकारी राज्य; कलमे — १२–३५ / ३६–५१; उदाहरण — कलम २१ जीवित स्वातंत्र्य / कलम ४४ समान नागरी संहिता.</li><li><b>७३ वी विरुद्ध ७४ वी दुरुस्ती:</b> विषय — पंचायत राज / नगरपालिका; भाग — भाग ९ / भाग ९-अ; अनुसूची — अकरावी (२९ विषय) / बारावी (१८ विषय); कलमे — २४३–२४३ण / २४३त–२४३यछ.</li><li><b>राष्ट्रपती विरुद्ध राज्यपाल:</b> नियुक्ती/निवड — निवडून येतात / राष्ट्रपती नियुक्त करतात; क्षेत्र — संपूर्ण देश / राज्य; क्षमादान — मृत्युदंड माफ करू शकतात / मृत्युदंड माफ करू शकत नाहीत; अध्यादेश — कलम १२३ / कलम २१३.</li><li><b>सर्वोच्च न्यायालय विरुद्ध उच्च न्यायालय:</b> रिट अधिकार — कलम ३२, फक्त मूलभूत हक्क / कलम २२६, हक्क व इतर कारणांसाठी; निवृत्ती वय — ६५ वर्षे / ६२ वर्षे; क्षेत्र — संपूर्ण देश / राज्य / राज्ये.</li><li><b>संघ सूची विरुद्ध राज्य सूची विरुद्ध समवर्ती सूची:</b> संघ सूची — संरक्षण, रेल्वे, चलन / संसद कायदा करते; राज्य सूची — पोलीस, शेती, आरोग्य / राज्य विधिमंडळ कायदा करते; समवर्ती सूची — शिक्षण, जंगले, विवाह / दोन्ही कायदा करू शकतात; संघ कायदा वरचढ.</li></ul><h3>लोकसभा विरुद्ध राज्यसभा</h3><table><tr><th>बाब</th><th>पहिला</th><th>दुसरा</th></tr><tr><td>रचना</td><td>थेट निवड</td><td>राज्य विधिमंडळांकडून अप्रत्यक्ष निवड</td></tr><tr><td>कार्यकाळ</td><td>५ वर्षे</td><td>कायम सभागृह; दर २ वर्षांनी १/३ निवृत्त</td></tr><tr><td>अर्थविधेयक</td><td>प्रथम लोकसभेतच</td><td>अर्थविधेयक मांडता येत नाही</td></tr><tr><td>मंत्रिमंडळ जबाबदारी</td><td>लोकसभेला</td><td>राज्यसभेला नाही</td></tr><tr><td>विशेष अधिकार</td><td>अविश्वास ठराव</td><td>राज्य सूचीवर कायदा व अखिल भारतीय सेवा निर्मिती (कलम २४९, ३१२)</td></tr></table><h3>मूलभूत हक्क विरुद्ध मार्गदर्शक तत्त्वे</h3><table><tr><th>बाब</th><th>पहिला</th><th>दुसरा</th></tr><tr><td>स्वरूप</td><td>न्यायालयात मागता येतात</td><td>न्यायालयात मागता येत नाहीत</td></tr><tr><td>उद्देश</td><td>व्यक्ती स्वातंत्र्य</td><td>कल्याणकारी राज्य</td></tr><tr><td>कलमे</td><td>१२–३५</td><td>३६–५१</td></tr><tr><td>उदाहरण</td><td>कलम २१ जीवित स्वातंत्र्य</td><td>कलम ४४ समान नागरी संहिता</td></tr></table><h3>७३ वी विरुद्ध ७४ वी दुरुस्ती</h3><table><tr><th>बाब</th><th>पहिला</th><th>दुसरा</th></tr><tr><td>विषय</td><td>पंचायत राज</td><td>नगरपालिका</td></tr><tr><td>भाग</td><td>भाग ९</td><td>भाग ९-अ</td></tr><tr><td>अनुसूची</td><td>अकरावी (२९ विषय)</td><td>बारावी (१८ विषय)</td></tr><tr><td>कलमे</td><td>२४३–२४३ण</td><td>२४३त–२४३यछ</td></tr></table><h3>राष्ट्रपती विरुद्ध राज्यपाल</h3><table><tr><th>बाब</th><th>पहिला</th><th>दुसरा</th></tr><tr><td>नियुक्ती/निवड</td><td>निवडून येतात</td><td>राष्ट्रपती नियुक्त करतात</td></tr><tr><td>क्षेत्र</td><td>संपूर्ण देश</td><td>राज्य</td></tr><tr><td>क्षमादान</td><td>मृत्युदंड माफ करू शकतात</td><td>मृत्युदंड माफ करू शकत नाहीत</td></tr><tr><td>अध्यादेश</td><td>कलम १२३</td><td>कलम २१३</td></tr></table><h3>सर्वोच्च न्यायालय विरुद्ध उच्च न्यायालय</h3><table><tr><th>बाब</th><th>पहिला</th><th>दुसरा</th></tr><tr><td>रिट अधिकार</td><td>कलम ३२, फक्त मूलभूत हक्क</td><td>कलम २२६, हक्क व इतर कारणांसाठी</td></tr><tr><td>निवृत्ती वय</td><td>६५ वर्षे</td><td>६२ वर्षे</td></tr><tr><td>क्षेत्र</td><td>संपूर्ण देश</td><td>राज्य / राज्ये</td></tr></table><h3>संघ सूची विरुद्ध राज्य सूची विरुद्ध समवर्ती सूची</h3><table><tr><th>बाब</th><th>पहिला</th><th>दुसरा</th></tr><tr><td>संघ सूची</td><td>संरक्षण, रेल्वे, चलन</td><td>संसद कायदा करते</td></tr><tr><td>राज्य सूची</td><td>पोलीस, शेती, आरोग्य</td><td>राज्य विधिमंडळ कायदा करते</td></tr><tr><td>समवर्ती सूची</td><td>शिक्षण, जंगले, विवाह</td><td>दोन्ही कायदा करू शकतात; संघ कायदा वरचढ</td></tr></table><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>सोपे उदाहरण: मूलभूत हक्क म्हणजे न्यायालयात मागता येणारे हक्क (कलम २१). मार्गदर्शक तत्त्वे म्हणजे सरकारने पाळायची उद्दिष्टे (कलम ४४); ती न्यायालयात मागता येत नाहीत. अर्थविधेयक प्रथम लोकसभेतच मांडले जाते.</li><li>राज्यसभा कायम सभागृह आहे.</li><li>कलम २२६ चा रिट अधिकार कलम ३२ पेक्षा व्यापक आहे.</li><li>उच्च न्यायालय न्यायाधीश निवृत्ती वय ६२, सर्वोच्च न्यायालय ६५.</li></ul>
+
+<h3>📝 प्रकरण चाचणी — पहिले ४ सराव प्रश्न (पूर्ण संच मुख्य पानावर व नोट्स-सरावमध्ये)</h3><div class="quiz" data-ans="1"><p class="qtext">प्रश्न १. अर्थविधेयक प्रथम कोठे मांडले जाते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कोणत्याही सभागृहात</button><button type="button" class="opt" data-o="1">ब. लोकसभा</button><button type="button" class="opt" data-o="2">क. राष्ट्रपतींकडे</button><button type="button" class="opt" data-o="3">ड. राज्यसभा</button></div><p class="expl" hidden>💡 अर्थविधेयक प्रथम लोकसभेतच मांडले जाते.</p></div><div class="quiz" data-ans="2"><p class="qtext">प्रश्न २. उच्च न्यायालय न्यायाधीशांचे निवृत्ती वय किती?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ६५</button><button type="button" class="opt" data-o="1">ब. ६८</button><button type="button" class="opt" data-o="2">क. ६२</button><button type="button" class="opt" data-o="3">ड. ६०</button></div><p class="expl" hidden>💡 उच्च न्यायालय न्यायाधीश ६२ व्या वर्षी निवृत्त होतात.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. कलम २२६ चा रिट अधिकार कोणाला आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. उच्च न्यायालय</button><button type="button" class="opt" data-o="1">ब. सर्वोच्च न्यायालय</button><button type="button" class="opt" data-o="2">क. जिल्हा न्यायालय</button><button type="button" class="opt" data-o="3">ड. राष्ट्रपती</button></div><p class="expl" hidden>💡 उच्च न्यायालयाला कलम २२६ नुसार रिट अधिकार आहे.</p></div><div class="quiz" data-ans="0"><p class="qtext">प्रश्न ४. राज्यसभा सदस्यांचा कार्यकाळ किती?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ६ वर्षे</button><button type="button" class="opt" data-o="1">ब. ४ वर्षे</button><button type="button" class="opt" data-o="2">क. ३ वर्षे</button><button type="button" class="opt" data-o="3">ड. ५ वर्षे</button></div><p class="expl" hidden>💡 राज्यसभा सदस्यांचा कार्यकाळ ६ वर्षे असतो.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/rajyaghatana.html">📝 राज्यघटना नोट्स सराव क्विझ</a>
 <a class="notes" href="../rajyaghatana.html">📖 सर्व राज्यघटना प्रकरणे (इंटरॲक्टिव्ह नोट्स)</a>
 <a class="all" href="../">सर्व विषयांच्या नोट्स</a>
 </div>
+<section class="card" style="border-left:5px solid #e8760a;padding:12px 16px;margin:16px 0">
+<h2>⚠️ सापळा व एका ओळीत उजळणी</h2>
+<p>⚠️ <b>सापळा:</b> कलम-क्रमांक व दुरुस्ती-क्रमांक गोंधळू नका — कलम म्हणजे नियम, दुरुस्ती म्हणजे त्या नियमातील बदल. क्रमांक + वर्ष ही जोडी एकत्र पाठ करा.</p>
+<p>📌 <b>एका ओळीत:</b> तुलना तक्ते महासंग्रह — या प्रकरणातील नाव-जोडी, तारीख/कलम व क्रमांक हीच परीक्षेत विचारली जातात; ती जोडी म्हणून पाठ करा.</p>
+<p>⭐ <b>IMP:</b> वरील यादीतील प्रत्येक जोडी (नाव–कलम / नाव–वर्ष / विषय–क्रमांक) स्वतंत्रपणे पाठ करा.</p>
+<p>⭐⭐ <b>VVIMP:</b> या प्रकरणाचा विषय मागील प्रश्नांत वारंवार आला आहे — उजळणीत पहिले हेच प्रकरण तपासा.</p>
+</section>
 <nav class="navrow" aria-label="प्रकरण नेव्हिगेशन"><a class="prev" href="chapter-22.html"><span>← मागील प्रकरण २२</span>समित्या व आयोग महासंग्रह</a><a class="next" href="chapter-24.html"><span>पुढील प्रकरण २४ →</span>भाग व अनुसूची — निवडक यादी</a></nav>
 <footer>MPSC Career Hub · राज्यघटना नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रश्न व पर्याय क्रम random (प्रत्येक वेळी वेगळा) */
+(function(){
+ function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ var labels=['अ','ब','क','ड'];
+ var quizzes=[].slice.call(document.querySelectorAll('.quiz[data-ans]'));
+ if(!quizzes.length)return;
+ var parent=quizzes[0].parentNode;
+ sh(quizzes).forEach(function(qz){parent.appendChild(qz);});
+ quizzes.forEach(function(qz,qi){
+  var qt=qz.querySelector('.qtext');
+  if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न\s*[०-९0-9]+\./,'प्रश्न '+String(qi+1).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]})+'.');
+  var opts=[].slice.call(qz.querySelectorAll('.opt'));
+  var ans=+qz.getAttribute('data-ans');
+  var order=sh(opts.map(function(_,i){return i;}));
+  var box=qz.querySelector('.opts');
+  order.forEach(function(origIdx,newIdx){
+   var o=opts[origIdx];
+   o.setAttribute('data-o',newIdx);
+   o.textContent=labels[newIdx]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+   if(origIdx===ans)qz.setAttribute('data-ans',newIdx);
+   box.appendChild(o);
+  });
+ });
+})();
+
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>
