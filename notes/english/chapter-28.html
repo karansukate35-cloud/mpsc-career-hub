@@ -62,14 +62,38 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style></head><body><div class="topbar"><a href="../">← नोट्स</a><b>English नोट्स</b><a href="../../notes-quiz/english.html">📝 सराव क्विझ</a></div>
 <div class="wrap">
 <p class="crumb"><a href="../../">मुख्य पेज</a> › <a href="../">नोट्स</a> › <a href="../english.html">English</a> › प्रकरण २८</p>
 <header class="hero"><span class="kicker">English नोट्स · प्रकरण २८ / २८ · Paper-1 preparation</span>
 <h1>Mixed Revision and Exam Strategy</h1><p>🌱 सोप्या भाषेत मुद्दे, ⭐ IMP / ⭐⭐ VVIMP, ⚠️ फसवे मुद्दे व ⚡ एक-ओळ उजळणी.</p></header>
 <article class="chapter"><p class="intro"><b class="lbl">🌱 सोप्या भाषेत — हे प्रकरण काय सांगते</b>In Group B/C Mains Paper-1, English has 50 questions for 100 marks, with one hour total for Marathi and English together. That is about one minute per question. Speed with accuracy is the key.</p><p class="small"><b>कठीण शब्द सोप्या भाषेत:</b> कठीण शब्द: strategy = तंत्र/योजना; negative marking = नकारात्मक गुण.</p><div class="traps"><h3>🧮 Solved example</h3><p>100 questions in 60 minutes — easy questions first, difficult later.</p></div><h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">Paper pattern</li><li class="imp">⭐⭐ VVIMP — Group B/C Mains Paper-1: English 50 questions/100 marks + Marathi 50 questions/100 marks, total 1 hour.</li><li class="imp">⭐⭐ VVIMP — English syllabus: common vocabulary, sentence structure, grammar, idioms and phrases meaning and use, comprehension of passage.</li><li class="imp">⭐ IMP — There is negative marking for wrong answers (check the exact deduction in that year's notification); avoid blind guessing.</li><li class="imp">⭐ IMP — English level is graduation level; Marathi level is Class 12.</li><li>Language comprehension also helps in Rajyaseva prelims CSAT.</li><li class="subhead">Revision plan</li><li class="imp">⭐⭐ VVIMP — Daily: one grammar topic + 10 idioms/phrasal verbs + one comprehension passage.</li><li class="imp">⭐ IMP — Keep a notebook of mistakes; revise weekly.</li><li class="imp">⭐ IMP — Master ⭐⭐ VVIMP points first, then others.</li><li>Solve timed practice papers; measure your speed.</li><li>Last week: only revision and practice papers.</li><li class="subhead">Exam technique</li><li class="imp">⭐⭐ VVIMP — Attempt easy questions first; do not get stuck on difficult ones.</li><li>Use elimination: remove wrong options first.</li><li class="imp">⭐ IMP — Read comprehension questions before the passage.</li><li>Guess only when you can eliminate at least two options.</li><li>Keep last five minutes for checking answers.</li></ul><div class="traps"><h3>⚠️ फसवे मुद्दे — ही चूक करू नका</h3><ul class="plain"><li>Avoid blind guessing due to negative marking.</li><li>Do not spend too much time on one question.</li><li>Do not leave comprehension for the end without time plan.</li><li>Do not study only grammar; vocabulary and idioms matter equally.</li></ul></div><div class="oneline oneline-box"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>Paper-1: English 50 questions/100 marks.</li><li>Marathi 50/100, total 1 hour.</li><li>Syllabus: vocabulary, sentence structure, grammar, idioms, comprehension.</li><li>Negative marking — avoid guessing.</li><li>Easy questions first.</li><li>One passage daily.</li><li>Mistake notebook.</li><li>Last 5 minutes for checking.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
-<p>या प्रकरणाचे १० सराव प्रश्न नोट्स सराव क्विझमध्ये आहेत — उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न १. In Group B/C Mains Paper-1, English has ____.</p><div class="opts"><button type="button" class="opt" data-o="0">अ. 25 questions, 50 marks</button><button type="button" class="opt" data-o="1">ब. 50 questions, 50 marks</button><button type="button" class="opt" data-o="2">क. 50 questions, 100 marks</button><button type="button" class="opt" data-o="3">ड. 100 questions, 100 marks</button></div><p class="expl" hidden>💡 50 questions, 100 marks.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. Total time for Paper-1 is ____.</p><div class="opts"><button type="button" class="opt" data-o="0">अ. 30 minutes</button><button type="button" class="opt" data-o="1">ब. 1.5 hours</button><button type="button" class="opt" data-o="2">क. 2 hours</button><button type="button" class="opt" data-o="3">ड. 1 hour</button></div><p class="expl" hidden>💡 One hour total.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. English syllabus does not include ____.</p><div class="opts"><button type="button" class="opt" data-o="0">अ. physics</button><button type="button" class="opt" data-o="1">ब. vocabulary</button><button type="button" class="opt" data-o="2">क. grammar</button><button type="button" class="opt" data-o="3">ड. idioms and phrases</button></div><p class="expl" hidden>💡 Physics is not included.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ४. Due to negative marking, you should ____.</p><div class="opts"><button type="button" class="opt" data-o="0">अ. guess all answers</button><button type="button" class="opt" data-o="1">ब. avoid blind guessing</button><button type="button" class="opt" data-o="2">क. skip all questions</button><button type="button" class="opt" data-o="3">ड. attempt only easy ones</button></div><p class="expl" hidden>💡 Avoid blind guessing.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न ५. Question order in exam should be ____.</p><div class="opts"><button type="button" class="opt" data-o="0">अ. random</button><button type="button" class="opt" data-o="1">ब. difficult first</button><button type="button" class="opt" data-o="2">क. easy first, difficult later</button><button type="button" class="opt" data-o="3">ड. from the end</button></div><p class="expl" hidden>💡 Easy first.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/english.html">📝 English नोट्स सराव क्विझ</a>
@@ -80,4 +104,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · English नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body></html>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body></html>
