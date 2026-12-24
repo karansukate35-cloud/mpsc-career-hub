@@ -62,14 +62,38 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style></head><body><div class="topbar"><a href="../">← नोट्स</a><b>मराठी नोट्स</b><a href="../../notes-quiz/marathi.html">📝 सराव क्विझ</a></div>
 <div class="wrap">
 <p class="crumb"><a href="../../">मुख्य पेज</a> › <a href="../">नोट्स</a> › <a href="../marathi.html">मराठी</a> › प्रकरण १०</p>
 <header class="hero"><span class="kicker">मराठी नोट्स · प्रकरण १० / २८ · केवल, मिश्र, संयुक्त</span>
 <h1>वाक्यप्रकार व वाक्यरूपांतर</h1><p>🌱 सोप्या भाषेत मुद्दे, ⭐ IMP / ⭐⭐ VVIMP, ⚠️ फसवे मुद्दे व ⚡ एक-ओळ उजळणी.</p></header>
 <article class="chapter"><p class="intro"><b class="lbl">🌱 सोप्या भाषेत — हे प्रकरण काय सांगते</b>रोजचे उदाहरण: &#x27;राम आला आणि शाम गेला&#x27; — दोन वाक्ये जोडली. वाक्यांची रचना ओळखणे व एका प्रकारातून दुसऱ्यात बदलणे हा परीक्षेचा आवडता प्रश्नप्रकार आहे.</p><p class="small"><b>कठीण शब्द सोप्या भाषेत:</b> केवलवाक्य = एकच क्रियापद असलेले वाक्य; मिश्रवाक्य = मुख्य + गौण वाक्य; संयुक्तवाक्य = दोन स्वतंत्र वाक्ये जोडलेली.</p><div class="traps"><h3>🧮 सोडवलेले उदाहरण</h3><p>&#x27;पाऊस आल्यामुळे शाळा बंद राहिली&#x27; (केवल) → &#x27;पाऊस आला म्हणून शाळा बंद राहिली&#x27; (संयुक्त).</p></div><h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">वाक्याचे घटक</li><li class="imp">⭐⭐ VVIMP — वाक्याचे दोन भाग: उद्देश (कर्त्याबद्दल) व विधेय (क्रियापद व त्याचे विस्तार).</li><li class="imp">⭐ IMP — कर्ता, कर्म, क्रियापद हे मुख्य घटक; विशेषणे विस्तार करतात.</li><li class="imp">⭐ IMP — अर्थानुसार वाक्यप्रकार: विधानार्थी, प्रश्नार्थी, आज्ञार्थी, उद्गारार्थी, होकारार्थी, नकारार्थी.</li><li>वाक्यात क्रियापद आवश्यक; कर्ता अध्याहृत असू शकतो (जा!).</li><li>शब्दक्रम सामान्यतः कर्ता–कर्म–क्रियापद असा असतो.</li><li class="subhead">रचनेनुसार प्रकार</li><li class="imp">⭐⭐ VVIMP — केवलवाक्य: एकच मुख्य क्रियापद — &#x27;राम शाळेत जातो&#x27;.</li><li class="imp">⭐⭐ VVIMP — मिश्रवाक्य: मुख्य वाक्य + गौण वाक्य — &#x27;जो अभ्यास करतो तो पास होतो&#x27;.</li><li class="imp">⭐ IMP — संयुक्तवाक्य: दोन स्वतंत्र वाक्ये उभयान्वयीने जोडलेली — &#x27;राम आला पण शाम गेला&#x27;.</li><li>गौण वाक्ये: नामवाक्य, विशेषणवाक्य, क्रियाविशेषणवाक्य.</li><li>मिश्रवाक्यात जो–तो, जर–तर, जेव्हा–तेव्हा अशा जोड्या येतात.</li><li class="subhead">रूपांतर</li><li class="imp">⭐⭐ VVIMP — केवल → संयुक्त: धातुसाधिताऐवजी स्वतंत्र वाक्य + आणि/म्हणून वापरा.</li><li class="imp">⭐ IMP — संयुक्त → केवल: एक वाक्य धातुसाधित/शब्दयोगी रचनेत बदला: &#x27;अभ्यास करून तो पास झाला&#x27;.</li><li class="imp">⭐ IMP — होकारार्थी → नकारार्थी अर्थ न बदलता: &#x27;तो हुशार आहे&#x27; → &#x27;तो मूर्ख नाही&#x27;.</li><li>प्रश्नार्थी → विधानार्थी: &#x27;कोण मदत करणार नाही?&#x27; → &#x27;सर्व मदत करतील&#x27;.</li><li>रूपांतरात अर्थ बदलू नये, हाच मुख्य नियम.</li></ul><div class="traps"><h3>⚠️ फसवे मुद्दे — ही चूक करू नका</h3><ul class="plain"><li>&#x27;जो–तो&#x27; आले की मिश्रवाक्य; &#x27;आणि/पण&#x27;ने स्वतंत्र वाक्ये जोडली की संयुक्त.</li><li>केवलवाक्यात एकच मुख्य क्रियापद असते; धातुसाधिते कितीही असू शकतात.</li><li>रूपांतरात अर्थ बदलल्यास उत्तर चूक.</li><li>आज्ञार्थी वाक्यात कर्ता अध्याहृत असतो.</li></ul></div><div class="oneline oneline-box"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>केवल — एक मुख्य क्रियापद.</li><li>मिश्र — मुख्य + गौण वाक्य.</li><li>संयुक्त — दोन स्वतंत्र वाक्ये.</li><li>उद्देश + विधेय = वाक्य.</li><li>जो–तो, जर–तर — मिश्रवाक्य.</li><li>आणि/पण — संयुक्तवाक्य.</li><li>रूपांतरात अर्थ तसाच ठेवा.</li><li>कर्ता–कर्म–क्रियापद हा क्रम.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
-<p>या प्रकरणाचे १० सराव प्रश्न नोट्स सराव क्विझमध्ये आहेत — उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न १. &#x27;राम शाळेत जातो&#x27; हे कोणते वाक्य?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. संयुक्तवाक्य</button><button type="button" class="opt" data-o="1">ब. प्रश्नार्थी</button><button type="button" class="opt" data-o="2">क. केवलवाक्य</button><button type="button" class="opt" data-o="3">ड. मिश्रवाक्य</button></div><p class="expl" hidden>💡 एकच मुख्य क्रियापद — केवलवाक्य.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. &#x27;जो अभ्यास करतो तो पास होतो&#x27; हे कोणते वाक्य?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. संयुक्तवाक्य</button><button type="button" class="opt" data-o="1">ब. आज्ञार्थी</button><button type="button" class="opt" data-o="2">क. केवलवाक्य</button><button type="button" class="opt" data-o="3">ड. मिश्रवाक्य</button></div><p class="expl" hidden>💡 मुख्य + गौण वाक्य — मिश्रवाक्य.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. &#x27;राम आला पण शाम गेला&#x27; हे कोणते वाक्य?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. संयुक्तवाक्य</button><button type="button" class="opt" data-o="1">ब. उद्गारार्थी</button><button type="button" class="opt" data-o="2">क. केवलवाक्य</button><button type="button" class="opt" data-o="3">ड. मिश्रवाक्य</button></div><p class="expl" hidden>💡 दोन स्वतंत्र वाक्ये — संयुक्तवाक्य.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ४. वाक्याचे दोन मुख्य भाग कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कर्ता व कर्म</button><button type="button" class="opt" data-o="1">ब. उद्देश व विधेय</button><button type="button" class="opt" data-o="2">क. नाम व विशेषण</button><button type="button" class="opt" data-o="3">ड. शब्द व अर्थ</button></div><p class="expl" hidden>💡 उद्देश व विधेय.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न ५. &#x27;तो हुशार आहे&#x27;चे अर्थ न बदलता नकारार्थी रूप कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. तो हुशार आहे का?</button><button type="button" class="opt" data-o="1">ब. तो हुशार नाही</button><button type="button" class="opt" data-o="2">क. तो मूर्ख नाही</button><button type="button" class="opt" data-o="3">ड. तो अभ्यास करत नाही</button></div><p class="expl" hidden>💡 विरुद्ध शब्द + नाही = अर्थ तसाच.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/marathi.html">📝 मराठी नोट्स सराव क्विझ</a>
@@ -80,4 +104,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · मराठी नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body></html>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body></html>

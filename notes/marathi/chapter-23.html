@@ -62,14 +62,38 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style></head><body><div class="topbar"><a href="../">← नोट्स</a><b>मराठी नोट्स</b><a href="../../notes-quiz/marathi.html">📝 सराव क्विझ</a></div>
 <div class="wrap">
 <p class="crumb"><a href="../../">मुख्य पेज</a> › <a href="../">नोट्स</a> › <a href="../marathi.html">मराठी</a> › प्रकरण २३</p>
 <header class="hero"><span class="kicker">मराठी नोट्स · प्रकरण २३ / २८ · आकलन कौशल्य</span>
 <h1>उतारा आकलन — तंत्र</h1><p>🌱 सोप्या भाषेत मुद्दे, ⭐ IMP / ⭐⭐ VVIMP, ⚠️ फसवे मुद्दे व ⚡ एक-ओळ उजळणी.</p></header>
 <article class="chapter"><p class="intro"><b class="lbl">🌱 सोप्या भाषेत — हे प्रकरण काय सांगते</b>रोजचे उदाहरण: वर्तमानपत्रातील बातमी वाचून मुख्य मुद्दा सांगणे म्हणजे आकलन. पेपर-१ मध्ये उताऱ्यावर प्रश्न असतात. तंत्र शिकलात तर हे गुण सर्वांत सोपे मिळतात.</p><p class="small"><b>कठीण शब्द सोप्या भाषेत:</b> आकलन = वाचून समजणे; उतारा = दिलेला मजकूराचा भाग; शीर्षक = मुख्य विषयाचे नाव.</p><div class="traps"><h3>🧮 सोडवलेले उदाहरण</h3><p>आधी प्रश्न वाचा, मग उतारा वाचा — उत्तरे शोधायला सोपे जाते.</p></div><h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">वाचन तंत्र</li><li class="imp">⭐⭐ VVIMP — आधी प्रश्न वाचा, मग उतारा वाचा; उत्तरे कुठे आहेत ते लक्षात येईल.</li><li class="imp">⭐⭐ VVIMP — उतारा दोनदा वाचा: पहिल्यांदा मुख्य कल्पना, दुसऱ्यांदा तपशील.</li><li class="imp">⭐ IMP — कठीण शब्दाचा अर्थ आजूबाजूच्या वाक्यांवरून ओळखा; शब्दकोशाची गरज नाही.</li><li class="imp">⭐ IMP — प्रत्येक प्रश्नाचे उत्तर उताऱ्यातच असते; बाहेरचे ज्ञान वापरू नका.</li><li>वेळेचे नियोजन: उताऱ्याला ठरावीक मिनिटेच द्या; अडकू नका.</li><li class="subhead">प्रश्नप्रकार</li><li class="imp">⭐⭐ VVIMP — मुख्य कल्पना/शीर्षक: संपूर्ण उतारा कशाबद्दल आहे?</li><li class="imp">⭐ IMP — तपशील प्रश्न: कोण, केव्हा, कुठे, किती — थेट उताऱ्यातून.</li><li class="imp">⭐ IMP — अनुमान प्रश्न: लेखकाला काय म्हणायचे आहे? उताऱ्यावर आधारित तर्क.</li><li>शब्दार्थ प्रश्न: अधोरेखित शब्दाचा अर्थ संदर्भाने.</li><li>विरुद्ध/समानार्थी प्रश्न उताऱ्यातील शब्दांवर येतात.</li><li class="subhead">चुका टाळा</li><li class="imp">⭐⭐ VVIMP — पर्याय उताऱ्याशी जुळतो का ते तपासा; अर्धवट बरोबर पर्याय फसवतो.</li><li class="imp">⭐ IMP — &#x27;नेहमी, कधीही नाही, सर्व&#x27; असे टोकाचे शब्द असलेले पर्याय संशयाने पहा.</li><li class="imp">⭐ IMP — स्वतःचे मत लावू नका; लेखकाचे मत महत्त्वाचे.</li><li>प्रश्नातील नकार शब्द (नाही, चुकीचे) अधोरेखित करा.</li><li>शेवटी उत्तरे पुन्हा तपासा; उताऱ्यातील ओळ शोधून खात्री करा.</li></ul><div class="traps"><h3>⚠️ फसवे मुद्दे — ही चूक करू नका</h3><ul class="plain"><li>उत्तर उताऱ्याबाहेरचे ज्ञान वापरून देऊ नका.</li><li>शीर्षक संपूर्ण उताऱ्याला लागू असावे, एका ओळीला नाही.</li><li>टोकाचे शब्द (नेहमी/कधीही नाही) असलेला पर्याय बहुधा चूक असतो.</li><li>प्रश्नातील &#x27;नाही&#x27; शब्द चुकवू नका.</li></ul></div><div class="oneline oneline-box"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>आधी प्रश्न, मग उतारा.</li><li>उतारा दोनदा वाचा.</li><li>उत्तर उताऱ्यातच असते.</li><li>शीर्षक = मुख्य कल्पना.</li><li>कठीण शब्द संदर्भाने ओळखा.</li><li>टोकाचे पर्याय संशयाने पहा.</li><li>लेखकाचे मत, स्वतःचे नाही.</li><li>वेळेचे नियोजन करा.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
-<p>या प्रकरणाचे १० सराव प्रश्न नोट्स सराव क्विझमध्ये आहेत — उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न १. उतारा सोडवताना आधी काय करावे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. प्रश्न वाचावे</button><button type="button" class="opt" data-o="1">ब. शीर्षक द्यावे</button><button type="button" class="opt" data-o="2">क. शब्दकोश पाहावा</button><button type="button" class="opt" data-o="3">ड. उत्तरे लिहावी</button></div><p class="expl" hidden>💡 आधी प्रश्न वाचल्यास उत्तरे शोधणे सोपे.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न २. उताऱ्याचे शीर्षक कसे असावे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. एका ओळीवर आधारित</button><button type="button" class="opt" data-o="1">ब. संपूर्ण उताऱ्याच्या मुख्य कल्पनेवर आधारित</button><button type="button" class="opt" data-o="2">क. लांब वाक्य</button><button type="button" class="opt" data-o="3">ड. प्रश्नाच्या स्वरूपात</button></div><p class="expl" hidden>💡 शीर्षक मुख्य कल्पनेवर आधारित असावे.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न ३. कठीण शब्दाचा अर्थ कसा ओळखावा?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. सोडून द्यावा</button><button type="button" class="opt" data-o="1">ब. अंदाजाने</button><button type="button" class="opt" data-o="2">क. आजूबाजूच्या वाक्यांच्या संदर्भाने</button><button type="button" class="opt" data-o="3">ड. शब्दकोशानेच</button></div><p class="expl" hidden>💡 संदर्भाने अर्थ ओळखावा.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न ४. अनुमान प्रश्नात काय करावे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. बाहेरचे ज्ञान वापरावे</button><button type="button" class="opt" data-o="1">ब. अंदाज लावावा</button><button type="button" class="opt" data-o="2">क. स्वतःचे मत द्यावे</button><button type="button" class="opt" data-o="3">ड. उताऱ्यावर आधारित तर्क करावा</button></div><p class="expl" hidden>💡 उताऱ्यावर आधारित तर्क.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ५. कोणता पर्याय संशयाने पाहावा?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. &#x27;नेहमी/कधीही नाही&#x27; असलेला पर्याय</button><button type="button" class="opt" data-o="1">ब. लहान पर्याय</button><button type="button" class="opt" data-o="2">क. पहिला पर्याय</button><button type="button" class="opt" data-o="3">ड. लांब पर्याय</button></div><p class="expl" hidden>💡 टोकाचे शब्द असलेला पर्याय बहुधा चूक.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/marathi.html">📝 मराठी नोट्स सराव क्विझ</a>
@@ -80,4 +104,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · मराठी नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body></html>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body></html>

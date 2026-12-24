@@ -62,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -96,6 +115,13 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <ul><li>प्रत्येक नवीन प्रकल्पासाठी चार मुद्दे नोंदवा : <b>कुठे, कोणत्या जिल्ह्यात, कोणत्या नदीवर/किनाऱ्यावर, उद्देश काय.</b></li><li>भूगोलाशी जोडलेल्या योजना : जलजीवन मिशन (प्रत्येक घराला नळपाणी), प्रधानमंत्री कृषी सिंचाई योजना (ठिबक-तुषार), हरित महाराष्ट्र/वृक्षलागवड, नमामि गंगे (नदी स्वच्छता).</li><li>पुरस्कार व निर्देशांक : स्वच्छ सर्वेक्षण, SDG निर्देशांकात महाराष्ट्राचे स्थान, वनस्थिती अहवाल (ISFR) दर दोन वर्षांनी.</li></ul>
 <div class="callout"><b>परीक्षा टीप:</b> चालू घडामोडींचा स्थिर भाग (प्रकल्पांचे स्थान, योजनांचा उद्देश) पक्का करा; बदलणारे आकडे (रँक, टक्केवारी) परीक्षेच्या वर्षाप्रमाणे तपासा.</div>
 <div class="callout"><b>🧠 Trick : चालू घडामोडी चार मुद्द्यांत नोंदवा — कुठे, जिल्हा, नदी/किनारा, उद्देश. जोडी प्रश्न याच चार मुद्द्यांवर येतो.</b></div><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>जिल्हे ३६ च; शेवटचा नवीन पालघर (२०१४)</li><li>नावबदल : संभाजीनगर, धाराशिव (२०२३), अहिल्यानगर (२०२४)</li><li>वेल्हा तालुका → राजगड (२०२४)</li><li>समृद्धी महामार्ग ७०१ कि.मी., पूर्ण ५ जून २०२५</li><li>अटल सेतू २१.८ कि.मी., सर्वात लांब सागरी पूल</li><li>वाढवण बंदर पालघर जिल्ह्यात, पायाभरणी २०२४</li><li>नवी मुंबई विमानतळ उद्घाटन ऑक्टोबर २०२५</li><li>UNESCO मराठा किल्ले २०२५ : ११ महाराष्ट्र + जिंजी</li><li>सप्टेंबर २०२५ मराठवाड्यात अतिवृष्टी व पूर</li><li>सिंहस्थ कुंभमेळा नाशिक-त्र्यंबकेश्वर, अमृतस्नाने २०२७</li><li>प्रकल्पासाठी कुठे-जिल्हा-नदी-उद्देश नोंदवा</li><li>ISFR अहवाल दर दोन वर्षांनी येतो</li></ul>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न १. महाराष्ट्रातील सर्वात नवीन जिल्हा कोणता व तो कधी निर्माण झाला?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. पालघर, २०१४</button><button type="button" class="opt" data-o="1">ब. हिंगोली, १९९९</button><button type="button" class="opt" data-o="2">क. वाशिम, १९९८</button><button type="button" class="opt" data-o="3">ड. गोंदिया, १९९९</button></div><p class="expl" hidden>💡 पालघर २०१४ मध्ये ठाण्यातून वेगळा झाला; त्यानंतर नवीन जिल्हा नाही, एकूण ३६.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न २. अहमदनगर जिल्ह्याचे नवीन नाव कोणते व ते कोणाच्या नावाने ठेवले?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. अहिल्यानगर, अहिल्याबाई होळकर</button><button type="button" class="opt" data-o="1">ब. संभाजीनगर, छत्रपती संभाजी महाराज</button><button type="button" class="opt" data-o="2">क. धाराशिव, धाराशिव मंदिर</button><button type="button" class="opt" data-o="3">ड. राजगड, राजगड किल्ला</button></div><p class="expl" hidden>💡 २०२४ मध्ये पुण्यश्लोक अहिल्याबाई होळकर यांच्या नावाने अहिल्यानगर झाले.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. समृद्धी महामार्ग कोणत्या दोन टोकांना जोडतो?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. नागपूर-मुंबई (अमाने, ठाणे)</button><button type="button" class="opt" data-o="1">ब. पुणे-नाशिक</button><button type="button" class="opt" data-o="2">क. मुंबई-गोवा</button><button type="button" class="opt" data-o="3">ड. नागपूर-छ. संभाजीनगर</button></div><p class="expl" hidden>💡 ७०१ कि.मी. लांबीचा हा मार्ग जून २०२५ मध्ये पूर्णपणे खुला झाला.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न ४. वाढवण बंदर कोणत्या जिल्ह्यात उभारले जात आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. रत्नागिरी</button><button type="button" class="opt" data-o="1">ब. ठाणे</button><button type="button" class="opt" data-o="2">क. पालघर</button><button type="button" class="opt" data-o="3">ड. रायगड</button></div><p class="expl" hidden>💡 दहाणूजवळ, पालघर जिल्ह्यात खोल समुद्र बंदर उभारले जात आहे.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ५. अटल सेतू (मुंबई ट्रान्स हार्बर लिंक) ची लांबी किती आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ७०१ कि.मी.</button><button type="button" class="opt" data-o="1">ब. २१.८ कि.मी.</button><button type="button" class="opt" data-o="2">क. १०.५ कि.मी.</button><button type="button" class="opt" data-o="3">ड. ३५ कि.मी.</button></div><p class="expl" hidden>💡 २१.८ कि.मी. लांबीचा हा भारतातील सर्वात लांब सागरी पूल आहे.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/bhugol.html">📝 भूगोल नोट्स सराव क्विझ</a>
@@ -111,5 +137,62 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · भूगोल नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

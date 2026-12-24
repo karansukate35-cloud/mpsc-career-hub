@@ -62,14 +62,38 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style></head><body><div class="topbar"><a href="../">← नोट्स</a><b>मराठी नोट्स</b><a href="../../notes-quiz/marathi.html">📝 सराव क्विझ</a></div>
 <div class="wrap">
 <p class="crumb"><a href="../../">मुख्य पेज</a> › <a href="../">नोट्स</a> › <a href="../marathi.html">मराठी</a> › प्रकरण २०</p>
 <header class="hero"><span class="kicker">मराठी नोट्स · प्रकरण २० / २८ · म्हणी-वाक्प्रचार</span>
 <h1>म्हणी — भाग २</h1><p>🌱 सोप्या भाषेत मुद्दे, ⭐ IMP / ⭐⭐ VVIMP, ⚠️ फसवे मुद्दे व ⚡ एक-ओळ उजळणी.</p></header>
 <article class="chapter"><p class="intro"><b class="lbl">🌱 सोप्या भाषेत — हे प्रकरण काय सांगते</b>रोजचे उदाहरण: &#x27;एक ना धड, भाराभर चिंध्या&#x27; म्हणजे एकही काम नीट नाही. आणखी म्हणी अर्थासह या प्रकरणात आहेत. म्हणींचा उपयोग निबंधातही गुण वाढवतो.</p><p class="small"><b>कठीण शब्द सोप्या भाषेत:</b> भावार्थ = म्हणीचा खरा अर्थ; उपयोग = योग्य प्रसंगी वापर.</p><div class="traps"><h3>🧮 सोडवलेले उदाहरण</h3><p>&#x27;बुडत्याला काडीचा आधार&#x27; = संकटात छोटी मदतही मोठी वाटते.</p></div><h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">म्हणी ४</li><li class="imp">⭐⭐ VVIMP — एक ना धड, भाराभर चिंध्या: एकही काम नीट नाही, सगळे अर्धवट.</li><li class="imp">⭐⭐ VVIMP — बुडत्याला काडीचा आधार: संकटात छोटी मदतही मोठी वाटते.</li><li class="imp">⭐ IMP — आगीतून फुफाट्यात: एका संकटातून दुसऱ्या मोठ्या संकटात.</li><li class="imp">⭐ IMP — घर फिरले की घराचे वासेही फिरतात: काळ बदलला की सगळे प्रतिकूल होते.</li><li>नाचता येईना अंगण वाकडे: स्वतःची चूक लपवायला इतरांना दोष.</li><li class="subhead">म्हणी ५</li><li class="imp">⭐⭐ VVIMP — पी हळद हो गोरी: लगेच फळ मिळावे अशी घाई.</li><li class="imp">⭐ IMP — साप म्हणून भुई धोपटणे: खरे कारण न पाहता उगीच धावपळ.</li><li class="imp">⭐ IMP — गाढवाला गुळाची चव काय: अज्ञानी माणसाला चांगल्या गोष्टीची किंमत कळत नाही.</li><li>मांजराच्या गळ्यात घंटा बांधणार कोण: धोकादायक काम करायला कोणी तयार नाही.</li><li>दुभत्या गाईची लाथ गोड: फायदा देणाऱ्याचा त्रास सहन करावा लागतो.</li><li class="subhead">म्हणी ६</li><li class="imp">⭐⭐ VVIMP — चोराच्या मनात चांदणे: अपराधी माणसाला नेहमी भीती वाटते.</li><li class="imp">⭐ IMP — पेरावे तसे उगवते: जसे कर्म तसे फळ.</li><li class="imp">⭐ IMP — खाण तशी माती: जसा मूळ स्वभाव तसे वर्तन.</li><li>उंटावरून शेळ्या हाकणे: दुरून काम सांगणे, स्वतः न करणे.</li><li>आंधळ्याच्या गायी देव राखतो: असहाय्य माणसाला देव मदत करतो अशी श्रद्धा.</li></ul><div class="traps"><h3>⚠️ फसवे मुद्दे — ही चूक करू नका</h3><ul class="plain"><li>&#x27;पी हळद हो गोरी&#x27; घाईबद्दल आहे, सौंदर्याबद्दल नाही.</li><li>&#x27;चोराच्या मनात चांदणे&#x27; अपराधी भीतीबद्दल आहे.</li><li>म्हणी वाक्प्रचारापेक्षा वेगळी: म्हण पूर्ण वाक्य असते.</li><li>अर्थासोबत प्रसंग लक्षात ठेवा.</li></ul></div><div class="oneline oneline-box"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>एक ना धड भाराभर चिंध्या.</li><li>बुडत्याला काडीचा आधार.</li><li>आगीतून फुफाट्यात.</li><li>नाचता येईना अंगण वाकडे.</li><li>पी हळद हो गोरी — घाई.</li><li>गाढवाला गुळाची चव काय.</li><li>चोराच्या मनात चांदणे.</li><li>पेरावे तसे उगवते.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
-<p>या प्रकरणाचे १० सराव प्रश्न नोट्स सराव क्विझमध्ये आहेत — उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न १. &#x27;एक ना धड, भाराभर चिंध्या&#x27; या म्हणीचा अर्थ काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. चिंध्या गोळा करणे</button><button type="button" class="opt" data-o="1">ब. कपडे फाटणे</button><button type="button" class="opt" data-o="2">क. एकही काम नीट नाही</button><button type="button" class="opt" data-o="3">ड. भार वाहणे</button></div><p class="expl" hidden>💡 सगळे काम अर्धवट.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. &#x27;बुडत्याला काडीचा आधार&#x27; या म्हणीचा अर्थ काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. काडी धरणे</button><button type="button" class="opt" data-o="1">ब. नदीत पडणे</button><button type="button" class="opt" data-o="2">क. पोहणे शिकणे</button><button type="button" class="opt" data-o="3">ड. संकटात छोटी मदतही मोठी वाटते</button></div><p class="expl" hidden>💡 संकटात छोटी मदत मोठी.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. &#x27;आगीतून फुफाट्यात&#x27; या म्हणीचा अर्थ काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. एका संकटातून दुसऱ्या मोठ्या संकटात</button><button type="button" class="opt" data-o="1">ब. स्वयंपाक करणे</button><button type="button" class="opt" data-o="2">क. पळून जाणे</button><button type="button" class="opt" data-o="3">ड. आग लावणे</button></div><p class="expl" hidden>💡 संकटातून मोठ्या संकटात.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ४. &#x27;नाचता येईना अंगण वाकडे&#x27; या म्हणीचा अर्थ काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. नाच शिकणे</button><button type="button" class="opt" data-o="1">ब. स्वतःची चूक लपवायला इतरांना दोष</button><button type="button" class="opt" data-o="2">क. अंगण सरळ करणे</button><button type="button" class="opt" data-o="3">ड. खेळणे</button></div><p class="expl" hidden>💡 स्वतःची चूक, इतरांना दोष.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न ५. &#x27;पी हळद हो गोरी&#x27; या म्हणीचा अर्थ काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. लग्न करणे</button><button type="button" class="opt" data-o="1">ब. हळद लावणे</button><button type="button" class="opt" data-o="2">क. लगेच फळ मिळावे अशी घाई</button><button type="button" class="opt" data-o="3">ड. गोरे होणे</button></div><p class="expl" hidden>💡 घाई करणे.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/marathi.html">📝 मराठी नोट्स सराव क्विझ</a>
@@ -80,4 +104,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · मराठी नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body></html>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body></html>

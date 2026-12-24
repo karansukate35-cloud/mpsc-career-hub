@@ -62,14 +62,38 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style></head><body><div class="topbar"><a href="../">← नोट्स</a><b>मराठी नोट्स</b><a href="../../notes-quiz/marathi.html">📝 सराव क्विझ</a></div>
 <div class="wrap">
 <p class="crumb"><a href="../../">मुख्य पेज</a> › <a href="../">नोट्स</a> › <a href="../marathi.html">मराठी</a> › प्रकरण ८</p>
 <header class="hero"><span class="kicker">मराठी नोट्स · प्रकरण ८ / २८ · प्रत्यय व अर्थ</span>
 <h1>विभक्ती व कारकार्थ</h1><p>🌱 सोप्या भाषेत मुद्दे, ⭐ IMP / ⭐⭐ VVIMP, ⚠️ फसवे मुद्दे व ⚡ एक-ओळ उजळणी.</p></header>
 <article class="chapter"><p class="intro"><b class="lbl">🌱 सोप्या भाषेत — हे प्रकरण काय सांगते</b>रोजचे उदाहरण: &#x27;रामाने रावणाला बाणाने मारले&#x27; — ने, ला हे प्रत्यय संबंध दाखवतात. विभक्ती म्हणजे नामाला लागणारे प्रत्यय. ८ विभक्ती व त्यांचे कारकार्थ परीक्षेचा पाया आहेत. सोपे उदाहरण: रामाने आंबा खाल्ला — रामाने म्हणजे कोणी खाल्ला (कर्ता), आंबा म्हणजे काय खाल्ले (कर्म).</p><p class="small"><b>कठीण शब्द सोप्या भाषेत:</b> विभक्ती = नामाला लागणारा प्रत्यय; कारकार्थ = वाक्यातील संबंधाचा अर्थ (कर्ता, कर्म...).</p><div class="traps"><h3>🧮 सोडवलेले उदाहरण</h3><p>&#x27;झाडावरून पान पडले&#x27; — वरून = अपादान (पंचमी), झाडापासून वेगळे झाले.</p></div><h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">आठ विभक्ती व प्रत्यय</li><li class="imp">⭐⭐ VVIMP — प्रथमा: प्रत्यय नाही (राम); द्वितीया: स, ला, ते (रामाला); तृतीया: ने, ए, शी (रामाने).</li><li class="imp">⭐⭐ VVIMP — चतुर्थी: स, ला, ते; पंचमी: ऊन, हून (घरातून); षष्ठी: चा, ची, चे (रामाचा).</li><li class="imp">⭐ IMP — सप्तमी: त, ई, आ (घरात, घरी); संबोधन: प्रत्यय नाही, हाक मारताना (रामा!).</li><li class="imp">⭐ IMP — द्वितीया व चतुर्थीचे प्रत्यय सारखे (स, ला, ते); अर्थावरून फरक ओळखावा.</li><li>अनेकवचनात: द्वितीया/चतुर्थी स, ला, ना, ते; तृतीया नी, ई, शी; षष्ठी चे, च्या, ची.</li><li class="subhead">कारकार्थ</li><li class="imp">⭐⭐ VVIMP — प्रथमा–कर्ता, द्वितीया–कर्म, तृतीया–करण, चतुर्थी–संप्रदान.</li><li class="imp">⭐⭐ VVIMP — पंचमी–अपादान, षष्ठी–संबंध, सप्तमी–अधिकरण, संबोधन–हाक.</li><li class="imp">⭐ IMP — करण म्हणजे साधन: &#x27;कुऱ्हाडीने झाड तोडले&#x27; — कुऱ्हाड करण.</li><li class="imp">⭐ IMP — संप्रदान म्हणजे ज्याला दिले: &#x27;गरिबाला पैसे दिले&#x27;.</li><li>अधिकरण म्हणजे ठिकाण/वेळ: &#x27;घरात आहे&#x27;, &#x27;सकाळी उठतो&#x27;.</li><li class="subhead">उपपद विभक्ती व वापर</li><li class="imp">⭐ IMP — शब्दयोगी अव्ययामुळे येणारी विभक्ती म्हणजे उपपद विभक्ती: घराजवळ, माझ्यासाठी.</li><li class="imp">⭐ IMP — कर्ता ओळखायला &#x27;कोण/काय&#x27; व कर्म ओळखायला &#x27;कोणाला/काय&#x27; प्रश्न विचारा.</li><li>षष्ठी विशेषणासारखी वागते: रामाचा घोडा, रामाची गाडी, रामाचे घर.</li><li>काही ठिकाणी विभक्ती प्रत्यय अध्याहृत: &#x27;तो घरी गेला&#x27; (सप्तमी).</li><li>सामान्यरूप केल्याशिवाय प्रत्यय लावू नये: मुलग्या+ला.</li></ul><div class="traps"><h3>⚠️ फसवे मुद्दे — ही चूक करू नका</h3><ul class="plain"><li>द्वितीया व चतुर्थी प्रत्यय सारखे — कर्म की संप्रदान हे अर्थाने ठरवा.</li><li>&#x27;घरातून&#x27; पंचमी (अपादान); &#x27;घरात&#x27; सप्तमी (अधिकरण).</li><li>षष्ठीचा कारकार्थ संबंध आहे, कर्ता/कर्म नाही.</li><li>संबोधनाला प्रत्यय नसतो, पण सामान्यरूप होते: रामा!</li></ul></div><div class="oneline oneline-box"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>विभक्ती — ८.</li><li>प्रथमा–कर्ता, द्वितीया–कर्म.</li><li>तृतीया–करण, चतुर्थी–संप्रदान.</li><li>पंचमी–अपादान, षष्ठी–संबंध.</li><li>सप्तमी–अधिकरण.</li><li>द्वितीया=चतुर्थी प्रत्यय: स, ला, ते.</li><li>पंचमी प्रत्यय: ऊन, हून.</li><li>षष्ठी प्रत्यय: चा, ची, चे.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
-<p>या प्रकरणाचे १० सराव प्रश्न नोट्स सराव क्विझमध्ये आहेत — उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न १. विभक्ती एकूण किती?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ६</button><button type="button" class="opt" data-o="1">ब. ९</button><button type="button" class="opt" data-o="2">क. ८</button><button type="button" class="opt" data-o="3">ड. ७</button></div><p class="expl" hidden>💡 प्रथमा ते संबोधन अशा ८ विभक्ती.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. &#x27;रामाने&#x27; ही कोणती विभक्ती?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. द्वितीया</button><button type="button" class="opt" data-o="1">ब. पंचमी</button><button type="button" class="opt" data-o="2">क. प्रथमा</button><button type="button" class="opt" data-o="3">ड. तृतीया</button></div><p class="expl" hidden>💡 ने प्रत्यय — तृतीया.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. पंचमीचा कारकार्थ कोणता?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. अपादान</button><button type="button" class="opt" data-o="1">ब. अधिकरण</button><button type="button" class="opt" data-o="2">क. करण</button><button type="button" class="opt" data-o="3">ड. संप्रदान</button></div><p class="expl" hidden>💡 पंचमी म्हणजे अपादान (वेगळे होणे).</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ४. &#x27;घरात&#x27; ही कोणती विभक्ती?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. द्वितीया</button><button type="button" class="opt" data-o="1">ब. सप्तमी</button><button type="button" class="opt" data-o="2">क. षष्ठी</button><button type="button" class="opt" data-o="3">ड. पंचमी</button></div><p class="expl" hidden>💡 त प्रत्यय — सप्तमी (अधिकरण).</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न ५. द्वितीया व चतुर्थीचे प्रत्यय कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ऊन, हून</button><button type="button" class="opt" data-o="1">ब. चा, ची, चे</button><button type="button" class="opt" data-o="2">क. स, ला, ते</button><button type="button" class="opt" data-o="3">ड. ने, ए, शी</button></div><p class="expl" hidden>💡 दोन्हींचे प्रत्यय सारखे: स, ला, ते.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/marathi.html">📝 मराठी नोट्स सराव क्विझ</a>
@@ -80,4 +104,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · मराठी नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body></html>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body></html>

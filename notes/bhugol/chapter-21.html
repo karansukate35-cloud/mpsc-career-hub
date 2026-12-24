@@ -62,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -91,6 +110,13 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <table><tr><th>प्रश्नप्रकार</th><th>तयारी</th></tr><tr><td>जोड्या</td><td>तक्ते पाठ करा, जिल्हा-त्रिकूटे तयार करा</td></tr><tr><td>क्रम</td><td>नकाशावर दिशा-क्रमाचा सराव</td></tr><tr><td>विधान</td><td>संकल्पना स्पष्ट ठेवा, अपवाद लक्षात ठेवा</td></tr><tr><td>चालू घडामोडी</td><td>प्रकल्पांचे स्थान व योजनांचा उद्देश</td></tr></table>
 <div class="callout"><b>परीक्षा टीप:</b> PYQ सोडवताना फक्त उत्तर न पाहता, चुकलेल्या प्रश्नाचे प्रकरण लगेच पुन्हा वाचा — हीच सर्वात जलद उजळणी आहे.</div>
 <div class="callout"><b>🧠 Trick : PYQ प्रकार तीन — जोड्या, क्रम, विधान. क्रमात टोके, जोडीत खात्रीची जोडी, विधानात टोकाचे शब्द तपासा.</b></div><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>PYQ संचात ७७ खरे PYQ (वर्षासह) + २ सराव</li><li>जोड्या जुळवा हा सर्वात सामान्य प्रकार</li><li>विधानांतील एक चुकीचे विधान ओळखा</li><li>जनगणना २०११ आकडे दरवर्षी विचारतात</li><li>शिखर-उंची व खनिज-क्षेत्र जोड्या महत्त्वाच्या</li><li>२०२० चा संच स्रोतावर उपलब्ध नाही</li><li>रद्द PYQ संचातून काढले आहेत</li><li>उत्तरासोबत वर्ष व उपविषय दिला आहे</li><li>चुकीचा पर्याय कोणत्या प्रकरणाचा ते शोधा</li><li>अधिकृत प्रश्नपत्रिका mpsc.gov.in वर पाहा</li><li>PYQ प्रकार : जोड्या, क्रम, विधान तपासणी</li><li>टोकाचे शब्द असलेले विधान सहसा चुकीचे</li></ul>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न १. (२०२५) थंड हवेचे ठिकाण आणि जिल्हा या संदर्भात चुकीची जोडी कोणती?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. तोरणमाळ - धुळे</button><button type="button" class="opt" data-o="1">ब. पाल - जळगाव</button><button type="button" class="opt" data-o="2">क. महाबळेश्वर - सातारा</button><button type="button" class="opt" data-o="3">ड. लोणावळा - पुणे</button></div><p class="expl" hidden>💡 तोरणमाळ धुळे जिल्ह्यात नसून नंदुरबार जिल्ह्यात आहे.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न २. (२०२४) महाराष्ट्राबाबत बरोबर विधाने कोणती? (अ) अक्षवृत्तीय विस्तार रेखावृत्तीयपेक्षा कमी (ब) कर्कवृत्त राज्यातून जाते (क) पूर्व-पश्चिम लांबी सुमारे ८०० कि.मी. (ड) क्षेत्रफळ ३,०७,७१३ चौ.कि.मी.</p><div class="opts"><button type="button" class="opt" data-o="0">अ. फक्त अ आणि ब</button><button type="button" class="opt" data-o="1">ब. फक्त क आणि ब</button><button type="button" class="opt" data-o="2">क. अ, क आणि ड</button><button type="button" class="opt" data-o="3">ड. फक्त अ</button></div><p class="expl" hidden>💡 कर्कवृत्त महाराष्ट्रातून जात नाही; बाकी तिन्ही विधाने बरोबर आहेत.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ३. (२०२१) महाराष्ट्रातील दुसऱ्या क्रमांकाचे सर्वोच्च पर्वतशिखर कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. घोडव</button><button type="button" class="opt" data-o="1">ब. साल्हेर</button><button type="button" class="opt" data-o="2">क. कळसूबाई</button><button type="button" class="opt" data-o="3">ड. तोरणा</button></div><p class="expl" hidden>💡 कळसूबाई सर्वोच्च, साल्हेर (१,५६७ मी.) दुसऱ्या क्रमांकाचे.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न ४. (२०२३) रो-रो वाहतुकीची सुरुवात भारतात सर्वप्रथम कोणत्या रेल्वेमार्गावर झाली?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. उत्तर-पूर्व सीमांत रेल्वे</button><button type="button" class="opt" data-o="1">ब. दक्षिण रेल्वे</button><button type="button" class="opt" data-o="2">क. पूर्व रेल्वे</button><button type="button" class="opt" data-o="3">ड. कोंकण रेल्वे</button></div><p class="expl" hidden>💡 रो-रो सेवा सर्वप्रथम कोंकण रेल्वेवर सुरू झाली.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ५. (२०१९) कोणत्या नद्या सर्वाधिक जलविद्युत निर्मिती करतात?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. मध्य भारतातील नद्या</button><button type="button" class="opt" data-o="1">ब. दक्षिणेकडील पूर्ववाहिनी नद्या</button><button type="button" class="opt" data-o="2">क. गंगा खोरे</button><button type="button" class="opt" data-o="3">ड. पश्चिम घाटातील पश्चिमवाहिनी नद्या</button></div><p class="expl" hidden>💡 आयोगाच्या उत्तरतालिकेनुसार दक्षिणेकडील पूर्ववाहिनी नद्या (गोदावरी, कृष्णा, कावेरी, महानदी) सर्वाधिक जलविद्युत निर्मिती करतात.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/bhugol.html">📝 भूगोल नोट्स सराव क्विझ</a>
@@ -106,5 +132,62 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · भूगोल नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

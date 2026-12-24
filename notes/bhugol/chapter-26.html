@@ -62,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -100,6 +119,13 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <div class="callout"><b>🧠 Trick : भारत नद्या लांबी — गंगा, गोदावरी, कृष्णा. किनारपट्टी गुजरात सर्वात लांब, महाराष्ट्र जुने ७२० · नवे GIS ८७७.९७ कि.मी.</b></div>
 <h3>कठीण शब्द सोप्या भाषेत</h3>
 <table><tr><th>शब्द</th><th>सोपा अर्थ</th></tr><tr><td>हिमाद्री</td><td>हिमालयाची सर्वात उंच रांग</td></tr><tr><td>द्वीपकल्प</td><td>तीन बाजूंनी पाणी असलेली जमीन</td></tr><tr><td>मान्सून</td><td>ऋतूनुसार येणारे वारे व पाऊस</td></tr><tr><td>खाडी</td><td>समुद्राचे पाणी जमिनीत आत आलेला भाग</td></tr><tr><td>जलविभाजक</td><td>पाणी दोन बाजूंना वाटणारी उंच रांग</td></tr></table><div class="callout coast"><b>⭐⭐ VVIMP — किनारपट्टीचे दोन्ही आकडे लक्षात ठेवा:</b> जुन्या पाठ्यपुस्तकांत व अनेक परीक्षांत महाराष्ट्राची किनारपट्टी <b>७२० कि.मी.</b> दिली आहे. <b>२०२५ च्या GIS (उपग्रह-नकाशा) मोजणीनुसार</b> ती <b>८७७.९७ कि.मी.</b> आहे. दोन्ही आकडे आपापल्या मोजणीपद्धतीनुसार बरोबर आहेत — प्रश्नात वर्ष किंवा स्रोत दिला असेल तर त्याप्रमाणे उत्तर निवडा; वर्ष दिले नसेल तर पाठ्यपुस्तकातील ७२० कि.मी. हेच अपेक्षित उत्तर धरा.</div><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>हिमालयाच्या तीन रांगा : हिमाद्री, हिमाचल, शिवालिक</li><li>कांचनजंगा भारताचे, अनाईमुडी द्वीपकल्पाचे सर्वोच्च शिखर</li><li>कोसी बिहारचे दुःख, दामोदर बंगालचे दुःख</li><li>मौसिनराम सर्वाधिक पावसाचे ठिकाण</li><li>गाळाची मृदा सर्वाधिक प्रदेश व्यापते</li><li>लक्षद्वीप प्रवाळ बेटे, अंदमान-निकोबार बंगालच्या उपसागरात</li><li>सर्वाधिक घनता बिहार, कमी घनता अरुणाचल</li><li>क्षेत्रफळाने राजस्थान मोठे, गोवा लहान राज्य</li><li>नाथू ला खिंड सिक्कीममध्ये</li><li>माजुली ब्रह्मपुत्रेतील नदीबेट</li><li>हिमालयीन नद्या बारमाही, द्वीपकल्पीय हंगामी</li><li>काझिरंगा गेंडा, गिर सिंह, सुंदरबन वाघ</li></ul>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न १. द्वीपकल्पीय भारतातील सर्वोच्च शिखर कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. दोडाबेट्टा</button><button type="button" class="opt" data-o="1">ब. अनाईमुडी</button><button type="button" class="opt" data-o="2">क. कळसुबाई</button><button type="button" class="opt" data-o="3">ड. महेंद्रगिरी</button></div><p class="expl" hidden>💡 केरळमधील अनाईमुडी पश्चिम घाटातील सर्वोच्च शिखर आहे.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न २. &#x27;बिहारचे दुःख&#x27; कोणत्या नदीला म्हणतात?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. घागरा</button><button type="button" class="opt" data-o="1">ब. गंडक</button><button type="button" class="opt" data-o="2">क. कोसी</button><button type="button" class="opt" data-o="3">ड. सोन</button></div><p class="expl" hidden>💡 पूर व प्रवाह बदलामुळे कोसीला असे म्हणतात.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. जगातील सर्वाधिक पावसाचे ठिकाण कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. मौसिनराम</button><button type="button" class="opt" data-o="1">ब. चेरापुंजी</button><button type="button" class="opt" data-o="2">क. महाबळेश्वर</button><button type="button" class="opt" data-o="3">ड. आंबोली</button></div><p class="expl" hidden>💡 मेघालयातील मौसिनराम येथे सर्वाधिक पाऊस पडतो.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ४. लक्षद्वीप बेटे कोणत्या प्रकारची आहेत?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ज्वालामुखी</button><button type="button" class="opt" data-o="1">ब. प्रवाळ बेटे</button><button type="button" class="opt" data-o="2">क. गाळाची</button><button type="button" class="opt" data-o="3">ड. डोंगरी</button></div><p class="expl" hidden>💡 लक्षद्वीप अरबी समुद्रातील प्रवाळ बेटसमूह आहे.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ५. नाथू ला खिंड कोणत्या राज्यात आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. उत्तराखंड</button><button type="button" class="opt" data-o="1">ब. सिक्कीम</button><button type="button" class="opt" data-o="2">क. अरुणाचल</button><button type="button" class="opt" data-o="3">ड. हिमाचल</button></div><p class="expl" hidden>💡 नाथू ला सिक्कीममध्ये असून चीन सीमेजवळ आहे.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/bhugol.html">📝 भूगोल नोट्स सराव क्विझ</a>
@@ -110,5 +136,62 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · भूगोल नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

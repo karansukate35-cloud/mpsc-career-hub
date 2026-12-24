@@ -62,14 +62,38 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style></head><body><div class="topbar"><a href="../">← नोट्स</a><b>मराठी नोट्स</b><a href="../../notes-quiz/marathi.html">📝 सराव क्विझ</a></div>
 <div class="wrap">
 <p class="crumb"><a href="../../">मुख्य पेज</a> › <a href="../">नोट्स</a> › <a href="../marathi.html">मराठी</a> › प्रकरण १६</p>
 <header class="hero"><span class="kicker">मराठी नोट्स · प्रकरण १६ / २८ · शब्दसंग्रह ३</span>
 <h1>शब्दसमूहाबद्दल एक शब्द</h1><p>🌱 सोप्या भाषेत मुद्दे, ⭐ IMP / ⭐⭐ VVIMP, ⚠️ फसवे मुद्दे व ⚡ एक-ओळ उजळणी.</p></header>
 <article class="chapter"><p class="intro"><b class="lbl">🌱 सोप्या भाषेत — हे प्रकरण काय सांगते</b>रोजचे उदाहरण: &#x27;ज्याला आई-वडील नाहीत तो&#x27; म्हणजे अनाथ. लांब वर्णनाऐवजी एकच शब्द वापरणे म्हणजे शब्दसमूहाबद्दल एक शब्द. परीक्षेत यावर थेट प्रश्न येतात.</p><p class="small"><b>कठीण शब्द सोप्या भाषेत:</b> शब्दसमूह = अनेक शब्दांचा गट; एक शब्द = त्याऐवजी वापरायचा अचूक शब्द.</p><div class="traps"><h3>🧮 सोडवलेले उदाहरण</h3><p>&#x27;दोन आठवड्यांतून एकदा प्रसिद्ध होणारे&#x27; = पाक्षिक.</p></div><h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">व्यक्तींबद्दल</li><li class="imp">⭐⭐ VVIMP — अनाथ: आई-वडील नसलेला; विधवा: पती मृत झालेली स्त्री; विधुर: पत्नी मृत झालेला पुरुष.</li><li class="imp">⭐⭐ VVIMP — निरक्षर: लिहिता-वाचता न येणारा; साक्षर: लिहिता-वाचता येणारा.</li><li class="imp">⭐ IMP — बहुश्रुत: खूप वाचलेला-ऐकलेला विद्वान; अल्पज्ञ: थोडे जाणणारा; सर्वज्ञ: सर्व जाणणारा.</li><li class="imp">⭐ IMP — मितभाषी: थोडे बोलणारा; वाचाळ: खूप बोलणारा; मिताहारी: थोडे खाणारा.</li><li>दूरदर्शी: पुढचे पाहणारा; आशावादी: चांगल्याची अपेक्षा करणारा; निराशावादी: वाईटच अपेक्षा करणारा.</li><li class="subhead">वस्तू व ठिकाणे</li><li class="imp">⭐⭐ VVIMP — पाक्षिक: पंधरा दिवसांतून एकदा; मासिक: महिन्यातून एकदा; साप्ताहिक: आठवड्यातून एकदा; दैनिक: रोजचे.</li><li class="imp">⭐ IMP — अभयारण्य: प्राण्यांना अभय असलेले ठिकाण; संग्रहालय: वस्तू संग्रहित केलेले ठिकाण.</li><li class="imp">⭐ IMP — ग्रंथालय: पुस्तके ठेवण्याचे ठिकाण; रुग्णालय: रुग्णांवर उपचाराचे ठिकाण.</li><li>द्वीप: चारी बाजूंनी पाण्याने वेढलेली जमीन; त्रिभुज प्रदेश: नदीच्या मुखाजवळचा गाळाचा प्रदेश.</li><li>हस्तलिखित: हाताने लिहिलेले; मुद्रित: छापलेले.</li><li class="subhead">भावना व कृती</li><li class="imp">⭐⭐ VVIMP — आत्मचरित्र: स्वतः लिहिलेले स्वतःचे चरित्र; चरित्र: दुसऱ्याने लिहिलेले जीवनवर्णन.</li><li class="imp">⭐ IMP — निर्व्यसनी: व्यसन नसलेला; व्यसनी: व्यसन असलेला.</li><li class="imp">⭐ IMP — कृतज्ञ: उपकार जाणणारा; कृतघ्न: उपकार विसरणारा.</li><li>अपरिहार्य: टाळता न येणारे; अशक्य: शक्य नसलेले; अटळ: टळू न शकणारे.</li><li>क्षणभंगुर: क्षणात नष्ट होणारे; चिरंजीव: दीर्घकाळ जगणारा; अल्पायुषी: कमी आयुष्य असलेला.</li></ul><div class="traps"><h3>⚠️ फसवे मुद्दे — ही चूक करू नका</h3><ul class="plain"><li>विधवा (स्त्री) व विधुर (पुरुष) गोंधळू नका.</li><li>पाक्षिक = पंधरा दिवसांतून एकदा, महिन्यातून दोनदा नव्हे नेमके.</li><li>कृतज्ञ × कृतघ्न — एका अक्षराचा फरक.</li><li>आत्मचरित्र स्वतःचे, चरित्र दुसऱ्याचे.</li></ul></div><div class="oneline oneline-box"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>अनाथ — आई-वडील नसलेला.</li><li>निरक्षर — लिहिता-वाचता न येणारा.</li><li>पाक्षिक — १५ दिवसांतून एकदा.</li><li>मितभाषी — थोडे बोलणारा.</li><li>कृतज्ञ — उपकार जाणणारा.</li><li>कृतघ्न — उपकार विसरणारा.</li><li>आत्मचरित्र — स्वतःचे चरित्र.</li><li>द्वीप — पाण्याने वेढलेली जमीन.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
-<p>या प्रकरणाचे १० सराव प्रश्न नोट्स सराव क्विझमध्ये आहेत — उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न १. &#x27;ज्याला आई-वडील नाहीत तो&#x27; यासाठी एक शब्द कोणता?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. अल्पज्ञ</button><button type="button" class="opt" data-o="1">ब. विधुर</button><button type="button" class="opt" data-o="2">क. अनाथ</button><button type="button" class="opt" data-o="3">ड. निरक्षर</button></div><p class="expl" hidden>💡 अनाथ.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. &#x27;पंधरा दिवसांतून एकदा प्रसिद्ध होणारे&#x27; म्हणजे काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. दैनिक</button><button type="button" class="opt" data-o="1">ब. मासिक</button><button type="button" class="opt" data-o="2">क. साप्ताहिक</button><button type="button" class="opt" data-o="3">ड. पाक्षिक</button></div><p class="expl" hidden>💡 पाक्षिक.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. &#x27;थोडे बोलणारा&#x27; यासाठी एक शब्द?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. मितभाषी</button><button type="button" class="opt" data-o="1">ब. बहुश्रुत</button><button type="button" class="opt" data-o="2">क. दूरदर्शी</button><button type="button" class="opt" data-o="3">ड. वाचाळ</button></div><p class="expl" hidden>💡 मितभाषी.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ४. &#x27;उपकार विसरणारा&#x27; म्हणजे काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कृतज्ञ</button><button type="button" class="opt" data-o="1">ब. कृतघ्न</button><button type="button" class="opt" data-o="2">क. निराशावादी</button><button type="button" class="opt" data-o="3">ड. अल्पज्ञ</button></div><p class="expl" hidden>💡 कृतघ्न.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न ५. &#x27;लिहिता-वाचता न येणारा&#x27; म्हणजे काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. मितभाषी</button><button type="button" class="opt" data-o="1">ब. साक्षर</button><button type="button" class="opt" data-o="2">क. निरक्षर</button><button type="button" class="opt" data-o="3">ड. अज्ञानी</button></div><p class="expl" hidden>💡 निरक्षर.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/marathi.html">📝 मराठी नोट्स सराव क्विझ</a>
@@ -80,4 +104,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · मराठी नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body></html>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body></html>

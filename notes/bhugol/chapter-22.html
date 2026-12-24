@@ -62,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -95,6 +114,13 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <ul><li>प्रदूषणाचे प्रकार : हवा (PM2.5, PM10), जल (औद्योगिक सांडपाणी), मृदा (रासायनिक खते-कीटकनाशके), ध्वनी, प्लास्टिक.</li><li><b>जैवविविधता हॉटस्पॉट:</b> पश्चिम घाट व हिमालय हे भारतातील प्रमुख हॉटस्पॉट; जिथे प्रजातींची विविधता जास्त पण धोका मोठा.</li><li>घनकचरा व्यवस्थापन : ओला-सुका कचरा वेगळा करणे, कंपोस्ट, पुनर्वापर — इंदूर हे याचे प्रसिद्ध उदाहरण.</li></ul>
 <div class="callout"><b>तुलना:</b> हरितगृह वायूंत कार्बन डायऑक्साइडचे प्रमाण सर्वाधिक, पण मिथेनची तापवण्याची क्षमता जास्त.</div>
 <div class="callout"><b>🧠 Trick : AQI क्रम — ०-५० चांगली, ५१-१०० समाधानकारक, १०१-२०० मध्यम, २०१-३०० वाईट. पन्नासच्या पट्ट्यात लक्षात ठेवा.</b></div><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>हरितगृह वायूंमुळे तापमानवाढ होते</li><li>पॅरिस करार २०१५; दरवर्षी COP परिषद</li><li>महाराष्ट्रात ३ रामसर स्थळे : नांदूर मधमेश्वर, लोणार, ठाणे खाडी</li><li>नांदूर मधमेश्वर पहिले रामसर स्थळ (२०१९, नाशिक)</li><li>ठाणे खाडी फ्लेमिंगोसाठी प्रसिद्ध (२०२२)</li><li>पश्चिम घाट UNESCO वारसा स्थळ (२०१२)</li><li>राज्यात ६ व्याघ्र प्रकल्प</li><li>राज्य पक्षी हरियाल, राज्य प्राणी शेकरू</li><li>माझी वसुंधरा अभियान पर्यावरणासाठी</li><li>विदर्भात उष्णतेच्या लाटा, मराठवाड्यात दुष्काळ व अतिवृष्टी</li><li>AQI ४०१-५०० म्हणजे गंभीर हवा</li><li>पश्चिम घाट जैवविविधता हॉटस्पॉट</li></ul>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न १. महाराष्ट्रात एकूण किती रामसर स्थळे आहेत?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. २</button><button type="button" class="opt" data-o="1">ब. ४</button><button type="button" class="opt" data-o="2">क. ५</button><button type="button" class="opt" data-o="3">ड. ३</button></div><p class="expl" hidden>💡 नांदूर मधमेश्वर, लोणार व ठाणे खाडी — एकूण ३.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न २. महाराष्ट्रातील पहिले रामसर स्थळ कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. नांदूर मधमेश्वर</button><button type="button" class="opt" data-o="1">ब. ठाणे खाडी</button><button type="button" class="opt" data-o="2">क. उजनी</button><button type="button" class="opt" data-o="3">ड. लोणार सरोवर</button></div><p class="expl" hidden>💡 नांदूर मधमेश्वर (नाशिक) २०१९ मध्ये पहिले रामसर स्थळ झाले.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. ठाणे खाडी कोणत्या पक्ष्यासाठी प्रसिद्ध आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. फ्लेमिंगो (रोहित)</button><button type="button" class="opt" data-o="1">ब. हरियाल</button><button type="button" class="opt" data-o="2">क. माळढोक</button><button type="button" class="opt" data-o="3">ड. मोर</button></div><p class="expl" hidden>💡 ठाणे खाडी फ्लेमिंगो अभयारण्य म्हणून ओळखली जाते.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ४. पॅरिस करार कोणत्या वर्षी झाला?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. २०१५</button><button type="button" class="opt" data-o="1">ब. २००९</button><button type="button" class="opt" data-o="2">क. २०२०</button><button type="button" class="opt" data-o="3">ड. २०२३</button></div><p class="expl" hidden>💡 हवामान बदलावर पॅरिस करार २०१५ मध्ये झाला.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न ५. पश्चिम घाटाला UNESCO जागतिक वारसा दर्जा कधी मिळाला?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. २०१९</button><button type="button" class="opt" data-o="1">ब. २०२५</button><button type="button" class="opt" data-o="2">क. २००५</button><button type="button" class="opt" data-o="3">ड. २०१२</button></div><p class="expl" hidden>💡 पश्चिम घाट २०१२ मध्ये जागतिक वारसा स्थळ झाला.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/bhugol.html">📝 भूगोल नोट्स सराव क्विझ</a>
@@ -110,5 +136,62 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · भूगोल नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

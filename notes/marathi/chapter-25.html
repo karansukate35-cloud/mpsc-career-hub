@@ -62,14 +62,38 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style></head><body><div class="topbar"><a href="../">← नोट्स</a><b>मराठी नोट्स</b><a href="../../notes-quiz/marathi.html">📝 सराव क्विझ</a></div>
 <div class="wrap">
 <p class="crumb"><a href="../../">मुख्य पेज</a> › <a href="../">नोट्स</a> › <a href="../marathi.html">मराठी</a> › प्रकरण २५</p>
 <header class="hero"><span class="kicker">मराठी नोट्स · प्रकरण २५ / २८ · लेखन कौशल्य</span>
 <h1>पत्रलेखन मार्गदर्शन</h1><p>🌱 सोप्या भाषेत मुद्दे, ⭐ IMP / ⭐⭐ VVIMP, ⚠️ फसवे मुद्दे व ⚡ एक-ओळ उजळणी.</p></header>
 <article class="chapter"><p class="intro"><b class="lbl">🌱 सोप्या भाषेत — हे प्रकरण काय सांगते</b>रोजचे उदाहरण: शाळेत रजा मागायला अर्ज लिहावा लागतो. पत्रलेखन हा लेखनाचा महत्त्वाचा प्रकार आहे. औपचारिक व अनौपचारिक पत्रांचे स्वरूप वेगळे असते; ते ओळखणे परीक्षेत विचारले जाते.</p><p class="small"><b>कठीण शब्द सोप्या भाषेत:</b> औपचारिक पत्र = कार्यालयीन/व्यावसायिक पत्र; अनौपचारिक = मित्र/नातेवाईकांना पत्र; मायना = पत्राचा सुरुवातीचा भाग.</p><div class="traps"><h3>🧮 सोडवलेले उदाहरण</h3><p>मुख्याध्यापकांना रजेसाठी अर्ज — औपचारिक पत्र.</p></div><h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">पत्राचे प्रकार</li><li class="imp">⭐⭐ VVIMP — औपचारिक पत्रे: अर्ज, तक्रार पत्र, मागणी पत्र, कार्यालयीन पत्र.</li><li class="imp">⭐⭐ VVIMP — अनौपचारिक पत्रे: मित्राला, आई-वडिलांना, नातेवाईकांना पत्र.</li><li class="imp">⭐ IMP — औपचारिक पत्रात भाषा नम्र व मुद्देसूद; अनौपचारिकात प्रेमळ व मोकळी.</li><li class="imp">⭐ IMP — अर्जात विषय एका ओळीत स्पष्ट लिहावा.</li><li>तक्रार पत्रात समस्या, ठिकाण, तारीख व अपेक्षित उपाय लिहावा.</li><li class="subhead">पत्राचे स्वरूप</li><li class="imp">⭐⭐ VVIMP — पत्राचे भाग: पत्ता व तारीख, संबोधन, विषय (औपचारिकात), मजकूर, समारोप, स्वाक्षरी.</li><li class="imp">⭐ IMP — संबोधन: माननीय महोदय/महोदया (औपचारिक); प्रिय मित्रा (अनौपचारिक).</li><li class="imp">⭐ IMP — समारोप: आपला विश्वासू/आपली नम्र (औपचारिक); तुझा मित्र (अनौपचारिक).</li><li>मजकूर परिच्छेदांत विभागावा; एका परिच्छेदात एक मुद्दा.</li><li>पत्र लहान व स्पष्ट असावे; अनावश्यक विस्तार टाळावा.</li><li class="subhead">लेखन टिप्स</li><li class="imp">⭐⭐ VVIMP — आधी मुद्दे लिहा, मग पत्र लिहा; शुद्धलेखन तपासा.</li><li class="imp">⭐ IMP — तारीख व पत्ता बरोबर लिहा; विषय ठळक करा.</li><li class="imp">⭐ IMP — औपचारिक पत्रात नम्र सूर ठेवा: मी विनंती करतो/करते, कृपया लक्ष द्यावे.</li><li>शेवटी पत्र पुन्हा वाचा; चुका दुरुस्त करा.</li><li>परीक्षेत पत्राचे स्वरूप व भाषा यांवर गुण मिळतात.</li></ul><div class="traps"><h3>⚠️ फसवे मुद्दे — ही चूक करू नका</h3><ul class="plain"><li>औपचारिक पत्रात मित्राला लिहिल्यासारखी भाषा वापरू नका.</li><li>विषय लिहायला विसरू नका — अर्जात विषय आवश्यक.</li><li>संबोधन व समारोप पत्रप्रकारानुसार बदलतात.</li><li>तारीख व पत्ता तपासा.</li></ul></div><div class="oneline oneline-box"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>औपचारिक — अर्ज, तक्रार.</li><li>अनौपचारिक — मित्र, नातेवाईक.</li><li>पत्रभाग — पत्ता, तारीख, संबोधन, मजकूर, समारोप.</li><li>अर्जात विषय आवश्यक.</li><li>भाषा नम्र व मुद्देसूद.</li><li>एक परिच्छेद — एक मुद्दा.</li><li>शुद्धलेखन तपासा.</li><li>पत्र लहान व स्पष्ट.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
-<p>या प्रकरणाचे १० सराव प्रश्न नोट्स सराव क्विझमध्ये आहेत — उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न १. मुख्याध्यापकांना रजेसाठी लिहिलेले पत्र कोणत्या प्रकारचे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. औपचारिक</button><button type="button" class="opt" data-o="1">ब. मैत्रीपूर्ण</button><button type="button" class="opt" data-o="2">क. कौटुंबिक</button><button type="button" class="opt" data-o="3">ड. अनौपचारिक</button></div><p class="expl" hidden>💡 अर्ज हे औपचारिक पत्र.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न २. मित्राला लिहिलेले पत्र कोणत्या प्रकारचे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कार्यालयीन</button><button type="button" class="opt" data-o="1">ब. अनौपचारिक</button><button type="button" class="opt" data-o="2">क. तक्रार पत्र</button><button type="button" class="opt" data-o="3">ड. औपचारिक</button></div><p class="expl" hidden>💡 मित्राला पत्र अनौपचारिक.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न ३. अर्जात काय लिहिणे आवश्यक आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. गोष्ट</button><button type="button" class="opt" data-o="1">ब. चित्र</button><button type="button" class="opt" data-o="2">क. विषय</button><button type="button" class="opt" data-o="3">ड. कविता</button></div><p class="expl" hidden>💡 अर्जात विषय एका ओळीत लिहावा.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न ४. औपचारिक पत्राचे संबोधन कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. अरे मित्रा</button><button type="button" class="opt" data-o="1">ब. प्रिय आई</button><button type="button" class="opt" data-o="2">क. प्रिय मित्रा</button><button type="button" class="opt" data-o="3">ड. माननीय महोदय</button></div><p class="expl" hidden>💡 माननीय महोदय हे औपचारिक संबोधन.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ५. औपचारिक पत्राचा समारोप कोणता?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. आपला विश्वासू</button><button type="button" class="opt" data-o="1">ब. तुझी मैत्रीण</button><button type="button" class="opt" data-o="2">क. प्रेमाने</button><button type="button" class="opt" data-o="3">ड. तुझा मित्र</button></div><p class="expl" hidden>💡 आपला विश्वासू हा औपचारिक समारोप.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/marathi.html">📝 मराठी नोट्स सराव क्विझ</a>
@@ -80,4 +104,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · मराठी नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body></html>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body></html>

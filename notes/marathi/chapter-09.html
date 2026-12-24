@@ -62,14 +62,38 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style></head><body><div class="topbar"><a href="../">← नोट्स</a><b>मराठी नोट्स</b><a href="../../notes-quiz/marathi.html">📝 सराव क्विझ</a></div>
 <div class="wrap">
 <p class="crumb"><a href="../../">मुख्य पेज</a> › <a href="../">नोट्स</a> › <a href="../marathi.html">मराठी</a> › प्रकरण ९</p>
 <header class="hero"><span class="kicker">मराठी नोट्स · प्रकरण ९ / २८ · वाक्यरचनेचे प्रकार</span>
 <h1>प्रयोग: कर्तरी, कर्मणी, भावे</h1><p>🌱 सोप्या भाषेत मुद्दे, ⭐ IMP / ⭐⭐ VVIMP, ⚠️ फसवे मुद्दे व ⚡ एक-ओळ उजळणी.</p></header>
 <article class="chapter"><p class="intro"><b class="lbl">🌱 सोप्या भाषेत — हे प्रकरण काय सांगते</b>रोजचे उदाहरण: &#x27;राम आंबा खातो&#x27; (कर्तरी), &#x27;रामाकडून आंबा खाल्ला जातो&#x27; (कर्मणी). वाक्यात कर्ता, कर्म की भाव प्रधान आहे यावर प्रयोग ठरतो. सोपी चाचणी: क्रियापद कोणाशी जुळते? कर्त्याशी जुळले तर कर्तरी, कर्माशी जुळले तर कर्मणी, कोणाशीच जुळले नाही तर भावे. हा परीक्षेतील हमखास प्रश्न आहे.</p><p class="small"><b>कठीण शब्द सोप्या भाषेत:</b> प्रयोग = वाक्यात कोण प्रधान आहे हे दाखवणारी रचना; प्रधान = मुख्य.</p><div class="traps"><h3>🧮 सोडवलेले उदाहरण</h3><p>&#x27;मला चालवते&#x27; — भाव प्रधान, म्हणून भावे प्रयोग.</p></div><h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">कर्तरी प्रयोग</li><li class="imp">⭐⭐ VVIMP — कर्तरी प्रयोगात कर्ता प्रधान असतो; क्रियापद कर्त्याच्या लिंग-वचनानुसार बदलते.</li><li class="imp">⭐ IMP — कर्ता प्रथमेत असतो: राम आंबा खातो, सीता गाणे गाते.</li><li class="imp">⭐ IMP — अकर्मक व सकर्मक दोन्ही क्रियापदांत कर्तरी होतो.</li><li>भूतकाळात सकर्मक क्रियापद असल्यास कर्ता तृतीयेत जातो: रामाने आंबा खाल्ला (हा कर्मणी होतो — खाली पहा).</li><li>वर्तमान व भविष्यकाळात कर्तरी सहज ओळखता येतो.</li><li class="subhead">कर्मणी प्रयोग</li><li class="imp">⭐⭐ VVIMP — कर्मणी प्रयोगात कर्म प्रधान; क्रियापद कर्माच्या लिंग-वचनानुसार बदलते.</li><li class="imp">⭐ IMP — कर्ता तृतीयेत किंवा &#x27;कडून&#x27;सह: रामाने आंबा खाल्ला; रामाकडून आंबा खाल्ला जातो.</li><li class="imp">⭐ IMP — कर्म प्रथमेत असते: &#x27;पुस्तक वाचले गेले&#x27;.</li><li>शक्य भावे: मला हे काम करवते (काम करणे शक्य आहे). पुराण कर्मणी जुन्या मराठीत दिसते; परीक्षेत मुख्य तीन प्रयोगच ओळखा.</li><li>समापन कर्मणी: काम करून झाले, पत्र लिहून झाले (क्रिया पूर्ण झाल्याचा अर्थ).</li><li class="subhead">भावे प्रयोग</li><li class="imp">⭐⭐ VVIMP — भावे प्रयोगात भाव (क्रियेचा अर्थ) प्रधान; क्रियापद नेहमी तृतीय पुरुषी नपुंसकलिंगी एकवचनात.</li><li class="imp">⭐ IMP — कर्ता तृतीयेत/चतुर्थीत: रामाने जावे, मला चालवते.</li><li class="imp">⭐ IMP — अकर्मक क्रियापदांत भावे: त्याने हसावे, मुलाने रडावे.</li><li>सकर्मक भावे: त्याने पुस्तक वाचावे (कर्म असूनही क्रियापद भावानुसार).</li><li>ओळख: क्रियापद कोणाशीही जुळत नाही — तेच भावे प्रयोगाचे लक्षण.</li></ul><div class="traps"><h3>⚠️ फसवे मुद्दे — ही चूक करू नका</h3><ul class="plain"><li>&#x27;रामाने आंबा खाल्ला&#x27; कर्मणी आहे, कर्तरी नाही — क्रियापद कर्मानुसार.</li><li>भावे प्रयोगात क्रियापद नेहमी नपुंसकलिंगी एकवचन: &#x27;त्याने जावे&#x27;.</li><li>कर्तरीत कर्ता प्रथमेत; कर्मणीत कर्म प्रथमेत.</li><li>&#x27;मला चालवते&#x27; शक्य/भावे रचना आहे.</li></ul></div><div class="oneline oneline-box"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>कर्तरी — कर्ता प्रधान.</li><li>कर्मणी — कर्म प्रधान.</li><li>भावे — भाव प्रधान.</li><li>कर्तरी: राम आंबा खातो.</li><li>कर्मणी: रामाने आंबा खाल्ला.</li><li>भावे: रामाने जावे.</li><li>भावे क्रियापद — नपुंसक एकवचन.</li><li>कर्मणीत कर्ता तृतीयेत/कडूनसह.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
-<p>या प्रकरणाचे १० सराव प्रश्न नोट्स सराव क्विझमध्ये आहेत — उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न १. &#x27;राम आंबा खातो&#x27; हा कोणता प्रयोग?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कर्तरी</button><button type="button" class="opt" data-o="1">ब. कर्मणी</button><button type="button" class="opt" data-o="2">क. भावे</button><button type="button" class="opt" data-o="3">ड. संयुक्त</button></div><p class="expl" hidden>💡 कर्ता प्रधान — कर्तरी.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न २. &#x27;रामाने आंबा खाल्ला&#x27; हा कोणता प्रयोग?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कर्तरी</button><button type="button" class="opt" data-o="1">ब. कर्मणी</button><button type="button" class="opt" data-o="2">क. भावे</button><button type="button" class="opt" data-o="3">ड. शक्य</button></div><p class="expl" hidden>💡 क्रियापद कर्मानुसार — कर्मणी.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न ३. &#x27;त्याने जावे&#x27; हा कोणता प्रयोग?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कर्तरी</button><button type="button" class="opt" data-o="1">ब. कर्मणी</button><button type="button" class="opt" data-o="2">क. भावे</button><button type="button" class="opt" data-o="3">ड. पुराण कर्मणी</button></div><p class="expl" hidden>💡 भाव प्रधान — भावे.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न ४. भावे प्रयोगात क्रियापद कोणत्या रूपात असते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. पुल्लिंगी अनेकवचन</button><button type="button" class="opt" data-o="1">ब. स्त्रीलिंगी एकवचन</button><button type="button" class="opt" data-o="2">क. कर्त्यानुसार</button><button type="button" class="opt" data-o="3">ड. तृतीय पुरुषी नपुंसकलिंगी एकवचन</button></div><p class="expl" hidden>💡 भावे क्रियापद नेहमी नपुंसक एकवचनात.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ५. कर्तरी प्रयोगात कर्ता कोणत्या विभक्तीत असतो?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. प्रथमा</button><button type="button" class="opt" data-o="1">ब. तृतीया</button><button type="button" class="opt" data-o="2">क. चतुर्थी</button><button type="button" class="opt" data-o="3">ड. षष्ठी</button></div><p class="expl" hidden>💡 कर्तरीत कर्ता प्रथमेत.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/marathi.html">📝 मराठी नोट्स सराव क्विझ</a>
@@ -80,4 +104,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · मराठी नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body></html>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body></html>

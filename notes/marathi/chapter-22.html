@@ -62,14 +62,38 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style></head><body><div class="topbar"><a href="../">← नोट्स</a><b>मराठी नोट्स</b><a href="../../notes-quiz/marathi.html">📝 सराव क्विझ</a></div>
 <div class="wrap">
 <p class="crumb"><a href="../../">मुख्य पेज</a> › <a href="../">नोट्स</a> › <a href="../marathi.html">मराठी</a> › प्रकरण २२</p>
 <header class="hero"><span class="kicker">मराठी नोट्स · प्रकरण २२ / २८ · शब्दसंग्रह ४</span>
 <h1>अनेकार्थी शब्द व जोडशब्द</h1><p>🌱 सोप्या भाषेत मुद्दे, ⭐ IMP / ⭐⭐ VVIMP, ⚠️ फसवे मुद्दे व ⚡ एक-ओळ उजळणी.</p></header>
 <article class="chapter"><p class="intro"><b class="lbl">🌱 सोप्या भाषेत — हे प्रकरण काय सांगते</b>रोजचे उदाहरण: &#x27;कर&#x27; म्हणजे हातही व करही. एका शब्दाचे अनेक अर्थ म्हणजे अनेकार्थी शब्द. जोडशब्द व ध्वन्यर्थ शब्दही परीक्षेत विचारले जातात.</p><p class="small"><b>कठीण शब्द सोप्या भाषेत:</b> अनेकार्थी = अनेक अर्थ असलेला शब्द; जोडशब्द = जोडून वापरले जाणारे शब्द (आई-वडील).</p><div class="traps"><h3>🧮 सोडवलेले उदाहरण</h3><p>&#x27;पान&#x27; = झाडाचे पान, विड्याचे पान, पुस्तकाचे पान.</p></div><h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">अनेकार्थी शब्द</li><li class="imp">⭐⭐ VVIMP — कर: हात, कर (tax), किरण; पान: पान (झाड), पृष्ठ, विडा.</li><li class="imp">⭐⭐ VVIMP — अर्थ: पैसा, मतलब/हेतू; भाव: किंमत, भावना; काळ: वेळ, काळा रंग, मृत्यू.</li><li class="imp">⭐ IMP — हार: पराभव, फुलांचा हार; वाट: रस्ता, भाग/हिस्सा.</li><li class="imp">⭐ IMP — उत्तर: जवाब, उत्तर दिशा; दक्षिण: दिशा, उजवा/कुशल.</li><li>डोके: मस्तक, बुद्धी; तोंड: मुख, सुरुवात/किनारा.</li><li class="subhead">जोडशब्द व पुनरुक्त</li><li class="imp">⭐⭐ VVIMP — जोडशब्द: आई-वडील, भाऊ-बहीण, सुख-दुःख, दिवस-रात्र.</li><li class="imp">⭐ IMP — पुनरुक्त शब्द: हळूहळू, घरघर, दारोदार, गावोगाव. यांनाच अभ्यस्त शब्द म्हणतात (एकच शब्द पुन्हा येतो: कधी कधी, घरघर).</li><li class="imp">⭐ IMP — ध्वन्यर्थ शब्द: किलबिल (पक्षी), खळखळ (पाणी), गडगड (ढग), चिवचिव.</li><li>अनुकरणवाचक: धडधड (हृदय), फडफड (पंख), सरसर (पाऊस).</li><li>जोडशब्दांत संयोगचिन्ह वापरतात.</li><li class="subhead">शब्दार्थ संदर्भाने</li><li class="imp">⭐⭐ VVIMP — शब्दाचा अर्थ वाक्याच्या संदर्भाने ठरतो. व्यंग्यार्थ म्हणजे मूळ अर्थ तसाच राहून दुसरा अर्थ सूचित होणे.</li><li class="imp">⭐ IMP — &#x27;त्याने कर भरला&#x27; — कर म्हणजे tax; &#x27;त्याचा कर धरला&#x27; — कर म्हणजे हात.</li><li class="imp">⭐ IMP — शब्दकोशात शब्दाचे सर्व अर्थ दिलेले असतात.</li><li>उताऱ्यात कठीण शब्दाचा अर्थ आजूबाजूच्या वाक्यांवरून ओळखावा.</li><li>अनेकार्थी शब्दांवर श्लेष अलंकार आधारित असतो.</li></ul><div class="traps"><h3>⚠️ फसवे मुद्दे — ही चूक करू नका</h3><ul class="plain"><li>&#x27;काळ&#x27;चे अर्थ: वेळ, काळा, मृत्यू — संदर्भ पहा.</li><li>जोडशब्द व समास यांत फरक आहे; जोडशब्दात दोन्ही शब्द स्वतंत्र राहतात.</li><li>ध्वन्यर्थ शब्द आवाजाचे अनुकरण करतात.</li><li>अर्थ ठरवताना पूर्ण वाक्य वाचा.</li></ul></div><div class="oneline oneline-box"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>कर — हात, कर, किरण.</li><li>पान — पान, पृष्ठ, विडा.</li><li>अर्थ — पैसा, हेतू.</li><li>काळ — वेळ, काळा, मृत्यू.</li><li>हार — पराभव, फुलहार.</li><li>जोडशब्द — आई-वडील.</li><li>पुनरुक्त — हळूहळू, घरघर.</li><li>ध्वन्यर्थ — किलबिल, खळखळ.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
-<p>या प्रकरणाचे १० सराव प्रश्न नोट्स सराव क्विझमध्ये आहेत — उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न १. &#x27;कर&#x27; या शब्दाचा अर्थ कोणता नाही?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. कर (tax)</button><button type="button" class="opt" data-o="1">ब. किरण</button><button type="button" class="opt" data-o="2">क. पाय</button><button type="button" class="opt" data-o="3">ड. हात</button></div><p class="expl" hidden>💡 कर म्हणजे हात, कर, किरण — पाय नाही.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. &#x27;पान&#x27; या शब्दाचे अर्थ कोणते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. पाणी, पान</button><button type="button" class="opt" data-o="1">ब. पुस्तक, लेखणी</button><button type="button" class="opt" data-o="2">क. झाड, फूल</button><button type="button" class="opt" data-o="3">ड. पान, पृष्ठ, विडा</button></div><p class="expl" hidden>💡 पानाचे तीन अर्थ.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. &#x27;काळ&#x27; या शब्दाचा अर्थ कोणता?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. वरील सर्व</button><button type="button" class="opt" data-o="1">ब. वेळ</button><button type="button" class="opt" data-o="2">क. काळा रंग</button><button type="button" class="opt" data-o="3">ड. मृत्यू</button></div><p class="expl" hidden>💡 काळचे तिन्ही अर्थ आहेत.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ४. जोडशब्द कोणता?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. हळूहळू</button><button type="button" class="opt" data-o="1">ब. आई-वडील</button><button type="button" class="opt" data-o="2">क. किलबिल</button><button type="button" class="opt" data-o="3">ड. घरघर</button></div><p class="expl" hidden>💡 आई-वडील जोडशब्द.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न ५. पुनरुक्त शब्द कोणता?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. आई-वडील</button><button type="button" class="opt" data-o="1">ब. सुख-दुःख</button><button type="button" class="opt" data-o="2">क. हळूहळू</button><button type="button" class="opt" data-o="3">ड. किलबिल</button></div><p class="expl" hidden>💡 हळूहळू पुनरुक्त.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/marathi.html">📝 मराठी नोट्स सराव क्विझ</a>
@@ -80,4 +104,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · मराठी नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body></html>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body></html>

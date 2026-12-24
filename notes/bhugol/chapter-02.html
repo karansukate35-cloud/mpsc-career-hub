@@ -62,6 +62,25 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -97,6 +116,13 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <ul><li>राज्याचे भौगोलिक स्थान उष्णकटिबंधात असले तरी सह्याद्रीमुळे हवामानात मोठी विविधता आहे — किनाऱ्यावर दमट, पठारावर कोरडे, घाटमाथ्यावर थंड.</li><li><b>परीक्षेत विचारतात:</b> &quot;खालीलपैकी कोणता जिल्हा राज्यसीमेला लागत नाही?&quot; — यासाठी सीमावर्ती जिल्हे नकाशावर पाहा : नंदुरबार, धुळे, जळगाव, बुलढाणा, अमरावती, नागपूर, भंडारा, गोंदिया, गडचिरोली, चंद्रपूर, यवतमाळ, नांदेड, लातूर, धाराशिव, सोलापूर, सांगली, कोल्हापूर, सिंधुदुर्ग, पालघर, नाशिक.</li></ul>
 <div class="callout"><b>तुलना लक्षात ठेवा:</b> क्षेत्रफळाने महाराष्ट्र देशात तिसरे, लोकसंख्येने दुसरे, किनारपट्टीने गुजरात, तमिळनाडू व आंध्र प्रदेश यांनंतरचे (चौथे) स्थान. आकड्यांचा क्रम उलटसुलट करून पर्याय देतात.</div>
 <div class="callout"><b>🧠 Trick : शेजारी राज्ये घड्याळाच्या दिशेने — “गु-म-छ-ते-क-गो”. सर्वात मोठा जिल्हा अहिल्यानगर, लहान मुंबई शहर; ही दोन टोके पाठ केली की क्रम प्रश्न सुटतो.</b></div><div class="callout coast"><b>⭐⭐ VVIMP — किनारपट्टीचे दोन्ही आकडे लक्षात ठेवा:</b> जुन्या पाठ्यपुस्तकांत व अनेक परीक्षांत महाराष्ट्राची किनारपट्टी <b>७२० कि.मी.</b> दिली आहे. <b>२०२५ च्या GIS (उपग्रह-नकाशा) मोजणीनुसार</b> ती <b>८७७.९७ कि.मी.</b> आहे. दोन्ही आकडे आपापल्या मोजणीपद्धतीनुसार बरोबर आहेत — प्रश्नात वर्ष किंवा स्रोत दिला असेल तर त्याप्रमाणे उत्तर निवडा; वर्ष दिले नसेल तर पाठ्यपुस्तकातील ७२० कि.मी. हेच अपेक्षित उत्तर धरा.</div><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>महाराष्ट्र स्थापना : १ मे १९६०</li><li>क्षेत्रफळ ३,०७,७१३ चौ.कि.मी. — भारतात तिसरे</li><li>लोकसंख्या ११.२४ कोटी (२०११) — भारतात दुसरे</li><li>किनारपट्टी : पाठ्यपुस्तकी आकडा ७२० कि.मी. (जुना अधिकृत तक्ता ६५२.६) · २०२५ GIS मोजणी ८७७.९७ कि.मी. — परीक्षेत प्रश्नानुसार आकडा निवडा, अरबी समुद्र</li><li>३६ जिल्हे, ६ विभाग, सुमारे ३५८ तालुके</li><li>शेजारी : ६ राज्ये + दादरा-नगर हवेली व दमण-दीव</li><li>कर्कवृत्त महाराष्ट्रातून जात नाही</li><li>सर्वात मोठा जिल्हा अहिल्यानगर, लहान मुंबई शहर</li><li>राजधानी मुंबई, उपराजधानी नागपूर, सांस्कृतिक राजधानी पुणे</li><li>सर्वात लांब सीमा मध्य प्रदेशशी, लहान गोव्याशी</li><li>राज्यप्राणी शेकरू, राज्यपक्षी हरियाल, राज्यवृक्ष आंबा</li><li>सर्वात लांब किनारपट्टी रत्नागिरी जिल्ह्याला</li></ul>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न १. महाराष्ट्र राज्याची स्थापना कधी झाली?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. १५ ऑगस्ट १९४७</button><button type="button" class="opt" data-o="1">ब. २६ जानेवारी १९५०</button><button type="button" class="opt" data-o="2">क. १ नोव्हेंबर १९५६</button><button type="button" class="opt" data-o="3">ड. १ मे १९६०</button></div><p class="expl" hidden>💡 १ मे १९६० रोजी मुंबई राज्याचे विभाजन होऊन महाराष्ट्र व गुजरात निर्माण झाले.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न २. क्षेत्रफळाच्या दृष्टीने महाराष्ट्राचा भारतात कितवा क्रमांक आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. पहिला</button><button type="button" class="opt" data-o="1">ब. दुसरा</button><button type="button" class="opt" data-o="2">क. तिसरा</button><button type="button" class="opt" data-o="3">ड. चौथा</button></div><p class="expl" hidden>💡 राजस्थान व मध्य प्रदेश यांनंतर महाराष्ट्र तिसरे (३,०७,७१३ चौ.कि.मी.).</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ३. जुन्या पुस्तकांनुसार महाराष्ट्राची किनारपट्टी सुमारे किती लांब दिली आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ७२० कि.मी.</button><button type="button" class="opt" data-o="1">ब. ९२० कि.मी.</button><button type="button" class="opt" data-o="2">क. १,२०० कि.मी.</button><button type="button" class="opt" data-o="3">ड. ५२० कि.मी.</button></div><p class="expl" hidden>💡 जुन्या पुस्तकांत महाराष्ट्राची किनारपट्टी सुमारे ७२० कि.मी. दिली आहे; २०२५ च्या GIS मोजमापानुसार ती ८७७.९७ कि.मी. आहे. किनारा वाढलेला नाही — मोजणी अधिक अचूक झाली आहे (खाड्या व बेटेही मोजली). परीक्षेत दोन्ही पर्याय असतील तर प्रश्नात ‘नवीन मोजमाप / GIS / २०२५’ म्हटले असेल तर ८७७.९७, नाहीतर पुस्तकी ७२० अपेक्षित धरा.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न ४. महाराष्ट्राला किती राज्यांच्या सीमा लागून आहेत?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. ५</button><button type="button" class="opt" data-o="1">ब. ६</button><button type="button" class="opt" data-o="2">क. ७</button><button type="button" class="opt" data-o="3">ड. ८</button></div><p class="expl" hidden>💡 गुजरात, मध्य प्रदेश, छत्तीसगड, तेलंगणा, कर्नाटक, गोवा — एकूण ६ राज्ये, शिवाय १ केंद्रशासित प्रदेश.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न ५. महाराष्ट्राची उपराजधानी कोणती?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. पुणे</button><button type="button" class="opt" data-o="1">ब. नाशिक</button><button type="button" class="opt" data-o="2">क. छत्रपती संभाजीनगर</button><button type="button" class="opt" data-o="3">ड. नागपूर</button></div><p class="expl" hidden>💡 नागपूर ही उपराजधानी असून हिवाळी अधिवेशन येथे भरते.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/bhugol.html">📝 भूगोल नोट्स सराव क्विझ</a>
@@ -112,5 +138,62 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · भूगोल नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>

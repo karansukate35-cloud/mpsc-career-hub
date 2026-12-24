@@ -62,14 +62,38 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style></head><body><div class="topbar"><a href="../">← नोट्स</a><b>मराठी नोट्स</b><a href="../../notes-quiz/marathi.html">📝 सराव क्विझ</a></div>
 <div class="wrap">
 <p class="crumb"><a href="../../">मुख्य पेज</a> › <a href="../">नोट्स</a> › <a href="../marathi.html">मराठी</a> › प्रकरण १७</p>
 <header class="hero"><span class="kicker">मराठी नोट्स · प्रकरण १७ / २८ · म्हणी-वाक्प्रचार</span>
 <h1>वाक्प्रचार — भाग १</h1><p>🌱 सोप्या भाषेत मुद्दे, ⭐ IMP / ⭐⭐ VVIMP, ⚠️ फसवे मुद्दे व ⚡ एक-ओळ उजळणी.</p></header>
 <article class="chapter"><p class="intro"><b class="lbl">🌱 सोप्या भाषेत — हे प्रकरण काय सांगते</b>रोजचे उदाहरण: &#x27;त्याने स्वतःच्या पायावर कुऱ्हाड मारली&#x27; म्हणजे स्वतःचे नुकसान केले. शब्दांचा शब्दशः अर्थ न घेता रूढ अर्थ घेणे म्हणजे वाक्प्रचार. अर्थ व वाक्यात उपयोग दोन्ही विचारले जातात.</p><p class="small"><b>कठीण शब्द सोप्या भाषेत:</b> वाक्प्रचार = रूढ अर्थाने वापरला जाणारा शब्दसमूह; शब्दशः = शब्दांच्या थेट अर्थाने.</p><div class="traps"><h3>🧮 सोडवलेले उदाहरण</h3><p>&#x27;डोळ्यात धूळ फेकणे&#x27; = फसवणे. वाक्य: ठगाने लोकांच्या डोळ्यात धूळ फेकली.</p></div><h3>📌 परीक्षेसाठी मुद्दे</h3><ul class="points"><li class="subhead">शरीरावरचे वाक्प्रचार</li><li class="imp">⭐⭐ VVIMP — डोळ्यात धूळ फेकणे = फसवणे; डोळे उघडणे = खरी जाणीव होणे.</li><li class="imp">⭐⭐ VVIMP — पायावर कुऱ्हाड मारणे = स्वतःचे नुकसान करणे; कान फुंकणे = चहाडी/भडकवणे.</li><li class="imp">⭐ IMP — नाक कापणे = अपमान करणे; तोंडावर पडणे = फजिती होणे.</li><li class="imp">⭐ IMP — अंगठा दाखवणे = नकार देणे/फसवणे; हात धुऊन मोकळा होणे = जबाबदारीतून मुक्त होणे (हात धुऊन मागे लागणे = चिकाटीने मागे लागणे).</li><li>डोक्यावर बसणे = वर्चस्व गाजवणे; पोटात आग पडणे = मत्सर वाटणे.</li><li class="subhead">कृतीवरचे वाक्प्रचार</li><li class="imp">⭐⭐ VVIMP — तारे तोडणे = अशक्य गोष्टींच्या गप्पा; आकाशपाताळ एक करणे = खूप प्रयत्न/गोंधळ करणे.</li><li class="imp">⭐ IMP — गळ्यात पडणे = जबरदस्तीने लादले जाणे; पाणी पाजणे = पराभव करणे/धडा शिकवणे.</li><li class="imp">⭐ IMP — रान उठवणे = खूप गोंधळ करणे; धूळ चारणे = पराभव करणे.</li><li>कामाला लागणे = काम सुरू करणे; हातातोंडाशी येणे = पीक कापणीला येणे.</li><li>वाट पाहणे = प्रतीक्षा करणे; वाट लावणे = नाश करणे.</li><li class="subhead">भावनेवरचे वाक्प्रचार</li><li class="imp">⭐⭐ VVIMP — मन खाणे = अपराधी वाटणे; जीव टांगणीला लागणे = काळजी वाटणे.</li><li class="imp">⭐ IMP — छाती फुगणे = अभिमान वाटणे; मान खाली घालणे = लाज वाटणे.</li><li class="imp">⭐ IMP — रक्ताचे पाणी करणे = खूप कष्ट करणे; घाम गाळणे = मेहनत करणे.</li><li>डोळे भरून येणे = भावुक होणे; काळीज चिरणे = खूप दुःख होणे.</li><li>हसून खेळून = आनंदाने; रडतखडत = कसेबसे.</li></ul><div class="traps"><h3>⚠️ फसवे मुद्दे — ही चूक करू नका</h3><ul class="plain"><li>वाक्प्रचाराचा शब्दशः अर्थ घेऊ नका; रूढ अर्थच बरोबर.</li><li>&#x27;कान फुंकणे&#x27; म्हणजे भडकवणे, कानात हवा फुंकणे नव्हे.</li><li>&#x27;हात धुणे&#x27; व &#x27;हात धुऊन मागे लागणे&#x27; अर्थ वेगळे आहेत.</li><li>वाक्यात उपयोग करताना काळ व कर्ता जुळवा.</li></ul></div><div class="oneline oneline-box"><h3>⚡ एक-ओळ उजळणी</h3><ul class="plain"><li>डोळ्यात धूळ फेकणे — फसवणे.</li><li>पायावर कुऱ्हाड — स्वतःचे नुकसान.</li><li>कान फुंकणे — भडकवणे.</li><li>तारे तोडणे — अशक्य गप्पा.</li><li>धूळ चारणे — पराभव करणे.</li><li>रक्ताचे पाणी — खूप कष्ट.</li><li>जीव टांगणीला — काळजी.</li><li>छाती फुगणे — अभिमान.</li></ul></div>
-<h3>📝 प्रकरण चाचणी — सराव प्रश्न</h3>
-<p>या प्रकरणाचे १० सराव प्रश्न नोट्स सराव क्विझमध्ये आहेत — उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<h3>📝 प्रकरण चाचणी — ५ सराव प्रश्न (पूर्ण संच नोट्स-सरावमध्ये)</h3>
+<p>प्रत्येक वेळी प्रश्न व पर्यायांचा क्रम random बदलेल. उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण व streak दिसेल.</p>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न १. &#x27;डोळ्यात धूळ फेकणे&#x27; याचा अर्थ काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. फसवणे</button><button type="button" class="opt" data-o="1">ब. झोप येणे</button><button type="button" class="opt" data-o="2">क. रडणे</button><button type="button" class="opt" data-o="3">ड. डोळे दुखवणे</button></div><p class="expl" hidden>💡 फसवणे हा रूढ अर्थ.</p></div>
+<div class="quiz" data-ans="1"><p class="qtext">प्रश्न २. &#x27;पायावर कुऱ्हाड मारणे&#x27; याचा अर्थ काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. जखम करणे</button><button type="button" class="opt" data-o="1">ब. स्वतःचे नुकसान करणे</button><button type="button" class="opt" data-o="2">क. झाड तोडणे</button><button type="button" class="opt" data-o="3">ड. राग येणे</button></div><p class="expl" hidden>💡 स्वतःचे नुकसान करणे.</p></div>
+<div class="quiz" data-ans="2"><p class="qtext">प्रश्न ३. &#x27;कान फुंकणे&#x27; याचा अर्थ काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. गाणे म्हणणे</button><button type="button" class="opt" data-o="1">ब. गुपित सांगणे</button><button type="button" class="opt" data-o="2">क. भडकवणे/चहाडी करणे</button><button type="button" class="opt" data-o="3">ड. ऐकू न येणे</button></div><p class="expl" hidden>💡 भडकवणे.</p></div>
+<div class="quiz" data-ans="3"><p class="qtext">प्रश्न ४. &#x27;तारे तोडणे&#x27; याचा अर्थ काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. रात्री जागणे</button><button type="button" class="opt" data-o="1">ब. यश मिळवणे</button><button type="button" class="opt" data-o="2">क. तारे मोजणे</button><button type="button" class="opt" data-o="3">ड. अशक्य गोष्टींच्या गप्पा मारणे</button></div><p class="expl" hidden>💡 अशक्य गप्पा.</p></div>
+<div class="quiz" data-ans="0"><p class="qtext">प्रश्न ५. &#x27;धूळ चारणे&#x27; याचा अर्थ काय?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. पराभव करणे</button><button type="button" class="opt" data-o="1">ब. पळून जाणे</button><button type="button" class="opt" data-o="2">क. धूळ उडवणे</button><button type="button" class="opt" data-o="3">ड. स्वच्छ करणे</button></div><p class="expl" hidden>💡 पराभव करणे.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/marathi.html">📝 मराठी नोट्स सराव क्विझ</a>
@@ -80,4 +104,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · मराठी नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body></html>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ /* random क्रम: प्रश्न व पर्याय प्रत्येक वेळी shuffle (उत्तर/क्रमांक पुन्हा जुळवून) */
+ (function(){
+  function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var labels=['अ','ब','क','ड'];
+  var quizzes=Array.prototype.slice.call(document.querySelectorAll('.quiz[data-ans]'));
+  quizzes.forEach(function(qz){
+   var ans=+qz.getAttribute('data-ans');
+   var box=qz.querySelector('.opts');
+   if(!box)return;
+   var opts=sh(Array.prototype.slice.call(box.querySelectorAll('.opt')));
+   opts.forEach(function(o,i){
+    if(+o.getAttribute('data-o')===ans)qz.setAttribute('data-ans',String(i));
+    o.setAttribute('data-o',String(i));
+    o.textContent=labels[i]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+    box.appendChild(o);
+   });
+  });
+  if(quizzes.length&&quizzes[0].parentNode){
+   var parent=quizzes[0].parentNode;
+   sh(quizzes).forEach(function(qz,i){
+    var qt=qz.querySelector('.qtext');
+    if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न [०-९]+\./,'प्रश्न '+dev(i+1)+'.');
+    parent.appendChild(qz);
+   });
+  }
+ })();
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body></html>
