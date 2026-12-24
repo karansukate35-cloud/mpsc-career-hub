@@ -744,7 +744,7 @@
 /* ===== 2026-12-24 Part C: गडद मोड बटण (सर्व पाने) · बुकमार्क · जिथे थांबलो तिथून पुढे =====
    - हे module site.js लोड करणाऱ्या प्रत्येक पानावर स्वतः UI लावते; पानांत बदल लागत नाही.
    - क्विझचे lock/emoji/streak/मागील प्रश्न व random क्रम यांना हात लावत नाही:
-     फक्त प्रश्नाखाली एक 🔖 बटण जोडते.
+     फक्त प्रश्नाखाली एक जतन बटण जोडते.
    - सर्व माहिती फक्त या मोबाईलच्या localStorage मध्ये राहते; कुठेही पाठवली जात नाही. */
 (function(){
   "use strict";
@@ -788,6 +788,12 @@
     +'.mpsc-icon-btn{flex:0 0 auto;width:48px;height:48px;min-width:48px;border-radius:999px;border:1.5px solid rgba(127,150,180,.45);'
     +'background:rgba(127,150,180,.14);color:inherit;font-size:21px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-left:6px;font-family:inherit}'
     +'.mpsc-icon-btn:hover,.mpsc-icon-btn:focus-visible{background:rgba(127,150,180,.3);outline:2px solid #f08c2e;outline-offset:1px}'
+    +'.mpsc-auto-menu{margin:10px 0;padding:10px;border:1.5px solid rgba(127,150,180,.4);border-radius:16px;background:var(--surface,#fff)}'
+    +'html[data-theme="dark"] .mpsc-auto-menu{background:#16283c}'
+    +'.mpsc-auto-menu a{display:block;padding:13px 14px;min-height:48px;border-radius:11px;color:inherit;text-decoration:none;font-weight:700}'
+    +'.mpsc-auto-menu-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:48px;height:48px;min-width:48px;border-radius:999px;border:1.5px solid rgba(127,150,180,.45);background:rgba(127,150,180,.14);cursor:pointer;margin-left:6px}'
+    +'.mpsc-auto-menu-btn span{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor}'
+    +'.mpsc-float-menu-btn{position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top));z-index:66;background:linear-gradient(135deg,#123a63,#0a2540);color:#fff;border:0;box-shadow:0 10px 24px -8px rgba(10,37,64,.7)}'
     +'.mpsc-float-tools{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:65;display:flex;flex-direction:column;gap:10px}'
     +'.mpsc-float-tools .mpsc-icon-btn{width:52px;height:52px;margin:0;background:linear-gradient(135deg,#123a63,#0a2540);color:#fff;border:0;box-shadow:0 10px 24px -8px rgba(10,37,64,.7)}'
     /* बुकमार्क बटण (प्रकरण / प्रश्न) */
@@ -795,6 +801,9 @@
     +'border:1.5px solid #b7791f;background:#fff8e6;color:#7a5200;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit}'
     +'html[data-theme="dark"] .mpsc-bm-btn{background:#2a2413;color:#f3d98b;border-color:#8a6d2f}'
     +'.mpsc-bm-btn[aria-pressed="true"]{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:transparent}'
+    +'.mpsc-bm-ico{flex:0 0 auto;width:20px;height:20px;display:block}'
+    +'.mpsc-icon-btn .mpsc-bm-ico{width:23px;height:23px}'
+    +'.mpsc-bm-box h2 .mpsc-bm-ico,.mpsc-home-bm h2 .mpsc-bm-ico{display:inline-block;vertical-align:-3px;margin-right:7px}'
     /* बुकमार्क पॅनेल */
     +'.mpsc-bm-overlay{position:fixed;inset:0;z-index:1002;background:rgba(5,20,38,.72);display:none;padding:18px 14px}'
     +'.mpsc-bm-overlay.open{display:block}'
@@ -849,22 +858,60 @@
     try{ localStorage.setItem('mpsc-theme', next); }catch(e){}
     paintTheme();
   }
-  var themeBtn=document.createElement('button');
-  themeBtn.type='button'; themeBtn.className='mpsc-icon-btn mpsc-theme-icon';
-  themeBtn.addEventListener('click', toggleTheme);
+  /* थीम बटण फक्त ☰ मेनूमध्ये (करण, 24 Dec 2026): header/floating आयकॉन नाही.
+     ज्या पानांवर मेनू नाही तिथे ☰ बटण + पॅनेल तयार करतो. */
+  (function ensureMenu(){
+    var menu=document.getElementById('main-menu')||document.querySelector('.menu-panel');
+    var header=document.querySelector('.topnav,.hubnav,.topbar,.pg-topbar,.np-topbar');
+    if(!menu){
+      menu=document.createElement('nav');
+      menu.className='menu-panel mpsc-auto-menu'; menu.id='main-menu';
+      menu.setAttribute('aria-label','मुख्य मेनू'); menu.hidden=true;
+      var depth=/\/notes\/[a-z]+\/chapter-/.test(location.pathname)?'../../'
+        :(/\/(notes|notes-quiz|mains|current-affairs)\//.test(location.pathname)?'../':'');
+      menu.innerHTML='<a href="'+depth+'index.html">🏠 मुख्य</a>'
+        +'<a href="'+depth+'abhyaskram.html">📚 अभ्यासक्रम</a>'
+        +'<a href="'+depth+'notes/index.html">📗 नोट्स</a>'
+        +'<a href="'+depth+'quiz.html">✍️ प्रश्नसराव</a>'
+        +'<a href="'+depth+'mock-test.html">⏱️ Mock Test</a>';
+      if(header&&header.parentNode) header.parentNode.insertBefore(menu,header.nextSibling);
+      else document.body.insertBefore(menu,document.body.firstChild);
+    }
+    var btn=header?header.querySelector('.menu-btn'):null;
+    if(!btn){
+      btn=document.createElement('button');
+      btn.type='button'; btn.className='menu-btn mpsc-auto-menu-btn';
+      btn.setAttribute('aria-label','मेनू उघडा'); btn.setAttribute('aria-expanded','false');
+      btn.innerHTML='<span></span><span></span><span></span>';
+      if(header) header.appendChild(btn);
+      else { btn.classList.add('mpsc-float-menu-btn'); document.body.appendChild(btn); }
+      btn.addEventListener('click',function(){
+        var open=menu.hidden;
+        menu.hidden=!open;
+        btn.setAttribute('aria-expanded',open?'true':'false');
+        btn.setAttribute('aria-label',open?'मेनू बंद करा':'मेनू उघडा');
+      });
+    }
+    if(!menu.querySelector('.mpsc-theme-btn')){
+      var tb=document.createElement('button');
+      tb.type='button'; tb.className='mpsc-menu-action mpsc-theme-btn';
+      tb.addEventListener('click',toggleTheme);
+      menu.appendChild(tb);
+    }
+  })();
   var bmBtn=document.createElement('button');
   bmBtn.type='button'; bmBtn.className='mpsc-icon-btn mpsc-bm-open';
-  bmBtn.textContent='🔖'; bmBtn.title='जतन केलेले';
+  bmBtn.innerHTML=bmIcon(false); bmBtn.title='जतन केलेले';
   bmBtn.setAttribute('aria-label','जतन केलेले प्रकरण व प्रश्न पहा');
   bmBtn.addEventListener('click', openBookmarks);
   var header=document.querySelector('.topnav,.hubnav,.topbar,.pg-topbar,.np-topbar');
   if(header){
     var menuBtnEl=header.querySelector('.menu-btn');
-    if(menuBtnEl){ header.insertBefore(themeBtn,menuBtnEl); header.insertBefore(bmBtn,menuBtnEl); }
-    else { header.appendChild(themeBtn); header.appendChild(bmBtn); }
+    if(menuBtnEl){ header.insertBefore(bmBtn,menuBtnEl); }
+    else { header.appendChild(bmBtn); }
   }else{
     var tools=document.createElement('div'); tools.className='mpsc-float-tools';
-    tools.appendChild(themeBtn); tools.appendChild(bmBtn);
+    tools.appendChild(bmBtn);
     document.body.appendChild(tools);
   }
   paintTheme();
@@ -911,8 +958,8 @@
         +'<small>'+kindLabel(b.kind)+' · '+esc(dateLabel(b.ts))+'</small></a>'
         +'<button type="button" class="mpsc-bm-del" data-id="'+esc(b.id)+'" aria-label="हे जतन केलेले काढा">🗑</button></div>';
     }).join('')
-      : '<p>अजून काही जतन केलेले नाही. प्रकरण किंवा प्रश्नाखालील 🔖 बटण दाबा — ते इथे राहील.</p>';
-    overlay.innerHTML='<div class="mpsc-bm-box"><h2>🔖 जतन केलेले</h2>'
+      : '<p>अजून काही जतन केलेले नाही. प्रकरण किंवा प्रश्नाखालील जतन बटण दाबा — ते इथे राहील.</p>';
+    overlay.innerHTML='<div class="mpsc-bm-box"><h2>'+bmIcon(true)+'जतन केलेले</h2>'
       +'<p>तुमचे जतन केलेले प्रकरण व प्रश्न — फक्त या मोबाईलवर राहतात.</p>'
       + items
       +'<button type="button" class="mpsc-offline-btn">📥 सर्व नोट्स ऑफलाइन साठवा (सुमारे ११ MB)</button>'
@@ -982,7 +1029,7 @@
     if(list.length){
       var bm=document.createElement('section');
       bm.className='mpsc-home-bm';
-      bm.innerHTML='<h2>🔖 जतन केलेले</h2>'+list.slice(0,5).map(function(b){
+      bm.innerHTML='<h2>'+bmIcon(true)+'जतन केलेले</h2>'+list.slice(0,5).map(function(b){
         return '<a href="'+esc(b.url)+'">'+esc(b.title)
           +'<small>'+kindLabel(b.kind)+' · '+esc(dateLabel(b.ts))+'</small></a>';
       }).join('');
@@ -1031,18 +1078,24 @@
       title:SUBJECTS[page]+': '+title, url:url};
   }
   function setIf(el,attr,val){ if(el.getAttribute(attr)!==val) el.setAttribute(attr,val); }
+  function bmIcon(saved){
+    return '<svg class="mpsc-bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+      +'<path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4.2L6 21V4.5a1 1 0 0 1 1-1Z" '
+      +(saved?'fill="currentColor" stroke="currentColor"':'fill="none" stroke="currentColor"')
+      +' stroke-width="1.9" stroke-linejoin="round"/></svg>';
+  }
   function paintBmButton(btn,item,label){
     var saved=isBookmarked(item.id);
     setIf(btn,'aria-pressed', saved?'true':'false');
-    var t=saved ? '✓ जतन केले आहे' : label;
-    if(btn.textContent!==t) btn.textContent=t;
+    var t=bmIcon(saved)+'<span>'+(saved ? 'जतन केले आहे' : label)+'</span>';
+    if(btn.innerHTML!==t) btn.innerHTML=t;
   }
   function refreshBmButtons(){
     document.querySelectorAll('.mpsc-bm-btn[data-bm-id]').forEach(function(btn){
       var saved=isBookmarked(btn.getAttribute('data-bm-id'));
       setIf(btn,'aria-pressed', saved?'true':'false');
-      var t=saved ? '✓ जतन केले आहे' : (btn.getAttribute('data-bm-label')||'🔖 जतन करा');
-      if(btn.textContent!==t) btn.textContent=t;
+      var t=bmIcon(saved)+'<span>'+(saved ? 'जतन केले आहे' : (btn.getAttribute('data-bm-label')||'जतन करा'))+'</span>';
+      if(btn.innerHTML!==t) btn.innerHTML=t;
     });
   }
   function ensureChapterButton(ch){
@@ -1057,13 +1110,13 @@
       else host.insertBefore(btn, host.firstChild);
     }
     setIf(btn,'data-bm-id', ch.id);
-    setIf(btn,'data-bm-label','🔖 हे प्रकरण जतन करा');
+    setIf(btn,'data-bm-label','हे प्रकरण जतन करा');
     btn.onclick=function(){
       toggleBookmark({id:ch.id,kind:'chapter',title:ch.title,url:ch.url});
-      paintBmButton(btn,ch,'🔖 हे प्रकरण जतन करा');
+      paintBmButton(btn,ch,'हे प्रकरण जतन करा');
       renderHomeCards();
     };
-    paintBmButton(btn,ch,'🔖 हे प्रकरण जतन करा');
+    paintBmButton(btn,ch,'हे प्रकरण जतन करा');
   }
 
   /* ---------- प्रश्न बुकमार्क (क्विझ logic ला हात नाही) ---------- */
@@ -1081,13 +1134,13 @@
         q.parentNode.insertBefore(btn, q.nextSibling);
       }
       setIf(btn,'data-bm-id', id);
-      setIf(btn,'data-bm-label','🔖 हा प्रश्न जतन करा');
+      setIf(btn,'data-bm-label','हा प्रश्न जतन करा');
       var item={id:id,kind:'question',title:text.slice(0,140),url:location.pathname};
       btn.onclick=function(){
         toggleBookmark(item);
-        paintBmButton(btn,item,'🔖 हा प्रश्न जतन करा');
+        paintBmButton(btn,item,'हा प्रश्न जतन करा');
       };
-      paintBmButton(btn,item,'🔖 हा प्रश्न जतन करा');
+      paintBmButton(btn,item,'हा प्रश्न जतन करा');
       var h1=document.querySelector('h1');
       setContinue(h1?h1.textContent.trim().replace(/\s+/g,' '):'प्रश्नसराव', location.pathname);
     });
