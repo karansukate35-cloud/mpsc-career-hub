@@ -62,6 +62,24 @@ li.subhead{list-style:none;font-weight:800;color:var(--navy);margin-left:-1.2em;
 .cta .quiz{background:#6d28d9;color:#fff}.cta .notes{background:#0b2c4a;color:#fff}.cta .all{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
 footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 @media(max-width:560px){.navrow{grid-template-columns:1fr}.navrow a.next{text-align:left}article.chapter{padding:16px}}
+/* प्रकरण चाचणी (chapter test) — subject-page quiz styling, chapter vars */
+.quiz[data-ans]{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.qtext{font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{font:inherit;cursor:pointer;text-align:left;border-radius:12px;padding:12px 14px;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;font-weight:600;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:#e8760a}
+.opt.correct{background:#dcfce7;border-color:#15803d;color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.opt:disabled{opacity:1;cursor:default}
+.expl{background:var(--soft);border-radius:12px;padding:10px 14px}
+@keyframes qpop{50%{transform:scale(1.04)}}
+@keyframes qshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.opt.pop{animation:qpop .45s ease}.opt.shake{animation:qshake .45s ease}
+@media(prefers-color-scheme:dark){.opt.correct{background:#123d26;color:#b9f0cd}.opt.wrong{background:#471b1b;color:#ffc9c9}}
+html[data-theme="dark"] .opt.correct{background:#123d26;color:#b9f0cd}
+html[data-theme="dark"] .opt.wrong{background:#471b1b;color:#ffc9c9}
+html[data-theme="light"] .opt.correct{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .opt.wrong{background:#fee2e2;color:#7f1d1d}
 </style>
 </head>
 <body>
@@ -145,6 +163,8 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <p><b>मतदानाच्या दिवशीचे उदाहरण:</b> मतदार यादीत नाव तपासले जाते, बोटाला शाई लावली जाते, मग EVM वर उमेदवाराचे बटण दाबले जाते आणि VVPAT पावती दिसते. शाईमुळे एकच व्यक्ती दोनदा मतदान करू शकत नाही. मतदान गुप्त असल्यामुळे मतदाराला कोणाला मत दिले, हे सांगावे लागत नाही. निवडणूक आयोगाने मतदारांसाठी <b>वोटर हेल्पलाइन अॅप</b> व <b>cVIGIL अॅप</b> दिले आहेत; cVIGIL वर आचारसंहितेच्या उल्लंघनाची तक्रार छायाचित्र किंवा व्हिडिओसह करता येते.</p>
 <div class="mean"><b>शब्द सोपे:</b> प्रस्तावक = उमेदवाराचे नाव सुचवणारा मतदार. अनामत रक्कम = उमेदवारीसाठी भरलेली ठेव. तारका प्रचारक = पक्षाचा प्रमुख प्रचारक, ज्याचा प्रवासखर्च उमेदवाराच्या खर्चात धरला जात नाही.</div>
 </div><h3>📌 एक-ओळ उजळणी</h3><ul class="oneline"><li>निवडणूक आयोग कलम ३२४; मतदान वय १८ कलम ३२६.</li><li>NOTA २०१३; EVM सर्वत्र २००४ पासून.</li><li>पक्षांतरबंदी — दहावी अनुसूची, निर्णय अध्यक्ष/सभापती.</li><li>RPA १९५० मतदार यादी · १९५१ निवडणूक संचालन व अपात्रता.</li><li>पक्षांतरबंदी निर्णय अध्यक्ष घेतात; ९१ व्या दुरुस्तीने फुटीची सूट रद्द.</li><li>मतदार यादी फॉर्म ६ नाव घालणे, ७ वगळणे, ८ दुरुस्ती; चार पात्रता तारखा.</li><li>लोकसभा अनामत ₹२५,०००, विधानसभा ₹१०,०००; एक-षष्ठांशपेक्षा कमी मते मिळाल्यास जप्त.</li><li>प्रचारबंदी ४८ तास; निवडणूक याचिका निकालानंतर ४५ दिवसांत उच्च न्यायालयात.</li><li>सध्या सहा राष्ट्रीय पक्ष; २०२३ मध्ये AAP ला राष्ट्रीय दर्जा मिळाला.</li><li>महाराष्ट्र स्थानिक निवडणुकीत NOTA ला सर्वाधिक मते मिळाल्यास पुन्हा निवडणूक.</li></ul>
+
+<h3>📝 प्रकरण चाचणी — पहिले ५ सराव प्रश्न (पूर्ण संच मुख्य पानावर व नोट्स-सरावमध्ये)</h3><div class="quiz" data-ans="3"><p class="qtext">प्रश्न १. NOTA पर्याय कोणत्या वर्षापासून उपलब्ध आहे?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. २०१९</button><button type="button" class="opt" data-o="1">ब. २००९</button><button type="button" class="opt" data-o="2">क. २०१४</button><button type="button" class="opt" data-o="3">ड. २०१३</button></div><p class="expl" hidden>💡 सर्वोच्च न्यायालयाच्या २०१३ च्या निर्णयानंतर NOTA आला.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न २. आदर्श आचारसंहिता कधी लागू होते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. मतदानाच्या दिवशी</button><button type="button" class="opt" data-o="1">ब. निकालानंतर</button><button type="button" class="opt" data-o="2">क. नामांकनानंतर</button><button type="button" class="opt" data-o="3">ड. निवडणूक कार्यक्रम जाहीर होताच</button></div><p class="expl" hidden>💡 निवडणूक जाहीर होताच आचारसंहिता लागू होते.</p></div><div class="quiz" data-ans="1"><p class="qtext">प्रश्न ३. पक्षांतरबंदीखाली सदस्यत्वाबाबत निर्णय कोण देतो?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. राज्यपाल</button><button type="button" class="opt" data-o="1">ब. सभागृहाचे अध्यक्ष/सभापती</button><button type="button" class="opt" data-o="2">क. निवडणूक आयोग</button><button type="button" class="opt" data-o="3">ड. सर्वोच्च न्यायालय</button></div><p class="expl" hidden>💡 दहाव्या अनुसूचीनुसार अध्यक्ष/सभापती निर्णय देतात.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ४. राष्ट्रपती निवडणूक कोणत्या पद्धतीने होते?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. प्रथम-येणारा-विजयी</button><button type="button" class="opt" data-o="1">ब. हात वर करून</button><button type="button" class="opt" data-o="2">क. थेट जनतेकडून</button><button type="button" class="opt" data-o="3">ड. एकल संक्रमणीय मत</button></div><p class="expl" hidden>💡 कलम ५५ नुसार एकल संक्रमणीय मत पद्धत.</p></div><div class="quiz" data-ans="3"><p class="qtext">प्रश्न ५. मतदार यादीत नावासाठी किमान वय किती?</p><div class="opts"><button type="button" class="opt" data-o="0">अ. १६</button><button type="button" class="opt" data-o="1">ब. २५</button><button type="button" class="opt" data-o="2">क. २१</button><button type="button" class="opt" data-o="3">ड. १८</button></div><p class="expl" hidden>💡 ६१ व्या दुरुस्तीने वय १८ झाले.</p></div>
 </article>
 <div class="cta">
 <a class="quiz" href="../../notes-quiz/rajyaghatana.html">📝 राज्यघटना नोट्स सराव क्विझ</a>
@@ -155,5 +175,61 @@ footer{color:var(--mut);font-size:.9rem;text-align:center;margin-top:28px}
 <footer>MPSC Career Hub · राज्यघटना नोट्स · शेवटचे अपडेट: २४ डिसेंबर २०२६ · अधिकृत अभ्यासक्रमासाठी mpsc.gov.in पहा.<br>
 या नोट्स अभ्यासासाठी मोफत आहेत; उत्तीर्ण होण्याची हमी कोणतीही नोट्स देऊ शकत नाही — वाचन + प्रश्नसराव + उजळणी आवश्यक.</footer>
 </div>
-<script src="../../site.js?v=20261224"></script></body>
+<script src="../../site.js?v=20261224"></script><script>
+/* प्रश्न व पर्याय क्रम random (प्रत्येक वेळी वेगळा) */
+(function(){
+ function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ var labels=['अ','ब','क','ड'];
+ var quizzes=[].slice.call(document.querySelectorAll('.quiz[data-ans]'));
+ if(!quizzes.length)return;
+ var parent=quizzes[0].parentNode;
+ sh(quizzes).forEach(function(qz){parent.appendChild(qz);});
+ quizzes.forEach(function(qz,qi){
+  var qt=qz.querySelector('.qtext');
+  if(qt)qt.textContent=qt.textContent.replace(/^प्रश्न\s*[०-९0-9]+\./,'प्रश्न '+String(qi+1).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]})+'.');
+  var opts=[].slice.call(qz.querySelectorAll('.opt'));
+  var ans=+qz.getAttribute('data-ans');
+  var order=sh(opts.map(function(_,i){return i;}));
+  var box=qz.querySelector('.opts');
+  order.forEach(function(origIdx,newIdx){
+   var o=opts[origIdx];
+   o.setAttribute('data-o',newIdx);
+   o.textContent=labels[newIdx]+'. '+o.textContent.replace(/^[अबकड]\.\s*/,'');
+   if(origIdx===ans)qz.setAttribute('data-ans',newIdx);
+   box.appendChild(o);
+  });
+ });
+})();
+
+/* प्रकरण चाचणी feedback — lock + बरोबर/चूक + स्पष्टीकरण + streak (subject-page wireQuiz सारखेच) */
+(function(){
+ var streak=0;
+ function dev(n){return String(n).replace(/[0-9]/g,function(c){return '०१२३४५६७८९'[+c]});}
+ document.querySelectorAll('.quiz[data-ans]').forEach(function(qz){
+  if(qz.getAttribute('data-wired'))return;
+  qz.setAttribute('data-wired','1');
+  var ans=+qz.getAttribute('data-ans');
+  qz.querySelectorAll('.opt').forEach(function(o){
+   o.addEventListener('click',function(){
+    if(qz.getAttribute('data-locked'))return;
+    qz.setAttribute('data-locked','1');
+    var pick=+o.getAttribute('data-o'),ok=pick===ans;
+    qz.setAttribute('data-result',ok?'1':'0');
+    var opts=qz.querySelectorAll('.opt');
+    opts.forEach(function(x){x.disabled=true});
+    o.classList.add(ok?'correct':'wrong',ok?'pop':'shake');
+    if(!ok)opts[ans].classList.add('correct');
+    streak=ok?streak+1:0;
+    var expl=qz.querySelector('.expl');
+    if(expl){
+     var head=(ok?'🎉✅ बरोबर! ':'😞❌ चूक — बरोबर उत्तर: '+opts[ans].textContent+' ')+'🔒 उत्तर lock झाले. ';
+     if(streak>=2)head+='🔥 '+(streak>=5?'🎉🏆 Outstanding!':streak===4?'Superb!':streak===3?'Excellent!':'Good!')+' सलग '+dev(streak)+' बरोबर. ';
+     expl.textContent='💡 '+head+expl.textContent.replace(/^💡\s*/,'');
+     expl.hidden=false;
+    }
+   });
+  });
+ });
+})();
+</script></body>
 </html>
