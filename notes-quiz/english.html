@@ -152,7 +152,7 @@ body.qs-bar-on .bottomnav{display:none!important}
 body.qs-bar-on .wrap{padding-bottom:120px!important}
 html{scroll-behavior:auto!important}
 </style>
-<style id="quiz-bar-fix4">
+<style id="quiz-bar-fix5">
 /* Fix v4 24 Dec 2026 ROOT CAUSE: bar lived INSIDE quiz card; card/section
    enter-animations + hover transforms make position:fixed relative to that
    ancestor, so bar travelled with card on scroll. JS now portals the ONE
@@ -409,25 +409,50 @@ if(location.hash==='#chukkalele')openRev();
 window.scrollExp=function(){};window.scrollExplain=function(){};
 try{scrollExp=function(){}}catch(e){} try{scrollExplain=function(){}}catch(e){}
 </script>
-<script id="quiz-bar-fix4-js">
+<script id="quiz-bar-fix5-js">
+/* Fix v5 24 Dec 2026 ROOT CAUSE of v4: portal DELETED the bar when body
+   class qs-bar-on was momentarily absent (render transition). The bar was
+   the quiz-actions element itself (main quiz) / persistent #qs-bar
+   (notes-quiz), so deletion left user stuck with no next button.
+   v5 NEVER deletes the kept bar: it portals it to <body> once, hides it
+   when no quiz is active, and self-heals visibility from question UI. */
 (function(){
  var busy=false;
- function portal(){
-  if(busy)return; busy=true;
+ function questionVisible(){
+  if(document.querySelector('.quiz-result'))return false;
+  var q=document.querySelector('.qtext');
+  return !!q;
+ }
+ function sync(){
+  if(busy)return;busy=true;
   try{
    var bars=[].slice.call(document.querySelectorAll('.qs-bar,.action-bar'));
    if(!bars.length)return;
-   var active=document.body.classList.contains('qs-bar-on')||document.body.classList.contains('in-exam');
    var fresh=bars.filter(function(b){return b.parentNode!==document.body});
-   if(!active&&!fresh.length){bars.forEach(function(b){if(b.parentNode)b.parentNode.removeChild(b)});return}
    var keep=fresh.length?fresh[fresh.length-1]:bars[bars.length-1];
-   bars.forEach(function(b){if(b!==keep&&b.parentNode)b.parentNode.removeChild(b)});
+   bars.forEach(function(b){
+    if(b===keep)return;
+    /* remove only true duplicates: a fresh replacement exists, or extra body copies */
+    if(fresh.length||b.parentNode===document.body){if(b.parentNode)b.parentNode.removeChild(b)}
+   });
    if(keep.parentNode!==document.body)document.body.appendChild(keep);
+   var active=document.body.classList.contains('qs-bar-on')
+     ||document.body.classList.contains('in-exam')
+     ||questionVisible();
+   if(active){
+    if(!document.body.classList.contains('in-exam'))
+      document.body.classList.add('qs-bar-on');
+    keep.hidden=false;
+    if(keep.style.display==='none')keep.style.display='';
+   }else{
+    keep.style.display='none';
+   }
   }finally{busy=false}
  }
- new MutationObserver(portal).observe(document.documentElement,{childList:true,subtree:true});
- document.addEventListener('click',function(){setTimeout(portal,0)},true);
- portal();
+ new MutationObserver(sync).observe(document.documentElement,
+  {childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+ document.addEventListener('click',function(){setTimeout(sync,0)},true);
+ sync();
 })();
 </script>
 </body></html>
