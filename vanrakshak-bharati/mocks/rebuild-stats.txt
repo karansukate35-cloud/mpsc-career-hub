@@ -1,0 +1,10 @@
+eng_replaced=140
+gk_distractors_upgraded=78
+gk_duplicates_replaced=29
+gk_replaced=40
+gk_translated_kept=130
+gk_translated_total=150
+intel_replaced=200
+mar_replaced=120
+nonverbal_practice_qs=25
+nonverbal_svg=40

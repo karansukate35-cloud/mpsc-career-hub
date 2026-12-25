@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PYQ-style सराव संच (अधिकृत PYQ नाही) — वनरक्षक</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Noto Sans Devanagari',system-ui,sans-serif;margin:0;background:#f6f7f4;color:#1c2a1e;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{background:#14532d;color:#fff;padding:22px;border-radius:16px}
+header h1{margin:0;font-size:1.55rem}header p{opacity:.92;margin:6px 0 0}
+.card{background:#fff;border:1px solid #dce5dc;border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.warn{background:#fff7ed;border-left:5px solid #ea580c}
+.tag{display:inline-block;background:#dcfce7;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:700;color:#14532d;margin:2px 4px 2px 0}
+.tag.diff{background:#fef9c3;color:#713f12}
+a{color:#166534;font-weight:600}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d6e2d6;border-radius:10px;padding:12px 14px;margin:8px 0;font-size:1rem;cursor:pointer;font-family:inherit}
+.opt:hover{border-color:#16a34a}
+.opt.correct{background:#dcfce7;border-color:#16a34a;font-weight:700}
+.opt.wrong{background:#fee2e2;border-color:#dc2626;font-weight:700}
+.opt:disabled{cursor:default;opacity:1;color:inherit}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.shake{animation:shake .45s}
+.expl{background:#f0fdf4;border-radius:10px;padding:12px 14px;margin-top:12px}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.navbtn{background:#14532d;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:1rem;cursor:pointer;font-family:inherit;font-weight:700}
+button.navbtn:disabled{background:#9ca3af;cursor:default}
+button.ghost{background:#fff;color:#14532d;border:2px solid #14532d}
+.progress{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:#16a34a;width:0%}
+details{background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:600px){header h1{font-size:1.25rem}.card{padding:14px}}
+</style></head><body><div class="wrap">
+<header><span class="tag">वनरक्षक • TCS पॅटर्न</span>
+<h1>📝 PYQ-style सराव संच</h1>
+<p><b>अधिकृत PYQ नाही</b> — २०२३ पॅटर्नवर आधारित नव्याने बनवलेले ६० प्रश्न</p></header>
+
+<p><a href="../index.html">← मुख्य पान</a> &nbsp;|&nbsp; अधिकृत PYQ उपलब्धतेची नोंद</p>
+
+<section class="card warn">
+<h2 style="margin-top:0">⚠️ प्रामाणिक माहिती</h2>
+<p>महाराष्ट्र वनरक्षक २०२३ चक्राच्या <b>अधिकृत प्रश्नपत्रिका सार्वजनिकरीत्या उपलब्ध असल्याचा पडताळता येण्याजोगा पुरावा आम्हाला सापडला नाही</b> (तपासणी: २६ डिसेंबर २०२६; तपशील README-pyq.md मध्ये). खाजगी संकेतस्थळांवरील “Official Paper” लेबलच्या प्रश्नांचा अधिकृत उगम दाखवलेला नाही, म्हणून ते प्रश्न येथे “अधिकृत PYQ” म्हणून घेतलेले नाहीत.</p>
+<p>हा संच <b>PYQ-style (अधिकृत PYQ नाही)</b> आहे: २०२३ स्वरूपाप्रमाणे मराठी १५ + English १५ + सामान्य ज्ञान १५ + बुद्धिमत्ता व गणित १५ = ६० प्रश्न, १०वी स्तर. प्रत्येक प्रश्नाला विषय व कठीणता लेबल आहे. प्रश्न व पर्यायांचा क्रम प्रत्येक प्रयत्नात random बदलतो.</p>
+</section>
+
+<section class="card" id="quizCard">
+<div id="meta"></div>
+<div class="progress"><div id="bar"></div></div>
+<p id="scoreLine" style="margin:4px 0"></p>
+<h2 id="qtext" style="font-size:1.2rem"></h2>
+<div id="opts"></div>
+<div id="feedback"></div>
+<div class="nav">
+<button class="navbtn ghost" id="prevBtn">← मागील प्रश्न</button>
+<button class="navbtn" id="nextBtn">पुढील प्रश्न →</button>
+<button class="navbtn ghost" id="restartBtn">🔀 पुन्हा सुरू (नवा random क्रम)</button>
+</div>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">📚 सर्व प्रश्न, उत्तरे व स्पष्टीकरणे (उजळणीसाठी)</h2>
+<p>आधी वरचा संच स्वतः सोडवा, मगच येथे उत्तरे तपासा.</p>
+<div id="allAnswers"></div>
+</section>
+
+<script>
+const DATA = [{"s": "मराठी", "d": "सोपा", "q": "‘पाणी’ या शब्दाचा समानार्थी शब्द कोणता?", "o": ["जल", "अग्नी", "वायू", "माती"], "a": 0, "e": "पाणी = जल, नीर, उदक."}, {"s": "मराठी", "d": "सोपा", "q": "‘उदय’ या शब्दाचा विरुद्धार्थी शब्द कोणता?", "o": ["प्रकाश", "अस्त", "सकाळ", "उजेड"], "a": 1, "e": "उदय × अस्त."}, {"s": "मराठी", "d": "मध्यम", "q": "‘विद्यार्थी’ या शब्दाचा संधी-विग्रह कोणता?", "o": ["विद्या + अर्थी", "विद्य + अर्थी", "विद्या + थी", "विद्यार्थ + ई"], "a": 0, "e": "विद्या + अर्थी = विद्यार्थी (दीर्घ स्वर संधी)."}, {"s": "मराठी", "d": "मध्यम", "q": "‘देवालय’ हा कोणता समास आहे?", "o": ["द्वंद्व समास", "अव्ययीभाव समास", "तत्पुरुष समास", "बहुव्रीही समास"], "a": 2, "e": "देवाचे आलय — षष्ठी तत्पुरुष समास."}, {"s": "मराठी", "d": "सोपा", "q": "‘तो झपाट्याने धावला.’ या वाक्यात ‘झपाट्याने’ हा शब्द कोणत्या जातीचा आहे?", "o": ["नाम", "विशेषण", "क्रियापद", "क्रियाविशेषण"], "a": 3, "e": "‘झपाट्याने’ धावण्याची रीत सांगते, म्हणून क्रियाविशेषण."}, {"s": "मराठी", "d": "मध्यम", "q": "‘मुलाने रडावे.’ हे कोणत्या प्रयोगाचे वाक्य आहे?", "o": ["कर्तरी प्रयोग", "कर्मणी प्रयोग", "भावे प्रयोग", "संकीर्ण प्रयोग"], "a": 2, "e": "क्रियापद कर्ता-कर्म दोन्हींनुसार न बदलता भावानुसार आहे — भावे प्रयोग."}, {"s": "मराठी", "d": "कठीण", "q": "‘ती जणू चंद्राची कोरच भासत होती.’ या वाक्यात कोणता अलंकार आहे?", "o": ["उपमा", "उत्प्रेक्षा", "रूपक", "अतिशयोक्ती"], "a": 1, "e": "‘जणू’ शब्दाने कल्पना केली आहे — उत्प्रेक्षा अलंकार."}, {"s": "मराठी", "d": "मध्यम", "q": "‘अति तिथे माती’ या म्हणीचा अर्थ काय?", "o": ["मातीत पीक चांगले येते", "अतिरेक केल्यास नुकसान होते", "जास्त काम केल्यास यश मिळते", "माती खूप मऊ असते"], "a": 1, "e": "कोणत्याही गोष्टीचा अतिरेक वाईट असतो."}, {"s": "मराठी", "d": "सोपा", "q": "‘डोळे उघडणे’ या वाक्प्रचाराचा अर्थ काय?", "o": ["झोपेतून उठणे", "जाणीव होणे", "डोळे तपासणे", "आश्चर्य वाटणे"], "a": 1, "e": "डोळे उघडणे = खरी जाणीव होणे."}, {"s": "मराठी", "d": "मध्यम", "q": "खालीलपैकी शुद्ध शब्द कोणता?", "o": ["आशिर्वाद", "आशीर्वाद", "आशिरवाद", "आर्शीवाद"], "a": 1, "e": "शुद्ध रूप: आशीर्वाद."}, {"s": "मराठी", "d": "कठीण", "q": "‘तो घरातून बाहेर पडला.’ या वाक्यात ‘घरातून’ या शब्दाची विभक्ती कोणती?", "o": ["तृतीया", "चतुर्थी", "पंचमी", "सप्तमी"], "a": 2, "e": "‘-तून’ प्रत्यय वियोग/अपादान दर्शवतो — पंचमी विभक्ती."}, {"s": "मराठी", "d": "मध्यम", "q": "‘तो उद्या गावाला जाईल.’ या वाक्यातील काळ कोणता?", "o": ["वर्तमानकाळ", "भूतकाळ", "भविष्यकाळ", "रीती भूतकाळ"], "a": 2, "e": "‘जाईल’ — भविष्यातील क्रिया, भविष्यकाळ."}, {"s": "मराठी", "d": "सोपा", "q": "‘मोर’ या शब्दाचे स्त्रीलिंगी रूप कोणते?", "o": ["मोरीण", "लांडोर", "मोरनी", "मयूरीण"], "a": 1, "e": "मोर (पुल्लिंग) — लांडोर (स्त्रीलिंग)."}, {"s": "मराठी", "d": "कठीण", "q": "खालीलपैकी तद्भव शब्द कोणता?", "o": ["अग्नी", "पुस्तक", "आग", "सूर्य"], "a": 2, "e": "संस्कृत ‘अग्नी’पासून बदलून आलेला ‘आग’ हा तद्भव शब्द; बाकी तत्सम."}, {"s": "मराठी", "d": "मध्यम", "q": "खालीलपैकी मिश्र वाक्य कोणते?", "o": ["तो आला आणि बसला.", "तू अभ्यास केलास तर पास होशील.", "ती गाणे गाते.", "आम्ही खेळलो, जिंकलो."], "a": 1, "e": "‘तर’ या उभयान्वयी अव्ययाने मुख्य व गौण वाक्य जोडले आहेत — मिश्र वाक्य."}, {"s": "English", "d": "सोपा", "q": "Choose the synonym of ‘brave’.", "o": ["cowardly", "courageous", "weak", "afraid"], "a": 1, "e": "Brave = courageous."}, {"s": "English", "d": "सोपा", "q": "Choose the antonym of ‘ancient’.", "o": ["old", "antique", "modern", "past"], "a": 2, "e": "Ancient × modern."}, {"s": "English", "d": "सोपा", "q": "He ___ to school every day.", "o": ["go", "goes", "going", "gone"], "a": 1, "e": "Third person singular (he) takes ‘goes’."}, {"s": "English", "d": "मध्यम", "q": "___ honest man is respected by all.", "o": ["A", "An", "The", "No article"], "a": 1, "e": "‘Honest’ begins with a vowel sound, so ‘an’."}, {"s": "English", "d": "सोपा", "q": "She is afraid ___ dogs.", "o": ["from", "with", "of", "by"], "a": 2, "e": "Afraid of — fixed preposition."}, {"s": "English", "d": "मध्यम", "q": "Choose the passive voice: ‘She wrote a letter.’", "o": ["A letter is written by her.", "A letter was written by her.", "A letter has written by her.", "A letter wrote by her."], "a": 1, "e": "Past simple passive: was + past participle."}, {"s": "English", "d": "मध्यम", "q": "Choose the indirect speech: He said, “I am busy.”", "o": ["He said that he is busy.", "He said that he was busy.", "He said that I was busy.", "He told that he busy."], "a": 1, "e": "Reporting verb in past tense: am → was."}, {"s": "English", "d": "मध्यम", "q": "A person who cannot read or write is called ___.", "o": ["illiterate", "literate", "scholar", "author"], "a": 0, "e": "Illiterate = unable to read or write."}, {"s": "English", "d": "मध्यम", "q": "Choose the correct spelling.", "o": ["accomodation", "accommodation", "acommodation", "accommadation"], "a": 1, "e": "Correct spelling: accommodation (double c, double m)."}, {"s": "English", "d": "कठीण", "q": "‘To break the ice’ means ___.", "o": ["to break frozen water", "to start a conversation", "to end a friendship", "to feel very cold"], "a": 1, "e": "Break the ice = start talking in a social situation."}, {"s": "English", "d": "कठीण", "q": "The quality of these mangoes ___ very good.", "o": ["are", "were", "is", "have"], "a": 2, "e": "Subject is ‘quality’ (singular), so ‘is’."}, {"s": "English", "d": "सोपा", "q": "The comparative degree of ‘bad’ is ___.", "o": ["badder", "worse", "worst", "more bad"], "a": 1, "e": "Bad – worse – worst."}, {"s": "English", "d": "मध्यम", "q": "He looks ___ his old parents with great care.", "o": ["after", "into", "for", "at"], "a": 0, "e": "Look after = take care of."}, {"s": "English", "d": "कठीण", "q": "Spot the error: ‘He do not like tea.’", "o": ["He", "do not", "like", "tea"], "a": 1, "e": "With ‘he’, it should be ‘does not’."}, {"s": "English", "d": "कठीण", "q": "Read: ‘Ravi planted ten saplings near his school. He watered them every morning. After a year, the place looked green.’ Why did the place look green?", "o": ["Because of heavy rain", "Because Ravi cared for the saplings", "Because the school was painted", "Because of a garden show"], "a": 1, "e": "The saplings grew because Ravi planted and watered them regularly."}, {"s": "सामान्य ज्ञान", "d": "सोपा", "q": "महाराष्ट्रातील सर्वोच्च शिखर कोणते?", "o": ["साल्हेर", "कळसूबाई", "हरिश्चंद्रगड", "राजगड"], "a": 1, "e": "कळसूबाई (१,६४६ मी) हे महाराष्ट्रातील सर्वोच्च शिखर आहे."}, {"s": "सामान्य ज्ञान", "d": "मध्यम", "q": "गोदावरी नदीचा उगम कोठे होतो?", "o": ["महाबळेश्वर", "त्र्यंबकेश्वर", "भीमाशंकर", "अमरकंटक"], "a": 1, "e": "गोदावरीचा उगम नाशिक जिल्ह्यातील त्र्यंबकेश्वर येथे होतो."}, {"s": "सामान्य ज्ञान", "d": "मध्यम", "q": "ताडोबा-अंधारी व्याघ्र प्रकल्प कोणत्या जिल्ह्यात आहे?", "o": ["गडचिरोली", "भंडारा", "चंद्रपूर", "नागपूर"], "a": 2, "e": "ताडोबा-अंधारी व्याघ्र प्रकल्प चंद्रपूर जिल्ह्यात आहे."}, {"s": "सामान्य ज्ञान", "d": "मध्यम", "q": "वन्यजीव (संरक्षण) अधिनियम कोणत्या वर्षीचा आहे?", "o": ["१९६२", "१९७२", "१९८०", "१९८६"], "a": 1, "e": "Wildlife (Protection) Act, 1972."}, {"s": "सामान्य ज्ञान", "d": "सोपा", "q": "भारतीय संविधान कधी अंमलात आले?", "o": ["१५ ऑगस्ट १९४७", "२६ नोव्हेंबर १९४९", "२६ जानेवारी १९५०", "१ मे १९६०"], "a": 2, "e": "संविधान २६ जानेवारी १९५० रोजी अंमलात आले; २६ नोव्हेंबर १९४९ रोजी ते स्वीकारले गेले."}, {"s": "सामान्य ज्ञान", "d": "सोपा", "q": "महाराष्ट्र राज्याची स्थापना कधी झाली?", "o": ["१५ ऑगस्ट १९४७", "१ मे १९६०", "२६ जानेवारी १९५०", "१ नोव्हेंबर १९५६"], "a": 1, "e": "संयुक्त महाराष्ट्राची स्थापना १ मे १९६० रोजी झाली."}, {"s": "सामान्य ज्ञान", "d": "सोपा", "q": "प्रकाशसंश्लेषणात वनस्पती कोणता वायू बाहेर टाकतात?", "o": ["कार्बन डायऑक्साइड", "नायट्रोजन", "ऑक्सिजन", "हायड्रोजन"], "a": 2, "e": "प्रकाशसंश्लेषणात ऑक्सिजन बाहेर पडतो."}, {"s": "सामान्य ज्ञान", "d": "कठीण", "q": "मेळघाट व्याघ्र प्रकल्प प्रामुख्याने कोणत्या जिल्ह्यात आहे?", "o": ["अमरावती", "यवतमाळ", "वाशिम", "अकोला"], "a": 0, "e": "मेळघाट व्याघ्र प्रकल्प अमरावती जिल्ह्यात आहे."}, {"s": "सामान्य ज्ञान", "d": "मध्यम", "q": "क्षेत्रफळाने भारतातील सर्वात मोठे राज्य कोणते?", "o": ["मध्य प्रदेश", "महाराष्ट्र", "राजस्थान", "उत्तर प्रदेश"], "a": 2, "e": "राजस्थान हे क्षेत्रफळाने सर्वात मोठे राज्य आहे."}, {"s": "सामान्य ज्ञान", "d": "सोपा", "q": "छत्रपती शिवाजी महाराजांचा जन्म कोणत्या किल्ल्यावर झाला?", "o": ["रायगड", "शिवनेरी", "प्रतापगड", "सिंहगड"], "a": 1, "e": "शिवाजी महाराजांचा जन्म शिवनेरी किल्ल्यावर झाला."}, {"s": "सामान्य ज्ञान", "d": "मध्यम", "q": "ISRO चे मुख्यालय कोठे आहे?", "o": ["दिल्ली", "हैदराबाद", "बेंगळुरू", "चेन्नई"], "a": 2, "e": "ISRO चे मुख्यालय बेंगळुरू येथे आहे."}, {"s": "सामान्य ज्ञान", "d": "मध्यम", "q": "खालीलपैकी हरितगृह वायू कोणता?", "o": ["ऑक्सिजन", "कार्बन डायऑक्साइड", "नायट्रोजन", "आर्गॉन"], "a": 1, "e": "कार्बन डायऑक्साइड हा प्रमुख हरितगृह वायू आहे."}, {"s": "सामान्य ज्ञान", "d": "कठीण", "q": "महाराष्ट्रातील पहिले रामसर स्थळ कोणते?", "o": ["लोणार सरोवर", "नांदूर मधमेश्वर", "कोयना जलाशय", "उजनी जलाशय"], "a": 1, "e": "नांदूर मधमेश्वर (नाशिक) हे महाराष्ट्रातील पहिले रामसर स्थळ आहे."}, {"s": "सामान्य ज्ञान", "d": "मध्यम", "q": "लोकसभेचा सर्वसाधारण कार्यकाळ किती वर्षांचा असतो?", "o": ["४ वर्षे", "५ वर्षे", "६ वर्षे", "७ वर्षे"], "a": 1, "e": "लोकसभेचा कार्यकाळ ५ वर्षांचा असतो."}, {"s": "सामान्य ज्ञान", "d": "कठीण", "q": "आंतरराष्ट्रीय जैवविविधता दिन कधी साजरा केला जातो?", "o": ["५ जून", "२२ एप्रिल", "२२ मे", "१६ सप्टेंबर"], "a": 2, "e": "२२ मे — आंतरराष्ट्रीय जैवविविधता दिन; ५ जून हा पर्यावरण दिन आहे."}, {"s": "बुद्धिमत्ता व गणित", "d": "मध्यम", "q": "मालिका पूर्ण करा: 2, 6, 12, 20, 30, ?", "o": ["36", "40", "42", "44"], "a": 2, "e": "फरक 4, 6, 8, 10, पुढील फरक 12 → 30 + 12 = 42."}, {"s": "बुद्धिमत्ता व गणित", "d": "मध्यम", "q": "CAT = 3120 या संकेताप्रमाणे DOG = ?", "o": ["4157", "4167", "3157", "4158"], "a": 0, "e": "अक्षरांची वर्णक्रमांक मूल्ये: D=4, O=15, G=7 → 4157."}, {"s": "बुद्धिमत्ता व गणित", "d": "मध्यम", "q": "A ही B ची आई आहे आणि B हा C चा वडील आहे, तर A ही C ची कोण?", "o": ["आई", "आजी", "मावशी", "बहीण"], "a": 1, "e": "वडिलांची आई म्हणजे आजी."}, {"s": "बुद्धिमत्ता व गणित", "d": "सोपा", "q": "एका व्यक्तीचे तोंड पूर्वेकडे आहे. तो डावीकडे वळला, तर आता त्याचे तोंड कोणत्या दिशेला असेल?", "o": ["दक्षिण", "पश्चिम", "उत्तर", "पूर्व"], "a": 2, "e": "पूर्वेकडून डावीकडे वळल्यास उत्तर दिशा येते."}, {"s": "बुद्धिमत्ता व गणित", "d": "कठीण", "q": "वेगळी संख्या ओळखा: 8, 27, 64, 100", "o": ["8", "27", "64", "100"], "a": 3, "e": "8, 27, 64 हे घन आहेत (2³, 3³, 4³); 100 हा वर्ग आहे."}, {"s": "बुद्धिमत्ता व गणित", "d": "सोपा", "q": "800 चे 15% म्हणजे किती?", "o": ["100", "110", "120", "150"], "a": 2, "e": "800 × 15/100 = 120."}, {"s": "बुद्धिमत्ता व गणित", "d": "मध्यम", "q": "एक वाहन 1.5 तासांत 60 किमी जाते, तर त्याचा वेग किती?", "o": ["30 किमी/तास", "40 किमी/तास", "45 किमी/तास", "90 किमी/तास"], "a": 1, "e": "वेग = अंतर/वेळ = 60/1.5 = 40 किमी/तास."}, {"s": "बुद्धिमत्ता व गणित", "d": "सोपा", "q": "10, 20, 30, 40 यांची सरासरी किती?", "o": ["20", "25", "30", "35"], "a": 1, "e": "बेरीज 100 ÷ 4 = 25."}, {"s": "बुद्धिमत्ता व गणित", "d": "मध्यम", "q": "दोन संख्यांचे गुणोत्तर 3:5 असून त्यांची बेरीज 40 आहे, तर मोठी संख्या कोणती?", "o": ["15", "20", "25", "30"], "a": 2, "e": "3x + 5x = 40 → x = 5; मोठी संख्या 5 × 5 = 25."}, {"s": "बुद्धिमत्ता व गणित", "d": "मध्यम", "q": "₹10,000 वर द.सा.द.शे. 10 दराने 2 वर्षांचे सरळव्याज किती?", "o": ["₹1,000", "₹1,500", "₹2,000", "₹2,100"], "a": 2, "e": "सरळव्याज = 10000 × 10 × 2 / 100 = ₹2,000."}, {"s": "बुद्धिमत्ता व गणित", "d": "सोपा", "q": "पुस्तक : वाचन :: पेन : ?", "o": ["शाई", "लेखन", "कागद", "वही"], "a": 1, "e": "पुस्तक वाचनासाठी, पेन लेखनासाठी."}, {"s": "बुद्धिमत्ता व गणित", "d": "कठीण", "q": "A हा B पेक्षा उंच आहे. C हा A पेक्षा उंच आहे. D हा सर्वांत ठेंगणा आहे. तर सर्वांत उंच कोण?", "o": ["A", "B", "C", "D"], "a": 2, "e": "C > A > B आणि D सर्वांत ठेंगणा, म्हणून C सर्वांत उंच."}, {"s": "बुद्धिमत्ता व गणित", "d": "कठीण", "q": "आज बुधवार आहे, तर आजपासून 100 दिवसांनी कोणता वार असेल?", "o": ["गुरुवार", "शुक्रवार", "शनिवार", "रविवार"], "a": 1, "e": "100 ÷ 7 बाकी 2; बुधवार + 2 दिवस = शुक्रवार."}, {"s": "बुद्धिमत्ता व गणित", "d": "मध्यम", "q": "दोन संख्यांची बेरीज 50 आणि फरक 10 आहे, तर मोठी संख्या कोणती?", "o": ["20", "25", "30", "35"], "a": 2, "e": "मोठी संख्या = (50 + 10)/2 = 30."}, {"s": "बुद्धिमत्ता व गणित", "d": "कठीण", "q": "घड्याळात 3 वाजले असताना तासकाटा व मिनिटकाटा यांमधील कोन किती अंशांचा असतो?", "o": ["60°", "90°", "120°", "180°"], "a": 1, "e": "3 वाजता दोन्ही काट्यांत काटकोन (90°) असतो."}];
+let order=[], optOrder=[], answers={}, current=0, streak=0, bestStreak=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(){
+  order=shuffle(DATA.map((_,i)=>i));
+  optOrder=DATA.map(q=>shuffle([0,1,2,3]));
+  answers={}; current=0; streak=0; bestStreak=0;
+  render();
+}
+function praise(s){
+  if(s>=10) return "🔥 अप्रतिम! सलग "+s+" बरोबर!";
+  if(s>=5) return "🌟 खूप छान! सलग "+s+" बरोबर!";
+  if(s>=3) return "👍 छान चाललंय! सलग "+s+" बरोबर!";
+  return "";
+}
+function render(){
+  const qi=order[current], q=DATA[qi];
+  const done=Object.keys(answers).length;
+  const correct=Object.keys(answers).filter(k=>answers[k]===DATA[k].a).length;
+  document.getElementById('meta').innerHTML=
+    '<span class="tag">प्रश्न '+(current+1)+' / 60</span>'+
+    '<span class="tag">'+q.s+'</span>'+
+    '<span class="tag diff">कठीणता: '+q.d+'</span>';
+  document.getElementById('bar').style.width=(done/60*100)+'%';
+  document.getElementById('scoreLine').textContent=
+    'सोडवलेले: '+done+'/60 · बरोबर: '+correct+(streak>=3?' · '+praise(streak):'');
+  document.getElementById('qtext').textContent=q.q;
+  const box=document.getElementById('opts'); box.innerHTML='';
+  const chosen=answers[qi];
+  optOrder[qi].forEach(oi=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.textContent=q.o[oi];
+    if(chosen!==undefined){
+      b.disabled=true;
+      if(oi===q.a) b.classList.add('correct');
+      else if(oi===chosen){ b.classList.add('wrong'); }
+    } else {
+      b.onclick=()=>choose(qi,oi,b);
+    }
+    box.appendChild(b);
+  });
+  const fb=document.getElementById('feedback');
+  if(chosen!==undefined){
+    const ok=chosen===q.a;
+    fb.innerHTML='<div class="expl">'+(ok?'🎉✅ <b>बरोबर!</b>':'😞❌ <b>चूक.</b> बरोबर उत्तर: <b>'+q.o[q.a]+'</b>')+
+      '<br>'+q.e+'</div>';
+  } else fb.innerHTML='';
+  document.getElementById('prevBtn').disabled=current===0;
+  document.getElementById('nextBtn').textContent=
+    current===59 ? 'निकाल पहा' : 'पुढील प्रश्न →';
+}
+function choose(qi,oi,btn){
+  if(answers[qi]!==undefined) return;
+  answers[qi]=oi;
+  const ok=oi===DATA[qi].a;
+  if(ok){ streak++; bestStreak=Math.max(bestStreak,streak); }
+  else streak=0;
+  render();
+  if(!ok){
+    const wrongBtn=[...document.querySelectorAll('.opt.wrong')][0];
+    if(wrongBtn) wrongBtn.classList.add('shake');
+  }
+}
+document.getElementById('prevBtn').onclick=()=>{ if(current>0){current--; render();} };
+document.getElementById('nextBtn').onclick=()=>{
+  if(current<59){ current++; render(); }
+  else{
+    const done=Object.keys(answers).length;
+    const correct=Object.keys(answers).filter(k=>answers[k]===DATA[k].a).length;
+    const bySubj={};
+    DATA.forEach((q,i)=>{ bySubj[q.s]=bySubj[q.s]||{c:0,t:0}; bySubj[q.s].t++;
+      if(answers[i]===q.a) bySubj[q.s].c++; });
+    let lines=Object.keys(bySubj).map(s=>s+': '+bySubj[s].c+'/'+bySubj[s].t).join(' · ');
+    document.getElementById('feedback').innerHTML=
+      '<div class="expl"><b>🏁 निकाल:</b> '+correct+' बरोबर / '+done+' सोडवलेले (एकूण 60 प्रश्न, 120 गुणांपैकी अंदाजे '+(correct*2)+' गुण)<br>'+
+      lines+'<br>सर्वांत मोठी सलग बरोबर मालिका: '+bestStreak+
+      (done<60?'<br>⚠️ '+(60-done)+' प्रश्न सोडवायचे राहिले आहेत — मागील प्रश्न बटणाने मागे जाऊन पूर्ण करा.':'')+
+      '<br><span style="font-size:.92rem">हा PYQ-style सराव आहे, अधिकृत PYQ नाही. २०२३ पॅटर्नमध्ये किमान ४५% (५४/१२० गुण) आवश्यक होते.</span></div>';
+  }
+};
+document.getElementById('restartBtn').onclick=start;
+// उजळणी यादी (मूळ क्रम)
+const all=document.getElementById('allAnswers');
+DATA.forEach((q,i)=>{
+  const d=document.createElement('details');
+  d.innerHTML='<summary>'+(i+1)+'. ['+q.s+' · '+q.d+'] '+q.q+'</summary>'+
+    '<p>पर्याय: '+q.o.join(' / ')+'<br><b>उत्तर: '+q.o[q.a]+'</b><br>'+q.e+'</p>';
+  all.appendChild(d);
+});
+start();
+</script>
+</div></body></html>

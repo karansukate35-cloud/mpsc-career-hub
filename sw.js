@@ -9,7 +9,7 @@
      "📥 सर्व नोट्स ऑफलाइन साठवा" बटणाने स्वतः साठवू शकतो (site.js).
    - HTML/JS: network-first (नवीन आवृत्ती लगेच), offline असल्यास cache.
    - जुने cache आवृत्ती बदलल्यावर activate वेळी साफ होतात. */
-var VERSION = 'mpsc-v2026-12-24-37-final1000';
+var VERSION = 'mpsc-v2026-12-26-vanrakshak';
 var CORE_CACHE = VERSION + '-core';
 var RUNTIME_CACHE = VERSION + '-runtime';
 var CORE = [
@@ -18,6 +18,7 @@ var CORE = [
   'rajyaseva.html', 'gat-b.html', 'gat-c.html',
   /* jahirati/chalu-ghadamodi/about/privacy: runtime-cache (पहिल्या भेटीवर) */
   '404.html', 'site.js', 'logo.svg', 'icon-192.svg', 'icon-512.svg',
+  'vanrakshak-bharati/','vanrakshak-bharati/index.html','vanrakshak-bharati/mocks/','vanrakshak-bharati/mocks/index.html',
   'manifest.webmanifest'
 ];
 var RUNTIME_MAX = 140; /* runtime cache मधील कमाल entries; जुन्या आधी काढल्या जातात */
