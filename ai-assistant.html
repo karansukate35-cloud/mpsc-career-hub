@@ -1,50 +1,258 @@
 <!DOCTYPE html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI अभ्यास सहाय्यक — MPSC Career Hub</title>
-<meta name="description" content="MPSC व वनरक्षक अभ्यासासाठी AI सहाय्यक — शंका विचारा, सोप्या मराठीत उत्तर मिळवा.">
+<title>AI Personal Teacher — MPSC Career Hub</title>
+<meta name="description" content="MPSC AI Personal Teacher — शंका, सराव प्रश्न, mains उत्तर तपासणी, अभ्यास नियोजन व revision. मराठी, English, Hindi.">
 <link rel="stylesheet" href="design-tokens.css">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}body{font-family:'Noto Sans Devanagari',sans-serif;background:#071a2e;color:#fff;min-height:100dvh;display:flex;flex-direction:column}
-header{background:linear-gradient(135deg,#0b2c4a,#14532d);padding:18px 16px}
-h1{font-family:'Baloo 2';font-size:26px}.sub{opacity:.85;font-size:14px;margin-top:2px}
+header{background:linear-gradient(135deg,#0b2c4a,#14532d);padding:16px}
+h1{font-family:'Baloo 2';font-size:25px}.sub{opacity:.85;font-size:13.5px;margin-top:2px}
 .back{color:#fdba74;text-decoration:none;font-size:14px;font-weight:700}
-#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;margin:0 auto}
-.msg{max-width:86%;padding:12px 14px;border-radius:16px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.wrap{max-width:760px;width:100%;margin:0 auto;padding:0 14px}
+.profile{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 4px}
+select,input,textarea{border-radius:12px;border:1px solid #2b5a83;padding:11px;font:inherit;font-size:14.5px;min-height:46px;background:#fff;color:#14202e}
+.profile select{flex:1;min-width:140px}
+.modes{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.mode{flex:0 0 auto;background:#123a5c;color:#fff;border:1px solid #2b5a83;border-radius:999px;padding:10px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:44px}
+.mode.on{background:#f97316;border-color:#f97316}
+.panel{display:none;background:#0d2a47;border:1px solid #1e4a73;border-radius:16px;padding:14px;margin-bottom:10px}
+.panel.on{display:block}.panel label{font-size:13px;opacity:.9;display:block;margin:8px 0 4px}
+.panel input,.panel select,.panel textarea{width:100%}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.btn{background:#f97316;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;min-height:48px;cursor:pointer;width:100%;margin-top:10px}
+.btn:disabled{opacity:.55}.btn.ghost{background:#123a5c;border:1px solid #2b5a83}
+#chat{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;margin:0 auto;min-height:220px}
+.msg{max-width:88%;padding:12px 14px;border-radius:16px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-break:break-word}
 .bot{background:#fff;color:#14202e;border-bottom-left-radius:4px;align-self:flex-start}
 .me{background:#f97316;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px;max-width:760px;margin:0 auto;width:100%}
-.chip{background:#123a5c;color:#fff;border:1px solid #2b5a83;border-radius:999px;padding:9px 13px;font:inherit;font-size:13.5px;cursor:pointer;min-height:44px}
-form{display:flex;gap:8px;padding:12px 16px 18px;max-width:760px;margin:0 auto;width:100%}
-input{flex:1;border-radius:12px;border:1px solid #2b5a83;padding:13px;font:inherit;font-size:15px;min-height:48px;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 10px;max-width:760px;margin:0 auto;width:100%}
+.chip{background:#123a5c;color:#fff;border:1px solid #2b5a83;border-radius:999px;padding:9px 13px;font:inherit;font-size:13.5px;cursor:pointer;min-height:44px;text-decoration:none}
+form.ask{display:flex;gap:8px;padding:10px 14px 14px;max-width:760px;margin:0 auto;width:100%}
+form.ask input{flex:1;min-width:0}
 button.send{background:#f97316;color:#fff;border:0;border-radius:12px;padding:0 20px;font:inherit;font-weight:700;min-height:48px;cursor:pointer}
 button.send:disabled{opacity:.55}
-.note{text-align:center;font-size:12px;opacity:.65;padding:0 16px 14px}
+.note{text-align:center;font-size:12px;opacity:.65;padding:0 16px 14px;line-height:1.6}
+.quiz{background:#fff;color:#14202e;border-radius:16px;padding:14px;align-self:stretch}
+.quiz .q{font-weight:700;line-height:1.6;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#f1f5f9;border:2px solid #cbd5e1;border-radius:12px;padding:12px;font:inherit;font-size:14.5px;margin:7px 0;cursor:pointer;min-height:48px}
+.opt.right{background:#dcfce7;border-color:#16a34a}.opt.wrong{background:#fee2e2;border-color:#dc2626;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.exp{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:11px;line-height:1.6;font-size:14px;margin-top:9px;white-space:pre-wrap}
+.qnav{display:flex;gap:8px;margin-top:10px}.qnav button{flex:1;background:#123a5c;color:#fff;border:0;border-radius:12px;padding:11px;font:inherit;font-weight:700;min-height:46px;cursor:pointer}
+.qnav button:disabled{opacity:.45}.stat{font-size:13.5px;line-height:1.9}
+:focus-visible{outline:3px solid #f97316;outline-offset:2px}
 </style></head><body>
-<header><a class="back" href="index.html">← मुख्य पान</a><h1>🤖 AI अभ्यास सहाय्यक</h1><div class="sub">MPSC · वनरक्षक — शंका विचारा, सोप्या मराठीत उत्तर मिळवा</div></header>
-<div id="chat"><div class="msg bot">नमस्कार! मी तुमचा AI अभ्यास सहाय्यक आहे. 🌱
-कोणताही अभ्यासाचा प्रश्न विचारा — उदा. “कलम ३७० काय आहे?” किंवा खालील प्रश्न निवडा.</div></div>
-<div class="chips">
-<button class="chip">कलम ३७० काय आहे?</button><button class="chip">महाराष्ट्रातील राष्ट्रीय उद्याने कोणती?</button>
-<button class="chip">विभक्ती म्हणजे काय?</button><button class="chip">टक्केवारी सोपी करून सांगा</button>
+<header><div class="wrap" style="padding:0"><a class="back" href="index.html">← मुख्य पान</a><h1>🤖 AI Personal Teacher</h1><div class="sub">MPSC राज्यसेवा · गट ब/क · वनरक्षक — मराठी / English / Hindi</div></div></header>
+<div class="wrap">
+<div class="profile">
+<select id="exam" aria-label="परीक्षा निवडा"><option value="MPSC राज्यसेवा">MPSC राज्यसेवा</option><option value="MPSC गट ब">MPSC गट ब</option><option value="MPSC गट क">MPSC गट क</option><option value="वनरक्षक भरती">वनरक्षक भरती</option></select>
+<select id="hours" aria-label="रोजचा अभ्यास वेळ"><option value="2">रोज २ तास</option><option value="4" selected>रोज ४ तास</option><option value="6">रोज ६ तास</option><option value="8">रोज ८ तास</option></select>
 </div>
-<form id="f"><input id="q" placeholder="तुमचा प्रश्न लिहा…" autocomplete="off" maxlength="1000"><button class="send" id="send">पाठवा</button></form>
-<div class="note">AI उत्तर तपासून घ्या — परीक्षेसाठी अधिकृत स्रोत अंतिम. रोजची मोफत मर्यादा आहे.</div>
+<nav class="modes" aria-label="AI modes">
+<button class="mode on" data-m="teacher">👩‍🏫 Teacher</button>
+<button class="mode" data-m="quiz">📝 प्रश्न बनवा</button>
+<button class="mode" data-m="mains">✍️ Mains तपासणी</button>
+<button class="mode" data-m="plan">🗓️ अभ्यास नियोजन</button>
+<button class="mode" data-m="revise">🔁 Revision</button>
+<button class="mode" data-m="ca">📰 चालू घडामोडी</button>
+<button class="mode" data-m="dash">📊 माझी प्रगती</button>
+</nav>
+
+<section class="panel" id="p-quiz">
+<div class="row"><div><label>विषय</label><select id="qsub"><option>राज्यघटना</option><option>भूगोल</option><option>इतिहास</option><option>अर्थशास्त्र</option><option>विज्ञान</option><option>मराठी</option><option>English</option><option>बुद्धिमत्ता-अंकगणित</option><option>वन व पर्यावरण</option></select></div>
+<div><label>पातळी</label><select id="qlvl"><option value="सोपे">सोपे</option><option value="मध्यम" selected>मध्यम</option><option value="कठीण">कठीण</option></select></div></div>
+<label>घटक / Topic (ऐच्छिक)</label><input id="qtopic" maxlength="60" placeholder="उदा. मूलभूत हक्क">
+<button class="btn" id="genQuiz">५ सराव प्रश्न बनवा</button>
+<div class="note" style="padding:8px 0 0">हे AI सराव प्रश्न आहेत — अधिकृत मागील वर्षांचे (PYQ) प्रश्न नाहीत.</div>
+</section>
+
+<section class="panel" id="p-mains">
+<label>Mains प्रश्न</label><input id="mq" maxlength="160" placeholder="प्रश्न लिहा">
+<label>तुमचे उत्तर (सध्या ~५५० अक्षरांपर्यंत)</label><textarea id="ma" rows="6" maxlength="560" placeholder="उत्तर इथे लिहा…"></textarea>
+<button class="btn" id="evalMains">उत्तर तपासा</button>
+<div class="note" style="padding:8px 0 0">गुण हे फक्त सरावासाठीचे अंदाजे feedback आहेत — अधिकृत MPSC गुण नाहीत.</div>
+</section>
+
+<section class="panel" id="p-plan">
+<div class="row"><div><label>परीक्षेची तारीख (माहीत असल्यास)</label><input id="pdate" type="date"></div>
+<div><label>कमकुवत विषय</label><input id="pweak" maxlength="60" placeholder="उदा. मराठी व्याकरण"></div></div>
+<label>आतापर्यंत पूर्ण झालेले</label><input id="pdone" maxlength="100" placeholder="उदा. भूगोल अर्धा, राज्यघटना सुरुवात">
+<button class="btn" id="makePlan">माझे नियोजन बनवा</button>
+</section>
+
+<section class="panel" id="p-revise"><div class="stat" id="revList"></div>
+<button class="btn" id="revQuiz">आजचे revision प्रश्न विचारा</button></section>
+
+<section class="panel" id="p-ca">
+<label>विषय</label><select id="casub"><option>महाराष्ट्र</option><option>भारत</option><option>शासकीय योजना</option><option>पुरस्कार व निर्देशांक</option><option>पर्यावरण व वन</option></select>
+<button class="btn" id="askCA">चालू घडामोडी समजावा</button>
+<a class="btn ghost" style="display:block;text-align:center;text-decoration:none" href="current-affairs.html">वेबसाइटवरील चालू घडामोडी पान →</a>
+</section>
+
+<section class="panel" id="p-dash"><div class="stat" id="dash"></div>
+<button class="btn ghost" id="clearAll">माझा डेटा या फोनवरून पुसा</button></section>
+</div>
+
+<div id="chat"></div>
+<div class="chips" id="chips">
+<button class="chip">कलम ३७० काय आहे?</button><button class="chip">महाराष्ट्रातील राष्ट्रीय उद्याने कोणती?</button>
+<button class="chip">विभक्ती म्हणजे काय?</button><button class="chip">Explain Fundamental Rights simply</button>
+<a class="chip" href="notes/">📚 विषय नोट्स</a><a class="chip" href="mock-test.html">⏱️ Mock Test</a>
+</div>
+<form class="ask" id="f"><input id="q" placeholder="प्रश्न विचारा… (मराठी / English / Hindi)" autocomplete="off" maxlength="620"><button class="send" id="send">पाठवा</button></form>
+<div class="note">AI उत्तर तपासून घ्या — परीक्षेसाठी अधिकृत स्रोत अंतिम. रोजची मोफत मर्यादा सुमारे ५०० प्रश्न (सर्व विद्यार्थ्यांसाठी मिळून). तुमची प्रगती फक्त या फोनच्या browser मध्ये राहते, server वर नाही.</div>
 <script>
-const WORKER_URL = "https://mpsc-ai.karansukate.workers.dev/";
-const chat=document.getElementById('chat'),sendBtn=document.getElementById('send');
+const WORKER_URL="https://mpsc-ai.karansukate.workers.dev/";
+const $=id=>document.getElementById(id),chat=$('chat'),sendBtn=$('send');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('ait_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ait_'+k,JSON.stringify(v))}catch(e){}}};
+let profile=store.get('profile',{exam:'MPSC राज्यसेवा',hours:'4'});
+$('exam').value=profile.exam;$('hours').value=profile.hours;
+function saveProfile(){profile={exam:$('exam').value,hours:$('hours').value};store.set('profile',profile)}
+$('exam').onchange=saveProfile;$('hours').onchange=saveProfile;
+let mode='teacher';
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on',x===b));mode=b.dataset.m;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  const p=$('p-'+mode);if(p)p.classList.add('on');
+  if(mode==='revise')showRevise();if(mode==='dash')showDash();
+  $('chips').style.display=mode==='teacher'?'flex':'none';
+});
 function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-async function ask(q){
-  q=q.trim(); if(!q||sendBtn.disabled)return;
-  add(q,'me'); sendBtn.disabled=true;
+let history=store.get('history',[]);
+function saveHist(role,text){history.push({role,text});history=history.slice(-30);store.set('history',history)}
+if(history.length){history.forEach(h=>add(h.text,h.role))}
+else add('नमस्कार! मी तुमचा AI Personal Teacher आहे. 🌱\nपरीक्षा निवडा, वरचा mode निवडा किंवा थेट प्रश्न विचारा — मराठी, English किंवा Hindi मध्ये.','bot');
+const RULE='नियम: प्रश्नाच्या भाषेतच उत्तर दे (मराठी/English/Hindi). सोपी भाषा, लहान वाक्ये, उदाहरण दे. खात्री नसलेली माहिती खात्रीने सांगू नको; बदलणाऱ्या आकड्यांवर "अधिकृत स्रोत तपासा" लिही. बनवलेले प्रश्न PYQ म्हणून सांगू नको. ';
+let busy=false,lastAt=0;
+async function askAI(prompt,showText){
+  if(busy)return null;
+  if(Date.now()-lastAt<2500){add('थोडा वेळ थांबा, मग पुन्हा विचारा.','bot');return null}
+  busy=true;lastAt=Date.now();sendBtn.disabled=true;
+  if(showText){add(showText,'me');saveHist('me',showText)}
   const t=add('विचार करत आहे…','bot');
   try{
-    const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+    const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:prompt.slice(0,990)})});
     const d=await r.json().catch(()=>({}));
     const ans=d.answer||d.error||'उत्तर मिळाले नाही. थोड्या वेळाने प्रयत्न करा.';
-    t.innerHTML=ans.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
-  }catch(e){ t.textContent='जोडणी झाली नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.'; }
-  sendBtn.disabled=false; chat.scrollTop=chat.scrollHeight;
+    t.textContent=ans;saveHist('bot',ans);busy=false;sendBtn.disabled=false;chat.scrollTop=chat.scrollHeight;
+    return d.answer||null;
+  }catch(e){t.textContent='जोडणी झाली नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.';busy=false;sendBtn.disabled=false;return null}
 }
-document.getElementById('f').onsubmit=e=>{e.preventDefault();const i=document.getElementById('q');ask(i.value);i.value=''};
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>ask(c.textContent));
+$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;$('q').value='';
+  askAI(RULE+'विद्यार्थी '+profile.exam+' ची तयारी करतो. प्रश्न: '+q,q)};
+document.querySelectorAll('#chips .chip').forEach(c=>{if(c.tagName==='BUTTON')c.onclick=()=>{
+  askAI(RULE+'विद्यार्थी '+profile.exam+' ची तयारी करतो. प्रश्न: '+c.textContent,c.textContent)}});
+/* ---- Question generator + interactive quiz (lock, green/red, emoji, streak, prev/next, random) ---- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function parseQuiz(text){
+  const blocks=text.split(/\n(?=Q\d+[:.)])/i).filter(b=>/Q\d+/i.test(b));const out=[];
+  for(const b of blocks){
+    const lines=b.split('\n').map(s=>s.trim()).filter(Boolean);
+    const q=(lines[0]||'').replace(/^Q\d+[:.)]\s*/i,'');
+    const opts=[];let ans=-1,exp='';
+    for(const L of lines.slice(1)){
+      const m=L.match(/^([A-D])[).]\s*(.+)/i);if(m){opts.push(m[2]);continue}
+      const a=L.match(/^(?:उत्तर|Answer|Ans)[:\s]*([A-D])/i);if(a){ans='ABCD'.indexOf(a[1].toUpperCase());continue}
+      const e=L.match(/^(?:स्पष्टीकरण|Explanation)[:\s]*(.+)/i);if(e)exp=e[1];
+    }
+    if(q&&opts.length===4&&ans>=0)out.push({q,opts,ans,exp});
+  }return out;
+}
+let quiz=[],qi=0,streak=0,answered={};
+function recordResult(sub,topic,correct,qtext){
+  const s=store.get('stats',{att:0,cor:0,sub:{}});
+  s.att++;if(correct)s.cor++;
+  s.sub[sub]=s.sub[sub]||{att:0,cor:0};s.sub[sub].att++;if(correct)s.sub[sub].cor++;
+  store.set('stats',s);
+  if(!correct){const w=store.get('wrong',[]);w.push({sub,topic,q:qtext,due:Date.now()+864e5,step:0});store.set('wrong',w.slice(-100))}
+}
+function renderQuiz(sub,topic){
+  document.querySelectorAll('.quiz').forEach(x=>x.remove());
+  const item=quiz[qi];if(!item)return;
+  const box=document.createElement('div');box.className='quiz';
+  const head=document.createElement('div');head.className='q';
+  head.textContent='प्रश्न '+(qi+1)+' / '+quiz.length+' · '+sub+(topic?' · '+topic:'')+'\n'+item.q;box.appendChild(head);
+  const order=shuffle(item.opts.map((t,i)=>({t,ok:i===item.ans})));
+  const done=answered[qi];
+  order.forEach((o,idx)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent='ABCD'[idx]+') '+o.t;
+    if(done!==undefined){b.disabled=true;if(o.ok)b.classList.add('right');else if(done===o.t)b.classList.add('wrong')}
+    b.onclick=()=>{
+      if(answered[qi]!==undefined)return;answered[qi]=o.t;
+      const ok=o.ok;streak=ok?streak+1:0;recordResult(sub,topic,ok,item.q);
+      renderQuiz(sub,topic);
+      const nb=chat.querySelector('.quiz .exp');
+      if(nb)nb.textContent=(ok?'🎉✅ बरोबर!':'😞❌ चूक. बरोबर उत्तर: '+item.opts[item.ans])+(streak>=2?'\n🔥 सलग '+streak+' बरोबर! छान!':'')+(item.exp?'\n'+item.exp:'');
+    };
+    box.appendChild(b);
+  });
+  const exp=document.createElement('div');exp.className='exp';
+  exp.textContent=done!==undefined?('बरोबर उत्तर: '+item.opts[item.ans]+(item.exp?'\n'+item.exp:'')):'एक पर्याय निवडा — उत्तर लगेच दिसेल.';
+  box.appendChild(exp);
+  const nav=document.createElement('div');nav.className='qnav';
+  const prev=document.createElement('button');prev.textContent='⬅ मागील';prev.disabled=qi===0;prev.onclick=()=>{qi--;renderQuiz(sub,topic)};
+  const next=document.createElement('button');next.textContent=qi===quiz.length-1?'शेवटचा प्रश्न':'पुढील ➡';next.disabled=qi===quiz.length-1;next.onclick=()=>{qi++;renderQuiz(sub,topic)};
+  nav.append(prev,next);box.appendChild(nav);chat.appendChild(box);chat.scrollTop=chat.scrollHeight;
+}
+async function genQuestions(sub,topic,lvl){
+  const prompt=RULE+profile.exam+' साठी '+sub+(topic?' ('+topic+')':'')+' विषयावर '+lvl+' पातळीचे ५ सराव MCQ बनव. हे सराव प्रश्न आहेत, PYQ नाहीत. फक्त याच रचनेत दे, इतर मजकूर नको:\nQ1: प्रश्न\nA) पर्याय\nB) पर्याय\nC) पर्याय\nD) पर्याय\nउत्तर: A\nस्पष्टीकरण: एक ओळ\nतसेच Q2 ते Q5.';
+  const ans=await askAI(prompt,'📝 '+sub+(topic?' · '+topic:'')+' · '+lvl+' — ५ सराव प्रश्न');
+  if(!ans)return;
+  quiz=parseQuiz(ans);qi=0;answered={};streak=0;
+  if(quiz.length)renderQuiz(sub,topic);
+  else add('प्रश्नांची रचना वाचता आली नाही. पुन्हा "प्रश्न बनवा" दाबा.','bot');
+}
+$('genQuiz').onclick=()=>genQuestions($('qsub').value,$('qtopic').value.trim(),$('qlvl').value);
+/* ---- Mains evaluator ---- */
+$('evalMains').onclick=()=>{
+  const q=$('mq').value.trim(),a=$('ma').value.trim();
+  if(!q||!a){add('आधी प्रश्न व तुमचे उत्तर दोन्ही लिहा.','bot');return}
+  askAI(RULE+profile.exam+' mains उत्तर तपास. प्रश्न: '+q+' | विद्यार्थ्याचे उत्तर: '+a+' | या क्रमाने feedback दे: १) प्रश्नाशी relevance २) प्रस्तावना ३) मुख्य मुद्दे ४) निष्कर्ष ५) राहिलेले महत्त्वाचे मुद्दे ६) सुधारणा ७) अंदाजे सराव गुण /१० (अधिकृत गुण नाहीत असे स्पष्ट लिही).',
+    '✍️ Mains तपासणी: '+q);
+};
+/* ---- Study planner ---- */
+$('makePlan').onclick=()=>{
+  const weak=$('pweak').value.trim(),done=$('pdone').value.trim(),date=$('pdate').value;
+  askAI(RULE+profile.exam+' साठी अभ्यास नियोजन बनव. रोज '+profile.hours+' तास.'+(date?' परीक्षेची तारीख: '+date+'.':' परीक्षेची तारीख माहीत नाही.')+(weak?' कमकुवत विषय: '+weak+'.':'')+(done?' पूर्ण झालेले: '+done+'.':'')+' दे: १) आठवड्याचा विषय-क्रम २) रोजचे वेळापत्रक ३) revision दिवस ४) mock test कधी ५) या आठवड्याचे ३ लक्ष्य. वास्तववादी ठेव.',
+    '🗓️ माझे अभ्यास नियोजन ('+profile.exam+', रोज '+profile.hours+' तास)');
+};
+/* ---- Revision: wrong answers + spaced repetition (1/3/7/15 दिवस) ---- */
+function showRevise(){
+  const w=store.get('wrong',[]),now=Date.now();
+  const due=w.filter(x=>x.due<=now);
+  $('revList').innerHTML=w.length?
+    'चुकलेले प्रश्न साठवलेले: <b>'+w.length+'</b><br>आज revision साठी तयार: <b>'+due.length+'</b><br>'+
+    due.slice(0,5).map(x=>'• '+x.sub+(x.topic?' · '+x.topic:'')).join('<br>'):
+    'अजून चुकलेले प्रश्न नाहीत. आधी "प्रश्न बनवा" मध्ये सराव करा — चुकलेले प्रश्न इथे आपोआप येतील व १, ३, ७, १५ दिवसांनी revision साठी आठवण होईल.';
+}
+$('revQuiz').onclick=()=>{
+  const w=store.get('wrong',[]),now=Date.now();
+  const due=w.filter(x=>x.due<=now);
+  const pool=due.length?due:w;
+  if(!pool.length){add('Revision साठी प्रश्न नाहीत. आधी सराव प्रश्न सोडवा.','bot');return}
+  const topics=[...new Set(pool.map(x=>x.sub+(x.topic?' '+x.topic:'')))].slice(0,3).join(', ');
+  genQuestions(pool[0].sub,topics,'मध्यम');
+  const steps=[1,3,7,15];
+  store.set('wrong',w.map(x=>x.due<=now?{...x,step:Math.min(x.step+1,3),due:now+steps[Math.min(x.step+1,3)]*864e5}:x));
+};
+/* ---- Current affairs ---- */
+$('askCA').onclick=()=>{
+  const today=new Date().toLocaleDateString('en-IN');
+  askAI(RULE+'आजची तारीख '+today+'. '+$('casub').value+' विषयावर '+profile.exam+' साठी महत्त्वाच्या चालू घडामोडी समजाव. तुझी माहिती जुनी असू शकते हे स्पष्ट सांग, तारीख व स्रोताचा प्रकार (PIB/RBI/शासन) लिही, खात्री नसलेली घटना बनवू नको. शेवटी २ सराव MCQ दे व "अधिकृत स्रोत तपासा" लिही.',
+    '📰 चालू घडामोडी: '+$('casub').value);
+};
+/* ---- Dashboard ---- */
+function showDash(){
+  const s=store.get('stats',{att:0,cor:0,sub:{}}),w=store.get('wrong',[]);
+  if(!s.att){$('dash').innerHTML='अजून सराव सुरू नाही. "प्रश्न बनवा" मध्ये पहिले प्रश्न सोडवा — इथे विषयवार प्रगती व कमकुवत विषय दिसतील.';return}
+  let html='एकूण प्रश्न: <b>'+s.att+'</b> · बरोबर: <b>'+s.cor+'</b> ('+Math.round(s.cor/s.att*100)+'%)<br>';
+  let weak=null,weakPct=101;
+  for(const k in s.sub){const v=s.sub[k],p=Math.round(v.cor/v.att*100);
+    html+='• '+k+': '+v.cor+'/'+v.att+' ('+p+'%)<br>';
+    if(v.att>=3&&p<weakPct){weakPct=p;weak=k}}
+  html+='चुकलेले प्रश्न revision साठी: <b>'+w.length+'</b>';
+  if(weak)html+='<br>⭐ आधी सुधारायचा विषय: <b>'+weak+'</b> ('+weakPct+'%) — त्या विषयाचे प्रश्न व नोट्स आधी करा.';
+  $('dash').innerHTML=html;
+}
+$('clearAll').onclick=()=>{['history','stats','wrong','profile'].forEach(k=>localStorage.removeItem('ait_'+k));history=[];chat.innerHTML='';add('डेटा पुसला. नवीन सुरुवात करूया 🌱','bot');showDash()};
 </script></body></html>
