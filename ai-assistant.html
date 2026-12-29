@@ -70,7 +70,7 @@ button.send:disabled{opacity:.55}
 
 <section class="panel" id="p-mains">
 <label>Mains प्रश्न</label><input id="mq" maxlength="160" placeholder="प्रश्न लिहा">
-<label>तुमचे उत्तर (सध्या ~५५० अक्षरांपर्यंत)</label><textarea id="ma" rows="6" maxlength="560" placeholder="उत्तर इथे लिहा…"></textarea>
+<label>तुमचे पूर्ण उत्तर (~५,२०० अक्षरांपर्यंत)</label><textarea id="ma" rows="10" maxlength="5200" placeholder="उत्तर इथे लिहा…"></textarea>
 <button class="btn" id="evalMains">उत्तर तपासा</button>
 <div class="note" style="padding:8px 0 0">गुण हे फक्त सरावासाठीचे अंदाजे feedback आहेत — अधिकृत MPSC गुण नाहीत.</div>
 </section>
@@ -148,7 +148,7 @@ async function askAI(prompt,showText){
   if(showText){add(showText,'me');saveHist('me',showText)}
   const t=add('विचार करत आहे…','bot');
   try{
-    const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:prompt.slice(0,990)})});
+    const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:prompt.slice(0,6000)})});
     const d=await r.json().catch(()=>({}));
     const ans=d.answer||d.error||'उत्तर मिळाले नाही. थोड्या वेळाने प्रयत्न करा.';
     t.textContent=ans;saveHist('bot',ans);busy=false;sendBtn.disabled=false;chat.scrollTop=chat.scrollHeight;
