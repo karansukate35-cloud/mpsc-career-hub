@@ -40,6 +40,7 @@ button.send:disabled{opacity:.55}
 .exp{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:11px;line-height:1.6;font-size:14px;margin-top:9px;white-space:pre-wrap}
 .qnav{display:flex;gap:8px;margin-top:10px}.qnav button{flex:1;background:#123a5c;color:#fff;border:0;border-radius:12px;padding:11px;font:inherit;font-weight:700;min-height:46px;cursor:pointer}
 .qnav button:disabled{opacity:.45}.stat{font-size:13.5px;line-height:1.9}
+.chatbar{display:flex;gap:8px;padding:10px 0 2px}.chatbar button{flex:1;background:#f97316;color:#fff;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;min-height:48px;cursor:pointer}.chatbar button.ghost{background:#123a5c;border:1px solid #2b5a83}.hist{display:none;background:#0d2a47;border:1px solid #1e4a73;border-radius:16px;padding:10px;margin:8px 0}.hist.on{display:block}.hist button{display:block;width:100%;text-align:left;background:#123a5c;color:#fff;border:1px solid #2b5a83;border-radius:12px;padding:11px;font:inherit;font-size:14px;margin:6px 0;cursor:pointer;min-height:46px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hist button.on{border-color:#f97316}
 :focus-visible{outline:3px solid #f97316;outline-offset:2px}
 </style></head><body>
 <header><div class="wrap" style="padding:0"><a class="back" href="index.html">← मुख्य पान</a><h1>🤖 AI Personal Teacher</h1><div class="sub">MPSC राज्यसेवा · गट ब/क · वनरक्षक — मराठी / English / Hindi</div></div></header>
@@ -48,6 +49,7 @@ button.send:disabled{opacity:.55}
 <select id="exam" aria-label="परीक्षा निवडा"><option value="MPSC राज्यसेवा">MPSC राज्यसेवा</option><option value="MPSC गट ब">MPSC गट ब</option><option value="MPSC गट क">MPSC गट क</option><option value="वनरक्षक भरती">वनरक्षक भरती</option></select>
 <select id="hours" aria-label="रोजचा अभ्यास वेळ"><option value="2">रोज २ तास</option><option value="4" selected>रोज ४ तास</option><option value="6">रोज ६ तास</option><option value="8">रोज ८ तास</option></select>
 </div>
+<div class="chatbar"><button id="newChat">➕ New Chat — नवीन संभाषण</button><button id="histBtn" class="ghost">🕘 जुनी संभाषणे</button></div><div class="hist" id="histList"></div>
 <nav class="modes" aria-label="AI modes">
 <button class="mode on" data-m="teacher">👩‍🏫 Teacher</button>
 <button class="mode" data-m="quiz">📝 प्रश्न बनवा</button>
@@ -118,10 +120,25 @@ document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{
   $('chips').style.display=mode==='teacher'?'flex':'none';
 });
 function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-let history=store.get('history',[]);
-function saveHist(role,text){history.push({role,text});history=history.slice(-30);store.set('history',history)}
-if(history.length){history.forEach(h=>add(h.text,h.role))}
-else add('नमस्कार! मी तुमचा AI Personal Teacher आहे. 🌱\nपरीक्षा निवडा, वरचा mode निवडा किंवा थेट प्रश्न विचारा — मराठी, English किंवा Hindi मध्ये.','bot');
+let chats=store.get('chats',null);
+if(!chats){const old=store.get('history',[]);chats=old.length?[{id:Date.now(),title:(old.find(h=>h.role==='me')||{}).text||'जुने संभाषण',ts:Date.now(),msgs:old}]:[]}
+let curId=store.get('curChat',null);
+if(!chats.find(c=>c.id===curId)){const c={id:Date.now(),title:'नवीन संभाषण',ts:Date.now(),msgs:[]};chats.unshift(c);curId=c.id}
+function cur(){return chats.find(c=>c.id===curId)}
+function saveChats(){chats=chats.slice(0,20);chats.forEach(c=>c.msgs=c.msgs.slice(-60));store.set('chats',chats);store.set('curChat',curId);renderHist()}
+function saveHist(role,text){const c=cur();c.msgs.push({role,text});c.ts=Date.now();if(role==='me'&&c.title==='नवीन संभाषण')c.title=text.slice(0,48);saveChats()}
+function showChat(){chat.innerHTML='';const c=cur();
+  if(c.msgs.length)c.msgs.forEach(h=>add(h.text,h.role));
+  else add('नमस्कार! मी तुमचा AI Personal Teacher आहे. 🌱\nपरीक्षा निवडा, वरचा mode निवडा किंवा थेट प्रश्न विचारा — मराठी, English किंवा Hindi मध्ये.\nवेगळा विषय विचारायचा असल्यास वर ➕ New Chat दाबा.','bot');
+  renderHist()}
+function renderHist(){const box=$('histList');box.innerHTML='';
+  if(!chats.length){box.textContent='जुनी संभाषणे नाहीत.';return}
+  chats.forEach(c=>{const b=document.createElement('button');b.textContent=(c.id===curId?'▶ ':'')+c.title;b.className=c.id===curId?'on':'';
+    b.onclick=()=>{curId=c.id;saveChats();showChat();box.classList.remove('on')};box.appendChild(b)})}
+$('newChat').onclick=()=>{if(cur().msgs.length===0){showChat();$('q').focus();return}
+  const c={id:Date.now(),title:'नवीन संभाषण',ts:Date.now(),msgs:[]};chats.unshift(c);curId=c.id;saveChats();showChat();$('q').focus()};
+$('histBtn').onclick=()=>{renderHist();$('histList').classList.toggle('on')};
+showChat();
 const RULE='नियम: प्रश्नाच्या भाषेतच उत्तर दे (मराठी/English/Hindi). सोपी भाषा, लहान वाक्ये, उदाहरण दे. खात्री नसलेली माहिती खात्रीने सांगू नको; बदलणाऱ्या आकड्यांवर "अधिकृत स्रोत तपासा" लिही. बनवलेले प्रश्न PYQ म्हणून सांगू नको. ';
 let busy=false,lastAt=0;
 async function askAI(prompt,showText){
@@ -254,5 +271,5 @@ function showDash(){
   if(weak)html+='<br>⭐ आधी सुधारायचा विषय: <b>'+weak+'</b> ('+weakPct+'%) — त्या विषयाचे प्रश्न व नोट्स आधी करा.';
   $('dash').innerHTML=html;
 }
-$('clearAll').onclick=()=>{['history','stats','wrong','profile'].forEach(k=>localStorage.removeItem('ait_'+k));history=[];chat.innerHTML='';add('डेटा पुसला. नवीन सुरुवात करूया 🌱','bot');showDash()};
+$('clearAll').onclick=()=>{['history','chats','curChat','stats','wrong','profile'].forEach(k=>localStorage.removeItem('ait_'+k));chats=[{id:Date.now(),title:'नवीन संभाषण',ts:Date.now(),msgs:[]}];curId=chats[0].id;saveChats();chat.innerHTML='';add('डेटा पुसला. नवीन सुरुवात करूया 🌱','bot');showDash()};
 </script></body></html>
