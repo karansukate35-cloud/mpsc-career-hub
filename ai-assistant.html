@@ -272,4 +272,44 @@ function showDash(){
   $('dash').innerHTML=html;
 }
 $('clearAll').onclick=()=>{['history','chats','curChat','stats','wrong','profile'].forEach(k=>localStorage.removeItem('ait_'+k));chats=[{id:Date.now(),title:'नवीन संभाषण',ts:Date.now(),msgs:[]}];curId=chats[0].id;saveChats();chat.innerHTML='';add('डेटा पुसला. नवीन सुरुवात करूया 🌱','bot');showDash()};
+</script><script>
+/* ---------- Quiz vibration (29 Dec 2026, Karan) ----------
+   बरोबर उत्तर: १ वेळा vibrate. चूक उत्तर: २ वेळा fast vibrate.
+   फक्त पर्यायावर click केल्यावरच; review/मागील प्रश्नावर नाही.
+   Mock परीक्षेत उत्तर दिसत नाही, म्हणून तिथे vibrate होत नाही.
+   बंद करायचे असल्यास: localStorage 'mpsc-vibrate' = 'off'.
+   फोनची vibration setting बंद असल्यास browser आपोआप vibrate करत नाही. */
+(function(){
+  try{
+    if(!navigator.vibrate || window.__mpscVibrate) return;
+    window.__mpscVibrate = 1;
+    var WRONG = '.fx-wrong,.opt.wrong.shake,.hp-opt.wrong.hp-shake,.vr-feedback.bad,.quiz .opt.wrong';
+    var RIGHT = '.fx-right,.opt.correct.pop,.hp-opt.correct.hp-pop,.vr-feedback.ok,.quiz .opt.right';
+    function off(){
+      try{ return localStorage.getItem('mpsc-vibrate') === 'off'; }catch(e){ return false; }
+    }
+    function marked(sel){
+      var s = [];
+      document.querySelectorAll(sel).forEach(function(el){ s.push(el); });
+      return s;
+    }
+    document.addEventListener('click', function(e){
+      var btn = e.target && e.target.closest ? e.target.closest('.opt,.vr-opt,.hp-opt') : null;
+      if(!btn || btn.disabled || off()) return;
+      if(btn.classList.contains('correct') || btn.classList.contains('wrong') ||
+         btn.classList.contains('right') || btn.classList.contains('is-right') ||
+         btn.classList.contains('is-wrong')) return; /* आधीच lock झालेले उत्तर */
+      var beforeW = marked(WRONG), beforeR = marked(RIGHT);
+      setTimeout(function(){
+        try{
+          var newW = marked(WRONG).some(function(el){ return beforeW.indexOf(el) === -1; });
+          if(newW){ navigator.vibrate([70, 60, 70]); return; } /* चूक: २ वेळा fast */
+          var newR = marked(RIGHT).some(function(el){ return beforeR.indexOf(el) === -1; });
+          if(newR){ navigator.vibrate(90); } /* बरोबर: १ वेळा */
+        }catch(err){}
+      }, 90);
+    }, true);
+  }catch(e){}
+})();
+
 </script></body></html>
