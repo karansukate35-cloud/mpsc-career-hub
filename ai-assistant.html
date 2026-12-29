@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI अभ्यास सहाय्यक — MPSC Career Hub</title>
+<meta name="description" content="MPSC व वनरक्षक अभ्यासासाठी AI सहाय्यक — शंका विचारा, सोप्या मराठीत उत्तर मिळवा.">
+<link rel="stylesheet" href="design-tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:'Noto Sans Devanagari',sans-serif;background:#071a2e;color:#fff;min-height:100dvh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#0b2c4a,#14532d);padding:18px 16px}
+h1{font-family:'Baloo 2';font-size:26px}.sub{opacity:.85;font-size:14px;margin-top:2px}
+.back{color:#fdba74;text-decoration:none;font-size:14px;font-weight:700}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;margin:0 auto}
+.msg{max-width:86%;padding:12px 14px;border-radius:16px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.bot{background:#fff;color:#14202e;border-bottom-left-radius:4px;align-self:flex-start}
+.me{background:#f97316;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px;max-width:760px;margin:0 auto;width:100%}
+.chip{background:#123a5c;color:#fff;border:1px solid #2b5a83;border-radius:999px;padding:9px 13px;font:inherit;font-size:13.5px;cursor:pointer;min-height:44px}
+form{display:flex;gap:8px;padding:12px 16px 18px;max-width:760px;margin:0 auto;width:100%}
+input{flex:1;border-radius:12px;border:1px solid #2b5a83;padding:13px;font:inherit;font-size:15px;min-height:48px;min-width:0}
+button.send{background:#f97316;color:#fff;border:0;border-radius:12px;padding:0 20px;font:inherit;font-weight:700;min-height:48px;cursor:pointer}
+button.send:disabled{opacity:.55}
+.note{text-align:center;font-size:12px;opacity:.65;padding:0 16px 14px}
+</style></head><body>
+<header><a class="back" href="index.html">← मुख्य पान</a><h1>🤖 AI अभ्यास सहाय्यक</h1><div class="sub">MPSC · वनरक्षक — शंका विचारा, सोप्या मराठीत उत्तर मिळवा</div></header>
+<div id="chat"><div class="msg bot">नमस्कार! मी तुमचा AI अभ्यास सहाय्यक आहे. 🌱
+कोणताही अभ्यासाचा प्रश्न विचारा — उदा. “कलम ३७० काय आहे?” किंवा खालील प्रश्न निवडा.</div></div>
+<div class="chips">
+<button class="chip">कलम ३७० काय आहे?</button><button class="chip">महाराष्ट्रातील राष्ट्रीय उद्याने कोणती?</button>
+<button class="chip">विभक्ती म्हणजे काय?</button><button class="chip">टक्केवारी सोपी करून सांगा</button>
+</div>
+<form id="f"><input id="q" placeholder="तुमचा प्रश्न लिहा…" autocomplete="off" maxlength="1000"><button class="send" id="send">पाठवा</button></form>
+<div class="note">AI उत्तर तपासून घ्या — परीक्षेसाठी अधिकृत स्रोत अंतिम. रोजची मोफत मर्यादा आहे.</div>
+<script>
+const WORKER_URL = "https://mpsc-ai.karansukate.workers.dev/";
+const chat=document.getElementById('chat'),sendBtn=document.getElementById('send');
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+async function ask(q){
+  q=q.trim(); if(!q||sendBtn.disabled)return;
+  add(q,'me'); sendBtn.disabled=true;
+  const t=add('विचार करत आहे…','bot');
+  try{
+    const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+    const d=await r.json().catch(()=>({}));
+    const ans=d.answer||d.error||'उत्तर मिळाले नाही. थोड्या वेळाने प्रयत्न करा.';
+    t.innerHTML=ans.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  }catch(e){ t.textContent='जोडणी झाली नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.'; }
+  sendBtn.disabled=false; chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const i=document.getElementById('q');ask(i.value);i.value=''};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>ask(c.textContent));
+</script></body></html>
