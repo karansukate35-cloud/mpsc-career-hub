@@ -152,7 +152,7 @@ function pushNq(state){try{history.pushState(state,'',location.href)}catch(e){}}
 function prevQ(){if(st&&st.i>0)history.back()}
 function scrollExp(){}
 function burst(em){var b=document.getElementById('burst');b.innerHTML='';for(var i=0;i<22;i++){var s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=(Math.random()*96)+'vw';s.style.top=(-8-Math.random()*10)+'vh';s.style.animationDelay=(Math.random()*.35)+'s';b.appendChild(s)}setTimeout(function(){b.innerHTML=''},2100)}
-function chapters(push){hideBar();var h='<p><a href="index.html">← नोट्स सराव फोल्डर</a> · <a href="'+D.notes+'">📗 नोट्स वाचा</a></p><input class="chsearch" type="search" placeholder="प्रकरण शोधा — उदा. tense, article, idiom, voice…" aria-label="प्रकरण शोधा" oninput="chFilter(this)"><p class="chnone" style="display:none">हे प्रकरण सापडले नाही. दुसरा शब्द वापरून पहा.</p><button class="qs-wrong-entry" data-wrong-open><span>📕 चुकलेले प्रश्न — उजळणी<small>चुकलेले प्रश्न कायम साठवले जातात</small></span><span class="n"><span data-wrong-count>०</span> प्रश्न →</span></button><div class="grid">';
+function chapters(push){hideBar();var h='<p><a href="index.html">← नोट्स सराव फोल्डर</a> · <a href="'+D.notes+'">📗 नोट्स वाचा</a></p><input class="chsearch" type="search" placeholder="प्रकरण शोधा — उदा. tense, article, idiom, voice…" aria-label="प्रकरण शोधा" oninput="chFilter(this)"><p class="chnone" style="display:none">हे प्रकरण सापडले नाही. दुसरा शब्द वापरून पहा.</p><button class="qs-wrong-entry" data-wrong-open><span>📕 चुकलेले प्रश्न — उजळणी<small>चुकलेले प्रश्न या ब्राउझरमध्येच साठवले जातात (Cloud वर नाही; ब्राउझर डेटा साफ केल्यास हटतील)</small></span><span class="n"><span data-wrong-count>०</span> प्रश्न →</span></button><div class="grid">';
  D.chapters.forEach(function(c,i){h+='<button class="chbtn" onclick="start('+i+')"><span>📁 '+esc(c.title)+'</span><span class="n">'+dev(c.questions.length)+' प्रश्न →</span></button>'});
  app.innerHTML=h+'</div>';screenAnim();if(window.MPSC_wrongUpdate)MPSC_wrongUpdate();if(push)pushNq({nq:'chapters'});window.scrollTo(0,0)}
 function chFilter(inp){var q=inp.value.trim(),any=false;app.querySelectorAll('.chbtn').forEach(function(b){var hit=!q||b.textContent.indexOf(q)>-1;b.style.display=hit?'':'none';if(hit)any=true});var n=app.querySelector('.chnone');if(n)n.style.display=any?'none':''}
@@ -182,7 +182,7 @@ function result(push){hideBar();screenAnim();if(push)pushNq({nq:'result',ci:st.c
  var wrong=st.qs.map(function(q,i){return i}).filter(function(i){return st.ans[i]!==q2(i)});function q2(i){return st.qs[i][2]}
  if(wrong.length){h+='<details class="wrong-acc"><summary>चुकलेले प्रश्न पहा ('+dev(wrong.length)+')</summary>';wrong.forEach(function(i){var q=st.qs[i];h+='<div class="exp" style="text-align:left"><b>'+esc(q[0])+'</b><br>बरोबर उत्तर: '+KEYS[q[2]]+') '+esc(q[1][q[2]])+(q[3]?'<br>'+esc(q[3]):'')+'</div>'})}
  if(wrong.length)h+='</details>';else h+='<p>🎉 सर्व उत्तरे बरोबर!</p>';
- h+='<button class="qs-wrong-entry" data-wrong-open><span>📕 चुकलेले प्रश्न — उजळणी<small>चुकलेले प्रश्न कायम साठवले जातात</small></span><span class="n"><span data-wrong-count>०</span> प्रश्न →</span></button><div class="navrow"><button class="navbtn" onclick="chapters(true)">← प्रकरण फोल्डर</button><button class="navbtn green" onclick="start('+st.ci+')">पुन्हा सोडवा 🔁</button></div></div>';
+ h+='<button class="qs-wrong-entry" data-wrong-open><span>📕 चुकलेले प्रश्न — उजळणी<small>चुकलेले प्रश्न या ब्राउझरमध्येच साठवले जातात (Cloud वर नाही; ब्राउझर डेटा साफ केल्यास हटतील)</small></span><span class="n"><span data-wrong-count>०</span> प्रश्न →</span></button><div class="navrow"><button class="navbtn" onclick="chapters(true)">← प्रकरण फोल्डर</button><button class="navbtn green" onclick="start('+st.ci+')">पुन्हा सोडवा 🔁</button></div></div>';
  app.innerHTML=h;if(window.MPSC_wrongUpdate)MPSC_wrongUpdate();if(push)burst(['🎉','🏆','⭐','🥳']);window.scrollTo(0,0)}
 try{history.replaceState({nq:'chapters'},'',location.href)}catch(e){}
 window.addEventListener('popstate',function(e){
@@ -261,7 +261,7 @@ function closeRev(){
 }
 function renderList(){
  var items=load().slice().reverse();
- var h='<p><b>एकूण चुकलेले प्रश्न: '+dev(items.length)+'</b> — हे प्रश्न या मोबाईलवर कायम साठवले आहेत. उजळणीत एका वेळी '+dev(10)+' प्रश्न येतील.</p>';
+ var h='<p><b>एकूण चुकलेले प्रश्न: '+dev(items.length)+'</b> — हे प्रश्न फक्त या ब्राउझरमध्ये (localStorage) साठवले आहेत — Cloud वर नाहीत; ब्राउझर डेटा साफ केल्यास ते हटतील. उजळणीत एका वेळी '+dev(10)+' प्रश्न येतील.</p>';
  if(!items.length){
   h+='<div class="qs-rev-item">🎉 अजून एकही प्रश्न चुकलेला नाही. क्विझ सोडवा — चुकलेला प्रश्न इथे आपोआप साठवला जाईल.</div>';
  }else{
