@@ -887,6 +887,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media(max-width:400px){.hero{padding:22px 16px!important}body{font-size:15px}}
 </style>
 
+<link rel="stylesheet" href="premium-3d.css">
 </head>
 <body>
 <div class="wrap">
@@ -894,16 +895,96 @@ a,button{-webkit-tap-highlight-color:transparent}
 <nav class="topnav" aria-label="मुख्य विभाग"><span class="brand"><img src="logo.svg" alt="" width="34" height="34">MPSC Career Hub</span><button class="menu-btn" type="button" aria-label="विभाग मेनू" aria-expanded="false" aria-controls="main-menu" aria-haspopup="true"><span></span><span></span><span></span></button><div class="menu-panel" id="main-menu" role="menu"><a class="m-home" href="index.html" aria-current="page"><span class="dot" aria-hidden="true"></span>मुख्य पेज</a><a class="m-syllabus" href="abhyaskram.html"><span class="dot" aria-hidden="true"></span>अभ्यासक्रम</a><a class="m-notes" href="notes/"><span class="dot" aria-hidden="true"></span>नोट्स</a><a class="m-quiz" href="quiz.html"><span class="dot" aria-hidden="true"></span>प्रश्नसराव</a><a class="m-vanrakshak" href="vanrakshak-bharati/index.html"><span class="dot" aria-hidden="true"></span>🌲 वनरक्षक भरती</a><a class="m-about" href="about.html"><span class="dot" aria-hidden="true"></span>आमच्याबद्दल · संपर्क</a></div></nav>
 
 <!-- ================= HERO ================= -->
-<header class="hero c-home-el">
-  <span class="hp-badge">✅ पूर्णपणे मोफत</span>
-  <h1>MPSC ची तयारी, <span class="hl">एकाच ठिकाणी.</span></h1>
-  <p>राज्यसेवा · गट-ब · गट-क — अभ्यासक्रम, नोट्स, प्रश्नसराव. मराठीत, पूर्ण मोफत. मोबाईलवर install केल्यावर offline ही चालते.</p>
-  <div class="hp-glass-row">
-    <div class="hp-glass"><b>२७,०००+</b><span>प्रश्न</span></div>
-    <div class="hp-glass"><b>८ विषय</b><span>नोट्स</span></div>
-    <div class="hp-glass"><b>३ परीक्षा</b><span>राज्यसेवा · ब · क</span></div>
+<header class="hero c-home-el p3d-hero p3d-hero-v2">
+  <canvas id="p3d-particles" aria-hidden="true"></canvas>
+  <div class="p3d-orbs" aria-hidden="true"><span class="p3d-orb">📚</span><span class="p3d-orb">🎯</span><span class="p3d-orb">🏆</span><span class="p3d-orb p3d-orb-sm">✏️</span><span class="p3d-orb p3d-orb-sm">🎓</span><span class="p3d-ring"></span></div>
+  <span class="hp-badge">✅ पूर्णपणे मोफत · मराठीत</span>
+  <h1>तुमच्या MPSC स्वप्नांना डिजिटल दिशा!</h1>
+  <p>MPSC, UPSC आणि महाराष्ट्रातील स्पर्धा परीक्षांसाठी एकाच ठिकाणी संपूर्ण मार्गदर्शन.</p>
+  <p style="font-size:14.5px">राज्यसेवा · गट-ब · गट-क · वनरक्षक — अभ्यासक्रम, नोट्स, प्रश्नसराव, Mock Test व AI Teacher. मोबाईलवर install केल्यावर offline ही चालते.</p>
+  <div class="p3d-stage" aria-hidden="true">
+    <span class="p3d-orbit o1"><i></i></span><span class="p3d-orbit o2"><i></i></span><span class="p3d-orbit o3"><i></i></span>
+    <span class="p3d-float f1">📚</span><span class="p3d-float f2">🎯</span><span class="p3d-float f3">🏆</span><span class="p3d-float f4">✏️</span>
+    <div class="p3d-cube-wrap"><div class="p3d-cube">
+      <span class="face front">🗺️<b>भूगोल</b></span><span class="face back">🏛️<b>राज्यघटना</b></span>
+      <span class="face right">📜<b>इतिहास</b></span><span class="face left">🔬<b>विज्ञान</b></span>
+      <span class="face top">💰<b>अर्थशास्त्र</b></span><span class="face bottom">🔤<b>मराठी</b></span>
+    </div></div>
+    <span class="p3d-shadow"></span>
+  </div>
+  <div class="p3d-cta"><a class="primary" href="#pariksha">🚀 अभ्यास सुरू करा</a><a class="ghost" href="ai-assistant.html">🤖 AI Teacher ला विचारा</a></div>
+  <div class="p3d-stats" aria-label="मुख्य आकडे">
+    <div class="p3d-stat"><b data-count="27000" data-suffix="+">२७,०००+</b><span>प्रश्न</span></div>
+    <div class="p3d-stat"><b data-count="255">२५५</b><span>प्रकरणे · ८ विषय</span></div>
+    <div class="p3d-stat"><b data-count="3">३</b><span>परीक्षा · राज्यसेवा/ब/क</span></div>
   </div>
 </header>
+<section class="c-home-el p3d-reveal" aria-label="माझी प्रगती" style="margin:16px 0">
+  <div class="sec-head"><span class="kicker">Dashboard</span><h2>माझी प्रगती</h2><p>फक्त या मोबाईलवर साठवलेली खरी माहिती</p></div>
+  <div class="p3d-dash">
+    <div><b id="p3d-done">०</b><span>पूर्ण प्रकरणे</span></div>
+    <div><b id="p3d-wrong">०</b><span>उजळणीचे चुकलेले प्रश्न</span></div>
+    <div><b id="p3d-bm">०</b><span>जतन केलेले</span></div>
+  </div>
+  <p style="margin-top:12px"><a id="p3d-continue" href="notes/" style="font-weight:900">अजून सुरुवात नाही — नोट्सपासून सुरू करा →</a></p>
+</section>
+<section class="c-home-el p3d-reveal" aria-label="सर्व सुविधा" style="margin:16px 0">
+  <div class="sec-head"><span class="kicker">सुविधा</span><h2>सर्व अभ्यास एकाच ठिकाणी</h2></div>
+  <div class="p3d-grid">
+    <a class="p3d-card" href="jahirati.html"><span class="ic">📢</span><b>जाहिराती व निकाल</b><span>अधिकृत दुवे</span></a>
+    <a class="p3d-card" href="notes/"><span class="ic">📚</span><b>नोट्स</b><span>८ विषय · २५५ प्रकरणे</span></a>
+    <a class="p3d-card" href="quiz.html"><span class="ic">❓</span><b>प्रश्नसराव व PYQ</b><span>२७,०००+ प्रश्न</span></a>
+    <a class="p3d-card" href="mock-test.html"><span class="ic">⏱️</span><b>Mock Test</b><span>Timed + CSAT</span></a>
+    <a class="p3d-card" href="current-affairs.html"><span class="ic">📰</span><b>चालू घडामोडी</b><span>दररोजची तयारी</span></a>
+    <a class="p3d-card" href="abhyaskram.html"><span class="ic">🗂️</span><b>अभ्यासक्रम व Pattern</b><span>राज्यसेवा · ब · क</span></a>
+    <a class="p3d-card" href="mains.html"><span class="ic">✍️</span><b>Mains तयारी</b><span>GS · निबंध · नीतिशास्त्र</span></a>
+    <a class="p3d-card" href="vanrakshak-bharati/index.html"><span class="ic">🌲</span><b>वनरक्षक भरती</b><span>नोट्स + २० Mocks</span></a>
+    <a class="p3d-card" href="ai-assistant.html"><span class="ic">🤖</span><b>AI Teacher</b><span>शंका लगेच विचारा</span></a>
+    <a class="p3d-card" href="https://maharashtra-job-yojana.blogspot.com/" target="_blank" rel="noopener"><span class="ic">💼</span><b>नोकरी व योजना Blog</b><span>महाराष्ट्र जॉब योजना</span></a>
+  </div>
+</section>
+
+<section class="c-home-el p3d-reveal" aria-label="परीक्षा निवडा" style="margin:16px 0">
+  <div class="sec-head"><span class="kicker">परीक्षा Explorer</span><h2>तुमची परीक्षा निवडा</h2><p>परीक्षा निवडल्यावर तिची माहिती व अभ्यास दुवे दिसतील</p></div>
+  <div class="p3d-tabs" role="tablist" aria-label="परीक्षा">
+    <button type="button" role="tab" class="p3d-tab is-on" data-exam="rajyaseva" aria-selected="true">🏛️ राज्यसेवा</button>
+    <button type="button" role="tab" class="p3d-tab" data-exam="gatb" aria-selected="false">🛡️ गट-ब</button>
+    <button type="button" role="tab" class="p3d-tab" data-exam="gatc" aria-selected="false">🌾 गट-क</button>
+    <button type="button" role="tab" class="p3d-tab" data-exam="vanrakshak" aria-selected="false">🌲 वनरक्षक</button>
+  </div>
+  <div class="p3d-panel" data-panel="rajyaseva">
+    <h3>राज्यसेवा परीक्षा</h3>
+    <p>उपजिल्हाधिकारी, पोलीस उपअधीक्षक, तहसीलदार व इतर राजपत्रित पदे. पूर्व परीक्षा ४०० गुण, मुख्य परीक्षा वर्णनात्मक.</p>
+    <div class="p3d-links"><a href="rajyaseva.html">परीक्षा माहिती →</a><a href="abhyaskram.html">अभ्यासक्रम</a><a href="notes/">नोट्स</a><a href="mains.html">Mains तयारी</a><a href="mock-test.html">Mock Test</a><a href="jahirati.html">जाहिराती</a></div>
+  </div>
+  <div class="p3d-panel" data-panel="gatb" hidden>
+    <h3>गट-ब संयुक्त परीक्षा</h3>
+    <p>ASO, STI, PSI व दुय्यम निरीक्षक पदे. पूर्व परीक्षा १०० गुण, मुख्य परीक्षा ४०० गुण वस्तुनिष्ठ. PSI ला शारीरिक चाचणी व मुलाखत.</p>
+    <div class="p3d-links"><a href="gat-b.html">परीक्षा माहिती →</a><a href="abhyaskram.html">अभ्यासक्रम</a><a href="notes/">नोट्स</a><a href="quiz.html">प्रश्नसराव व PYQ</a><a href="mock-test.html">Mock Test</a><a href="jahirati.html">जाहिराती</a></div>
+  </div>
+  <div class="p3d-panel" data-panel="gatc" hidden>
+    <h3>गट-क संयुक्त परीक्षा</h3>
+    <p>तलाठी, लिपिक-टंकलेखक, कर सहाय्यक व इतर पदे. पूर्व परीक्षा १०० गुण, मुख्य परीक्षा ४०० गुण वस्तुनिष्ठ.</p>
+    <div class="p3d-links"><a href="gat-c.html">परीक्षा माहिती →</a><a href="abhyaskram.html">अभ्यासक्रम</a><a href="notes/">नोट्स</a><a href="quiz.html">प्रश्नसराव व PYQ</a><a href="mock-test.html">Mock Test</a><a href="jahirati.html">जाहिराती</a></div>
+  </div>
+  <div class="p3d-panel" data-panel="vanrakshak" hidden>
+    <h3>वनरक्षक भरती</h3>
+    <p>६० प्रश्न · १२० गुण · मराठी, English, सामान्य ज्ञान, बुद्धिमत्ता प्रत्येकी १५ प्रश्न. नोट्स + २० Mock Tests मोफत. नवीन अधिकृत जाहिरात आल्यावर तपशील तपासा.</p>
+    <div class="p3d-links"><a href="vanrakshak-bharati/index.html">वनरक्षक विभाग →</a><a href="vanrakshak-bharati/mocks/">२० Mock Tests</a><a href="vanrakshak-bharati/booster.html">Booster प्रश्न</a><a href="jahirati.html">जाहिराती</a></div>
+  </div>
+</section>
+<section class="c-home-el p3d-reveal" aria-label="अधिकृत सूचना" style="margin:16px 0">
+  <div class="sec-head"><span class="kicker">अधिकृत दुवे</span><h2>जाहिराती · निकाल · उत्तरतालिका</h2><p>फक्त mpsc.gov.in व mpsconline.gov.in चे अधिकृत दुवे — तारीख जाहिरातीतच तपासा</p></div>
+  <label class="p3d-search"><span aria-hidden="true">🔍</span><input type="search" id="p3d-notif-search" placeholder="शोधा: जाहिरात, निकाल, अर्ज…" aria-label="सूचना शोधा"></label>
+  <div class="p3d-notifs">
+    <a class="p3d-notif" data-search="जाहिरात भरती notification" href="https://mpsc.gov.in/adv_notification/8" target="_blank" rel="noopener"><span class="p3d-tag">जाहिराती</span><b>भरती जाहिराती व शुद्धिपत्रके</b><span>mpsc.gov.in वर अधिकृत जाहिराती पहा →</span></a>
+    <a class="p3d-notif" data-search="अर्ज online application प्रवेशपत्र" href="https://mpsconline.gov.in" target="_blank" rel="noopener"><span class="p3d-tag">ऑनलाइन अर्ज</span><b>अर्ज व प्रवेशपत्र पोर्टल</b><span>mpsconline.gov.in वर अर्ज करा →</span></a>
+    <a class="p3d-notif" data-search="निकाल result" href="https://mpsc.gov.in/result_of_exam/11" target="_blank" rel="noopener"><span class="p3d-tag">निकाल</span><b>परीक्षा निकाल</b><span>mpsc.gov.in वर निकाल पहा →</span></a>
+    <a class="p3d-notif" data-search="उत्तरतालिका answer key" href="https://mpsc.gov.in/answer_keys_of_examinations/45" target="_blank" rel="noopener"><span class="p3d-tag">उत्तरतालिका</span><b>उत्तरतालिका</b><span>mpsc.gov.in वर उत्तरतालिका पहा →</span></a>
+  </div>
+  <p class="p3d-noresult" id="p3d-notif-none" hidden>या शब्दासाठी सूचना नाही — दुसरा शब्द वापरून पहा.</p>
+  <p style="margin-top:10px"><a href="jahirati.html" style="font-weight:900">सर्व जाहिराती व तारखा पान →</a></p>
+</section>
 <section class="c-home-el" aria-label="वनरक्षक भरती" style="margin:14px 0 4px"><a href="vanrakshak-bharati/index.html" style="display:block;padding:18px;border-radius:18px;background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(20,83,45,.35)"><span style="display:block;font-size:1.25em;font-weight:900">🌲 वनरक्षक भरती</span><span style="display:block;margin-top:4px;font-weight:700">नोट्स + २० Mock Tests — पूर्ण मोफत</span><span style="display:block;margin-top:2px;font-size:.92em;opacity:.92">मराठी · English · सामान्य ज्ञान · बुद्धिमत्ता — प्रत्येक विषय वेगळा</span></a></section>
 <section class="c-home-el" aria-label="AI अभ्यास सहाय्यक" style="margin:12px 0 4px"><a href="ai-assistant.html" style="display:block;padding:18px;border-radius:18px;background:linear-gradient(135deg,#0b2c4a,#7c2d12);color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(11,44,74,.35)"><span style="display:block;font-size:1.25em;font-weight:900">🤖 AI अभ्यास सहाय्यक</span><span style="display:block;margin-top:4px;font-weight:700">शंका विचारा — सोप्या मराठीत लगेच उत्तर, पूर्ण मोफत</span><span style="display:block;margin-top:2px;font-size:.92em;opacity:.92">MPSC · वनरक्षक — कोणताही अभ्यासाचा प्रश्न विचारा</span></a></section>
 
@@ -1264,5 +1345,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 window.scrollExp=function(){};window.scrollExplain=function(){};
 try{scrollExp=function(){}}catch(e){} try{scrollExplain=function(){}}catch(e){}
 </script>
+<script src="premium-3d.js" defer></script>
 </body>
 </html>
