@@ -219,3 +219,10 @@ html[data-theme="dark"] .c-choice p{color:#dbeafe!important;-webkit-text-fill-co
 .p3d-cube{animation:none;transform:rotateX(-18deg) rotateY(-24deg)}
 .p3d-orbit,.p3d-float,.p3d-shadow,.p3d-card .ic,.hero:not(.p3d-hero)::after,.pg-hero::after{animation:none}
 .p3d-card::before,.p3d-notif::before{display:none}.p3d-cube-wrap{transition:none}}
+/* Demo V3 enhancements */
+.p3d-tab{position:relative;overflow:hidden}
+.p3d-tab.is-on{background:linear-gradient(135deg,#2563eb,#7c3aed)!important;color:#fff!important;box-shadow:0 10px 26px rgba(37,99,235,.45)}
+.p3d-panel{border:1px solid rgba(56,189,248,.35);box-shadow:0 18px 40px rgba(2,6,23,.25)}
+.p3d-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+@media(hover:hover){.p3d-card:hover{transform:translateY(-6px) rotateX(4deg) rotateY(-4deg);box-shadow:0 22px 44px rgba(37,99,235,.35)}}
+@media(prefers-reduced-motion:reduce){.p3d-card{transition:none}}
