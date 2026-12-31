@@ -5,8 +5,13 @@ function doneCount(){var s=0;['bhugol','rajyaghatana','buddhimatta','itihas','ar
 /* skip link + active nav */
 var skip=document.createElement('a');skip.className='u-skip';skip.href='#main';skip.textContent='मुख्य मजकुराकडे जा';document.body.prepend(skip);
 var main=document.querySelector('main');if(main&&!main.id)main.id='main';
-var here=location.pathname.split('/').pop()||'index.html';
-document.querySelectorAll('nav a,.bottom-nav a,.hubnav a').forEach(function(a){var h=(a.getAttribute('href')||'').split('/').pop().split('#')[0];if(h&&h===here){a.classList.add('u-active');a.setAttribute('aria-current','page')}});
+function normPath(p){try{p=decodeURIComponent(p)}catch(e){}return p.replace(/index\.html$/,'').replace(/\/+$/,'/')||'/'}
+var here=normPath(location.pathname);
+document.querySelectorAll('nav a,.bottom-nav a,.bottomnav a,.hubnav a').forEach(function(a){
+ var raw=a.getAttribute('href')||'';if(!raw||raw.charAt(0)==='#')return;
+ var target;try{target=normPath(new URL(raw,location.href).pathname)}catch(e){return}
+ if(target===here){a.classList.add('u-active');a.setAttribute('aria-current','page')}
+ else{a.classList.remove('u-active');if(a.getAttribute('aria-current')==='page')a.removeAttribute('aria-current')}});
 /* preferences (real, persisted) */
 try{if(localStorage.getItem('u-reduced')==='1')document.documentElement.classList.add('u-reduced');
 if(localStorage.getItem('u-large')==='1')document.documentElement.classList.add('u-large');}catch(e){}

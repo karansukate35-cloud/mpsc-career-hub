@@ -226,3 +226,18 @@ html[data-theme="dark"] .c-choice p{color:#dbeafe!important;-webkit-text-fill-co
 .p3d-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 @media(hover:hover){.p3d-card:hover{transform:translateY(-6px) rotateX(4deg) rotateY(-4deg);box-shadow:0 22px 44px rgba(37,99,235,.35)}}
 @media(prefers-reduced-motion:reduce){.p3d-card{transition:none}}
+
+/* ===== Solar System hero (Demo, 2027-01-01) ===== */
+.p3d-stage.solar{height:252px;max-width:560px;overflow:visible}
+.solar-ring{position:absolute;left:50%;top:50%;width:calc(var(--d)*100%);aspect-ratio:2.5;transform:translate(-50%,-50%);border:1.5px dashed rgba(125,211,252,.38);border-radius:50%;z-index:1;pointer-events:none}
+.solar-ring:nth-child(even){border-color:rgba(167,139,250,.34)}
+.solar-sun{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;z-index:3;pointer-events:none;background:radial-gradient(circle,rgba(255,214,120,.95) 0%,rgba(251,146,60,.55) 34%,rgba(37,99,235,.28) 58%,rgba(37,99,235,0) 72%);animation:solar-pulse 3.6s ease-in-out infinite;will-change:transform,opacity}
+@keyframes solar-pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.09);opacity:1}}
+.p3d-stage.solar .p3d-cube-wrap{transform:scale(.54);z-index:4}
+.solar-planet{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),var(--c) 46%,rgba(5,8,22,.92) 108%);border:1.5px solid rgba(255,255,255,.75);box-shadow:inset -6px -8px 14px rgba(0,0,0,.45),inset 4px 5px 9px rgba(255,255,255,.35);color:#fff;will-change:transform,opacity;pointer-events:none}
+.solar-planet i{font-style:normal;font-size:17px;line-height:1.05;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.solar-planet b{font-size:8.5px;font-weight:900;line-height:1.1;text-shadow:0 1px 4px rgba(0,0,0,.75);white-space:nowrap}
+.p3d-stage.solar .p3d-shadow{z-index:2}
+@media(max-width:480px){.p3d-stage.solar{height:252px}.solar-planet{width:46px;height:46px}.solar-planet i{font-size:15px}.solar-planet b{font-size:8px}.solar-sun{width:118px;height:118px;margin:-59px 0 0 -59px}}
+@media(prefers-reduced-motion:reduce){.solar-sun{animation:none}}
+.u-reduced .solar-sun{animation:none!important}

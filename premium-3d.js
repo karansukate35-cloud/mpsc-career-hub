@@ -105,7 +105,7 @@ if(hero&&!reduced){
   hero.addEventListener('pointermove',function(e){hx=e.clientX;hy=e.clientY;if(hRaf)return;
     hRaf=requestAnimationFrame(function(){hRaf=0;if(!hr)hr=hero.getBoundingClientRect();
     var x=(hx-hr.left)/hr.width-.5,y=(hy-hr.top)/hr.height-.5;
-    if(wrap)wrap.style.transform='rotateY('+(x*22)+'deg) rotateX('+(-y*14)+'deg) translate3d('+(x*12)+'px,'+(y*8)+'px,0)';
+    if(wrap)wrap.style.transform='scale(.54) rotateY('+(x*22)+'deg) rotateX('+(-y*14)+'deg) translate3d('+(x*12)+'px,'+(y*8)+'px,0)';
     floats.forEach(function(o,i){o.style.translate=(x*(8+i*5))+'px '+(y*(6+i*4))+'px';});});},{passive:true});
   hero.addEventListener('pointerleave',function(){hr=null;
     if(wrap)wrap.style.transform='';
@@ -136,3 +136,30 @@ if(!reduced){
 
 /* Complete V3: library search + daily plan from real data */
 (function(){var i=document.getElementById('p3d-lib-search');if(i){i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),n=0;document.querySelectorAll('.p3d-lib').forEach(function(c){var ok=!q||(c.dataset.search+' '+c.textContent).toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)n++});var e=document.getElementById('p3d-lib-none');if(e)e.hidden=n>0;});}try{var w=JSON.parse(localStorage.getItem('mpsc-wrong-v1')||'[]');var pl=document.getElementById('p3d-plan');if(pl&&w.length)pl.textContent='आजचा अभ्यास: चुकलेले '+w.length+' प्रश्न आधी उजळणी करा, मग १ नवीन प्रकरण वाचा.';}catch(e){}})();
+
+/* ===== Solar System hero animation: transform/opacity only ===== */
+(function(){'use strict';
+var stage=document.querySelector('.p3d-stage.solar');if(!stage)return;
+var planets=[].slice.call(stage.querySelectorAll('.solar-planet')).map(function(el){
+ return{el:el,r:+el.dataset.r,period:+el.dataset.period,phase:+el.dataset.phase};});
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('u-reduced');
+var W=0,vis=true,raf=0,last=0,elapsed=0;
+function size(){W=stage.clientWidth}
+function place(t){
+ for(var i=0;i<planets.length;i++){var p=planets[i];
+  var a=p.phase+t*(6.283185307/p.period);
+  var rx=W/2*p.r,ry=rx*0.4,sin=Math.sin(a),depth=(sin+1)/2;
+  var x=Math.cos(a)*rx,y=sin*ry,sc=0.74+depth*0.42;
+  p.el.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
+  p.el.style.opacity=(0.52+depth*0.48).toFixed(3);
+  var z=sin>0.25?6:(sin<-0.25?2:5);if(p.z!==z){p.z=z;p.el.style.zIndex=z}
+ }}
+function loop(now){raf=0;if(!vis||document.hidden)return;
+ if(last)elapsed+=Math.min(50,now-last)/1000;last=now;place(elapsed);
+ raf=requestAnimationFrame(loop)}
+function kick(){if(!reduced&&vis&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(loop)}}
+size();place(0);kick();
+var rz=0;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){size();place(elapsed)},150)},{passive:true});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;kick()},{threshold:.02}).observe(stage);
+document.addEventListener('visibilitychange',kick);
+})();
