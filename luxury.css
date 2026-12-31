@@ -64,3 +64,54 @@ header:has(> .wrap > .back) .back{color:#00D9FF!important}
 html[data-theme="dark"] .practice-card,html[data-theme="dark"] .exam,html[data-theme="dark"] .subject-card,html[data-theme="dark"] .quiz-card,html[data-theme="dark"] .step-card,html[data-theme="dark"] .ocard,html[data-theme="dark"] .topic,html[data-theme="dark"] .note-block{background:linear-gradient(155deg,rgba(16,26,53,.94),rgba(10,16,36,.96))!important;color:#F5F7FF!important;border:1px solid var(--lux-line)!important}
 html[data-theme="dark"] .practice-card h3,html[data-theme="dark"] .exam h2,html[data-theme="dark"] .exam h3,html[data-theme="dark"] .subject-card h3,html[data-theme="dark"] .quiz-card h3,html[data-theme="dark"] .step-card h3,html[data-theme="dark"] .ocard h3,html[data-theme="dark"] .topic h3{color:#F5F7FF!important;-webkit-text-fill-color:#F5F7FF}
 html[data-theme="dark"] .practice-card p,html[data-theme="dark"] .exam p,html[data-theme="dark"] .subject-card p{color:#A5B1CB!important}
+
+/* ===== Super-smooth performance layer 1 Jan 2027 =====
+   Rule: animate transform/opacity only. No background-position, width,
+   left, box-shadow or filter animation; no backdrop-blur on mobile. */
+html{scroll-behavior:auto}
+body{animation:none!important}
+.hero.p3d-hero,.hero:not(.p3d-hero),.pg-hero,.vr-title,body.vr-index>h1{animation:none!important;background-size:auto!important}
+html[data-theme="dark"] body{background:radial-gradient(900px 520px at 50% 0%,rgba(37,99,255,.20),transparent 62%),radial-gradient(760px 460px at 92% -6%,rgba(129,91,255,.26),transparent 62%),radial-gradient(720px 420px at -10% 24%,rgba(0,217,255,.14),transparent 62%),linear-gradient(180deg,#0A1024,#050816 520px)!important}
+.hero.p3d-hero,.hero:not(.p3d-hero),.pg-hero,.vr-title,body.vr-index>h1{background:radial-gradient(620px 320px at 86% -12%,rgba(129,91,255,.50),transparent 62%),radial-gradient(680px 340px at 0% 112%,rgba(0,217,255,.34),transparent 62%),radial-gradient(520px 260px at 50% 0%,rgba(37,99,255,.34),transparent 66%),linear-gradient(145deg,#050816,#0A1024 54%,#101A35)!important}
+.p3d-hero{contain:layout paint}
+.p3d-hero h1{filter:none!important}
+.p3d-hero canvas{opacity:.55}
+.hero.p3d-hero::after{will-change:transform;animation-duration:14s}
+/* composited cube/orbits: transform-only, cheaper glow */
+.p3d-cube{will-change:transform;animation-timing-function:linear}
+.p3d-cube-wrap{will-change:auto;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+.p3d-cube .face{box-shadow:inset 0 0 22px rgba(245,247,255,.16)}
+.p3d-orbit{box-shadow:none;will-change:transform}
+.p3d-orbit i{box-shadow:none}
+.p3d-shadow{filter:none}
+.p3d-float,.p3d-orb{will-change:auto;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(16,26,53,.86)!important}
+.p3d-stat{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(16,26,53,.78)!important}
+.p3d-cta .ghost{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(16,26,53,.72)}
+/* cards: blur was invisible over .92-alpha bg; transitions transform-only */
+html[data-theme="dark"] .card,html[data-theme="dark"] .chapter,html[data-theme="dark"] .panel,html[data-theme="dark"] .note-card,html[data-theme="dark"] .pg-subject,html[data-theme="dark"] .biglink,html[data-theme="dark"] .fact,html[data-theme="dark"] .callout,html[data-theme="dark"] .mode,html[data-theme="dark"] .stat,html[data-theme="dark"] .c-choice,html[data-theme="dark"] .u-card,html[data-theme="dark"] .p3d-card,html[data-theme="dark"] .p3d-notif,html[data-theme="dark"] .p3d-panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.card,.chapter,.panel,.note-card,.pg-subject,.biglink,.fact,.callout,.mode,.stat,.c-choice,.u-card,.p3d-card,.p3d-notif,.p3d-panel,.btn,.p3d-cta a,.u-btn,.u-set button,.opt,.hp-opt,.p3d-tab{transition:transform .22s cubic-bezier(.22,.8,.24,1)!important;will-change:auto!important}
+@media(hover:hover) and (pointer:fine){.card:hover,.note-card:hover,.pg-subject:hover,.biglink:hover,.u-card:hover,.p3d-card:hover{box-shadow:inset 0 1px 0 rgba(245,247,255,.14),0 24px 50px -28px rgba(37,99,255,.72)}}
+/* shine: transform instead of left */
+.p3d-card::before,.p3d-notif::before{left:0;transform:skewX(-18deg) translateX(-180%);transition:transform .6s cubic-bezier(.22,.8,.24,1)}
+.p3d-card:hover::before,.p3d-notif:hover::before{left:0;transform:skewX(-18deg) translateX(340%)}
+/* stop dozens of simultaneous icon bobs + inner-hero bobs */
+.p3d-card .ic{animation:none}
+.hero:not(.p3d-hero)::after,.pg-hero::after{animation:none}
+/* scroll progress + dashboard bars: scaleX, not width */
+.p3d-progress{width:100%!important;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.u-fill{width:100%!important;transform:scaleX(0);transform-origin:0 50%;transition:transform .9s cubic-bezier(.22,.8,.24,1)!important;box-shadow:none}
+/* AI dot: transform/opacity pulse, not box-shadow */
+.u-ai-dot{animation:u-pulse2 1.8s ease-in-out infinite;box-shadow:0 0 10px rgba(0,217,255,.8)}
+@keyframes u-pulse2{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}
+/* reveal: shorter travel, opacity/transform only */
+.p3d-reveal,.p3d-auto{transform:translateY(10px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.8,.24,1)}
+.p3d-reveal.in,.p3d-auto.in{transform:none}
+/* nav glass: cheap on desktop, none on mobile (bg already near-opaque) */
+.topnav,.topbar,.pg-topbar,.vr-topbar,.hubnav,header nav,.bottom-nav,.bottomnav,nav[aria-label="मुख्य"]{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media(max-width:820px){
+ .topnav,.topbar,.pg-topbar,.vr-topbar,.hubnav,header nav,.bottom-nav,.bottomnav,nav[aria-label="मुख्य"]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ html[data-theme="dark"] .topnav,html[data-theme="dark"] .topbar,html[data-theme="dark"] .pg-topbar,html[data-theme="dark"] .vr-topbar{background:rgba(5,8,22,.96)!important}
+ .hero.p3d-hero::after{animation:none}
+}
+@media(prefers-reduced-motion:reduce){.p3d-cube,.p3d-orbit,.p3d-float,.p3d-orb,.p3d-shadow,.u-ai-dot,.hero.p3d-hero::after{animation:none!important}.p3d-reveal,.p3d-auto{opacity:1;transform:none;transition:none}}
+html.u-reduced .p3d-cube,html.u-reduced .p3d-orbit,html.u-reduced .p3d-float,html.u-reduced .p3d-orb,html.u-reduced .u-ai-dot{animation:none!important}

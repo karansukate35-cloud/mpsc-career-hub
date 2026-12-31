@@ -14,7 +14,7 @@ if(localStorage.getItem('u-large')==='1')document.documentElement.classList.add(
 var done=doneCount(),wrong=arr('mpsc-wrong-v1').length,bm=arr('mpsc-bookmarks-v1').length;
 var pct=done?Math.min(100,Math.round(done/255*100)):0;
 var ring=document.getElementById('u-ring');if(ring){ring.style.setProperty('--p',pct);ring.textContent=dev(pct)+'%';}
-[['u-bar-done',done,255],['u-bar-wrong',wrong,Math.max(20,wrong)],['u-bar-bm',bm,Math.max(20,bm)]].forEach(function(t){var e=document.getElementById(t[0]);if(e)setTimeout(function(){e.style.width=Math.min(100,t[1]/t[2]*100)+'%'},150);var n=document.getElementById(t[0]+'-n');if(n)n.textContent=dev(t[1]);});
+[['u-bar-done',done,255],['u-bar-wrong',wrong,Math.max(20,wrong)],['u-bar-bm',bm,Math.max(20,bm)]].forEach(function(t){var e=document.getElementById(t[0]);if(e)setTimeout(function(){e.style.transform='scaleX('+Math.min(1,t[1]/t[2])+')'},150);var n=document.getElementById(t[0]+'-n');if(n)n.textContent=dev(t[1]);});
 /* study planner: today's checklist, real localStorage by date */
 var today=new Date().toISOString().slice(0,10),key='u-plan-'+today,saved={};
 try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
