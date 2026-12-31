@@ -28,7 +28,7 @@ function bind(id,fn){var e=document.getElementById(id);if(e)e.addEventListener('
 bind('u-theme',function(){var cur=document.documentElement.dataset.theme==='dark'?'light':'dark';
 document.documentElement.dataset.theme=cur;try{localStorage.setItem('mpsc-theme',cur)}catch(e){}});
 bind('u-vibrate',function(){var cur=localStorage.getItem('mpsc-vibrate')==='off'?'on':'off';
-try{localStorage.setItem('mpsc-vibrate',cur)}catch(e){}this.textContent=cur==='off'?'Vibration: बंद':'Vibration: चालू';});
+try{localStorage.setItem('mpsc-vibrate',cur)}catch(e){}this.textContent=cur==='off'?'Vibration: बंद':'Vibration: चालू';if(cur==='on'&&navigator.vibrate)navigator.vibrate(90);});
 bind('u-motion',function(){var on=document.documentElement.classList.toggle('u-reduced');
 try{localStorage.setItem('u-reduced',on?'1':'0')}catch(e){}});
 bind('u-font',function(){var on=document.documentElement.classList.toggle('u-large');

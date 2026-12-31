@@ -1184,18 +1184,21 @@
   }catch(e){ /* Part C module अयशस्वी झाला तरी मूळ पान चालू राहावे */ }
 })();
 
-/* ---------- Quiz vibration (29 Dec 2026, Karan) ----------
+/* ---------- Quiz vibration (29 Dec 2026, Karan; fix 1 Jan 2027) ----------
    बरोबर उत्तर: १ वेळा vibrate. चूक उत्तर: २ वेळा fast vibrate.
-   फक्त पर्यायावर click केल्यावरच; review/मागील प्रश्नावर नाही.
+   सर्व quiz surfaces: homepage, मुख्य quiz, notes-quiz, chapter tests,
+   AI Teacher, वनरक्षक, revision overlay.
+   Click च्याच क्षणी (bubble phase, page handler नंतर) vibrate करतो —
+   setTimeout वर अवलंबून नाही, त्यामुळे फोनवर user-gesture मान्यता मिळते.
    Mock परीक्षेत उत्तर दिसत नाही, म्हणून तिथे vibrate होत नाही.
-   बंद करायचे असल्यास: localStorage 'mpsc-vibrate' = 'off'.
+   बंद करायचे असल्यास: localStorage 'mpsc-vibrate' = 'off' (Settings बटण).
    फोनची vibration setting बंद असल्यास browser आपोआप vibrate करत नाही. */
 (function(){
   try{
     if(!navigator.vibrate || window.__mpscVibrate) return;
     window.__mpscVibrate = 1;
-    var WRONG = '.fx-wrong,.opt.wrong.shake,.hp-opt.wrong.hp-shake,.vr-feedback.bad,.quiz .opt.wrong';
-    var RIGHT = '.fx-right,.opt.correct.pop,.hp-opt.correct.hp-pop,.vr-feedback.ok,.quiz .opt.right';
+    var WRONG = '.fx-wrong,.opt.wrong,.hp-opt.wrong,.vr-feedback.bad,.qs-rev-opt.qs-wrong';
+    var RIGHT = '.fx-right,.opt.correct,.opt.right,.hp-opt.correct,.vr-feedback.ok,.qs-rev-opt.qs-right';
     function off(){
       try{ return localStorage.getItem('mpsc-vibrate') === 'off'; }catch(e){ return false; }
     }
@@ -1204,21 +1207,29 @@
       document.querySelectorAll(sel).forEach(function(el){ s.push(el); });
       return s;
     }
+    var pending = null;
     document.addEventListener('click', function(e){
-      var btn = e.target && e.target.closest ? e.target.closest('.opt,.vr-opt,.hp-opt') : null;
-      if(!btn || btn.disabled || off()) return;
-      if(btn.classList.contains('correct') || btn.classList.contains('wrong') ||
-         btn.classList.contains('right') || btn.classList.contains('is-right') ||
-         btn.classList.contains('is-wrong')) return; /* आधीच lock झालेले उत्तर */
-      var beforeW = marked(WRONG), beforeR = marked(RIGHT);
-      setTimeout(function(){
+      var btn = e.target && e.target.closest ? e.target.closest('.opt,.vr-opt,.hp-opt,.qs-rev-opt') : null;
+      if(!btn || off()) return;
+      if(!pending) return; /* capture वेळी lock होते = review/मागील प्रश्न */
+      /* page handler आधीच चालला आहे (bubble phase): नवीन marks लगेच दिसतात.
+         आधीचे marks वगळण्यासाठी click-आधीची स्थिती capture phase मध्ये घेतली. */
+      var before = pending; pending = null;
+      function check(){
         try{
-          var newW = marked(WRONG).some(function(el){ return beforeW.indexOf(el) === -1; });
-          if(newW){ navigator.vibrate([70, 60, 70]); return; } /* चूक: २ वेळा fast */
-          var newR = marked(RIGHT).some(function(el){ return beforeR.indexOf(el) === -1; });
-          if(newR){ navigator.vibrate(90); } /* बरोबर: १ वेळा */
+          var bw = before ? before.w : [], br = before ? before.r : [];
+          var newW = marked(WRONG).some(function(el){ return bw.indexOf(el) === -1; });
+          if(newW){ navigator.vibrate([70, 60, 70]); return true; } /* चूक: २ वेळा fast */
+          var newR = marked(RIGHT).some(function(el){ return br.indexOf(el) === -1; });
+          if(newR){ navigator.vibrate(90); return true; } /* बरोबर: १ वेळा */
         }catch(err){}
-      }, 90);
+        return false;
+      }
+      if(!check()) setTimeout(check, 150); /* async render साठी एकच retry */
+    }, false);
+    document.addEventListener('click', function(e){
+      var btn = e.target && e.target.closest ? e.target.closest('.opt,.vr-opt,.hp-opt,.qs-rev-opt') : null;
+      pending = btn && !btn.disabled ? { w: marked(WRONG), r: marked(RIGHT) } : null;
     }, true);
   }catch(e){}
 })();

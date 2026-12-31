@@ -9,7 +9,7 @@
      "📥 सर्व नोट्स ऑफलाइन साठवा" बटणाने स्वतः साठवू शकतो (site.js).
    - HTML/JS: network-first (नवीन आवृत्ती लगेच), offline असल्यास cache.
    - जुने cache आवृत्ती बदलल्यावर activate वेळी साफ होतात. */
-var VERSION = 'mpsc-v2027-01-01-logo3d-v8';
+var VERSION = 'mpsc-v2027-01-01-vibrate-fix-v9';
 var CORE_CACHE = VERSION + '-core';
 var RUNTIME_CACHE = VERSION + '-runtime';
 var CORE = [
@@ -17,7 +17,7 @@ var CORE = [
   'notes/', 'notes/index.html', 'notes-quiz/', 'notes-quiz/index.html',
   'rajyaseva.html', 'gat-b.html', 'gat-c.html',
   /* jahirati/chalu-ghadamodi/about/privacy: runtime-cache (पहिल्या भेटीवर) */
-  '404.html', 'ai-assistant.html', 'site.js', 'design-tokens.css','premium-3d.css','premium-3d.js','ultimate-v4.css','ultimate-v4.js','luxury.css','luxury.js', 'logo.svg', 'icon-192.svg', 'icon-512.svg', 'icon-maskable.svg', 'logo.svg',
+  '404.html', 'ai-assistant.html', 'site.js', 'design-tokens.css','premium-3d.css','premium-3d.js','ultimate-v4.css','ultimate-v4.js','luxury.css','luxury.js', 'logo.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
   'vanrakshak-bharati/','vanrakshak-bharati/index.html','vanrakshak-bharati/mocks/','vanrakshak-bharati/mocks/index.html','vanrakshak-bharati/booster.html','vanrakshak-bharati/vr.css','vanrakshak-bharati/vr.js',
   'manifest.webmanifest'
 ];
