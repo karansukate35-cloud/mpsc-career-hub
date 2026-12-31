@@ -1,6 +1,5 @@
 
 (function(){'use strict';var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(/^(localhost|127\.)/.test(location.hostname)||location.protocol==='file:'){var d=document.createElement('div');d.className='p3d-demo';d.textContent='DEMO — live नाही · मंजुरीनंतरच publish होईल';document.body.prepend(d);}
 /* counters */
 function dev(n){return String(n).replace(/\d/g,function(c){return '०१२३४५६७८९'[c]})}
 document.querySelectorAll('[data-count]').forEach(function(el){var end=+el.dataset.count,suf=el.dataset.suffix||'';if(reduced){el.textContent=dev(end.toLocaleString('en-IN'))+suf;return}var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200);el.textContent=dev(Math.round(end*p).toLocaleString('en-IN'))+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)});
@@ -122,3 +121,6 @@ if(!reduced){
   });
 }
 })();
+
+/* Complete V3: library search + daily plan from real data */
+(function(){var i=document.getElementById('p3d-lib-search');if(i){i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),n=0;document.querySelectorAll('.p3d-lib').forEach(function(c){var ok=!q||(c.dataset.search+' '+c.textContent).toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)n++});var e=document.getElementById('p3d-lib-none');if(e)e.hidden=n>0;});}try{var w=JSON.parse(localStorage.getItem('mpsc-wrong-v1')||'[]');var pl=document.getElementById('p3d-plan');if(pl&&w.length)pl.textContent='आजचा अभ्यास: चुकलेले '+w.length+' प्रश्न आधी उजळणी करा, मग १ नवीन प्रकरण वाचा.';}catch(e){}})();
