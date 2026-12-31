@@ -6,19 +6,13 @@
  "start_url": ".",
  "scope": ".",
  "display": "standalone",
- "background_color": "#0b2c4a",
- "theme_color": "#0b2c4a",
+ "background_color": "#050816",
+ "theme_color": "#050816",
  "description": "MPSC राज्यसेवा, गट-ब, गट-क तयारी — अभ्यासक्रम, नोट्स, प्रश्नसराव मराठीत, पूर्ण मोफत.",
  "categories": [
   "education"
  ],
  "icons": [
-  {
-   "src": "logo.svg",
-   "sizes": "any",
-   "type": "image/svg+xml",
-   "purpose": "any"
-  },
   {
    "src": "icon-192.svg",
    "sizes": "192x192",
@@ -32,10 +26,16 @@
    "purpose": "any"
   },
   {
-   "src": "icon-512.svg",
+   "src": "icon-maskable.svg",
    "sizes": "512x512",
    "type": "image/svg+xml",
    "purpose": "maskable"
+  },
+  {
+   "src": "logo.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
   }
  ]
 }

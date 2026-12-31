@@ -115,3 +115,10 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .chapter,html[data-theme="
 }
 @media(prefers-reduced-motion:reduce){.p3d-cube,.p3d-orbit,.p3d-float,.p3d-orb,.p3d-shadow,.u-ai-dot,.hero.p3d-hero::after{animation:none!important}.p3d-reveal,.p3d-auto{opacity:1;transform:none;transition:none}}
 html.u-reduced .p3d-cube,html.u-reduced .p3d-orbit,html.u-reduced .p3d-float,html.u-reduced .p3d-orb,html.u-reduced .u-ai-dot{animation:none!important}
+
+/* 3D animated logo (1 Jan 2027 demo): transform/opacity only, super-smooth */
+.brand,.f-brand{perspective:600px}
+.brand img,.f-brand img{animation:logo3d 5s ease-in-out infinite;transform-origin:50% 50%;will-change:transform;filter:drop-shadow(0 4px 10px rgba(0,217,255,.35))}
+@keyframes logo3d{0%,100%{transform:translateY(0) rotateY(-16deg) rotateX(5deg)}50%{transform:translateY(-3px) rotateY(16deg) rotateX(-5deg)}}
+@media(prefers-reduced-motion:reduce){.brand img,.f-brand img{animation:none!important}}
+html.u-reduced .brand img,html.u-reduced .f-brand img{animation:none!important}
