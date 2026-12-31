@@ -1,0 +1,43 @@
+/* Ultimate V4 layer — lightweight CSS 3D, no Three.js (budget Android) */
+:root{--u-navy:#050b1e;--u-blue:#2563eb;--u-cyan:#22d3ee;--u-violet:#8b5cf6;--u-glass:rgba(15,28,58,.72);--u-line:rgba(103,232,249,.28)}
+html{scroll-behavior:smooth}body{animation:u-fade .25s ease both}
+@keyframes u-fade{from{transform:translateY(4px)}to{transform:none}}
+:focus-visible{outline:3px solid var(--u-cyan);outline-offset:3px;border-radius:8px}
+.u-skip{position:absolute;left:-999px;top:8px;z-index:999;background:#fff;color:#050b1e;padding:10px 14px;border-radius:10px;font-weight:800}
+.u-skip:focus{left:8px}
+/* glass nav + active indicator */
+.topnav,.hubnav,.topbar,.pg-topbar,.np-topbar{backdrop-filter:blur(16px) saturate(150%);box-shadow:0 10px 34px rgba(2,8,30,.35)}
+.u-active{position:relative}.u-active::after{content:"";position:absolute;left:18%;right:18%;bottom:3px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--u-cyan),var(--u-violet));box-shadow:0 0 12px var(--u-cyan)}
+/* sections */
+.u-sec{margin:22px auto;max-width:1080px;padding:22px;border-radius:24px;color:#eef6ff;background:linear-gradient(145deg,rgba(10,22,52,.94),rgba(20,16,58,.9));border:1px solid var(--u-line);box-shadow:0 24px 60px rgba(2,8,30,.45),inset 0 1px 0 rgba(255,255,255,.14);perspective:900px}
+.u-sec h2{margin:0 0 6px;color:#fff}.u-sub{color:#b9cdf2;margin:0 0 16px}
+.u-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.u-card{background:var(--u-glass);border:1px solid var(--u-line);border-radius:18px;padding:16px;transform-style:preserve-3d;transition:transform .35s,box-shadow .35s}
+.u-card:hover{transform:translateY(-5px) rotateX(4deg) rotateY(-4deg);box-shadow:0 18px 40px rgba(34,211,238,.22)}
+.u-card b{font-size:1.5rem;color:#fff}.u-card span{display:block;color:#b9cdf2}
+/* 3D bars from real data */
+.u-bars{display:grid;gap:12px;margin-top:14px}.u-bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;color:#dbeafe}
+.u-track{height:18px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;transform:rotateX(18deg);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.u-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--u-blue),var(--u-cyan),var(--u-violet));box-shadow:0 0 16px rgba(34,211,238,.7);transition:width 1s ease}
+/* planner + settings */
+.u-plan label{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--u-line);border-radius:14px;margin:8px 0;background:rgba(255,255,255,.05);min-height:44px;cursor:pointer}
+.u-plan input,.u-set input{width:22px;height:22px;accent-color:var(--u-cyan)}
+.u-plan input:checked+span{text-decoration:line-through;color:#8fb3e8}
+.u-set{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.u-set button,.u-btn{min-height:48px;border:0;border-radius:14px;padding:12px 16px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--u-blue),var(--u-violet));box-shadow:0 12px 28px rgba(37,99,235,.4);cursor:pointer;transition:transform .25s}
+.u-set button:hover,.u-btn:hover{transform:translateY(-3px) scale(1.02)}
+.u-ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;margin:auto;color:#fff;font-weight:900;font-size:1.3rem;background:conic-gradient(var(--u-cyan) calc(var(--p,0)*1%),rgba(255,255,255,.12) 0);box-shadow:0 18px 40px rgba(34,211,238,.3),inset 0 0 0 12px rgba(5,11,30,.85);transform:rotateX(12deg)}
+/* AI indicator, footer, quiz progress */
+.u-ai-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--u-cyan);box-shadow:0 0 0 0 rgba(34,211,238,.6);animation:u-pulse 1.8s infinite;vertical-align:middle}
+@keyframes u-pulse{70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.site-footer,footer{background:linear-gradient(160deg,#050b1e,#101b45 60%,#1d1145)!important;color:#c7d7f5!important;border-top:1px solid var(--u-line)}
+footer a{color:#7dd3fc!important}
+@media(max-width:640px){.u-sec{margin:16px 12px;padding:18px}.u-bar-row{grid-template-columns:86px 1fr 38px}}
+@media(min-width:641px) and (max-width:1024px){.u-grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+html.u-reduced *,html.u-reduced *::before,html.u-reduced *::after{animation-duration:.001s!important;transition-duration:.001s!important}
+html.u-large{font-size:112.5%}
+.p3d-hero h1{filter:drop-shadow(0 2px 14px rgba(34,211,238,.45))}
+.p3d-hero h1{background:none!important;color:#f0fdff!important;-webkit-text-fill-color:#f0fdff!important;text-shadow:0 2px 18px rgba(34,211,238,.55)}
+.p3d-hero-v2 h1,.p3d-hero-v2>p,.p3d-hero-v2 .p3d-cta,.p3d-hero-v2 .p3d-stats{animation-name:u-rise}
+@keyframes u-rise{from{transform:translateY(14px)}to{transform:none}}
