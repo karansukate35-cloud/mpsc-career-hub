@@ -132,7 +132,8 @@
   document.head.appendChild(style);
   var deferred=null;
   function isInstalled(){
-    try{ if(localStorage.getItem('mpsc-app-installed')==='1') return true; }catch(e){}
+    /* फक्त खरोखर standalone app मध्ये उघडले असेल तरच installed समजा.
+       जुना localStorage flag button लपवत होता (uninstall नंतरही) — तो आता वापरत नाही. */
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
   var overlay=document.createElement('div');
@@ -146,8 +147,16 @@
     +'<button type="button" class="mpsc-install-close">ठीक आहे</button></div>';
   document.body.appendChild(overlay);
   overlay.addEventListener('click',function(e){ if(e.target===overlay||e.target.closest('.mpsc-install-close')) overlay.classList.remove('open'); });
-  function hideButtons(){ document.querySelectorAll('[data-install-app],.mpsc-install-menu').forEach(function(b){ b.style.display='none'; }); }
+  function hideButtons(){
+    /* Button गायब करू नका: installed असल्याचे दाखवा, click वर सूचना उघडतील. */
+    document.querySelectorAll('[data-install-app],.mpsc-install-menu').forEach(function(b){
+      b.style.display=''; b.textContent='✅ App Install केले आहे';
+    });
+    overlay.querySelector('h2').textContent='✅ App Install केले आहे';
+    overlay.querySelector('p').innerHTML='MPSC Career Hub तुमच्या फोनवर install आहे. नवीन logo साठी जुना app uninstall करून website वरून पुन्हा install करा, किंवा Chrome स्वतः काही दिवसांत icon update करेल.';
+  }
   function onInstallClick(){
+    if(isInstalled()){ hideButtons(); overlay.classList.add('open'); return; }
     if(deferred){
       deferred.prompt();
       deferred.userChoice.then(function(choice){
