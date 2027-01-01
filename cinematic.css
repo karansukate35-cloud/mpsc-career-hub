@@ -105,3 +105,11 @@ html body .p3d-hero h1{filter:none!important}
  .c-book{box-shadow:none!important}
 }
 @media(prefers-reduced-motion:reduce){.p3d-hero,.pg-hero,.vr-title{animation:none!important}}
+
+/* ===== STAT CONTRAST FIX 2027-01-01: stat cards readable light+dark =====
+   Cause: light-theme layer made .stat near-white while numbers/labels stayed
+   gold/pale-blue (designed for dark hero). Force dark glass + bright text. */
+html body .stat,html body .p3d-stat,html body .hero .stat,html body .pg-hero .stat,html body .np-stats .stat,html body .hero-stats .stat{background:linear-gradient(155deg,rgba(16,29,66,.96),rgba(10,21,48,.97))!important;border:1px solid rgba(0,217,255,.45)!important;color:#F7F9FF!important;box-shadow:inset 0 1px 0 rgba(247,249,255,.18),0 16px 34px -20px rgba(36,107,253,.85)!important}
+html body .stat b,html body .p3d-stat b,html body .hero .stat b,html body .pg-hero .stat b,html body .np-stats .stat b{color:#FFD166!important}
+html body .stat span,html body .p3d-stat span,html body .hero .stat span,html body .pg-hero .stat span,html body .np-stats .stat span{color:#E6EEFF!important;font-weight:700}
+html body .stat p,html body .stat li,html body .stat div{color:#E6EEFF!important}
