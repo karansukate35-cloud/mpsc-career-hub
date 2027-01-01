@@ -17,6 +17,7 @@ ready(function(){
       '<div class="c-book b2"><div class="cover"></div><div class="pages"></div><div class="title"></div></div>'+
       '<div class="c-book b3"><div class="cover"></div><div class="pages"></div><div class="title"></div></div>';
     hero.insertBefore(scene,hero.firstChild);
+    if("IntersectionObserver" in window)new IntersectionObserver(function(es){hero.classList.toggle("hero-off",!es[0].isIntersecting)},{threshold:.02}).observe(hero);
     if(!reduced&&window.matchMedia("(pointer:fine)").matches){
       var sphere=scene.querySelector(".c-sphere"),raf=0,tx=0,ty=0;
       hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*18;ty=((e.clientY-r.top)/r.height-.5)*-12;if(!raf)raf=requestAnimationFrame(function(){raf=0;sphere.style.translate=tx+"px "+ty+"px"})},{passive:true});

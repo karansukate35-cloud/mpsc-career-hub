@@ -82,3 +82,26 @@ html body .pg-hero,html body .vr-title{background:radial-gradient(620px 300px at
 @media(max-width:640px){html body .topnav,html body .bottomnav{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{animation:none}.c-h1-reveal{animation:none}.c-sphere,.c-sphere .core,.c-sphere .ring,.c-book,.c-beam{animation:none}.c-reveal{opacity:1;transform:none;transition:none}html body .card,html body .btn{transition:none!important}}
 html.u-reduced .c-sphere,html.u-reduced .c-book,html.u-reduced .c-beam,html.u-reduced .c-sphere .ring,html.u-reduced .c-sphere .core{animation:none}
+
+/* ===== SUPER SMOOTH 2027-01-01: repaint/jank fixes, design unchanged ===== */
+html{-webkit-tap-highlight-color:transparent}
+body{touch-action:manipulation}
+button,a,.opt,.hp-opt,.card,.p3d-card{touch-action:manipulation}
+/* background-position gradient animation repainted whole hero every frame */
+.p3d-hero,.hero:not(.p3d-hero),.pg-hero,.vr-title{animation:none!important}
+/* drop-shadow filter on headline repaints during reveal/scroll */
+html body .p3d-hero h1{filter:none!important}
+.brand img,.f-brand img{filter:none!important}
+/* pause hero CSS animations when hero off-screen (class from cinematic.js) */
+.hero-off .c-sphere,.hero-off .c-sphere .core,.hero-off .c-sphere .ring,.hero-off .c-book,.hero-off .c-beam,
+.hero-off .fs-book,.hero-off .fs-chip,.hero-off .fs-holo,.hero-off .fs-beam,.hero-off .p3d-float,.hero-off .p3d-orb,
+.hero-off .p3d-cube,.hero-off .solar-planet{animation-play-state:paused!important}
+.c-scene,.fs-stage{contain:layout paint}
+@media(max-width:640px){
+ /* no backdrop blur anywhere on budget phones; solid glass look kept */
+ *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ /* lighter shadows while scrolling; visual depth kept */
+ html body .card,html body .p3d-card,html body .note-card,html body .chapter{box-shadow:0 10px 26px -18px rgba(0,217,255,.45)!important}
+ .c-book{box-shadow:none!important}
+}
+@media(prefers-reduced-motion:reduce){.p3d-hero,.pg-hero,.vr-title{animation:none!important}}

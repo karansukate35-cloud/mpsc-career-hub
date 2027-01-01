@@ -14,8 +14,8 @@ set('p3d-done',dev(doneCount()));set('p3d-wrong',dev(arr('mpsc-wrong-v1').length
 try{var c=JSON.parse(localStorage.getItem('mpsc-continue-v1')||'null');var ce=document.getElementById('p3d-continue');if(ce&&c&&(c.title||c.url)){ce.textContent='पुढे सुरू ठेवा: '+(c.title||'शेवटचे पान');if(c.url)ce.href=c.url;}}catch(e){}
 /* particles + parallax, desktop/lightweight */
 var cv=document.getElementById('p3d-particles'),hero=document.querySelector('.p3d-hero');
-if(cv&&hero&&!reduced){var ctx=cv.getContext('2d'),pts=[],W=0,H=0,raf=0,vis=true,lastT=0;
-function size(){W=cv.width=hero.clientWidth;H=cv.height=hero.clientHeight;var n=W<640?22:36;pts=Array.from({length:n},function(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.5,s:Math.random()*14+4}})}
+if(cv&&hero&&!reduced&&!document.getElementById('fs-galaxy')){var ctx=cv.getContext('2d'),pts=[],W=0,H=0,raf=0,vis=true,lastT=0;
+function size(){W=cv.width=hero.clientWidth;H=cv.height=hero.clientHeight;var n=W<640?12:36;pts=Array.from({length:n},function(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.5,s:Math.random()*14+4}})}
 function draw(t){raf=0;if(!vis||document.hidden)return;var dt=Math.min(50,t-(lastT||t))/1000;lastT=t;
  ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(165,243,252,.8)';ctx.beginPath();
  for(var k=0;k<pts.length;k++){var p=pts[k];p.y-=p.s*dt;if(p.y<-2){p.y=H+2;p.x=Math.random()*W}ctx.moveTo(p.x+p.r,p.y);ctx.arc(p.x,p.y,p.r,0,6.283)}
