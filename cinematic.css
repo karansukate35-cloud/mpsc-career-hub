@@ -113,3 +113,38 @@ html body .stat,html body .p3d-stat,html body .hero .stat,html body .pg-hero .st
 html body .stat b,html body .p3d-stat b,html body .hero .stat b,html body .pg-hero .stat b,html body .np-stats .stat b{color:#FFD166!important}
 html body .stat span,html body .p3d-stat span,html body .hero .stat span,html body .pg-hero .stat span,html body .np-stats .stat span{color:#E6EEFF!important;font-weight:700}
 html body .stat p,html body .stat li,html body .stat div{color:#E6EEFF!important}
+
+/* ===== MENU/NAV ACTIVE CONTRAST FIX 2027-01-01 =====
+   Cause: theme layer html[data-theme] .menu-panel a{color:dark!important}
+   outranked .menu-panel a[aria-current]{color:#fff}, so active item was
+   dark text on dark navy. Force readable active/hover/focus everywhere. */
+html[data-theme="light"] body .menu-panel a[aria-current="page"],
+html[data-theme="dark"] body .menu-panel a[aria-current="page"],
+html body .menu-panel a.u-active,
+html body .vr-menu-panel a[aria-current="page"],
+html body .vr-menu-panel a.u-active{background:linear-gradient(118deg,#123a63,#0A1530)!important;color:#F7F9FF!important;font-weight:800!important}
+html body .menu-panel a[aria-current="page"] *,
+html body .menu-panel a.u-active *,
+html body .vr-menu-panel a[aria-current="page"] *{color:#F7F9FF!important}
+html[data-theme="light"] body .menu-panel a:hover,
+html[data-theme="light"] body .menu-panel a:focus-visible{background:#EAF2FF!important;color:#0A2540!important}
+html[data-theme="dark"] body .menu-panel a:hover,
+html[data-theme="dark"] body .menu-panel a:focus-visible{background:rgba(36,107,253,.28)!important;color:#F7F9FF!important}
+html[data-theme="light"] body .menu-panel a[aria-current="page"]:hover,
+html[data-theme="dark"] body .menu-panel a[aria-current="page"]:hover{background:linear-gradient(118deg,#246BFD,#7657FF)!important;color:#F7F9FF!important}
+html body .menu-panel .mpsc-menu-action{color:inherit!important}
+html[data-theme="light"] body .menu-panel .mpsc-menu-action{color:#14213D!important}
+html[data-theme="dark"] body .menu-panel .mpsc-menu-action{color:#F7F9FF!important}
+html[data-theme="light"] body .menu-panel .mpsc-menu-action:hover,
+html[data-theme="light"] body .menu-panel .mpsc-menu-action:focus-visible{background:#EAF2FF!important;color:#0A2540!important}
+html[data-theme="dark"] body .menu-panel .mpsc-menu-action:hover,
+html[data-theme="dark"] body .menu-panel .mpsc-menu-action:focus-visible{background:rgba(36,107,253,.28)!important;color:#F7F9FF!important}
+/* top/bottom nav active + hover, both themes */
+html body .topnav a[aria-current="page"],html body .hubnav a[aria-current="page"],
+html body .topbar a[aria-current="page"],html body .bottomnav a[aria-current="page"],
+html body .bottom-nav a[aria-current="page"],html body nav a.u-active{color:#F7F9FF!important}
+html body .bottomnav a[aria-current="page"] *,html body .bottom-nav a[aria-current="page"] *{color:#F7F9FF!important}
+html[data-theme="light"] body .topnav a:hover,html[data-theme="light"] body .hubnav a:hover,
+html[data-theme="light"] body .topbar a:hover{background:#EAF2FF!important;color:#0A2540!important}
+html[data-theme="dark"] body .topnav a:hover,html[data-theme="dark"] body .hubnav a:hover,
+html[data-theme="dark"] body .topbar a:hover{background:rgba(36,107,253,.28)!important;color:#F7F9FF!important}

@@ -685,6 +685,7 @@
     +'html[data-theme="light"] .menu-panel{background:#ffffff !important}'
     +'html[data-theme="dark"] .menu-panel a{color:#e6eef7 !important}'
     +'html[data-theme="light"] .menu-panel a{color:#14213d !important}'
+    +'html[data-theme="dark"] .menu-panel a[aria-current="page"],html[data-theme="light"] .menu-panel a[aria-current="page"]{background:#0a2540 !important;color:#ffffff !important}'
     +'html[data-theme="dark"] .card,html[data-theme="dark"] .note-card,html[data-theme="dark"] .chapter,html[data-theme="dark"] .pg-subject,html[data-theme="dark"] .subject-card{background:#14243a !important;border-color:#27405f !important;color:#e8eef7 !important}'
     +'html[data-theme="light"] .card,html[data-theme="light"] .note-card,html[data-theme="light"] .chapter,html[data-theme="light"] .pg-subject,html[data-theme="light"] .subject-card{background:#ffffff !important;color:#14213a !important}'
     +'html[data-theme="dark"] .bottomnav{background:#14243a !important;border-top-color:#27405f !important}'
