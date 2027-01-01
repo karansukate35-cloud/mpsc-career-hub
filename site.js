@@ -1242,3 +1242,6 @@
     }, true);
   }catch(e){}
 })();
+
+/* Science notes English toggle (1 Jan 2027) */
+(function(){try{if(/notes\/vidnyan\.html$/.test(location.pathname)){var d=document.createElement('div');d.style.cssText='display:flex;gap:10px;justify-content:center;margin:14px auto;max-width:920px;padding:0 16px';d.innerHTML='<span style="padding:10px 18px;border-radius:999px;background:#246BFD;color:#fff;font-weight:700">मराठी</span><a href="science-english.html" style="padding:10px 18px;border-radius:999px;border:1px solid #00D9FF;color:#00D9FF;font-weight:700;text-decoration:none">English</a>';document.body.insertBefore(d,document.body.firstChild);}}catch(e){}})();
